@@ -1,0 +1,145 @@
+<!-- Fermi sphere, Fermi slice and Landau tube (3D, left) linked to the slice-area plot S_F(k_par) (right). -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt1{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt1 .lt1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.lt1 .lt1-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:10px}
+.lt1 input[type=range]{width:100%}
+.lt1 .lt1-sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.lt1 .katex{font-size:1.05em}
+</style>
+<div class="lt1 tex2jax_ignore mathjax_ignore">
+  <div class="lt1-grid">
+    <div id="lt1-wrap" style="width:100%;height:360px;cursor:grab;touch-action:none" role="img" aria-label="3D Fermi sphere with a slice perpendicular to B and a Landau tube; drag to rotate"></div>
+    <svg id="lt1-pl" width="100%" viewBox="0 0 340 370" role="img" aria-label="Slice area S_F versus k parallel, with the tube area as a horizontal line"></svg>
+  </div>
+  <div class="lt1-ctrl">
+    <span>Slice height <span id="lt1-l1"></span></span>
+    <input type="range" id="lt1-hs" min="-0.98" max="0.98" step="0.01" value="0.40">
+    <span id="lt1-hv" style="min-width:52px;text-align:right"></span>
+    <span>Tube radius <span id="lt1-l2"></span> (grows with <span id="lt1-l3"></span>)</span>
+    <input type="range" id="lt1-rs" min="0.10" max="1.00" step="0.01" value="0.70">
+    <span id="lt1-rv" style="min-width:52px;text-align:right"></span>
+  </div>
+  <div style="margin-top:12px;line-height:2">
+    <div><span class="lt1-sw" style="background:#7F77DD"></span>Fermi slice area <span id="lt1-sf"></span></div>
+    <div><span class="lt1-sw" style="background:#D85A30"></span>Tube area <span id="lt1-sn"></span> (same at every height)</div>
+    <div id="lt1-st" style="color:#5f5e5a"></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt1-'+id);}
+  $('l1').innerHTML=tx(String.raw`k_\parallel/k_F`);
+  $('l2').innerHTML=tx(String.raw`r/k_F`);
+  $('l3').innerHTML=tx('B');
+
+  var wrap=$('wrap'), pl=$('pl'), HH=360;
+  var R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(window.devicePixelRatio); wrap.appendChild(R.domElement);
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(35,1,0.1,100); cam.position.set(0,0.6,5.8); cam.lookAt(0,0,0);
+  var g=new THREE.Group(); g.rotation.x=0.3; g.rotation.y=0.6; scene.add(g);
+  function ring(r,y,col,op){
+    var p=[]; for(var i=0;i<=96;i++){var t=i/96*2*Math.PI; p.push(new THREE.Vector3(r*Math.cos(t),y,r*Math.sin(t)));}
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+  }
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:0x1D9E75,transparent:true,opacity:0.10,depthWrite:false})));
+  [-0.8,-0.4,0,0.4,0.8].forEach(function(y){g.add(ring(Math.sqrt(1-y*y),y,0x1D9E75,y===0?0.9:0.45));});
+  for(var k=0;k<6;k++){
+    var ph=k/6*Math.PI, p=[];
+    for(var i=0;i<=96;i++){var t=i/96*2*Math.PI; p.push(new THREE.Vector3(Math.sin(t)*Math.cos(ph),Math.cos(t),Math.sin(t)*Math.sin(ph)));}
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:0x1D9E75,transparent:true,opacity:0.35})));
+  }
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-1.7,0),new THREE.Vector3(0,1.6,0)]),new THREE.LineBasicMaterial({color:0x888780})));
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.16,16),new THREE.MeshBasicMaterial({color:0x888780})); cone.position.y=1.68; g.add(cone);
+  var disk=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshBasicMaterial({color:0x7F77DD,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false}));
+  disk.rotation.x=-Math.PI/2; g.add(disk);
+  var rim=ring(1,0,0x534AB7,1); g.add(rim);
+  var tube=new THREE.Mesh(new THREE.CylinderGeometry(1,1,3.2,96,1,true),new THREE.MeshBasicMaterial({color:0xD85A30,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
+  g.add(tube);
+  var tAt=ring(1,0,0xD85A30,1); g.add(tAt);
+  var x1=ring(1,0,0x993C1D,1), x2=ring(1,0,0x993C1D,1); g.add(x1); g.add(x2);
+
+  var hs=$('hs'), rs=$('rs');
+  var AX=40, BY=310;
+  function kx(q){return 178+q*118;}
+  function sy(S){return BY-S*72;}
+  var L={
+    title: tx(String.raw`S_F(k_\parallel)=\pi\left(k_F^2-k_\parallel^2\right),\ \ k_F=1`),
+    area: 'area '+tx('S'),
+    kp: tx(String.raw`k_\parallel`),
+    sx: tx(String.raw`S_\text{extr}`),
+    pi: tx(String.raw`\pi`),
+    sn: tx(String.raw`S_n=\pi r^2`),
+    note: 'shaded: occupied (below '+tx('E_F')+')',
+    t: {'-1':tx('-1'),'0':tx('0'),'1':tx('+1')}
+  };
+  function plot(h,r){
+    var SN=Math.PI*r*r, SF=Math.PI*(1-h*h), kc=Math.sqrt(Math.max(0,1-r*r)), s='';
+    s+=fo(AX-10,0,320,34,L.title,'left',C1,17);
+    s+='<line x1="'+AX+'" y1="'+BY+'" x2="'+AX+'" y2="'+sy(3.6)+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    s+='<line x1="'+AX+'" y1="'+BY+'" x2="312" y2="'+BY+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    s+=fo(AX+6,sy(3.6)-12,120,28,L.area);
+    [-1,0,1].forEach(function(q){
+      s+='<line x1="'+kx(q)+'" y1="'+BY+'" x2="'+kx(q)+'" y2="'+(BY+5)+'" stroke="'+C2+'" stroke-width="1"/>';
+      s+=fo(kx(q)-25,BY+5,50,28,L.t[String(q)],'center');
+    });
+    s+=fo(313,BY-14,27,28,L.kp);
+    s+='<line x1="'+(AX-5)+'" y1="'+sy(Math.PI)+'" x2="'+(AX+5)+'" y2="'+sy(Math.PI)+'" stroke="'+C2+'" stroke-width="1"/>';
+    s+=fo(0,sy(Math.PI)-14,36,28,L.pi,'right');
+    s+=fo(128,sy(Math.PI)-32,100,28,L.sx,'center');
+    if(kc>0.001){
+      var p='M'+kx(-kc)+' '+sy(SN);
+      for(var i=0;i<=60;i++){var q=-kc+2*kc*i/60; p+=' L'+kx(q).toFixed(1)+' '+sy(Math.PI*(1-q*q)).toFixed(1);}
+      s+='<path d="'+p+' Z" fill="#D85A30" fill-opacity="0.15" stroke="none"/>';
+    }
+    var c='';
+    for(var j=0;j<=100;j++){var q2=-1+2*j/100; c+=(j?'L':'M')+kx(q2).toFixed(1)+' '+sy(Math.PI*(1-q2*q2)).toFixed(1)+' ';}
+    s+='<path d="'+c+'" fill="none" stroke="#1D9E75" stroke-width="2.2"/>';
+    s+='<line x1="'+AX+'" y1="'+sy(SN)+'" x2="312" y2="'+sy(SN)+'" stroke="#D85A30" stroke-width="2"/>';
+    if(kc>=0.5) s+=fo(128,sy(SN)-31,100,28,L.sn,'center','#D85A30');
+    else s+=fo(178,sy(SN)-31,134,28,L.sn,'right','#D85A30');
+    s+='<line x1="'+kx(h)+'" y1="'+BY+'" x2="'+kx(h)+'" y2="'+Math.min(sy(SF),sy(SN))+'" stroke="#7F77DD" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+kx(h)+'" cy="'+sy(SF)+'" r="6" fill="#7F77DD"/>';
+    s+='<circle cx="'+kx(h)+'" cy="'+sy(SN)+'" r="5" fill="none" stroke="#D85A30" stroke-width="2"/>';
+    s+='<circle cx="'+kx(kc)+'" cy="'+sy(SN)+'" r="5" fill="#993C1D"/><circle cx="'+kx(-kc)+'" cy="'+sy(SN)+'" r="5" fill="#993C1D"/>';
+    s+=fo(AX-10,338,320,30,L.note);
+    pl.innerHTML=s;
+  }
+  var EF=tx('E_F'), SX=tx(String.raw`S_\text{extr}`);
+  function upd(){
+    var h=+hs.value, r=+rs.value, s=Math.sqrt(1-h*h);
+    disk.scale.set(s,s,1); disk.position.y=h; rim.scale.set(s,1,s); rim.position.y=h;
+    tube.scale.set(r,1,r); tAt.scale.set(r,1,r); tAt.position.y=h;
+    var yc=Math.sqrt(Math.max(0,1-r*r));
+    x1.scale.set(r,1,r); x2.scale.set(r,1,r); x1.position.y=yc; x2.position.y=-yc;
+    var SF=Math.PI*(1-h*h), SN=Math.PI*r*r;
+    $('hv').textContent=h.toFixed(2); $('rv').textContent=r.toFixed(2);
+    $('sf').innerHTML=tx(String.raw`S_F(k_\parallel)=\pi\left(k_F^2-k_\parallel^2\right)=`+SF.toFixed(2));
+    $('sn').innerHTML=tx(String.raw`S_n=\pi r^2=`+SN.toFixed(2));
+    var m;
+    if(r>0.985) m='Tube area = '+SX+': the horizontal line touches the flat top of the parabola, and the tube is tangent to the sphere at the equator.';
+    else if(Math.abs(SF-SN)<0.05) m='At this height the two areas match: this tube state sits exactly at '+EF+'.';
+    else if(SN>SF) m='At this height the tube is wider than the slice: the tube state is above '+EF+' (empty).';
+    else m='At this height the tube is narrower than the slice: the tube state is below '+EF+' (occupied).';
+    m+=' Crossings at '+tx(String.raw`k_\parallel=\pm`+yc.toFixed(2))+' (dark rings left, dark dots right).';
+    $('st').innerHTML=m; plot(h,r); draw();
+  }
+  function size(){var w=wrap.clientWidth||340; R.setSize(w,HH); cam.aspect=w/HH; cam.updateProjectionMatrix(); draw();}
+  function draw(){R.render(scene,cam);}
+  var drag=false, px=0, py=0;
+  wrap.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;wrap.style.cursor='grabbing';wrap.setPointerCapture(e.pointerId);});
+  wrap.addEventListener('pointermove',function(e){if(!drag)return;g.rotation.y+=(e.clientX-px)*0.01;g.rotation.x=Math.max(-1.4,Math.min(1.4,g.rotation.x+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;draw();});
+  wrap.addEventListener('pointerup',function(){drag=false;wrap.style.cursor='grab';});
+  hs.addEventListener('input',upd); rs.addEventListener('input',upd); window.addEventListener('resize',size);
+  size(); upd();
+})();
+</script>

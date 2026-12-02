@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="shortcut icon" href="/assets/img/favicon.ico">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Landau Tubes and Quantum Oscillations</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading...">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Landau Tubes and Quantum Oscillations">
+  <meta property="og:description" content="In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading...">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-01T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-01-quantum_oscillations/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-01-quantum_oscillations/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Landau Tubes and Quantum Oscillations">
+  <meta property="twitter:description" content="In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading...">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item">
+              <a class="nav-link" href="/about">About</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  
+                    <a class="dropdown-item" href="/board.html">Board</a>
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a></li></ul>
+  </div>
+
+  
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
+        <div class="post-heading">
+						<h1>Landau Tubes and Quantum Oscillations</h1>
+          
+
+          
+					<span class="post-meta">Posted on December 1, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 offset-xl-1 col-lg-8 offset-lg-1 col-12 ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading about the Onsager relation in the PhD thesis of Toni Helm [1], where quantum oscillations are used to map out the Fermi surface of the electron-doped cuprate Nd$_{2-x}$Ce$_x$CuO$_4$ (NCCO). The story is built step by step, starting from free electrons without a field, then switching on the field, then working out the density of states, the grand potential and the magnetization, before closing with two applications: the magnetic torque and the two oscillation frequencies expected from the spin-split bands of an altermagnet.</p>
+
+<h2 id="free-electrons-without-a-field">Free electrons without a field</h2>
+
+<p>We start from free electrons with the dispersion,</p>
+
+\[\varepsilon(\mathbf{k}) = \frac{\hbar^2 k^2}{2m}\]
+
+<p>With periodic boundary conditions in a box of volume $V$, the allowed wavevectors form a uniform grid in $\mathbf{k}$-space, and each state (per spin) occupies a volume of $(2\pi)^3/V$. At zero temperature, the electrons fill all the states below the Fermi energy $E_F$, i.e., all the states inside a sphere of radius $k_F = \sqrt{2mE_F}/\hbar$. This sphere is the Fermi surface, the constant-energy surface $\varepsilon(\mathbf{k}) = E_F$ that separates the occupied states from the empty ones.</p>
+
+<p>Counting per spin and per unit volume, the number of states with energy below $\varepsilon$ is the volume of a sphere of radius $k = \sqrt{2m\varepsilon}/\hbar$ divided by $(2\pi)^3$,</p>
+
+\[\mathcal{N}(\varepsilon) = \frac{1}{(2\pi)^3}\,\frac{4\pi}{3}k^3 = \frac{1}{6\pi^2}\left(\frac{2m\varepsilon}{\hbar^2}\right)^{3/2}\]
+
+<p>and the density of states (DOS) follows as $g_0(\varepsilon) = d\mathcal{N}/d\varepsilon$,</p>
+
+\[g_0(\varepsilon) = \frac{1}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}\]
+
+<p>There is nothing special about this function at $E_F$. It is smooth, and so are all the thermodynamic quantities derived from it. This smooth baseline is what the magnetic field is going to break up.</p>
+
+<h2 id="switching-on-the-field-landau-tubes">Switching on the field: Landau tubes</h2>
+
+<p>Now a field $\mathbf{B}$ is applied along $z$. Semiclassically, the Lorentz force changes the wavevector according to,</p>
+
+\[\hbar\frac{d\mathbf{k}}{dt} = -e\,\mathbf{v}\times\mathbf{B}\]
+
+<p>Two things follow immediately. Since $d\mathbf{k}/dt$ is perpendicular to the velocity $\mathbf{v} = \nabla_{\mathbf{k}}\varepsilon/\hbar$, the electron never changes its energy. Since $d\mathbf{k}/dt$ is also perpendicular to $\mathbf{B}$, the component $k_\parallel$ along the field never changes either. The electron therefore travels around a closed contour obtained by cutting its constant-energy surface with a plane perpendicular to $\mathbf{B}$ at height $k_\parallel$. Integrating the equation of motion once gives $\hbar\,\Delta\mathbf{k}_\perp = -e\,\Delta\mathbf{r}\times\mathbf{B}$, meaning that the real-space orbit (projected onto the plane perpendicular to $\mathbf{B}$) is a copy of the $\mathbf{k}$-space orbit, rotated by $90^\circ$ and scaled by $\ell_B^2 = \hbar/eB$. The two areas are thus related by $A_r = \ell_B^4\,S$.</p>
+
+<p>Quantum mechanics only allows some of these orbits. Applying the Bohr–Sommerfeld rule to the canonical momentum $\mathbf{p} = \hbar\mathbf{k} - e\mathbf{A}$, i.e., $\oint\mathbf{p}\cdot d\mathbf{r} = 2\pi\hbar(n+\gamma)$, turns out to be equivalent to requiring that the magnetic flux through the real-space orbit be quantized, $BA_r = (n+\gamma)\,h/e$. Substituting $A_r = \ell_B^4 S$ then gives the Onsager relation (derived independently by I. M. Lifshitz) [1, 2],</p>
+
+\[S_n(\varepsilon, k_\parallel) = (n+\gamma)\,\frac{2\pi e B}{\hbar}, \qquad n = 0, 1, 2, \ldots\]
+
+<p>where $\gamma$ is a phase factor, exactly $1/2$ for a parabolic band. The left-hand side is the area of the constant-energy contour at height $k_\parallel$, which depends on $\varepsilon$ and $k_\parallel$ through the band dispersion. The right-hand side depends on neither. The relation should therefore be read as a constraint: at every $k_\parallel$, only those energies whose contour encloses exactly the area $S_n$ are allowed. Stacking the allowed contours along $k_\parallel$ produces a set of concentric cylinders with fixed cross-section, the Landau tubes, and once the field is on, all the electronic states live on these tubes.</p>
+
+<p>:::info
+The magnetic length $\ell_B$ and the flux quantum $\Phi_0 = h/e$ are the same objects as in my <a href="https://iris2020.net/2026-09-26-notes_qhe/">learning notes on the quantum Hall effect</a>, where the Landau levels were derived directly from the Hamiltonian in the Landau gauge (with the cyclotron frequency written as $\omega_B$ there). The semiclassical route followed here has the advantage of working for any band dispersion, which is what makes it useful for mapping real Fermi surfaces.
+:::</p>
+
+<p>States are not created or destroyed when the field is switched on. Each tube collects the states that previously filled the ring between it and its neighbor, and according to the Onsager relation the area of that ring is $\Delta S = 2\pi eB/\hbar$. Since each state occupies an area $(2\pi)^2/A$ in the $k_xk_y$ plane for a sample of cross-section $A$, each tube holds, per spin and per unit area,</p>
+
+\[\frac{\Delta S}{(2\pi)^2} = \frac{2\pi eB/\hbar}{4\pi^2} = \frac{eB}{2\pi\hbar} = \frac{eB}{h} = \frac{B}{\Phi_0}\]
+
+<p>i.e., one state per flux quantum threading the sample, for each allowed value of $k_\parallel$. In three dimensions $k_\parallel$ is itself quantized in steps of $2\pi/L_z$, so the number of states per unit volume on one tube within a window $dk_\parallel$ is $(eB/h)\,dk_\parallel/2\pi$. The important point to keep in mind is that the capacity of each tube grows linearly with the field.</p>
+
+<p>For free electrons, the contour at height $k_\parallel$ is a circle of area $\pi k_\perp^2$, and the tube condition can be solved explicitly for the energy,</p>
+
+\[\varepsilon_n(k_\parallel) = \hbar\omega_c\left(n + \tfrac{1}{2}\right) + \frac{\hbar^2 k_\parallel^2}{2m}, \qquad \omega_c = \frac{eB}{m}\]
+
+<p>The $k_\parallel$ dependence that appeared in $S_n(\varepsilon,k_\parallel)$ has moved into the energy. The area of a tube is the same at every height, and what changes along the tube is the energy needed to enclose that area. Each tube is thus a one-dimensional band dispersing along the field.</p>
+
+<p>Which states on a tube are occupied is decided by comparing two areas at each height. The cross-section of the Fermi sphere at height $k_\parallel$, which I will call the Fermi slice, has the area,</p>
+
+\[S_F(k_\parallel) = \pi\left(k_F^2 - k_\parallel^2\right)\]
+
+<p>It is largest at the equator, where it equals the extremal area $S_\text{extr} = \pi k_F^2$, and it shrinks to zero at the poles. A larger contour means a higher energy, so a tube state lies below $E_F$ (occupied) at heights where $S_n &lt; S_F(k_\parallel)$, and above $E_F$ (empty) where $S_n &gt; S_F(k_\parallel)$. Exactly at $S_n = S_F(k_\parallel)$ the state sits on the Fermi level. For free electrons this comparison is exact, since using $S_n = (2\pi m/\hbar^2)\,\hbar\omega_c(n+\tfrac12)$ and $S_F = (2\pi m/\hbar^2)(E_F - \hbar^2k_\parallel^2/2m)$ gives,</p>
+
+\[S_n - S_F(k_\parallel) = \frac{2\pi m}{\hbar^2}\Big[\varepsilon_n(k_\parallel) - E_F\Big]\]
+
+<p>i.e., the area mismatch is just the energy offset from the Fermi level multiplied by a constant.</p>
+
+<p>To see the geometry, I asked Claude to prepare an interactive figure with the two pictures side by side, as presented below. The left panel shows the <span style="color:#1d9e75">Fermi sphere (green)</span> with the field pointing up along $k_\parallel$, a <span style="color:#7f77dd">Fermi slice (purple disk)</span> at the height set by the first slider, and a <span style="color:#d85a30">Landau tube (orange cylinder)</span> whose radius $r$ is set by the second slider, so that $S_n = \pi r^2$ grows with $B$. The panel can be rotated by dragging. The right panel plots $S_F(k_\parallel)$ as the <span style="color:#1d9e75">green parabola</span> and the tube area as the <span style="color:#d85a30">horizontal orange line</span>, which is horizontal because the tube has the same area at every height. The purple dot and the open orange circle compare the two areas at the current slice height, and the <span style="color:#993c1d">dark dots</span> (dark rings on the left) mark the tube states sitting exactly at $E_F$, at $k_\parallel = \pm\sqrt{k_F^2 - r^2}$. The shaded band is the occupied part of the tube.</p>
+
+<!-- Fermi sphere, Fermi slice and Landau tube (3D, left) linked to the slice-area plot S_F(k_par) (right). -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt1{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt1 .lt1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.lt1 .lt1-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:10px}
+.lt1 input[type=range]{width:100%}
+.lt1 .lt1-sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.lt1 .katex{font-size:1.05em}
+</style>
+<div class="lt1 tex2jax_ignore mathjax_ignore">
+  <div class="lt1-grid">
+    <div id="lt1-wrap" style="width:100%;height:360px;cursor:grab;touch-action:none" role="img" aria-label="3D Fermi sphere with a slice perpendicular to B and a Landau tube; drag to rotate"></div>
+    <svg id="lt1-pl" width="100%" viewBox="0 0 340 370" role="img" aria-label="Slice area S_F versus k parallel, with the tube area as a horizontal line"></svg>
+  </div>
+  <div class="lt1-ctrl">
+    <span>Slice height <span id="lt1-l1"></span></span>
+    <input type="range" id="lt1-hs" min="-0.98" max="0.98" step="0.01" value="0.40">
+    <span id="lt1-hv" style="min-width:52px;text-align:right"></span>
+    <span>Tube radius <span id="lt1-l2"></span> (grows with <span id="lt1-l3"></span>)</span>
+    <input type="range" id="lt1-rs" min="0.10" max="1.00" step="0.01" value="0.70">
+    <span id="lt1-rv" style="min-width:52px;text-align:right"></span>
+  </div>
+  <div style="margin-top:12px;line-height:2">
+    <div><span class="lt1-sw" style="background:#7F77DD"></span>Fermi slice area <span id="lt1-sf"></span></div>
+    <div><span class="lt1-sw" style="background:#D85A30"></span>Tube area <span id="lt1-sn"></span> (same at every height)</div>
+    <div id="lt1-st" style="color:#5f5e5a"></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt1-'+id);}
+  $('l1').innerHTML=tx(String.raw`k_\parallel/k_F`);
+  $('l2').innerHTML=tx(String.raw`r/k_F`);
+  $('l3').innerHTML=tx('B');
+
+  var wrap=$('wrap'), pl=$('pl'), HH=360;
+  var R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(window.devicePixelRatio); wrap.appendChild(R.domElement);
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(35,1,0.1,100); cam.position.set(0,0.6,5.8); cam.lookAt(0,0,0);
+  var g=new THREE.Group(); g.rotation.x=0.3; g.rotation.y=0.6; scene.add(g);
+  function ring(r,y,col,op){
+    var p=[]; for(var i=0;i<=96;i++){var t=i/96*2*Math.PI; p.push(new THREE.Vector3(r*Math.cos(t),y,r*Math.sin(t)));}
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+  }
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:0x1D9E75,transparent:true,opacity:0.10,depthWrite:false})));
+  [-0.8,-0.4,0,0.4,0.8].forEach(function(y){g.add(ring(Math.sqrt(1-y*y),y,0x1D9E75,y===0?0.9:0.45));});
+  for(var k=0;k<6;k++){
+    var ph=k/6*Math.PI, p=[];
+    for(var i=0;i<=96;i++){var t=i/96*2*Math.PI; p.push(new THREE.Vector3(Math.sin(t)*Math.cos(ph),Math.cos(t),Math.sin(t)*Math.sin(ph)));}
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:0x1D9E75,transparent:true,opacity:0.35})));
+  }
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-1.7,0),new THREE.Vector3(0,1.6,0)]),new THREE.LineBasicMaterial({color:0x888780})));
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.16,16),new THREE.MeshBasicMaterial({color:0x888780})); cone.position.y=1.68; g.add(cone);
+  var disk=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshBasicMaterial({color:0x7F77DD,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false}));
+  disk.rotation.x=-Math.PI/2; g.add(disk);
+  var rim=ring(1,0,0x534AB7,1); g.add(rim);
+  var tube=new THREE.Mesh(new THREE.CylinderGeometry(1,1,3.2,96,1,true),new THREE.MeshBasicMaterial({color:0xD85A30,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
+  g.add(tube);
+  var tAt=ring(1,0,0xD85A30,1); g.add(tAt);
+  var x1=ring(1,0,0x993C1D,1), x2=ring(1,0,0x993C1D,1); g.add(x1); g.add(x2);
+
+  var hs=$('hs'), rs=$('rs');
+  var AX=40, BY=310;
+  function kx(q){return 178+q*118;}
+  function sy(S){return BY-S*72;}
+  var L={
+    title: tx(String.raw`S_F(k_\parallel)=\pi\left(k_F^2-k_\parallel^2\right),\ \ k_F=1`),
+    area: 'area '+tx('S'),
+    kp: tx(String.raw`k_\parallel`),
+    sx: tx(String.raw`S_\text{extr}`),
+    pi: tx(String.raw`\pi`),
+    sn: tx(String.raw`S_n=\pi r^2`),
+    note: 'shaded: occupied (below '+tx('E_F')+')',
+    t: {'-1':tx('-1'),'0':tx('0'),'1':tx('+1')}
+  };
+  function plot(h,r){
+    var SN=Math.PI*r*r, SF=Math.PI*(1-h*h), kc=Math.sqrt(Math.max(0,1-r*r)), s='';
+    s+=fo(AX-10,0,320,34,L.title,'left',C1,17);
+    s+='<line x1="'+AX+'" y1="'+BY+'" x2="'+AX+'" y2="'+sy(3.6)+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    s+='<line x1="'+AX+'" y1="'+BY+'" x2="312" y2="'+BY+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    s+=fo(AX+6,sy(3.6)-12,120,28,L.area);
+    [-1,0,1].forEach(function(q){
+      s+='<line x1="'+kx(q)+'" y1="'+BY+'" x2="'+kx(q)+'" y2="'+(BY+5)+'" stroke="'+C2+'" stroke-width="1"/>';
+      s+=fo(kx(q)-25,BY+5,50,28,L.t[String(q)],'center');
+    });
+    s+=fo(313,BY-14,27,28,L.kp);
+    s+='<line x1="'+(AX-5)+'" y1="'+sy(Math.PI)+'" x2="'+(AX+5)+'" y2="'+sy(Math.PI)+'" stroke="'+C2+'" stroke-width="1"/>';
+    s+=fo(0,sy(Math.PI)-14,36,28,L.pi,'right');
+    s+=fo(128,sy(Math.PI)-32,100,28,L.sx,'center');
+    if(kc>0.001){
+      var p='M'+kx(-kc)+' '+sy(SN);
+      for(var i=0;i<=60;i++){var q=-kc+2*kc*i/60; p+=' L'+kx(q).toFixed(1)+' '+sy(Math.PI*(1-q*q)).toFixed(1);}
+      s+='<path d="'+p+' Z" fill="#D85A30" fill-opacity="0.15" stroke="none"/>';
+    }
+    var c='';
+    for(var j=0;j<=100;j++){var q2=-1+2*j/100; c+=(j?'L':'M')+kx(q2).toFixed(1)+' '+sy(Math.PI*(1-q2*q2)).toFixed(1)+' ';}
+    s+='<path d="'+c+'" fill="none" stroke="#1D9E75" stroke-width="2.2"/>';
+    s+='<line x1="'+AX+'" y1="'+sy(SN)+'" x2="312" y2="'+sy(SN)+'" stroke="#D85A30" stroke-width="2"/>';
+    if(kc>=0.5) s+=fo(128,sy(SN)-31,100,28,L.sn,'center','#D85A30');
+    else s+=fo(178,sy(SN)-31,134,28,L.sn,'right','#D85A30');
+    s+='<line x1="'+kx(h)+'" y1="'+BY+'" x2="'+kx(h)+'" y2="'+Math.min(sy(SF),sy(SN))+'" stroke="#7F77DD" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+kx(h)+'" cy="'+sy(SF)+'" r="6" fill="#7F77DD"/>';
+    s+='<circle cx="'+kx(h)+'" cy="'+sy(SN)+'" r="5" fill="none" stroke="#D85A30" stroke-width="2"/>';
+    s+='<circle cx="'+kx(kc)+'" cy="'+sy(SN)+'" r="5" fill="#993C1D"/><circle cx="'+kx(-kc)+'" cy="'+sy(SN)+'" r="5" fill="#993C1D"/>';
+    s+=fo(AX-10,338,320,30,L.note);
+    pl.innerHTML=s;
+  }
+  var EF=tx('E_F'), SX=tx(String.raw`S_\text{extr}`);
+  function upd(){
+    var h=+hs.value, r=+rs.value, s=Math.sqrt(1-h*h);
+    disk.scale.set(s,s,1); disk.position.y=h; rim.scale.set(s,1,s); rim.position.y=h;
+    tube.scale.set(r,1,r); tAt.scale.set(r,1,r); tAt.position.y=h;
+    var yc=Math.sqrt(Math.max(0,1-r*r));
+    x1.scale.set(r,1,r); x2.scale.set(r,1,r); x1.position.y=yc; x2.position.y=-yc;
+    var SF=Math.PI*(1-h*h), SN=Math.PI*r*r;
+    $('hv').textContent=h.toFixed(2); $('rv').textContent=r.toFixed(2);
+    $('sf').innerHTML=tx(String.raw`S_F(k_\parallel)=\pi\left(k_F^2-k_\parallel^2\right)=`+SF.toFixed(2));
+    $('sn').innerHTML=tx(String.raw`S_n=\pi r^2=`+SN.toFixed(2));
+    var m;
+    if(r>0.985) m='Tube area = '+SX+': the horizontal line touches the flat top of the parabola, and the tube is tangent to the sphere at the equator.';
+    else if(Math.abs(SF-SN)<0.05) m='At this height the two areas match: this tube state sits exactly at '+EF+'.';
+    else if(SN>SF) m='At this height the tube is wider than the slice: the tube state is above '+EF+' (empty).';
+    else m='At this height the tube is narrower than the slice: the tube state is below '+EF+' (occupied).';
+    m+=' Crossings at '+tx(String.raw`k_\parallel=\pm`+yc.toFixed(2))+' (dark rings left, dark dots right).';
+    $('st').innerHTML=m; plot(h,r); draw();
+  }
+  function size(){var w=wrap.clientWidth||340; R.setSize(w,HH); cam.aspect=w/HH; cam.updateProjectionMatrix(); draw();}
+  function draw(){R.render(scene,cam);}
+  var drag=false, px=0, py=0;
+  wrap.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;wrap.style.cursor='grabbing';wrap.setPointerCapture(e.pointerId);});
+  wrap.addEventListener('pointermove',function(e){if(!drag)return;g.rotation.y+=(e.clientX-px)*0.01;g.rotation.x=Math.max(-1.4,Math.min(1.4,g.rotation.x+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;draw();});
+  wrap.addEventListener('pointerup',function(){drag=false;wrap.style.cursor='grab';});
+  hs.addEventListener('input',upd); rs.addEventListener('input',upd); window.addEventListener('resize',size);
+  size(); upd();
+})();
+</script>
+
+
+<p>As the tube radius increases (i.e., as $B$ increases), the orange line rises, the occupied band narrows, and the two crossing points slide toward $k_\parallel = 0$. When $r \rightarrow k_F$, they merge at the top of the parabola: the tube area equals the extremal area, $S_n = S_\text{extr}$, and the tube becomes tangent to the Fermi sphere at its equator. This tangent configuration is the central event of the whole story, as will become clear below.</p>
+
+<h2 id="density-of-states-in-the-field">Density of states in the field</h2>
+
+<p>Since each tube is a one-dimensional band, its contribution to the DOS can be counted the same way as for any 1D band. Consider the states on tube $n$ with energy between $\varepsilon$ and $\varepsilon + d\varepsilon$. They occupy a range $dk_\parallel = d\varepsilon/\lvert\partial\varepsilon_n/\partial k_\parallel\rvert$ around each point where the band crosses the energy $\varepsilon$, and each unit of $k_\parallel$ carries $(eB/h)/2\pi$ states per unit volume. Therefore,</p>
+
+\[g_n(\varepsilon) = \frac{eB}{h}\,\frac{1}{2\pi}\sum_{\text{crossings}}\frac{1}{\lvert\partial\varepsilon_n/\partial k_\parallel\rvert}\]
+
+<p>For free electrons, writing $\varepsilon_n^{\min} = \hbar\omega_c(n+\tfrac12)$, the band reaches the energy $\varepsilon$ at $k_\parallel = \pm\sqrt{2m(\varepsilon - \varepsilon_n^{\min})}/\hbar$ with the slope $\lvert\partial\varepsilon_n/\partial k_\parallel\rvert = \hbar^2\lvert k_\parallel\rvert/m$. The two crossings contribute equally, giving,</p>
+
+\[g_n(\varepsilon) = \frac{eB}{h}\,\frac{1}{2\pi}\cdot 2\cdot\frac{m}{\hbar^2\lvert k_\parallel\rvert} = \frac{eB}{h}\,\frac{\sqrt{2m}}{2\pi\hbar}\,\frac{\Theta\left(\varepsilon - \varepsilon_n^{\min}\right)}{\sqrt{\varepsilon - \varepsilon_n^{\min}}}\]
+
+<p>where the step function $\Theta$ encodes the fact that band $n$ has no states below its bottom. The total DOS (per spin, per unit volume) is the sum over all the tubes,</p>
+
+\[g(\varepsilon) = \sum_n g_n(\varepsilon) = \frac{eB}{h}\,\frac{\sqrt{2m}}{2\pi\hbar}\sum_n\frac{\Theta\left(\varepsilon - \varepsilon_n^{\min}\right)}{\sqrt{\varepsilon - \varepsilon_n^{\min}}}\]
+
+<p>Each term is the contribution of one band at the energy $\varepsilon$, and only the bands whose bottoms lie below $\varepsilon$ contribute. Notice also that the prefactor contains $eB$: as the field increases, each band holds more states, but fewer bands have their bottoms below a given energy.</p>
+
+<p>A useful sanity check is the zero-field limit. As $B \rightarrow 0$, the bands become dense and the sum turns into an integral, $\sum_n \rightarrow (1/\hbar\omega_c)\int_0^{\varepsilon} d\varepsilon^{\prime}$, so that,</p>
+
+\[g(\varepsilon) \rightarrow \frac{eB}{h\,\hbar\omega_c}\,\frac{\sqrt{2m}}{2\pi\hbar}\int_0^{\varepsilon}\frac{d\varepsilon'}{\sqrt{\varepsilon - \varepsilon'}} = \frac{m}{2\pi\hbar^2}\,\frac{\sqrt{2m}}{2\pi\hbar}\cdot 2\sqrt{\varepsilon} = \frac{1}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}\]
+
+<p>which is exactly $g_0(\varepsilon)$ from the first section. The field therefore does not change the total number of states. It regroups them into one-dimensional bands.</p>
+
+<h2 id="landau-level-energies-and-the-comb">Landau level energies and the comb</h2>
+
+<p>The quantity $\varepsilon_n^{\min} = \hbar\omega_c(n+\tfrac12)$ is the quantized Landau level energy, i.e., the energy of the in-plane cyclotron motion on tube $n$. It is also the bottom of the 1D band $\varepsilon_n(k_\parallel)$, reached at $k_\parallel = 0$. Geometrically, it is tied to the radius of the tube. Writing the tube area as $\pi r_n^2 = S_n = (n+\tfrac12)\,2\pi eB/\hbar$ gives $r_n^2 = (2n+1)\,eB/\hbar$, and therefore,</p>
+
+\[\frac{\hbar^2 r_n^2}{2m} = \hbar\omega_c\left(n+\tfrac12\right) = \varepsilon_n^{\min}\]
+
+<p>i.e., $\varepsilon_n^{\min}$ is the energy of a free electron sitting on the equatorial ring of tube $n$. Each tube has its own version of it: the levels are spaced by $\hbar\omega_c$, and all of them grow linearly with $B$, just as the tube radii grow with $\sqrt{B}$.</p>
+
+<p>From the DOS expression above, $g_n(\varepsilon)$ diverges as $\varepsilon \rightarrow \varepsilon_n^{\min}$ from above. The physical reason is that a 1D band is flat at its bottom, so a large range of $k_\parallel$ states piles up at nearly the same energy. This is the 1D van Hove singularity, and it is integrable, so the number of states in any finite energy window stays finite. Plotted against energy, the total DOS is a comb of $1/\sqrt{\ }$ spikes, one at each Landau level energy. The tails do not drop back to zero but add up on top of each other, so the comb rides on a rising background whose average is the zero-field $\sqrt{\varepsilon}$ curve.</p>
+
+<p>The figure below shows this comb. In the top panel, the <span style="color:#534ab7">purple curve</span> is $g(\varepsilon)$, the dashed gray curve is the zero-field $g_0(\varepsilon)$, and the <span style="color:#d85a30">orange line</span> marks the fixed Fermi energy, with the orange dot giving $g(E_F)$. The slider sets $\hbar\omega_c/E_F$, which is proportional to $B$. The bottom panel plots $g(E_F)$ against $E_F/\hbar\omega_c \propto 1/B$, with the <span style="color:#1d9e75">green lines</span> marking the fields where a band bottom sits exactly on $E_F$. To keep the plot finite, the spikes are given a tiny broadening (about $0.25\%$ of $E_F$), standing in for the scattering that rounds off the ideal divergences in a real sample.</p>
+
+<!-- Density of states of a 3D free-electron gas in a field: comb of Landau-band spikes, and g(E_F) versus 1/B. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt2{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt2 .lt2-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:6px}
+.lt2 input[type=range]{width:100%}
+.lt2 .katex{font-size:1.05em}
+</style>
+<div class="lt2 tex2jax_ignore mathjax_ignore">
+  <svg id="lt2-sv" width="100%" viewBox="0 0 680 530" role="img" aria-label="Top: density of states versus energy with Landau-band spikes. Bottom: density of states at the Fermi level versus 1/B."></svg>
+  <div class="lt2-ctrl">
+    <span>Field <span id="lt2-l1"></span></span>
+    <input type="range" id="lt2-ws" min="0.08" max="0.5" step="0.001" value="0.22">
+    <span id="lt2-wv" style="min-width:56px;text-align:right"></span>
+  </div>
+  <div id="lt2-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt2-'+id);}
+  $('l1').innerHTML=tx(String.raw`\hbar\omega_c/E_F\ (\propto B)`);
+  var sv=$('sv'), ws=$('ws'), G=0.0025;
+  /* broadened 1D band DOS: Re[(x+iG)^(-1/2)], summed over Landau bands, prefactor proportional to hbar*omega_c */
+  function g(e,w){
+    var s=0;
+    for(var n=0;n<200;n++){
+      var en=w*(n+0.5); if(en>e+0.5) break;
+      var x=e-en, r=Math.hypot(x,G);
+      s+=Math.sqrt((r+x)/2)/r;
+    }
+    return w*s;
+  }
+  var X0=70,X1=650,Y0=95,Y1=295,EM=1.6,GM=5;
+  function ex(e){return X0+e/EM*(X1-X0);}
+  function gy(v){return Y1-Math.min(v,GM)/GM*(Y1-Y0);}
+  var U0=70,U1=650,V0=372,V1=477,IM=2,IX=12.5,HM=5;
+  function ux(u){return U0+(u-IM)/(IX-IM)*(U1-U0);}
+  function vy(v){return V1-Math.min(v,HM)/HM*(V1-V0);}
+  var lower=''; (function(){for(var i=0;i<=1200;i++){var u=IM+(IX-IM)*i/1200; lower+=(i?'L':'M')+ux(u).toFixed(1)+' '+vy(g(1,1/u)).toFixed(1)+' ';}})();
+  var zero=''; (function(){for(var i=0;i<=200;i++){var e=EM*i/200; zero+=(i?'L':'M')+ex(e).toFixed(1)+' '+gy(2*Math.sqrt(e)).toFixed(1)+' ';}})();
+  var L={
+    title:'Density of states '+tx(String.raw`g(\varepsilon)`)+' in a field',
+    g:tx('g'), xa:tx(String.raw`\varepsilon/E_F`), ef:tx('E_F'),
+    lw:'with field (sum of bands)', lz:'zero field, '+tx(String.raw`\propto\sqrt{\varepsilon}`),
+    lt:tx('g(E_F)')+' as the field changes',
+    lx:tx(String.raw`E_F/\hbar\omega_c\ \ (\propto 1/B)`),
+    ft:'green lines: a band bottom sits on '+tx('E_F')+', equally spaced in '+tx('1/B'),
+    nl:[]
+  };
+  for(var n=0;n<8;n++) L.nl.push(tx('n='+n));
+  var FORM='';
+  try{FORM=katex.renderToString(String.raw`g(\varepsilon)\propto\hbar\omega_c\sum_n \frac{\Theta(\varepsilon-\varepsilon_n^{\min})}{\sqrt{\varepsilon-\varepsilon_n^{\min}}},\qquad \varepsilon_n^{\min}=\hbar\omega_c\left(n+\tfrac12\right)`,{displayMode:true,throwOnError:false});}catch(e){}
+  function draw(){
+    var w=+ws.value, h='';
+    h+=fo(X0,6,500,30,L.title,'left',C1,17);
+    var lx=X0+6;
+    h+='<line x1="'+lx+'" y1="54" x2="'+(lx+26)+'" y2="54" stroke="#534AB7" stroke-width="2"/>'+fo(lx+32,42,220,28,L.lw);
+    h+='<line x1="'+(lx+262)+'" y1="54" x2="'+(lx+288)+'" y2="54" stroke="'+C2+'" stroke-width="1.3" stroke-dasharray="5 4"/>'+fo(lx+294,40,200,30,L.lz);
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X1+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X0+'" y2="'+Y0+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(X1-220,Y1+32,220,28,L.xa,'right');
+    h+=fo(X0-44,Y0-6,36,28,L.g,'right');
+    h+='<path d="'+zero+'" fill="none" stroke="'+C2+'" stroke-width="1.3" stroke-dasharray="5 4"/>';
+    var d='';
+    for(var i=0;i<=1400;i++){var e=EM*i/1400; d+=(i?'L':'M')+ex(e).toFixed(1)+' '+gy(g(e,w)).toFixed(1)+' ';}
+    h+='<path d="'+d+'" fill="none" stroke="#534AB7" stroke-width="1.8"/>';
+    for(var m=0;m<40;m++){
+      var en=w*(m+0.5); if(en>EM) break;
+      h+='<line x1="'+ex(en)+'" y1="'+Y1+'" x2="'+ex(en)+'" y2="'+(Y1+6)+'" stroke="#534AB7" stroke-width="1.2"/>';
+      if(m<4||(w>0.17&&m<7)) h+=fo(ex(en)-32,Y1+7,64,26,L.nl[m],'center','#534AB7',15);
+    }
+    h+='<line x1="'+ex(1)+'" y1="'+(Y0-12)+'" x2="'+ex(1)+'" y2="'+Y1+'" stroke="#D85A30" stroke-width="1.6"/>';
+    h+=fo(ex(1)+6,Y0-22,60,28,L.ef,'left','#D85A30',17);
+    var gf=g(1,w);
+    h+='<circle cx="'+ex(1)+'" cy="'+gy(gf)+'" r="6" fill="#D85A30"/>';
+    h+=fo(U0,V0-36,500,30,L.lt,'left',C1,17);
+    h+='<line x1="'+U0+'" y1="'+V1+'" x2="'+U1+'" y2="'+V1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+U0+'" y1="'+V1+'" x2="'+U0+'" y2="'+V0+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    for(var k=2;k<=12;k++) h+='<line x1="'+ux(k+0.5)+'" y1="'+V0+'" x2="'+ux(k+0.5)+'" y2="'+V1+'" stroke="#1D9E75" stroke-width="0.7" opacity="0.55"/>';
+    h+='<path d="'+lower+'" fill="none" stroke="#D85A30" stroke-width="1.6"/>';
+    h+='<circle cx="'+ux(1/w)+'" cy="'+vy(gf)+'" r="6" fill="#D85A30"/>';
+    h+=fo(U1-330,V1+4,330,30,L.lx,'right');
+    h+=fo(U0,V1+32,600,30,L.ft);
+    sv.innerHTML=h;
+    $('wv').textContent=w.toFixed(3);
+    var nb=0; while(w*(nb+0.5)<1) nb++;
+    var top=nb-1, gap=1-w*(top+0.5);
+    $('ro').innerHTML='Bands with bottoms below '+tx('E_F')+': '+nb+' ('+tx('n=0,\\dots,'+top)+'). The highest bottom is '+gap.toFixed(3)+' below '+tx('E_F')+'. '+
+      (gap<0.01?'<span style="font-weight:500">A spike is on the Fermi level: '+tx('g(E_F)')+' peaks.</span>':'')+FORM;
+  }
+  ws.addEventListener('input',draw); draw();
+})();
+</script>
+
+
+<h2 id="when-a-tube-touches-the-fermi-sphere">When a tube touches the Fermi sphere</h2>
+
+<p>At any field, the singularities are always present in $g(\varepsilon)$. Whether they matter depends on where they sit relative to $E_F$, because the electrons that respond to perturbations are those at the Fermi level. At a generic field, $E_F$ falls between two spikes, and the band-$n$ states at $E_F$ sit at $k_\parallel = \pm k^{\ast} \neq 0$, where the band is sloped. The DOS at the Fermi level, $g(E_F)$, is then finite. At special fields, a band bottom lands exactly on the Fermi level, $\varepsilon_n^{\min} = E_F$. The states at $E_F$ are then the flat $k_\parallel = 0$ states, and $g(E_F)$ spikes. As $B$ increases, the whole comb stretches and slides upward while $E_F$ stays put, and each time a spike passes through $E_F$, $g(E_F)$ peaks once.</p>
+
+<p>In the language of areas, $\varepsilon_n^{\min} = E_F$ is the same statement as $S_n = S_\text{extr}$, i.e., the tube becoming tangent to the Fermi sphere at its equator. It is worth spelling out why tangency produces a large DOS. A tube state is within $d\varepsilon$ of $E_F$ when the area mismatch $\lvert S_n - S_F(k_\parallel)\rvert$ is smaller than $(2\pi m/\hbar^2)\,d\varepsilon$. At a generic crossing point $k_0$, the mismatch grows linearly away from it, as $S_F^{\prime}(k_0)(k_\parallel - k_0)$, so the range of $k_\parallel$ inside the energy window is $\delta k_\parallel \propto d\varepsilon$. The tube cuts through the Fermi surface at an angle and meets it only along a thin ring. At the extremal slice, by contrast, $S_F^{\prime} = 0$ and the mismatch grows only quadratically, as $\tfrac12\lvert S_F^{\prime\prime}\rvert(k_\parallel - k_0)^2$, so that $\delta k_\parallel \propto \sqrt{d\varepsilon}$. The tube hugs the Fermi surface over a band of heights, and the DOS, which goes as $\delta k_\parallel/d\varepsilon \propto 1/\sqrt{d\varepsilon}$, diverges. The flat top of the parabola in the first figure and the flat band bottom in the comb are the same thing, viewed in $k$-space and on the energy axis respectively.</p>
+
+<p>The spikes in $g(E_F)$ show up in measurable quantities, but in different ways depending on the quantity. The resistivity follows $g(E_F)$ fairly directly, because the rate at which electrons scatter is proportional to the number of states available to scatter into, i.e., to $g(E_F)$. Each tangency therefore produces a peak in $\rho_{xx}$, and this is the Shubnikov–de Haas effect measured in Ref. [1]. The magnetization is a bit more subtle. Its oscillations are also produced only by the states near the Fermi level, and the events that drive them are the same tangencies, so the timing is identical. However, the magnetization is not proportional to $g(E_F)$. It is a property of the total energy, which sums over all the occupied states. States deep below $E_F$ sit on completely filled tubes, and as $B$ changes their energies change smoothly, contributing only a smooth background. What happens at the Fermi level is what changes abruptly, and it enters the magnetization through the total energy. As a result, the magnetization oscillates with the same period as $g(E_F)$ but with a different shape and phase. Working this out properly requires the grand potential, which is the subject of the next three sections.</p>
+
+<h2 id="the-grand-potential-why-we-need-it">The grand potential: why we need it</h2>
+
+<p>The magnetization measures how the energy of the electrons changes when the field is changed a little. At zero temperature and with a fixed number of electrons $N$, it is defined (per unit volume) as,</p>
+
+\[M = -\left(\frac{\partial E}{\partial B}\right)_N\]
+
+<p>If the energy goes up as $B$ increases, then $M &lt; 0$ and the sample is diamagnetic, i.e., it resists the field. If the energy goes down, then $M &gt; 0$ and the sample is paramagnetic.</p>
+
+<p>The definition is simple, but using it directly is awkward. To compute $E(B)$ at fixed $N$, we first need to know which states are filled. Filling the lowest $N$ states means finding the chemical potential $\mu(B)$ that satisfies $N = \int^{\mu} g(\varepsilon)\,d\varepsilon$, and since $g$ oscillates with $B$, $\mu$ itself wiggles with $B$. Every evaluation of the energy would then require solving for $\mu$ first. There is also a physical argument against fixing $N$ on the tubes. In a bulk metal, the electrons on a given tube are not a closed system: they move along $k_\parallel$, they redistribute among the tubes as the field changes, and the sample as a whole is a huge reservoir of electrons. What stays essentially fixed is the chemical potential, set by the entire Fermi sea, and in three dimensions its oscillating part is tiny. It is therefore much more natural to hold $\mu$ fixed and let the number of electrons adjust, which is the grand canonical setting discussed in my earlier post on the <a href="https://iris2020.net/2026-09-24-fermi_dirac/">Fermi level and chemical potential</a>.</p>
+
+<p>With $\mu$ fixed, the occupation rule becomes very simple: every state with $\varepsilon &lt; \mu$ is filled and every state with $\varepsilon &gt; \mu$ is empty. However, the energy $E$ alone is no longer the right quantity to work with. If $N$ is allowed to change, minimizing $E$ alone would simply empty the system. The quantity that the equilibrium state minimizes when particles can be exchanged with a reservoir is the grand potential,</p>
+
+\[\Omega = E - TS - \mu N\]
+
+<p>which is the Legendre transform of the free energy $F = E - TS$ with respect to $N$ (recall $\mu = \partial F/\partial N$). At zero temperature, it reduces to $\Omega = E - \mu N$, which can be written as a sum over the occupied states,</p>
+
+\[\Omega = \sum_{\text{occupied}}\left(\varepsilon - \mu\right)\]
+
+<p>The meaning of each term is the following bookkeeping. Bringing an electron from the reservoir into a state of energy $\varepsilon$ costs $\varepsilon$, but the reservoir gives back $\mu$, so the net cost is $(\varepsilon - \mu)$. A state below $\mu$ contributes a negative amount and lowers $\Omega$, so it is occupied. A state above $\mu$ would contribute a positive amount and is left empty. A state exactly at $\mu$ contributes zero, so it makes no difference to $\Omega$ whether it is occupied or not. This last observation looks innocent, but it is exactly what makes the magnetization calculation below clean.</p>
+
+<p>:::info
+At finite temperature, the grand potential of independent fermions is $\Omega = -k_BT\sum_{\text{states}}\ln\left(1 + e^{-(\varepsilon - \mu)/k_BT}\right)$. Its derivative $-\partial\Omega/\partial\mu = \sum_{\text{states}} f(\varepsilon)$ gives back the total number of electrons with the Fermi–Dirac distribution $f(\varepsilon)$ derived in the <a href="https://iris2020.net/2026-09-24-fermi_dirac/">earlier post</a>. As $T \rightarrow 0$, each term $-k_BT\ln(1 + e^{-(\varepsilon-\mu)/k_BT})$ tends to $(\varepsilon - \mu)$ for $\varepsilon &lt; \mu$ and to zero for $\varepsilon &gt; \mu$, recovering the zero-temperature expression above.
+:::</p>
+
+<p>What makes $\Omega$ useful for the magnetization is the thermodynamic identity (all quantities per unit volume),</p>
+
+\[d\Omega = -S\,dT - N\,d\mu - M\,dB\]
+
+<p>so that,</p>
+
+\[M = -\left(\frac{\partial\Omega}{\partial B}\right)_{T,\mu}\]
+
+<p>This is the same physical magnetization as $-(\partial F/\partial B)_{T,N}$, only computed with a more convenient bookkeeping. The identity also gives $\partial\Omega/\partial\mu = -N$ and therefore, at $T = 0$,</p>
+
+\[\frac{\partial^2\Omega}{\partial\mu^2} = -\frac{\partial N}{\partial\mu} = -g(\mu)\]
+
+<p>i.e., $\Omega$ is the DOS integrated twice up to the chemical potential. This is the formal version of the statement made earlier: the timing of the oscillations in $\Omega$ (and hence in $M$) is set by $g$ near $E_F$, but the magnetization is not $g(E_F)$ itself.</p>
+
+<h2 id="grand-potential-from-the-landau-tubes">Grand potential from the Landau tubes</h2>
+
+<p>With the Landau tubes at hand, the grand potential (per spin, per unit volume) is obtained by summing $(\varepsilon - \mu)$ over the occupied part of every tube,</p>
+
+\[\Omega(B, \mu) = \sum_n\frac{eB}{h}\int_{-k_n^*}^{+k_n^*}\frac{dk_\parallel}{2\pi}\Big[\varepsilon_n(k_\parallel) - \mu\Big]\]
+
+<p>where the integration limits $\pm k_n^{\ast}$ are the edges of the occupied part of tube $n$, defined by $\varepsilon_n(k_n^{\ast}) = \mu$. For free electrons, $\hbar^2 k_n^{\ast 2}/2m = \mu - \varepsilon_n^{\min}$, and the integral can be done in closed form,</p>
+
+\[\begin{align}
+\int_{-k^*}^{+k^*}\left(\varepsilon_n^{\min} - \mu + \frac{\hbar^2k_\parallel^2}{2m}\right)dk_\parallel &amp; = 2\left(\varepsilon_n^{\min} - \mu\right)k^* + \frac{\hbar^2k^{*3}}{3m}\\
+&amp; = -\frac{\hbar^2k^{*3}}{m} + \frac{\hbar^2k^{*3}}{3m} = -\frac{2\hbar^2}{3m}k^{*3}\\
+&amp; = -\frac{4\sqrt{2m}}{3\hbar}\left(\mu - \varepsilon_n^{\min}\right)^{3/2}
+\end{align}\]
+
+<p>where the second line uses $\varepsilon_n^{\min} - \mu = -\hbar^2k^{\ast 2}/2m$ and the third uses $k^{\ast} = \sqrt{2m(\mu - \varepsilon_n^{\min})}/\hbar$. Putting this back into the sum, we have,</p>
+
+\[\Omega(B, \mu) = -\frac{eB}{h}\,\frac{2\sqrt{2m}}{3\pi\hbar}\sum_n\Theta\left(\mu - \varepsilon_n^{\min}\right)\left(\mu - \varepsilon_n^{\min}\right)^{3/2}, \qquad \varepsilon_n^{\min} = \hbar\omega_c\left(n + \tfrac12\right)\]
+
+<p>Two checks confirm that this is right. Differentiating twice with respect to $\mu$ brings down a factor $\tfrac32\cdot\tfrac12 = \tfrac34$ and turns $(\mu - \varepsilon_n^{\min})^{3/2}$ into $(\mu - \varepsilon_n^{\min})^{-1/2}$, giving $\partial^2\Omega/\partial\mu^2 = -g(\mu)$ with exactly the DOS of the previous sections. In the zero-field limit, replacing the sum by an integral as before gives $\Omega \rightarrow -\tfrac25\,\mathcal{N}(\mu)\,\mu$, the familiar result for a free-electron gas. The field therefore enters $\Omega$ in two places: in the prefactor $eB/h$ (the capacity of each tube) and in the Landau level energies $\varepsilon_n^{\min} \propto B$ (the positions of the tubes).</p>
+
+<h2 id="from-the-grand-potential-to-the-magnetization">From the grand potential to the magnetization</h2>
+
+<p>Now we take $M = -(\partial\Omega/\partial B)_\mu$. Going back to the general integral form of $\Omega$, the field appears in three places: (a) inside the energy of each state, $\varepsilon_n(k_\parallel, B)$, since the tubes move outward; (b) in the capacity prefactor $eB/h$, since the tubes hold more states; and (c) in the integration limits $\pm k_n^{\ast}(B)$, since the edges of the occupied region move as the bands rise. The multiplicative $B$ in front of the integral is handled by the product rule, and the moving limits by the Leibniz rule. Writing $D(B) = eB/h$ and $I(B) = \int_{-k^{\ast}}^{k^{\ast}}\frac{dk_\parallel}{2\pi}(\varepsilon_n - \mu)$ for one tube, the product rule gives,</p>
+
+\[\frac{d}{dB}\Big[D\,I\Big] = \frac{dD}{dB}\,I + D\,\frac{dI}{dB}\]
+
+<p>Since $D \propto B$, the first term is simply $D\,I/B$. The second term involves an integral whose integrand and limits both depend on $B$, and the Leibniz rule for differentiating such an integral gives,</p>
+
+\[\frac{d}{dB}\int_{-k^*(B)}^{k^*(B)}f(k,B)\,dk = \int_{-k^*}^{k^*}\frac{\partial f}{\partial B}\,dk + f(k^*,B)\,\frac{dk^*}{dB} + f(-k^*,B)\,\frac{dk^*}{dB}\]
+
+<p>Here $f = \varepsilon_n - \mu$, which vanishes at the limits by the very definition of $k^{\ast}$, so the boundary terms drop out. Physically, as $B$ increases, some states at the edges of the occupied region become empty, but those states sit exactly at $\mu$ and contribute $(\varepsilon - \mu) = 0$ to $\Omega$. Losing them changes nothing to first order. This is the bookkeeping remark from the grand potential section paying off. Only the first two effects survive, and summing over the tubes gives,</p>
+
+\[M = \underbrace{\sum_n\frac{eB}{h}\int_{\text{occ}}\frac{dk_\parallel}{2\pi}\left(-\frac{\partial\varepsilon_n}{\partial B}\right)}_{\text{(a) orbital moment of each state}}\;\underbrace{-\;\frac{\Omega}{B}}_{\text{(b) growing capacity}}\]
+
+<p>Term (a) is the sum of the magnetic moments of the occupied states. For free electrons, every state on tube $n$ carries the same moment,</p>
+
+\[-\frac{\partial\varepsilon_n}{\partial B} = -\frac{e\hbar}{m}\left(n + \tfrac12\right) = -\mu_B\left(2n + 1\right)\]
+
+<p>with $\mu_B = e\hbar/2m$ the Bohr magneton (not to be confused with the chemical potential $\mu$). The moment is negative, i.e., diamagnetic, and larger for higher $n$, i.e., for bigger tubes. Term (b) comes from the growing capacity of the tubes. Every occupied state has $\varepsilon &lt; \mu$, so $\Omega &lt; 0$ and $-\Omega/B &gt; 0$: this term is paramagnetic. As each tube holds more states, more seats become available below $\mu$, each of which lowers $\Omega$.</p>
+
+<p>For free electrons, both terms can be written explicitly, either by doing the $k_\parallel$ integral in term (a) or by differentiating the closed form of $\Omega$ directly (using $\partial\varepsilon_n^{\min}/\partial B = \varepsilon_n^{\min}/B$). Either way, we obtain,</p>
+
+\[M = -\frac{e}{h}\,\frac{\sqrt{2m}}{\pi\hbar}\sum_n\varepsilon_n^{\min}\left(\mu - \varepsilon_n^{\min}\right)^{1/2} + \frac{e}{h}\,\frac{2\sqrt{2m}}{3\pi\hbar}\sum_n\left(\mu - \varepsilon_n^{\min}\right)^{3/2}\]
+
+<p>where the sums run over the tubes with $\varepsilon_n^{\min} &lt; \mu$. The structure of the oscillation can be read off directly. As $B$ increases, the top occupied tube approaches the tangent configuration and $\mu - \varepsilon_n^{\min} \rightarrow 0$. Both of its contributions vanish continuously, so in three dimensions $M$ itself stays continuous, but its slope $\partial M/\partial B$ inherits the $(\mu - \varepsilon_n^{\min})^{-1/2}$ singularity of the DOS. Each tangency thus leaves a sharp feature in $M$, followed by a smooth recovery until the next tube arrives. Averaged over many such cycles, the two terms leave behind the steady Landau diamagnetism, and on top of it sits the oscillating part, the de Haas–van Alphen effect.</p>
+
+<h2 id="a-toy-model-shelves-that-rise-and-widen">A toy model: shelves that rise and widen</h2>
+
+<p>The competition between the two terms is easiest to see in a two-dimensional toy model, where each tube collapses into a single level with no $k_\parallel$ dispersion. The Landau levels then behave like shelves with two properties: the height (energy) of shelf $n$ is proportional to $B(n+\tfrac12)$, and the width (capacity) of each shelf is proportional to $B$. Taking a fixed number $N$ of electrons (12 in the figure) and filling the shelves from the bottom up, in units where shelf $n$ sits at energy $B(n+\tfrac12)$ and holds $B$ electrons, the state with $k$ full shelves and the remainder $N - kB$ on shelf $k$ has the total energy,</p>
+
+\[E(B) = \sum_{n&lt;k}B\cdot B\left(n + \tfrac12\right) + \left(N - kB\right)B\left(k + \tfrac12\right) = NB\left(k + \tfrac12\right) - \frac{k(k+1)}{2}B^2\]
+
+<p>valid for $N/(k+1) \le B &lt; N/k$. The magnetization is then,</p>
+
+\[M = -\frac{dE}{dB} = -N\left(k + \tfrac12\right) + k(k+1)\,B\]
+
+<p>Here the number of electrons is fixed, so the energy itself is the right quantity. Thermodynamics guarantees the same magnetization as the fixed-$\mu$ calculation above. At the start of each interval, $B = N/(k+1)$, the magnetization is $M = -N/2$. It then rises linearly to $M = +N/2$ at $B = N/k$, where shelf $k$ becomes completely empty, and jumps back to $-N/2$ as the next interval begins.</p>
+
+<p>The figure below shows the toy model. On the left, the shelves are drawn at their energy height with their width showing the capacity. The <span style="color:#7f77dd">purple shelves</span> are full, and the <span style="color:#d85a30">orange shelf</span> is the partly filled top shelf. On the right, the magnetization is plotted against $B$ (or against $1/B$, switched by the button), and the <span style="color:#1d9e75">green lines</span> mark the fields at which a shelf has just emptied.</p>
+
+<!-- Toy 2D model: 12 electrons on Landau-level "shelves" whose energy and capacity grow with B; magnetization sawtooth. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt3{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt3 .lt3-ctrl{display:flex;align-items:center;gap:14px;color:#5f5e5a;margin-top:6px;flex-wrap:wrap}
+.lt3 input[type=range]{flex:1;min-width:160px}
+.lt3 button{font-size:16px;padding:4px 12px;border:1px solid #b4b2a9;border-radius:6px;background:#fff;color:#2c2c2a;cursor:pointer}
+.lt3 .katex{font-size:1.05em}
+</style>
+<div class="lt3 tex2jax_ignore mathjax_ignore">
+  <svg id="lt3-sv" width="100%" viewBox="0 0 680 345" role="img" aria-label="Left: Landau-level shelves filled with 12 electrons. Right: magnetization sawtooth versus B or 1/B."></svg>
+  <div class="lt3-ctrl">
+    <span>Field <span id="lt3-l1"></span></span>
+    <input type="range" id="lt3-bs" min="1.7" max="13" step="0.01" value="5">
+    <span id="lt3-bv" style="min-width:44px;text-align:right"></span>
+    <button id="lt3-tg" type="button"></button>
+  </div>
+  <div id="lt3-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt3-'+id);}
+  var N=12, inv=false, sv=$('sv'), bs=$('bs'), tg=$('tg');
+  $('l1').innerHTML=tx('B');
+  /* k full shelves, remainder r in shelf k; shelf energy B(n+1/2), capacity B */
+  function st(B){
+    var k=Math.floor(N/B+1e-9), r=N-k*B;
+    var E=N*B*(k+0.5)-k*(k+1)/2*B*B;
+    var M=-N*(k+0.5)+k*(k+1)*B;
+    return {k:k,r:r,E:E,M:M};
+  }
+  var X0=392,X1=660,Y0=50,Y1=250;
+  function px(B){
+    if(!inv) return X0+(B-1.7)/(13-1.7)*(X1-X0);
+    return X0+(1/B-1/13)/(1/1.7-1/13)*(X1-X0);
+  }
+  function py(M){return 150-M/6.5*95;}
+  function curve(){
+    var d='', pk=null;
+    for(var i=0;i<=900;i++){var B=1.7+(13-1.7)*i/900, s=st(B); d+=(s.k!==pk?'M':'L')+px(B).toFixed(1)+' '+py(s.M).toFixed(1)+' '; pk=s.k;}
+    return d;
+  }
+  var L={
+    lt:'Shelves: height = energy, width = capacity',
+    rt:'Magnetization '+tx('M=-dE/dB'),
+    eps:tx(String.raw`\varepsilon`), B:tx('B'), iB:tx('1/B'),
+    p6:tx('+6'), m6:tx('-6'), z:tx('0'),
+    f1:'Green lines: a shelf has just emptied. '+tx('M>0')+': paramagnetic, '+tx('M<0')+': diamagnetic.',
+    f2:'<span style="display:inline-block;width:14px;height:14px;background:#7F77DD;border-radius:3px;vertical-align:-1px;margin-right:6px"></span>full shelves &nbsp;&nbsp;'+
+       '<span style="display:inline-block;width:14px;height:14px;background:#D85A30;border-radius:3px;vertical-align:-1px;margin-right:6px"></span>partly filled top shelf &nbsp;&nbsp; ('+tx('N=12')+' electrons)',
+    nl:[]
+  };
+  for(var n=0;n<12;n++) L.nl.push(tx('n='+n));
+  function draw(){
+    var B=+bs.value, s=st(B), h='';
+    h+=fo(20,4,360,30,L.lt,'left',C1,17);
+    h+='<line x1="40" y1="262" x2="40" y2="52" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(12,42,26,28,L.eps,'left',C2,17);
+    var lastY=1e9;
+    for(var m=0;m<12;m++){
+      var e=B*(m+0.5); if(e>16) break;
+      var y=262-e/16*200, w=B*20, f=m<s.k?B:(m===s.k?s.r:0);
+      h+='<rect x="50" y="'+(y-6)+'" width="'+w+'" height="12" rx="2" fill="none" stroke="'+C2+'" stroke-width="0.8"/>';
+      if(f>1e-6) h+='<rect x="50" y="'+(y-6)+'" width="'+(f*20)+'" height="12" rx="2" fill="'+(m===s.k?'#D85A30':'#7F77DD')+'" opacity="0.85"/>';
+      if(lastY-y>=21) {h+=fo(56+w,y-13,60,26,L.nl[m],'left',C2,15); lastY=y;}
+    }
+    h+=fo(X0,4,290,30,L.rt,'left',C1,17);
+    h+='<line x1="'+X0+'" y1="150" x2="'+X1+'" y2="150" stroke="'+C2+'" stroke-width="0.8" stroke-dasharray="3 3"/>';
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(X0-34,py(6)-13,30,26,L.p6,'right'); h+=fo(X0-34,137,30,26,L.z,'right'); h+=fo(X0-34,py(-6)-13,30,26,L.m6,'right');
+    for(var k=1;k<=7;k++){var Bk=N/k; if(Bk<1.7||Bk>13) continue; h+='<line x1="'+px(Bk)+'" y1="'+Y0+'" x2="'+px(Bk)+'" y2="'+Y1+'" stroke="#1D9E75" stroke-width="0.8" opacity="0.7"/>';}
+    h+='<path d="'+curve()+'" fill="none" stroke="#534AB7" stroke-width="1.8"/>';
+    h+='<circle cx="'+px(B)+'" cy="'+py(s.M)+'" r="6" fill="#D85A30"/>';
+    h+=fo(X1-60,Y1+4,60,28,inv?L.iB:L.B,'right');
+    h+=fo(20,284,650,28,L.f1);
+    h+=fo(20,312,650,28,L.f2);
+    sv.innerHTML=h;
+    $('bv').textContent=B.toFixed(2);
+    tg.innerHTML='x axis: '+(inv?L.iB:L.B);
+    var top=s.r>1e-6?('shelf '+tx('n='+s.k)+' is partly filled ('+s.r.toFixed(2)+' of '+B.toFixed(2)+')'):'all occupied shelves are exactly full';
+    $('ro').innerHTML='Full shelves: '+s.k+'; '+top+'.<br>'+tx('E='+s.E.toFixed(2))+', &nbsp; '+tx('M=-dE/dB='+s.M.toFixed(2))+(s.M<0?' (diamagnetic)':' (paramagnetic)');
+  }
+  bs.addEventListener('input',draw);
+  tg.addEventListener('click',function(){inv=!inv;draw();});
+  draw();
+})();
+</script>
+
+
+<p>Moving the slider slowly to the right shows the two effects at work. Every shelf moves up, which raises the energy of every electron and pushes $M$ negative (term (a)). At the same time, every shelf gets wider, so the lower shelves can accept more electrons, and electrons drop down from the partly filled top shelf. Moving electrons down lowers the energy and pushes $M$ positive (term (b)). Right after the top shelf starts draining, the rising wins and $M$ is negative. As $B$ keeps increasing, more and more electrons drop down and $M$ climbs steadily, turning positive. When the top shelf is completely empty, there are no electrons left up there to drop down, only the rising remains, and $M$ jumps straight back to negative. The next shelf down becomes the new top shelf, and the cycle repeats. This sawtooth is the de Haas–van Alphen effect in its simplest form. In 2D the jumps are perfectly sharp, because each shelf has a single energy and empties all at once (while $E$ itself stays continuous and only its slope jumps, for the same reason as the vanishing boundary terms above). In 3D each shelf is smeared along $k_\parallel$ into a 1D band and drains gradually, rounding the sawtooth into a smooth oscillation with the same period. Quasi-2D materials such as the layered cuprates sit in between.</p>
+
+<h2 id="periodicity-in-1b">Periodicity in $1/B$</h2>
+
+<p>Switching the toy model to the $1/B$ axis makes the key property visible: the green lines become evenly spaced. In the toy, a shelf empties when the $N$ electrons exactly fill $k$ shelves, i.e., at $B_k = N/k$, so that $1/B_k = k/N$ is evenly spaced. In a real metal, the Onsager relation tells when a tube leaves the Fermi surface: when its area reaches the extremal cross-section,</p>
+
+\[(n + \gamma)\,\frac{2\pi e B_n}{\hbar} = S_\text{extr} \quad\Rightarrow\quad \frac{1}{B_n} = \frac{2\pi e}{\hbar\,S_\text{extr}}\,(n + \gamma)\]
+
+<p>Since $n$ is an integer, the tangencies, and with them the peaks of $g(E_F)$, the jumps of $M$ and the peaks of $\rho_{xx}$, are equally spaced in $1/B$ rather than in $B$,</p>
+
+\[\Delta\left(\frac{1}{B}\right) = \frac{2\pi e}{\hbar\,S_\text{extr}}, \qquad F = \frac{1}{\Delta(1/B)} = \frac{\hbar}{2\pi e}\,S_\text{extr}\]
+
+<p>The oscillation frequency $F$ (in tesla) is directly proportional to the extremal cross-section of the Fermi surface perpendicular to the field, which is why quantum oscillations are such a powerful tool for Fermi-surface mapping. For free electrons, $S_\text{extr} = \pi k_F^2 = 2\pi mE_F/\hbar^2$, so $F = mE_F/\hbar e = \hbar k_F^2/2e$, and the tangency condition is equivalent to $\hbar\omega_c(n + \tfrac12) = E_F$, i.e., a Landau level crossing the Fermi energy. The integer $n \approx F/B$ simply counts how many Landau levels are still occupied on the orbit.</p>
+
+<p>Only extremal areas show up because every slice of the Fermi surface would oscillate with its own frequency $\hbar S_F(k_\parallel)/2\pi e$. Summing over all slices averages these phases away, except near the slices where $S_F$ is stationary in $k_\parallel$, where many slices share nearly the same phase and add up coherently. This is the same stationary-phase argument as the tangency picture, seen from the Fourier side. A sphere has a single extremal area and gives a single frequency. A warped cylinder has a neck and a belly and gives two close frequencies that beat against each other. An ideal 2D cylinder is extremal everywhere and gives the strongest signal. More generally, every distinct extremal orbit on the Fermi surface contributes its own frequency, which is the fact that the altermagnet section below relies on.</p>
+
+<p>To get a feel for the numbers, $\hbar/2\pi e \approx 1.048\times10^{-16}$ T m$^2$, so a cross-section of 1 Å$^{-2}$ corresponds to $F \approx 10.5$ kT. In NCCO, with the in-plane lattice parameter $a = 3.95$ Å [1], the full Brillouin zone $(2\pi/a)^2 \approx 2.53$ Å$^{-2}$ corresponds to about 26.5 kT. At $x = 0.15$, Ref. [1] reports a slow frequency of 292 T, i.e., a small hole pocket covering $1.17\%$ of the Brillouin zone, and a fast frequency of 11.25 kT ($42.4\%$), attributed to a large orbit made possible by magnetic breakdown between the electron- and hole-like parts of the reconstructed Fermi surface. At $x = 0.17$, the Luttinger count expects 0.83 holes per unit cell, i.e., a large Fermi surface covering $41.5\%$ of the zone, which translates into 11.00 kT, close to the measured $10.96 \pm 0.05$ kT [1].</p>
+
+<p>In a real measurement, the ideal singularities are rounded by temperature and scattering, and the oscillating part of the magnetization takes the Lifshitz–Kosevich form [3, 4],</p>
+
+\[\tilde{M} \propto -\frac{F\,B^{1/2}}{\sqrt{\lvert S''_\text{extr}\rvert}}\sum_{p=1}^{\infty}\frac{R_T\,R_D\,R_S}{p^{3/2}}\,\sin\left[2\pi p\left(\frac{F}{B} - \gamma\right) \pm \frac{\pi}{4}\right]\]
+
+<p>where $p$ labels the harmonics, $S^{\prime\prime}_\text{extr} = \partial^2 S_F/\partial k_\parallel^2$ at the extremal slice, and the sign of $\pi/4$ depends on whether the extremum is a maximum or a minimum. Here $\omega_c = eB/m^{\ast}$ is defined with the effective (cyclotron) mass $m^{\ast}$. The thermal damping $R_T = X/\sinh X$ with $X = 2\pi^2 p\,k_BT/\hbar\omega_c$ expresses the smearing of the Fermi level over $k_BT$ and is used to extract the cyclotron mass. The Dingle factor $R_D = \exp(-2\pi^2 p\,k_BT_D/\hbar\omega_c)$ accounts for the broadening of the Landau levels by scattering, which is why clean crystals and high fields are needed. The spin factor $R_S = \cos(p\pi g m^{\ast}/2m_e)$ accounts for the Zeeman splitting of each level into two copies with a phase shift between them. The oscillating part of the DOS (and of the resistivity) has the same frequency but a cosine instead of a sine, consistent with $\partial^2\Omega/\partial\mu^2 = -g(\mu)$.</p>
+
+<p>:::info
+The phase factor $\gamma$ is not always $1/2$. When the electrons pick up a Berry phase $\Phi_B$ around the cyclotron orbit, $\gamma = \tfrac12 - \Phi_B/2\pi$ [5]. For a Dirac or Weyl orbit, $\Phi_B = \pi$ gives $\gamma = 0$. This is the basis of the Landau-fan analysis used to look for nontrivial Berry phases, although the $\pm 1/8$ shift of the phase for 3D Fermi surfaces (the $\pm\pi/4$ above, divided by $2\pi$) and the Zeeman factor make the extracted phase easy to misread.
+:::</p>
+
+<h2 id="why-the-sample-feels-a-torque">Why the sample feels a torque</h2>
+
+<p>Besides transport and magnetization, quantum oscillations are often measured as a torque on the sample. The idea is the same as for a compass needle: a magnetic moment feels a twist when it is tilted relative to the field, and no twist when it is aligned. For a sample of volume $V$,</p>
+
+\[\boldsymbol{\tau} = V\,\mathbf{M}\times\mathbf{B}, \qquad \lvert\boldsymbol{\tau}\rvert = V\,B\,\lvert M_\perp\rvert\]
+
+<p>where $M_\perp$ is the component of the magnetization perpendicular to the field. If $\mathbf{M}$ points exactly along $\mathbf{B}$, there is no torque, however large $M$ is. The question is then why the magnetization of the electrons would ever point away from the field. In an anisotropic crystal with the field tilted away from a symmetry axis, it naturally does. In a layered material like NCCO, the electrons that produce the oscillations circulate within the layers, which is what a quasi-2D Fermi cylinder means. The magnetic moment of a current loop points perpendicular to the loop, so every orbit contributes a moment along the $c$ axis, whatever direction the field comes from. With the field tilted by an angle $\theta$ from $c$, the magnetization still points along $c$ and acquires a component perpendicular to $\mathbf{B}$.</p>
+
+<p>The same statement can be made quantitative. For an ideal 2D layer, only the field component perpendicular to the layers, $B\cos\theta$, produces the cyclotron orbits, so the oscillating part of the grand potential depends on $B$ and $\theta$ only through $B\cos\theta$. Writing $\tilde\Omega = f(B\cos\theta)$, the magnetization along the field is $\tilde M_\parallel = -\partial\tilde\Omega/\partial B = -f^{\prime}\cos\theta$, while the torque is $\tilde\tau = -\partial\tilde\Omega/\partial\theta = f^{\prime}B\sin\theta$. Comparing with $\lvert\tau\rvert = B\lvert M_\perp\rvert$ gives,</p>
+
+\[M_\perp = \tan\theta\;M_\parallel\]
+
+<p>which is exactly the statement that $\mathbf{M}$ lies along $c$. The same dependence on $B\cos\theta$ gives the angle dependence of the frequency, $F(\theta) = F_0/\cos\theta$: with the field tilted, its perpendicular component is smaller, and a larger total field is needed for the same orbit. As the magnetization oscillates (the sawtooth of the toy model), $M_\perp$ oscillates with it, and so does the torque. Experimentally, the sample is glued onto a cantilever, a tiny flexible beam, and the torque bends the beam slightly. The bending changes the gap between the beam and a fixed plate, which is read out as a change in capacitance (piezoresistive cantilevers are also common).</p>
+
+<p>It is worth noting that the sample need not reverse its twisting direction for the measured torque to show oscillations. The total torque consists of a large, smooth background from the non-oscillating magnetism of the crystal, which grows steadily with $B$, plus a small oscillating part on top of it. For example, with a background of 10 units and an oscillation of $\pm3$, the total swings between 7 and 13 and always twists the same way, just more and then less. The smooth background is subtracted, and the remaining wiggle is the quantum oscillation. Two practical consequences follow. A tilt is needed, since at $\theta = 0$ the torque vanishes. And for an ideal 2D system the oscillations die out as $\theta \rightarrow 90^\circ$, so experiments are run at intermediate angles. In all cases, the period in $1/B$ still gives the extremal area through the Onsager relation.</p>
+
+<h2 id="two-frequencies-from-altermagnetic-band-splitting">Two frequencies from altermagnetic band splitting</h2>
+
+<p>The rule that ties everything together is that each extremal orbit gives one frequency, $F = \hbar S_\text{extr}/2\pi e$. Two different orbit areas give two frequencies. This simple rule leads to a clear prediction for altermagnets.</p>
+
+<p>In a non-magnetic metal, spin-up and spin-down electrons have exactly the same energy at every $\mathbf{k}$. Their Fermi surfaces lie on top of each other, they have the same extremal areas, and only one frequency appears. In the shelf picture, both spins sit on the same shelves, which empty at the same moments. An altermagnet is a collinear magnet with zero net magnetization, like an antiferromagnet, but with one crucial difference: its two magnetic sublattices are related by a rotation of the crystal rather than by a translation or inversion [6, 7]. As a consequence, the electron energy becomes spin dependent in a direction-dependent way, even without spin–orbit coupling. In the simplest d-wave case, spin-up electrons find it easier to move along $k_x$ and their Fermi surface is stretched along $k_x$, while spin-down electrons are stretched along $k_y$. Each spin then has its own Fermi surface, its own Landau tubes, its own shelves, and its own Onsager frequency.</p>
+
+<p>Whether the two areas actually differ depends on the direction of the field. The two Fermi surfaces are copies of each other rotated by $90^\circ$, and this is precisely the symmetry that keeps the net magnetization at zero. With $\mathbf{B}$ along $c$, both surfaces are cut through the $k_xk_y$ plane, giving an ellipse stretched along $x$ and the same ellipse stretched along $y$. The areas are equal, and a single frequency is seen. With $\mathbf{B}$ tilted toward $a$ or $b$, the two cuts are no longer related by the rotation, the areas differ, and two frequencies appear. This can be made explicit with ellipsoidal Fermi surfaces of semi-axes $(a_x, a_y, a_z)$, taken as $(\sqrt{\alpha}\,k_F,\,k_F/\sqrt{\alpha},\,k_c)$ for spin up and with $x$ and $y$ swapped for spin down, where $\alpha$ measures the strength of the altermagnetic anisotropy. The central cross-section perpendicular to the field direction $\hat{\mathbf{n}}$ is,</p>
+
+\[S(\hat{\mathbf{n}}) = \frac{\pi\,a_x a_y a_z}{\sqrt{a_x^2n_x^2 + a_y^2n_y^2 + a_z^2n_z^2}}\]
+
+<p>For $\hat{\mathbf{n}} = \hat{z}$, this gives $\pi a_xa_y = \pi k_F^2$ for both spins. For $\hat{\mathbf{n}} = \hat{x}$, it gives $\pi a_ya_z$, i.e., $\pi k_Fk_c/\sqrt{\alpha}$ for spin up and $\pi k_Fk_c\sqrt{\alpha}$ for spin down, which differ by a factor of $\alpha$.</p>
+
+<p>The figure below shows this toy altermagnet. The left panel is a top view of the <span style="color:#378add">spin-up (blue, solid)</span> and <span style="color:#d85a30">spin-down (orange, dashed)</span> contours at $k_z = 0$, with the in-plane part of the field drawn as a <span style="color:#1d9e75">green arrow</span>. The right panel shows the two frequencies as the field is rotated, either tilted from $c$ toward $a$, or rotated within the plane from $a$ to $b$. With the tilt, the two dots coincide at $0^\circ$ and separate as the field tilts, reaching the ratio $\alpha$ at $90^\circ$. With the in-plane rotation, the two branches swap: spin up is largest along $b$, spin down is largest along $a$, and they cross at $45^\circ$ and $135^\circ$, where the field treats both shapes equally. Setting $\alpha = 1$ removes the altermagnetic splitting, and the two curves merge everywhere.</p>
+
+<!-- Toy d-wave altermagnet: spin-up / spin-down ellipsoidal Fermi surfaces rotated by 90 degrees and their Onsager frequencies versus field angle. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt4{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt4 .lt4-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:6px}
+.lt4 input[type=range]{width:100%}
+.lt4 button{font-size:16px;padding:4px 12px;border:1px solid #b4b2a9;border-radius:6px;background:#fff;color:#2c2c2a;cursor:pointer;margin-right:6px}
+.lt4 button.on{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.lt4 .katex{font-size:1.05em}
+</style>
+<div class="lt4 tex2jax_ignore mathjax_ignore">
+  <svg id="lt4-sv" width="100%" viewBox="0 0 680 330" role="img" aria-label="Left: top view of spin-up and spin-down Fermi contours stretched along kx and ky. Right: frequency of each spin versus field angle."></svg>
+  <div class="lt4-ctrl">
+    <span>Rotation</span>
+    <div><button id="lt4-pa" type="button"></button><button id="lt4-pb" type="button"></button></div>
+    <span></span>
+    <span>Field angle</span>
+    <input type="range" id="lt4-as" min="0" max="90" step="1" value="0">
+    <span id="lt4-av" style="min-width:52px;text-align:right"></span>
+    <span>Anisotropy <span id="lt4-l1"></span></span>
+    <input type="range" id="lt4-al" min="1" max="2" step="0.01" value="1.6">
+    <span id="lt4-alv" style="min-width:52px;text-align:right"></span>
+  </div>
+  <div id="lt4-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt4-'+id);}
+  var sv=$('sv'), as=$('as'), al=$('al'), pa=$('pa'), pb=$('pb'), path='A', KC=1.5;
+  $('l1').innerHTML=tx(String.raw`\alpha`);
+  pa.innerHTML='Tilt '+tx(String.raw`c\to a`); pb.innerHTML='In-plane '+tx(String.raw`a\to b`);
+  /* central cross-section of an ellipsoid with semi-axes (ax, ay, az) perpendicular to unit vector n, divided by pi */
+  function S(up,a,n){
+    var sa=Math.sqrt(a), ax=up?sa:1/sa, ay=up?1/sa:sa, az=KC;
+    return ax*ay*az/Math.sqrt(ax*ax*n[0]*n[0]+ay*ay*n[1]*n[1]+az*az*n[2]*n[2]);
+  }
+  function nv(t){var r=t*Math.PI/180; return path==='A'?[Math.sin(r),0,Math.cos(r)]:[Math.cos(r),Math.sin(r),0];}
+  var X0=398,X1=655,Y0=52,Y1=232,ymin=0.4,ymax=2.4;
+  function tmax(){return path==='A'?90:180;}
+  function px(t){return X0+t/tmax()*(X1-X0);}
+  function py(v){return Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);}
+  function crv(up,a){var d='';for(var i=0;i<=180;i++){var t=tmax()*i/180; d+=(i?'L':'M')+px(t).toFixed(1)+' '+py(S(up,a,nv(t))).toFixed(1)+' ';} return d;}
+  var sw=function(css){return '<span style="display:inline-block;width:26px;border-top:'+css+';vertical-align:middle;margin-right:6px"></span>';};
+  var L={
+    lt:'Top view: Fermi contours at '+tx('k_z=0'),
+    rt:'Frequency '+tx(String.raw`F\propto S_\text{extr}`),
+    kx:tx('k_x'), ky:tx('k_y'), bc:tx(String.raw`\mathbf{B}\parallel c`),
+    leg:sw('2px solid #378ADD')+'spin '+tx(String.raw`\uparrow`)+' &nbsp;&nbsp; '+sw('2px dashed #D85A30')+'spin '+tx(String.raw`\downarrow`)+' &nbsp;&nbsp; '+sw('2px solid #1D9E75')+tx(String.raw`\mathbf{B}`)+' (in-plane part)',
+    A:[tx(String.raw`0^\circ\ (\mathbf{B}\parallel c)`),tx(String.raw`90^\circ\ (\mathbf{B}\parallel a)`)],
+    B:[tx(String.raw`0^\circ\ (\mathbf{B}\parallel a)`),tx(String.raw`90^\circ\ (\mathbf{B}\parallel b)`),tx(String.raw`180^\circ`)]
+  };
+  function draw(){
+    var t=+as.value, a=+al.value, n=nv(t), su=S(true,a,n), sd=S(false,a,n), sa=Math.sqrt(a), h='';
+    var cx=170, cy=162, sc=68;
+    h+='<defs><marker id="lt4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5"/></marker></defs>';
+    h+=fo(20,4,360,30,L.lt,'left',C1,17);
+    h+='<line x1="'+(cx-125)+'" y1="'+cy+'" x2="'+(cx+125)+'" y2="'+cy+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+cx+'" y1="'+(cy+105)+'" x2="'+cx+'" y2="'+(cy-105)+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(cx+128,cy-14,40,28,L.kx); h+=fo(cx+8,cy-122,40,28,L.ky);
+    h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(sa*sc)+'" ry="'+(sc/sa)+'" fill="#378ADD" fill-opacity="0.12" stroke="#378ADD" stroke-width="2"/>';
+    h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(sc/sa)+'" ry="'+(sa*sc)+'" fill="#D85A30" fill-opacity="0.12" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 4"/>';
+    var pl=Math.hypot(n[0],n[1]);
+    if(pl<0.05){
+      h+='<circle cx="'+(cx+95)+'" cy="'+(cy-85)+'" r="8" fill="none" stroke="#1D9E75" stroke-width="1.8"/><circle cx="'+(cx+95)+'" cy="'+(cy-85)+'" r="2.5" fill="#1D9E75"/>';
+      h+=fo(cx+108,cy-99,90,28,L.bc,'left','#1D9E75');
+    } else {
+      var Lg=100*pl;
+      h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+n[0]/pl*Lg)+'" y2="'+(cy-n[1]/pl*Lg)+'" stroke="#1D9E75" stroke-width="2.4" marker-end="url(#lt4-ar)"/>';
+    }
+    h+=fo(20,292,650,30,L.leg);
+    h+=fo(X0,4,280,30,L.rt,'left',C1,17);
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X1+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<path d="'+crv(true,a)+'" fill="none" stroke="#378ADD" stroke-width="2"/>';
+    h+='<path d="'+crv(false,a)+'" fill="none" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 4"/>';
+    h+='<line x1="'+px(t)+'" y1="'+Y0+'" x2="'+px(t)+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8" stroke-dasharray="2 3"/>';
+    h+='<circle cx="'+px(t)+'" cy="'+py(su)+'" r="5.5" fill="#378ADD"/><circle cx="'+px(t)+'" cy="'+py(sd)+'" r="5.5" fill="#D85A30"/>';
+    if(path==='A'){
+      h+=fo(X0-6,Y1+6,130,28,L.A[0],'left'); h+=fo(X1-130,Y1+6,136,28,L.A[1],'right');
+    } else {
+      h+=fo(X0-6,Y1+6,110,28,L.B[0],'left'); h+=fo((X0+X1)/2-55,Y1+6,110,28,L.B[1],'center'); h+=fo(X1-60,Y1+6,66,28,L.B[2],'right');
+    }
+    sv.innerHTML=h;
+    $('av').textContent=t+'°'; $('alv').textContent=a.toFixed(2);
+    var eq=Math.abs(su-sd)<0.01*Math.max(su,sd);
+    $('ro').innerHTML=tx(String.raw`F_\uparrow\propto `+su.toFixed(3))+', &nbsp; '+tx(String.raw`F_\downarrow\propto `+sd.toFixed(3))+'. '+
+      (eq?'The two areas are equal, so the frequencies merge into one.':'The areas differ (ratio '+(Math.max(su,sd)/Math.min(su,sd)).toFixed(3)+'), so two frequencies appear.');
+    pa.className=path==='A'?'on':''; pb.className=path==='B'?'on':'';
+  }
+  function setPath(p){path=p; as.max=tmax(); if(+as.value>+as.max) as.value=as.max; draw();}
+  pa.addEventListener('click',function(){setPath('A');});
+  pb.addEventListener('click',function(){setPath('B');});
+  as.addEventListener('input',draw); al.addEventListener('input',draw);
+  draw();
+})();
+</script>
+
+
+<p>One may ask why the ordinary Zeeman effect does not do the same thing, since the field itself also splits the two spins, by $\pm\tfrac12 g\mu_B B$. The difference is that the Zeeman splitting grows in proportion to $B$, so it shifts the orbit areas by an amount proportional to $B$. Inside $\cos(2\pi F/B)$, a shift of the area proportional to $B$ cancels the $1/B$ and produces a constant, i.e., only a phase shift. This is the spin factor $R_S$ in the Lifshitz–Kosevich formula, not a new frequency. The altermagnetic splitting, on the other hand, comes from the magnetic order and does not depend on $B$, so it shows up as genuinely different frequencies. A ferromagnet also has a field-independent exchange splitting, but there one spin’s Fermi surface is simply bigger than the other’s, giving two frequencies at all field angles together with a net magnetization. The altermagnet is distinguished by its zero net magnetization and by the angular pattern of its two frequencies: they merge along the high-symmetry directions and swap under a $90^\circ$ rotation of the field.</p>
+
+<p>Experimentally, two close frequencies produce beating in the raw signal, i.e., a slow envelope at the difference frequency $F_\downarrow - F_\uparrow$ on top of the fast oscillation, and two peaks in the Fourier spectrum. The rotation pattern is the fingerprint. A caveat is in order, though: in real materials, spin–orbit coupling and multiple bands complicate the picture, and two frequencies alone do not prove altermagnetic splitting. A simple two-pocket band structure also gives two frequencies. It is the full angle dependence, compared against calculated Fermi surfaces, that makes the case.</p>
+
+<p>To wrap up, the whole story hangs on one geometric fact: a magnetic field reorganizes the states into Landau tubes of quantized area, and every time a tube becomes tangent to the Fermi surface, the density of states at the Fermi level spikes. The Onsager relation turns these tangencies into a period in $1/B$ set by the extremal cross-section, and the resistivity, the magnetization (through the grand potential) and the torque all inherit that period, each read through a different quantity.</p>
+
+<h2 id="references">References</h2>
+
+<p>[1] T. Helm, <a href="https://www.wmi.badw.de/fileadmin/WMI/Publications/Helm%2CToni_Doktorarbeit_2013.pdf"><em>Electronic Properties of Electron-Doped Cuprate Superconductors Probed by High-Field Magnetotransport</em></a>, PhD thesis, Technische Universität München (2013).</p>
+
+<p>[2] L. Onsager, “Interpretation of the de Haas-van Alphen effect”, <em>Philosophical Magazine</em> <strong>43</strong>, 1006 (1952).</p>
+
+<p>[3] I. M. Lifshitz and A. M. Kosevich, “Theory of magnetic susceptibility in metals at low temperatures”, <em>Soviet Physics JETP</em> <strong>2</strong>, 636 (1956).</p>
+
+<p>[4] D. Shoenberg, <em>Magnetic Oscillations in Metals</em>, Cambridge University Press (1984).</p>
+
+<p>[5] G. P. Mikitik and Yu. V. Sharlai, “Manifestation of Berry’s phase in metal physics”, <em>Physical Review Letters</em> <strong>82</strong>, 2147 (1999).</p>
+
+<p>[6] L. Šmejkal, J. Sinova, and T. Jungwirth, “Beyond conventional ferromagnetism and antiferromagnetism: A phase with nonrelativistic spin and crystal rotation symmetry”, <em>Physical Review X</em> <strong>12</strong>, 031042 (2022).</p>
+
+<p>[7] L. Šmejkal, J. Sinova, and T. Jungwirth, “Emerging research landscape of altermagnetism”, <em>Physical Review X</em> <strong>12</strong>, 040501 (2022).</p>
+
+<p>[8] N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Saunders College Publishing (1976), Chapter 14.</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#physics">physics</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Landau+Tubes+and+Quantum+Oscillations&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-01-quantum_oscillations%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-01-quantum_oscillations%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-01-quantum_oscillations%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-09-26-notes_qhe/" data-toggle="tooltip" data-placement="top" title="Learning Notes on Quantum Hall Effect">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

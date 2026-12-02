@@ -1,0 +1,99 @@
+<!-- Density of states of a 3D free-electron gas in a field: comb of Landau-band spikes, and g(E_F) versus 1/B. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt2{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt2 .lt2-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:6px}
+.lt2 input[type=range]{width:100%}
+.lt2 .katex{font-size:1.05em}
+</style>
+<div class="lt2 tex2jax_ignore mathjax_ignore">
+  <svg id="lt2-sv" width="100%" viewBox="0 0 680 530" role="img" aria-label="Top: density of states versus energy with Landau-band spikes. Bottom: density of states at the Fermi level versus 1/B."></svg>
+  <div class="lt2-ctrl">
+    <span>Field <span id="lt2-l1"></span></span>
+    <input type="range" id="lt2-ws" min="0.08" max="0.5" step="0.001" value="0.22">
+    <span id="lt2-wv" style="min-width:56px;text-align:right"></span>
+  </div>
+  <div id="lt2-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt2-'+id);}
+  $('l1').innerHTML=tx(String.raw`\hbar\omega_c/E_F\ (\propto B)`);
+  var sv=$('sv'), ws=$('ws'), G=0.0025;
+  /* broadened 1D band DOS: Re[(x+iG)^(-1/2)], summed over Landau bands, prefactor proportional to hbar*omega_c */
+  function g(e,w){
+    var s=0;
+    for(var n=0;n<200;n++){
+      var en=w*(n+0.5); if(en>e+0.5) break;
+      var x=e-en, r=Math.hypot(x,G);
+      s+=Math.sqrt((r+x)/2)/r;
+    }
+    return w*s;
+  }
+  var X0=70,X1=650,Y0=95,Y1=295,EM=1.6,GM=5;
+  function ex(e){return X0+e/EM*(X1-X0);}
+  function gy(v){return Y1-Math.min(v,GM)/GM*(Y1-Y0);}
+  var U0=70,U1=650,V0=372,V1=477,IM=2,IX=12.5,HM=5;
+  function ux(u){return U0+(u-IM)/(IX-IM)*(U1-U0);}
+  function vy(v){return V1-Math.min(v,HM)/HM*(V1-V0);}
+  var lower=''; (function(){for(var i=0;i<=1200;i++){var u=IM+(IX-IM)*i/1200; lower+=(i?'L':'M')+ux(u).toFixed(1)+' '+vy(g(1,1/u)).toFixed(1)+' ';}})();
+  var zero=''; (function(){for(var i=0;i<=200;i++){var e=EM*i/200; zero+=(i?'L':'M')+ex(e).toFixed(1)+' '+gy(2*Math.sqrt(e)).toFixed(1)+' ';}})();
+  var L={
+    title:'Density of states '+tx(String.raw`g(\varepsilon)`)+' in a field',
+    g:tx('g'), xa:tx(String.raw`\varepsilon/E_F`), ef:tx('E_F'),
+    lw:'with field (sum of bands)', lz:'zero field, '+tx(String.raw`\propto\sqrt{\varepsilon}`),
+    lt:tx('g(E_F)')+' as the field changes',
+    lx:tx(String.raw`E_F/\hbar\omega_c\ \ (\propto 1/B)`),
+    ft:'green lines: a band bottom sits on '+tx('E_F')+', equally spaced in '+tx('1/B'),
+    nl:[]
+  };
+  for(var n=0;n<8;n++) L.nl.push(tx('n='+n));
+  var FORM='';
+  try{FORM=katex.renderToString(String.raw`g(\varepsilon)\propto\hbar\omega_c\sum_n \frac{\Theta(\varepsilon-\varepsilon_n^{\min})}{\sqrt{\varepsilon-\varepsilon_n^{\min}}},\qquad \varepsilon_n^{\min}=\hbar\omega_c\left(n+\tfrac12\right)`,{displayMode:true,throwOnError:false});}catch(e){}
+  function draw(){
+    var w=+ws.value, h='';
+    h+=fo(X0,6,500,30,L.title,'left',C1,17);
+    var lx=X0+6;
+    h+='<line x1="'+lx+'" y1="54" x2="'+(lx+26)+'" y2="54" stroke="#534AB7" stroke-width="2"/>'+fo(lx+32,42,220,28,L.lw);
+    h+='<line x1="'+(lx+262)+'" y1="54" x2="'+(lx+288)+'" y2="54" stroke="'+C2+'" stroke-width="1.3" stroke-dasharray="5 4"/>'+fo(lx+294,40,200,30,L.lz);
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X1+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X0+'" y2="'+Y0+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(X1-220,Y1+32,220,28,L.xa,'right');
+    h+=fo(X0-44,Y0-6,36,28,L.g,'right');
+    h+='<path d="'+zero+'" fill="none" stroke="'+C2+'" stroke-width="1.3" stroke-dasharray="5 4"/>';
+    var d='';
+    for(var i=0;i<=1400;i++){var e=EM*i/1400; d+=(i?'L':'M')+ex(e).toFixed(1)+' '+gy(g(e,w)).toFixed(1)+' ';}
+    h+='<path d="'+d+'" fill="none" stroke="#534AB7" stroke-width="1.8"/>';
+    for(var m=0;m<40;m++){
+      var en=w*(m+0.5); if(en>EM) break;
+      h+='<line x1="'+ex(en)+'" y1="'+Y1+'" x2="'+ex(en)+'" y2="'+(Y1+6)+'" stroke="#534AB7" stroke-width="1.2"/>';
+      if(m<4||(w>0.17&&m<7)) h+=fo(ex(en)-32,Y1+7,64,26,L.nl[m],'center','#534AB7',15);
+    }
+    h+='<line x1="'+ex(1)+'" y1="'+(Y0-12)+'" x2="'+ex(1)+'" y2="'+Y1+'" stroke="#D85A30" stroke-width="1.6"/>';
+    h+=fo(ex(1)+6,Y0-22,60,28,L.ef,'left','#D85A30',17);
+    var gf=g(1,w);
+    h+='<circle cx="'+ex(1)+'" cy="'+gy(gf)+'" r="6" fill="#D85A30"/>';
+    h+=fo(U0,V0-36,500,30,L.lt,'left',C1,17);
+    h+='<line x1="'+U0+'" y1="'+V1+'" x2="'+U1+'" y2="'+V1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+U0+'" y1="'+V1+'" x2="'+U0+'" y2="'+V0+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    for(var k=2;k<=12;k++) h+='<line x1="'+ux(k+0.5)+'" y1="'+V0+'" x2="'+ux(k+0.5)+'" y2="'+V1+'" stroke="#1D9E75" stroke-width="0.7" opacity="0.55"/>';
+    h+='<path d="'+lower+'" fill="none" stroke="#D85A30" stroke-width="1.6"/>';
+    h+='<circle cx="'+ux(1/w)+'" cy="'+vy(gf)+'" r="6" fill="#D85A30"/>';
+    h+=fo(U1-330,V1+4,330,30,L.lx,'right');
+    h+=fo(U0,V1+32,600,30,L.ft);
+    sv.innerHTML=h;
+    $('wv').textContent=w.toFixed(3);
+    var nb=0; while(w*(nb+0.5)<1) nb++;
+    var top=nb-1, gap=1-w*(top+0.5);
+    $('ro').innerHTML='Bands with bottoms below '+tx('E_F')+': '+nb+' ('+tx('n=0,\\dots,'+top)+'). The highest bottom is '+gap.toFixed(3)+' below '+tx('E_F')+'. '+
+      (gap<0.01?'<span style="font-weight:500">A spike is on the Fermi level: '+tx('g(E_F)')+' peaks.</span>':'')+FORM;
+  }
+  ws.addEventListener('input',draw); draw();
+})();
+</script>

@@ -1,0 +1,93 @@
+<!-- Toy 2D model: 12 electrons on Landau-level "shelves" whose energy and capacity grow with B; magnetization sawtooth. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt3{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt3 .lt3-ctrl{display:flex;align-items:center;gap:14px;color:#5f5e5a;margin-top:6px;flex-wrap:wrap}
+.lt3 input[type=range]{flex:1;min-width:160px}
+.lt3 button{font-size:16px;padding:4px 12px;border:1px solid #b4b2a9;border-radius:6px;background:#fff;color:#2c2c2a;cursor:pointer}
+.lt3 .katex{font-size:1.05em}
+</style>
+<div class="lt3 tex2jax_ignore mathjax_ignore">
+  <svg id="lt3-sv" width="100%" viewBox="0 0 680 345" role="img" aria-label="Left: Landau-level shelves filled with 12 electrons. Right: magnetization sawtooth versus B or 1/B."></svg>
+  <div class="lt3-ctrl">
+    <span>Field <span id="lt3-l1"></span></span>
+    <input type="range" id="lt3-bs" min="1.7" max="13" step="0.01" value="5">
+    <span id="lt3-bv" style="min-width:44px;text-align:right"></span>
+    <button id="lt3-tg" type="button"></button>
+  </div>
+  <div id="lt3-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt3-'+id);}
+  var N=12, inv=false, sv=$('sv'), bs=$('bs'), tg=$('tg');
+  $('l1').innerHTML=tx('B');
+  /* k full shelves, remainder r in shelf k; shelf energy B(n+1/2), capacity B */
+  function st(B){
+    var k=Math.floor(N/B+1e-9), r=N-k*B;
+    var E=N*B*(k+0.5)-k*(k+1)/2*B*B;
+    var M=-N*(k+0.5)+k*(k+1)*B;
+    return {k:k,r:r,E:E,M:M};
+  }
+  var X0=392,X1=660,Y0=50,Y1=250;
+  function px(B){
+    if(!inv) return X0+(B-1.7)/(13-1.7)*(X1-X0);
+    return X0+(1/B-1/13)/(1/1.7-1/13)*(X1-X0);
+  }
+  function py(M){return 150-M/6.5*95;}
+  function curve(){
+    var d='', pk=null;
+    for(var i=0;i<=900;i++){var B=1.7+(13-1.7)*i/900, s=st(B); d+=(s.k!==pk?'M':'L')+px(B).toFixed(1)+' '+py(s.M).toFixed(1)+' '; pk=s.k;}
+    return d;
+  }
+  var L={
+    lt:'Shelves: height = energy, width = capacity',
+    rt:'Magnetization '+tx('M=-dE/dB'),
+    eps:tx(String.raw`\varepsilon`), B:tx('B'), iB:tx('1/B'),
+    p6:tx('+6'), m6:tx('-6'), z:tx('0'),
+    f1:'Green lines: a shelf has just emptied. '+tx('M>0')+': paramagnetic, '+tx('M<0')+': diamagnetic.',
+    f2:'<span style="display:inline-block;width:14px;height:14px;background:#7F77DD;border-radius:3px;vertical-align:-1px;margin-right:6px"></span>full shelves &nbsp;&nbsp;'+
+       '<span style="display:inline-block;width:14px;height:14px;background:#D85A30;border-radius:3px;vertical-align:-1px;margin-right:6px"></span>partly filled top shelf &nbsp;&nbsp; ('+tx('N=12')+' electrons)',
+    nl:[]
+  };
+  for(var n=0;n<12;n++) L.nl.push(tx('n='+n));
+  function draw(){
+    var B=+bs.value, s=st(B), h='';
+    h+=fo(20,4,360,30,L.lt,'left',C1,17);
+    h+='<line x1="40" y1="262" x2="40" y2="52" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(12,42,26,28,L.eps,'left',C2,17);
+    var lastY=1e9;
+    for(var m=0;m<12;m++){
+      var e=B*(m+0.5); if(e>16) break;
+      var y=262-e/16*200, w=B*20, f=m<s.k?B:(m===s.k?s.r:0);
+      h+='<rect x="50" y="'+(y-6)+'" width="'+w+'" height="12" rx="2" fill="none" stroke="'+C2+'" stroke-width="0.8"/>';
+      if(f>1e-6) h+='<rect x="50" y="'+(y-6)+'" width="'+(f*20)+'" height="12" rx="2" fill="'+(m===s.k?'#D85A30':'#7F77DD')+'" opacity="0.85"/>';
+      if(lastY-y>=21) {h+=fo(56+w,y-13,60,26,L.nl[m],'left',C2,15); lastY=y;}
+    }
+    h+=fo(X0,4,290,30,L.rt,'left',C1,17);
+    h+='<line x1="'+X0+'" y1="150" x2="'+X1+'" y2="150" stroke="'+C2+'" stroke-width="0.8" stroke-dasharray="3 3"/>';
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(X0-34,py(6)-13,30,26,L.p6,'right'); h+=fo(X0-34,137,30,26,L.z,'right'); h+=fo(X0-34,py(-6)-13,30,26,L.m6,'right');
+    for(var k=1;k<=7;k++){var Bk=N/k; if(Bk<1.7||Bk>13) continue; h+='<line x1="'+px(Bk)+'" y1="'+Y0+'" x2="'+px(Bk)+'" y2="'+Y1+'" stroke="#1D9E75" stroke-width="0.8" opacity="0.7"/>';}
+    h+='<path d="'+curve()+'" fill="none" stroke="#534AB7" stroke-width="1.8"/>';
+    h+='<circle cx="'+px(B)+'" cy="'+py(s.M)+'" r="6" fill="#D85A30"/>';
+    h+=fo(X1-60,Y1+4,60,28,inv?L.iB:L.B,'right');
+    h+=fo(20,284,650,28,L.f1);
+    h+=fo(20,312,650,28,L.f2);
+    sv.innerHTML=h;
+    $('bv').textContent=B.toFixed(2);
+    tg.innerHTML='x axis: '+(inv?L.iB:L.B);
+    var top=s.r>1e-6?('shelf '+tx('n='+s.k)+' is partly filled ('+s.r.toFixed(2)+' of '+B.toFixed(2)+')'):'all occupied shelves are exactly full';
+    $('ro').innerHTML='Full shelves: '+s.k+'; '+top+'.<br>'+tx('E='+s.E.toFixed(2))+', &nbsp; '+tx('M=-dE/dB='+s.M.toFixed(2))+(s.M<0?' (diamagnetic)':' (paramagnetic)');
+  }
+  bs.addEventListener('input',draw);
+  tg.addEventListener('click',function(){inv=!inv;draw();});
+  draw();
+})();
+</script>

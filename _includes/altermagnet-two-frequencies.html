@@ -1,0 +1,102 @@
+<!-- Toy d-wave altermagnet: spin-up / spin-down ellipsoidal Fermi surfaces rotated by 90 degrees and their Onsager frequencies versus field angle. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.lt4{color:#2c2c2a;font-size:17px;line-height:1.6;margin:1.5em 0}
+.lt4 .lt4-ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;color:#5f5e5a;margin-top:6px}
+.lt4 input[type=range]{width:100%}
+.lt4 button{font-size:16px;padding:4px 12px;border:1px solid #b4b2a9;border-radius:6px;background:#fff;color:#2c2c2a;cursor:pointer;margin-right:6px}
+.lt4 button.on{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.lt4 .katex{font-size:1.05em}
+</style>
+<div class="lt4 tex2jax_ignore mathjax_ignore">
+  <svg id="lt4-sv" width="100%" viewBox="0 0 680 330" role="img" aria-label="Left: top view of spin-up and spin-down Fermi contours stretched along kx and ky. Right: frequency of each spin versus field angle."></svg>
+  <div class="lt4-ctrl">
+    <span>Rotation</span>
+    <div><button id="lt4-pa" type="button"></button><button id="lt4-pb" type="button"></button></div>
+    <span></span>
+    <span>Field angle</span>
+    <input type="range" id="lt4-as" min="0" max="90" step="1" value="0">
+    <span id="lt4-av" style="min-width:52px;text-align:right"></span>
+    <span>Anisotropy <span id="lt4-l1"></span></span>
+    <input type="range" id="lt4-al" min="1" max="2" step="0.01" value="1.6">
+    <span id="lt4-alv" style="min-width:52px;text-align:right"></span>
+  </div>
+  <div id="lt4-ro" style="margin-top:10px;line-height:1.9"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var C2='#5f5e5a', C1='#2c2c2a';
+  function tx(s){try{return katex.renderToString(s,{throwOnError:false});}catch(e){return s;}}
+  function fo(x,y,w,h,html,al,col,fs){
+    return '<foreignObject x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+(fs||16)+'px;color:'+(col||C2)+';text-align:'+(al||'left')+';line-height:1.3;white-space:nowrap">'+html+'</div></foreignObject>';
+  }
+  function $(id){return document.getElementById('lt4-'+id);}
+  var sv=$('sv'), as=$('as'), al=$('al'), pa=$('pa'), pb=$('pb'), path='A', KC=1.5;
+  $('l1').innerHTML=tx(String.raw`\alpha`);
+  pa.innerHTML='Tilt '+tx(String.raw`c\to a`); pb.innerHTML='In-plane '+tx(String.raw`a\to b`);
+  /* central cross-section of an ellipsoid with semi-axes (ax, ay, az) perpendicular to unit vector n, divided by pi */
+  function S(up,a,n){
+    var sa=Math.sqrt(a), ax=up?sa:1/sa, ay=up?1/sa:sa, az=KC;
+    return ax*ay*az/Math.sqrt(ax*ax*n[0]*n[0]+ay*ay*n[1]*n[1]+az*az*n[2]*n[2]);
+  }
+  function nv(t){var r=t*Math.PI/180; return path==='A'?[Math.sin(r),0,Math.cos(r)]:[Math.cos(r),Math.sin(r),0];}
+  var X0=398,X1=655,Y0=52,Y1=232,ymin=0.4,ymax=2.4;
+  function tmax(){return path==='A'?90:180;}
+  function px(t){return X0+t/tmax()*(X1-X0);}
+  function py(v){return Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);}
+  function crv(up,a){var d='';for(var i=0;i<=180;i++){var t=tmax()*i/180; d+=(i?'L':'M')+px(t).toFixed(1)+' '+py(S(up,a,nv(t))).toFixed(1)+' ';} return d;}
+  var sw=function(css){return '<span style="display:inline-block;width:26px;border-top:'+css+';vertical-align:middle;margin-right:6px"></span>';};
+  var L={
+    lt:'Top view: Fermi contours at '+tx('k_z=0'),
+    rt:'Frequency '+tx(String.raw`F\propto S_\text{extr}`),
+    kx:tx('k_x'), ky:tx('k_y'), bc:tx(String.raw`\mathbf{B}\parallel c`),
+    leg:sw('2px solid #378ADD')+'spin '+tx(String.raw`\uparrow`)+' &nbsp;&nbsp; '+sw('2px dashed #D85A30')+'spin '+tx(String.raw`\downarrow`)+' &nbsp;&nbsp; '+sw('2px solid #1D9E75')+tx(String.raw`\mathbf{B}`)+' (in-plane part)',
+    A:[tx(String.raw`0^\circ\ (\mathbf{B}\parallel c)`),tx(String.raw`90^\circ\ (\mathbf{B}\parallel a)`)],
+    B:[tx(String.raw`0^\circ\ (\mathbf{B}\parallel a)`),tx(String.raw`90^\circ\ (\mathbf{B}\parallel b)`),tx(String.raw`180^\circ`)]
+  };
+  function draw(){
+    var t=+as.value, a=+al.value, n=nv(t), su=S(true,a,n), sd=S(false,a,n), sa=Math.sqrt(a), h='';
+    var cx=170, cy=162, sc=68;
+    h+='<defs><marker id="lt4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5"/></marker></defs>';
+    h+=fo(20,4,360,30,L.lt,'left',C1,17);
+    h+='<line x1="'+(cx-125)+'" y1="'+cy+'" x2="'+(cx+125)+'" y2="'+cy+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+cx+'" y1="'+(cy+105)+'" x2="'+cx+'" y2="'+(cy-105)+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+=fo(cx+128,cy-14,40,28,L.kx); h+=fo(cx+8,cy-122,40,28,L.ky);
+    h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(sa*sc)+'" ry="'+(sc/sa)+'" fill="#378ADD" fill-opacity="0.12" stroke="#378ADD" stroke-width="2"/>';
+    h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(sc/sa)+'" ry="'+(sa*sc)+'" fill="#D85A30" fill-opacity="0.12" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 4"/>';
+    var pl=Math.hypot(n[0],n[1]);
+    if(pl<0.05){
+      h+='<circle cx="'+(cx+95)+'" cy="'+(cy-85)+'" r="8" fill="none" stroke="#1D9E75" stroke-width="1.8"/><circle cx="'+(cx+95)+'" cy="'+(cy-85)+'" r="2.5" fill="#1D9E75"/>';
+      h+=fo(cx+108,cy-99,90,28,L.bc,'left','#1D9E75');
+    } else {
+      var Lg=100*pl;
+      h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+n[0]/pl*Lg)+'" y2="'+(cy-n[1]/pl*Lg)+'" stroke="#1D9E75" stroke-width="2.4" marker-end="url(#lt4-ar)"/>';
+    }
+    h+=fo(20,292,650,30,L.leg);
+    h+=fo(X0,4,280,30,L.rt,'left',C1,17);
+    h+='<line x1="'+X0+'" y1="'+Y1+'" x2="'+X1+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8"/>';
+    h+='<path d="'+crv(true,a)+'" fill="none" stroke="#378ADD" stroke-width="2"/>';
+    h+='<path d="'+crv(false,a)+'" fill="none" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 4"/>';
+    h+='<line x1="'+px(t)+'" y1="'+Y0+'" x2="'+px(t)+'" y2="'+Y1+'" stroke="'+C2+'" stroke-width="0.8" stroke-dasharray="2 3"/>';
+    h+='<circle cx="'+px(t)+'" cy="'+py(su)+'" r="5.5" fill="#378ADD"/><circle cx="'+px(t)+'" cy="'+py(sd)+'" r="5.5" fill="#D85A30"/>';
+    if(path==='A'){
+      h+=fo(X0-6,Y1+6,130,28,L.A[0],'left'); h+=fo(X1-130,Y1+6,136,28,L.A[1],'right');
+    } else {
+      h+=fo(X0-6,Y1+6,110,28,L.B[0],'left'); h+=fo((X0+X1)/2-55,Y1+6,110,28,L.B[1],'center'); h+=fo(X1-60,Y1+6,66,28,L.B[2],'right');
+    }
+    sv.innerHTML=h;
+    $('av').textContent=t+'°'; $('alv').textContent=a.toFixed(2);
+    var eq=Math.abs(su-sd)<0.01*Math.max(su,sd);
+    $('ro').innerHTML=tx(String.raw`F_\uparrow\propto `+su.toFixed(3))+', &nbsp; '+tx(String.raw`F_\downarrow\propto `+sd.toFixed(3))+'. '+
+      (eq?'The two areas are equal, so the frequencies merge into one.':'The areas differ (ratio '+(Math.max(su,sd)/Math.min(su,sd)).toFixed(3)+'), so two frequencies appear.');
+    pa.className=path==='A'?'on':''; pb.className=path==='B'?'on':'';
+  }
+  function setPath(p){path=p; as.max=tmax(); if(+as.value>+as.max) as.value=as.max; draw();}
+  pa.addEventListener('click',function(){setPath('A');});
+  pb.addEventListener('click',function(){setPath('B');});
+  as.addEventListener('input',draw); al.addEventListener('input',draw);
+  draw();
+})();
+</script>
