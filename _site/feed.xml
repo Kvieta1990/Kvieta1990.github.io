@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Relativistic and Non-relativistic Spin Splitting</title>
+        <description>
+          
+          In this post, I am going to put down some notes about the spin splitting of electronic bands. In the literature about altermagnets, two terms keep showing up – relativistic spin splitting and non-relativistic spin splitting. The big selling point of altermagnets is that they host the non-relativistic one, so...
+        </description>
+        <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-11-spin_splitting/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-11-spin_splitting/</guid>
+      </item>
+    
+      <item>
         <title>Crystal Momentum</title>
         <description>
           
@@ -218,17 +229,6 @@
         <pubDate>Mon, 17 Aug 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-08-17-langevin_dynamics_4/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-08-17-langevin_dynamics_4/</guid>
-      </item>
-    
-      <item>
-        <title>Langevin Dynamics -- From Molecular Thermostats to Diffusion Models (Part-3)</title>
-        <description>
-          
-          This post is part-3 of the 4-parts full story about the Langevin dynamics. All references will be presented in part-4. Part VII – The Overdamped (Smoluchowski) Limit 7.1 The physical regime Two timescales are present in the Langevin system: Timescale Symbol Meaning Momentum relaxation \(\tau_p = 1/\gamma = m/\zeta\) time...
-        </description>
-        <pubDate>Sun, 16 Aug 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-08-16-langevin_dynamics_3/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-08-16-langevin_dynamics_3/</guid>
       </item>
     
   </channel>
