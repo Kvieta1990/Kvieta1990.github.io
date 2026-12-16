@@ -44,7 +44,7 @@ navbar-links:
     - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
     - More Notes: "https://github.com/Kvieta1990/Iris"
     - CIF Viewer: "cif.html"
-    - Board: "board.html"
+    - Board: "https://wbo.iris-home.net"
     - Plane Hunt Game: "plane_hunt.html"
   Contact: "contact"
 
