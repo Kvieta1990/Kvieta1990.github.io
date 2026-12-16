@@ -24,16 +24,16 @@ author: Yuanpeng Zhang
 
 navbar-links:
   🔍Search: "search"
-  About: "about"
-  Posts: "all_posts"
-  Posts:
+  # About: "about"
+  ✍️Posts: "all_posts"
+  ✍️Posts:
     - All posts: "all_posts"
     - Archive: "archive"
     - Tags: "tags"
-  Academic:
+  🎓Academic:
     - Publications: "/nav_pages/publications"
     - Learning Notes: "/nav_pages/lnotes"
-  More Links:
+  🗃️More Links:
     - Google Scholar: "https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en"
     - ORCID: "https://orcid.org/0000-0003-4224-3361"
     - RMCProfile: "https://rmcprofile.ornl.gov/"
@@ -46,7 +46,7 @@ navbar-links:
     - CIF Viewer: "cif.html"
     - Board: "https://wbo.iris-home.net"
     - Plane Hunt Game: "plane_hunt.html"
-  Contact: "contact"
+  📧Contact: "contact"
 
 # --- Logo --- #
 
