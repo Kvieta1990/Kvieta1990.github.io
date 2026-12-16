@@ -31,6 +31,7 @@ navbar-links:
     - Archive: "archive"
     - Tags: "tags"
   🎓Academic:
+    - Research: "/nav_pages/research"
     - Publications: "/nav_pages/publications"
     - Learning Notes: "/nav_pages/lnotes"
   🗃️More Links:

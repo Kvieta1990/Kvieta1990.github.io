@@ -10,9 +10,29 @@ subtitle: 　
 
 <u>2026</u>
 
-- Invited book chapter entitled ***Neutron Total Scattering and Pair Distribution Function Analysis for Local Structure Determination of Inorganic Materials*** in the book entitled ***Applications of Neutron Scattering for Inorganic Materials*** by Royal Socienty of Chemistry in the UK. ***under preparation***.
+- Q. Wang et al., <i>Surface-passivated high-entropy oxide-derived catalysts for stable dry reforming of methane</i>, <u><b><i>Science Advances</i></b></u> 2026, 12 (48), eaed1661.
 
-- I. Nielsen, M. Eremenko, **Yuanpeng Zhang**, M. G. Tucker and W. R. Brant, <u><b><i>J. Mater. Chem. C</i></b></u> 2026, Advance Article.
+- Q. Wang, K. M. Siniard, **Yuanpeng Zhang**, M. L. Martins, Y. Cheng, A. S. Ivanov et al., <i>Synergistic Cu–Co Sites Enabled Reversible H2 Storage and Release in Liquid Organic Hydrogen Carriers</i>, <u><b><i>Angew. Chem. Int. Ed.</i></b></u> 2026, e4691596.
+
+- J. Liu, **Yuanpeng Zhang**, Z. Liu, P. Cuillier, P. Cardon, M. Murphy, H. Ji and H. Chen, <i>Structure of Li3YCl6 and Its Effect on Lithium Ionic Conductivity</i>, <u><b><i>J. Am. Chem. Soc.</i></b></u> 2026, 148 (38), 40743-40757.
+
+- **Yuanpeng Zhang** and M. G. Tucker, <i>Neutron Total Scattering and Pair Distribution Function Analysis for Local Structure Determination of Inorganic Materials</i>, in <u><b><i>Applications of Neutron Scattering for Inorganic Materials</i></b></u>, Royal Society of Chemistry, 2026.
+
+- Z. Guo, K. Kong, **Yuanpeng Zhang**, S. Zhan, Y. Kou, C. Jin, X. Ma, L. Fan, Z. Ma, X. Fan et al., <i>Dynamically Stable Networks for Ion Transport in Lithium Transition-Metal Phosphates</i>, <u><b><i>J. Am. Chem. Soc.</i></b></u> 2026, 148 (35), 38281-38290.
+
+- H. Yu, C. Wang, K. M. Siniard, Q. Wang, **Yuanpeng Zhang**, J. A. Boscoboinik, X. Tong et al., <i>Controlling Exsolution Dynamics in High-Entropy Oxides for Highly Active and Selective Acetylene Semi-Hydrogenation</i>, <u><b><i>Angew. Chem. Int. Ed.</i></b></u> 2026, 65 (28), e9920205.
+
+- J. Castells-Gil, F. Sayed, J. Stratford, B. Dong, J. M. Price, W. Lima da Silva et al., <i>Interplay of local and long-range structure underpins electrochemical behaviour in disordered rock salt LiNiO2</i>, <u><b><i>SSRN</i></b></u> 2026, 7247343.
+
+- H. Peng, T. Hu, Z. Liu, T. Lu, Z. Hong, Z. Shen, **Yuanpeng Zhang**, Y. Chen, Z. Lin and Y. Liu et al., <i>Antiferroelectric-like High-entropy Superparaelectric Enables Ultrahigh Energy-storage in Multilayer Capacitors</i>, <u><b><i>Adv. Mater.</i></b></u> 2026, 38 (27), e73066.
+
+- K. M. Siniard, H. Yu, S. Yuan, Q. Wang, X. Wang, M. Li, C. Wang and X. Tong et al., <i>pH-Mediated Strong Metal-Support Interaction Construction Through Dynamic Fermi Level Tuning</i>, <u><b><i>Angew. Chem. Int. Ed.</i></b></u> 2026, 65 (18), e22761.
+
+- D. Butenko, X. Zhang, M. T. Dove, J. Tseng, **Yuanpeng Zhang**, P. Yu, J. Chen and C. Gu et al., <i>Investigating the structural evolution of lithium zirconium nitrochloride solid electrolytes for all-solid-state batteries</i>, <u><b><i>Nat. Commun.</i></b></u> 2026.
+
+- I. Nielsen, M. Eremenko, **Yuanpeng Zhang**, M. G. Tucker and W. R. Brant, <i>Local structure of hydrated and dehydrated Prussian white cathode materials</i>, <u><b><i>J. Mater. Chem. C</i></b></u> 2026, 14 (5), 1912-1923.
+
+- J. Zhou, X. Chen, **Yuanpeng Zhang**, M. Avdeev, J. Zhang and X. Shi, <i>Deciphering Silver Diffusion Pathway and Local Structure of Thermoelectric Ag8SnSe6</i>, <u><b><i>Adv. Funct. Mater.</i></b></u> 2026, 36 (13), e15882.
 
 <u>2025</u>
 
@@ -21,8 +41,6 @@ subtitle: 　
 - Joseph A. M. Paddison, Stuart Calder, Danielle R. Yahne, Malcolm J. Cochran, Si Athena Chen, Matthias D. Frontzek, **Yuanpeng Zhang**, <u><b><i>Rev. Sci. Instrum.</i></b></u> 2025, 96, 113901.
 
 - Yonghao Yao, Hui Liu, Yihao Hu, Kaustuv Datta, Jiagang Wu, **Yuanpeng Zhang**, Matthew G. Tucker, Shi Liu, Joerg C. Neuefeind, Shujun Zhang and Jun Chen, <u><b><i>Nat. Commun.</i></b></u> 2025, 16, 7442.
-
-- Jiali Zhou, Xingyu Chen, **Yuanpeng Zhang**, Maxim Avdeev, Jiawei Zhang, Xun Shi, <u><b><i>Adv. Funct. Mater.</i></b></u> 2025, e15882.
 
 - Jingyu Li, Zheng Ma, Hao Wang, Lanwei Li, Jianbo Zhu, Huaican Chen, **Yuanpeng Zhang**, Zhuoyang Ti, Jiajun Zhong, Yuanguang Xia, Peng-Fei Liu, Yongsheng Zhang and Wen Yin, <u><b><i>J. Am. Chem. Soc.</i></b></u> 2025, 147 (45), 41629-41638.
 

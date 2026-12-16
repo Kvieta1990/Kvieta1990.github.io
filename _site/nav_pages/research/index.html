@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/random-favicon.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Research &amp; Development</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Yuanpeng Zhang">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="https://iris2020.net/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Research &amp; Development">
+  <meta property="og:description" content="Yuanpeng Zhang">
+
+  
+  <meta property="og:image" content="https://iris2020.net/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iris2020.net/nav_pages/research/">
+  <link rel="canonical" href="https://iris2020.net/nav_pages/research/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Research &amp; Development">
+  <meta property="twitter:description" content="Yuanpeng Zhang">
+
+  
+  <meta name="twitter:image" content="https://iris2020.net/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="https://iris2020.net/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🗃️More Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="/cif.html">CIF Viewer</a>
+								  <a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  <a target="_blank" class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📧Contact</a></li></ul>
+  </div>
+
+  
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="https://iris2020.net/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="page-heading">
+						<h1>Research & Development</h1>
+          
+            
+              <hr class="small">
+              <span class="page-subheading">Yuanpeng Zhang</span>
+            
+          
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+<div class=" container-fluid " role="main">
+  <div class="row">
+    <div class=" col ">
+      
+
+      <div id="yz-work">
+<section id="correlations" aria-labelledby="correlations-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Scattering and Multiscale Correlation">
+      <span class="yz-image"><img width="2379" height="1272" src="/assets/research/correlations.webp" alt="Examples of atomic and magnetic correlations in layered magnets, battery materials and thermoelectrics." loading="eager"></span>
+    </button>
+    
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">01 &nbsp; / &nbsp; Neutron scattering</div>
+    <h2 id="correlations-title">Scattering and Multiscale Correlation</h2>
+    <p>My research focuses on how correlations among atoms and spins govern the properties of functional materials. I study how these correlations develop across length scales, from a few ångströms to more than 100 Å, and how they influence magnetism, electronic topology and ion transport.</p>
+<p>I combine neutron and X-ray scattering with atomistic modeling to identify local arrangements that conventional crystallography can miss. My goal is to understand which structural features we can control to design materials with specific properties.</p>
+    
+  </div>
+</section>
+<section id="weyl" aria-labelledby="weyl-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Local symmetry and electronic topology">
+      <span class="yz-image"><img width="2298" height="792" src="/assets/research/weyl.webp" alt="Magnetic domains and symmetry operations illustrating how local distortions can affect electronic bands and the anomalous Hall response." loading="lazy"></span>
+    </button>
+    
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">02 &nbsp; / &nbsp; Quantum materials</div>
+    <h2 id="weyl-title">Local symmetry and electronic topology</h2>
+    <p>I investigate how local symmetry and magnetic order shape the electronic structure of quantum materials. A central question is whether local distortions can explain magnetic and transport behavior that the average crystal symmetry leaves unresolved.</p>
+<p>For example, in the kagome Weyl semimetal Co₃Sn₂S₂, we used total scattering and polarized neutron diffraction to uncover a local reduction in symmetry. Our first-principles calculations linked the distortion to a magnetic instability and suggested that it could modify the electronic bands near the Weyl points.</p>
+    <div class="yz-links"><a href="https://doi.org/10.1021/jacs.2c05665">Q. Zhang et al., JACS 144, 14339–14350 (2022)</a><a href="https://phys.org/news/2024-08-neutrons-reveal-local-symmetry-weyl.html">Phys.org coverage (2024)</a></div>
+  </div>
+</section>
+<section id="transport" aria-labelledby="transport-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Ion transport in energy materials">
+      <span class="yz-image"><img width="2574" height="1128" src="/assets/research/transport.webp" alt="Lithium migration between sites in a solid electrolyte and connected diffusion pathways in a disordered rock-salt cathode." loading="lazy"><img class="yz-motion" src="/assets/research/lithium.gif" loading="lazy" alt=""></span>
+    </button>
+    <button class="yz-toggle" type="button">Pause animation</button>
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">03 &nbsp; / &nbsp; Energy storage</div>
+    <h2 id="transport-title">Ion transport in energy materials</h2>
+    <p>I study how local atomic arrangements determine which paths ions can follow through cathodes and solid electrolytes. By combining neutron scattering with atomistic modeling, I connect the geometry and connectivity of these paths to ionic conductivity and accessible battery capacity.</p>
+<p>In the solid electrolyte Li₃YCl₆, for example, we examined how the local structure affects lithium conductivity. In a disordered rock-salt cathode, we found that small shifts of metal ions can open additional routes for lithium diffusion.</p>
+    <div class="yz-links"><a href="https://doi.org/10.1021/jacs.6c06971">Li₃YCl₆ electrolyte · JACS (2026)</a><a href="https://doi.org/10.1021/jacs.3c02041">Disordered rock-salt cathode · JACS (2023)</a></div>
+  </div>
+</section>
+<section id="learning" aria-labelledby="learning-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Machine learning for neutron scattering">
+      <span class="yz-image"><img width="2880" height="1620" src="/assets/research/learning.webp" alt="Four workflows for energy-constrained refinement, instrument alignment, symmetry analysis and detector data processing." loading="lazy"></span>
+    </button>
+    
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">04 &nbsp; / &nbsp; Machine learning</div>
+    <h2 id="learning-title">Machine learning for neutron scattering</h2>
+    <p>I develop machine learning methods that incorporate crystallographic symmetry and interatomic interactions into structural analysis. I also use machine learning to automate parts of neutron experiments, from instrument calibration to data processing and refinement.</p>
+<p>For example, I supervised a postdoctoral researcher who developed XsymNet to identify subtle phase transitions from powder diffraction data, including those in WO₃. I also supervised a graduate student who integrated machine-learned interatomic potentials into RMCProfile to distinguish between models that fit the scattering data equally well.</p>
+<p>At the beamline, my work includes detector clustering, data denoising and a Slack assistant for experiment planning, neutron calculations and instrument control.</p>
+    <div class="yz-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12585517/">XsymNet</a><a href="https://doi.org/10.1107/S1600576724009282">Machine-learned potentials in RMCProfile</a></div>
+  </div>
+</section>
+<section id="rmc" aria-labelledby="rmc-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Atomistic modeling with RMCProfile">
+      <span class="yz-image"><img width="1908" height="1410" src="/assets/research/rmc.webp" alt="Bragg, total scattering, electron diffraction and EXAFS data constrain a shared atomic model alongside chemical and geometric restraints." loading="lazy"></span>
+    </button>
+    
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">05 &nbsp; / &nbsp; Atomistic modeling</div>
+    <h2 id="rmc-title">Atomistic modeling with RMCProfile</h2>
+    <p>I develop methods for building three-dimensional atomic models that explain several experimental measurements at once. Combining complementary data with chemical and geometric constraints helps identify which local arrangements are consistent with the evidence.</p>
+<p>As one of the lead developers of RMCProfile, I apply this approach to crystalline and disordered materials. The package supports simultaneous fitting of neutron and X-ray total scattering, Bragg profiles, extended X-ray absorption fine structure (EXAFS) and single-crystal diffuse scattering. It has been downloaded more than 15,000 times.</p>
+    <div class="yz-links"><a href="https://rmcprofile.ornl.gov/">RMCProfile website and downloads</a></div>
+  </div>
+</section>
+<section id="tools" aria-labelledby="tools-title">
+  <div class="yz-art">
+    <button type="button" class="yz-zoom" aria-label="Enlarge figure — Software for scattering data analysis">
+      <span class="yz-image"><img width="2256" height="1344" src="/assets/research/tools.webp" alt="ADDIE web tools, a map of software use and a crystal structure displayed in the CIF viewer." loading="lazy"></span>
+    </button>
+    
+  </div>
+  <div class="yz-copy">
+    <div class="yz-topic">06 &nbsp; / &nbsp; Scientific software</div>
+    <h2 id="tools-title">Software for scattering data analysis</h2>
+    <p>I develop open-source software that helps researchers turn scattering measurements into structural models. My work spans data reduction, visualization, structure refinement and analysis of local correlations.</p>
+<p>For example, the ADDIE web interface brings data analysis and refinement into the browser. My CIF viewer lets researchers inspect crystal structures interactively. The repositories below provide tools for total scattering analysis and reverse Monte Carlo modeling.</p>
+    <div class="yz-links"><a href="https://addie.ornl.gov">ADDIE web interface</a><a href="https://iris2020.net/cif.html">CIF crystal viewer</a><a href="https://github.com/Kvieta1990/neutron_ts_tools">neutron_ts_tools</a><a href="https://github.com/neutrons/mantid_total_scattering">mantid_total_scattering</a><a href="https://github.com/neutrons/addie">addie</a><a href="https://github.com/neutrons/pystog">pystog</a><a href="https://github.com/Kvieta1990/rmc_adv_tools">rmc_adv_tools</a></div>
+  </div>
+</section>
+<dialog aria-label="Enlarged research figure"><button type="button" class="yz-close" aria-label="Close figure">×</button></dialog>
+</div>
+<style>
+#yz-work{max-width:1450px;margin:auto;padding:0 clamp(0px,2vw,32px);color:#333e49}
+#yz-work section{display:grid;grid-template-columns:48fr 52fr;align-items:center;gap:clamp(28px,4vw,66px);padding:clamp(38px,5vw,76px) 0;scroll-margin-top:90px}
+#yz-work section+section{border-top:1px solid #d6dfe4}
+#yz-work section:nth-child(even){grid-template-columns:52fr 48fr}
+#yz-work section:nth-child(even) .yz-art{grid-area:1/2}
+#yz-work .yz-topic{font:700 13px/1.5 'Open Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#a84e00}
+#yz-work h2{font:700 clamp(27px,2.35vw,36px)/1.17 'Open Sans',Arial,sans-serif;margin:.36em 0 .65em;color:#202e3b;letter-spacing:-.025em}
+#yz-work p{font-size:clamp(17px,1.28vw,19px);line-height:1.62;margin:0 0 .9em;text-align:left}
+#yz-work .yz-links{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:22px}
+#yz-work .yz-links a,#yz-work .yz-toggle{font:600 15px/1.55 'Open Sans',Arial,sans-serif;color:#006d87;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9dbfc9;overflow-wrap:anywhere}
+#yz-work .yz-links a:hover,#yz-work .yz-toggle:hover{color:#00415d;text-decoration-color:currentColor}
+#yz-work button{border:0;padding:0;cursor:pointer;background:white}
+#yz-work .yz-art{text-align:center;min-width:0}
+#yz-work .yz-zoom{display:block;width:100%;box-sizing:border-box;padding:2%;border-radius:8px;box-shadow:0 2px 12px #17384c12,0 0 0 1px #17384c12;cursor:zoom-in;transition:transform .24s,box-shadow .24s}
+#yz-work .yz-zoom:is(:hover,:focus-visible){transform:translateY(-7px);box-shadow:0 15px 30px #17384c22}
+#yz-work .yz-image{position:relative;display:block}
+#yz-work .yz-image img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;box-shadow:none}
+#yz-work .yz-image .yz-motion{position:absolute;left:11.93%;top:39.45%;width:25.69%}
+#yz-work .yz-toggle{margin-top:12px;background:transparent}
+#yz-work.yz-still .yz-motion{display:none}
+#yz-work dialog{border:0;padding:44px 12px 12px;border-radius:8px;max-width:96vw;box-sizing:border-box}
+#yz-work dialog::backdrop{background:#081827d9}
+#yz-work .yz-close{font:32px/40px Arial;position:absolute;right:6px;top:2px;width:40px}
+@media(max-width:850px){
+ #yz-work section,#yz-work section:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:26px}
+ #yz-work .yz-art{order:2}
+ #yz-work{max-width:660px}
+}
+@media(prefers-reduced-motion:reduce){
+ #yz-work .yz-zoom:is(:hover,:focus-visible){transform:none}
+ #yz-work .yz-zoom{transition:none}
+}
+</style>
+<script>
+(()=>{
+ const root=document.querySelector('#yz-work'), modal=root.querySelector('dialog'), toggle=root.querySelector('.yz-toggle');
+ function motion(still){
+   root.classList.toggle('yz-still',still);
+   toggle.textContent=still?'Play animation':'Pause animation';
+ }
+ motion(matchMedia('(prefers-reduced-motion: reduce)').matches);
+ toggle.onclick=()=>motion(!root.classList.contains('yz-still'));
+ root.querySelectorAll('.yz-zoom').forEach(btn=>btn.onclick=()=>{
+   const figure=btn.firstElementChild.cloneNode(true), img=figure.firstElementChild;
+   figure.querySelectorAll('img').forEach(el=>el.loading='eager');
+   figure.style.width='min(91vw, calc(78vh * '+(img.getAttribute("width")/img.getAttribute("height"))+'))';
+   modal.append(figure);
+   modal.showModal();
+ });
+ modal.onclick=()=>modal.close();
+ modal.onclose=()=>modal.querySelector('.yz-image')?.remove();
+})();
+</script>
+
+
+      
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

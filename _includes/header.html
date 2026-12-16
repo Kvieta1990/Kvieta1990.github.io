@@ -24,9 +24,9 @@
 <script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
 {% if page.cover-img %}
 <div class="big-img intro-header">
-  <div class="container-md">
+  <div class="{% if page.full-width %}container-fluid{% else %}container-md{% endif %}">
     <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+      <div class="{% if page.full-width %}col-12{% else %}col-xl-8 offset-xl-2 col-lg-10 offset-lg-1{% endif %}">
         <div class="{{ include.type }}-heading">
 						<h1>{% if page.title %}{% if page.pinned %}📌 {{ page.title }}{% else %}{{ page.title }}{% endif %}{% else %}<br/>{% endif %}</h1>
           {% if page.subtitle %}
@@ -58,9 +58,9 @@
 </div>
 {% endif %}
 <div class="intro-header no-img">
-  <div class="container-md">
+  <div class="{% if page.full-width %}container-fluid{% else %}container-md{% endif %}">
     <div class="row">
-      <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
+      <div class="{% if page.full-width %}col-12{% else %}col-xl-10 offset-xl-1 col-lg-12 offset-lg-1{% endif %}">
         <div class="{{ include.type }}-heading">
 						<h1>{% if page.title %}{% if page.pinned %}📌 {{ page.title }}{% else %}{{ page.title }}{% endif %}{% else %}<br/>{% endif %}</h1>
           {% if page.subtitle %}
