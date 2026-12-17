@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Magnetization measurements — Experimental procedures</title>
+        <description>
+          An illustrated guide to ZFC, FCC, FCW and field sweeps - 
+          Say we cool a powder sample down to 2 K, apply a field of 100 Oe and measure the magnetization as we warm it up. We then repeat the experiment with just one change. This time we apply the 100 Oe field before cooling the sample. At 40 K on...
+        </description>
+        <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-17-magnetization-measurements/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-17-magnetization-measurements/</guid>
+      </item>
+    
+      <item>
         <title>Magnetization of Ferromagnets and Antiferromagnets</title>
         <description>
           An illustrated guide to field and temperature sweeps - 
@@ -218,17 +229,6 @@
         <pubDate>Wed, 26 Aug 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-08-26-bo_adv/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-08-26-bo_adv/</guid>
-      </item>
-    
-      <item>
-        <title>Bayesian Optimization</title>
-        <description>
-          
-          Image generated with Gemini with the prompt ‘generate an image for me as an interesting head image in my Bayesian optimization post. when people see the image, they know the post is talking about the BO. but it should not be an illustrative image showing details of BO. just an...
-        </description>
-        <pubDate>Wed, 19 Aug 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-08-19-gp_bo/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-08-19-gp_bo/</guid>
       </item>
     
   </channel>
