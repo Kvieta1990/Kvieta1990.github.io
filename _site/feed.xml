@@ -18,15 +18,26 @@
           Say we cool a powder sample down to 2 K, apply a field of 100 Oe and measure the magnetization as we warm it up. We then repeat the experiment with just one change. This time we apply the 100 Oe field before cooling the sample. At 40 K on...
         </description>
         <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-17-magnetization-measurements/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-17-magnetization-measurements/</guid>
+        <link>http://localhost:8000/2026-12-17-mag_measr/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-17-mag_measr/</guid>
+      </item>
+    
+      <item>
+        <title>Measuring the Anomalous Hall Effect</title>
+        <description>
+          Powders, symmetry, domains and field cooling - 
+          The anomalous Hall effect (AHE) is a natural property to optimize for when searching for topological magnets, e.g., in a Bayesian optimization (BO) loop that tunes the synthesis conditions (precursors, growth temperatures, annealing, quenching rates) towards a large anomalous Hall/Nernst response. Two practical questions immediately come up – can the...
+        </description>
+        <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-17-ahe_measr/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-17-ahe_measr/</guid>
       </item>
     
       <item>
         <title>Magnetization of Ferromagnets and Antiferromagnets</title>
         <description>
           An illustrated guide to field and temperature sweeps - 
-          Say we have an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a...
+          Consider an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a finite slope....
         </description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-12-15-mag_fm_afm/</link>
@@ -218,17 +229,6 @@
         <pubDate>Thu, 27 Aug 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-08-27-poisson_distribution/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-08-27-poisson_distribution/</guid>
-      </item>
-    
-      <item>
-        <title>Bayesian Optimization -- A typical Application</title>
-        <description>
-          
-          Introduction In this post, I am going to put down some notes on a very nice paper by Prof. Z. T. Chen from UT Austin. The paper implements a physics model guided Bayesian optimization for spectroscopy experiment steering [1]. As a high-level summary, the backbone of the paper is as...
-        </description>
-        <pubDate>Wed, 26 Aug 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-08-26-bo_adv/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-08-26-bo_adv/</guid>
       </item>
     
   </channel>

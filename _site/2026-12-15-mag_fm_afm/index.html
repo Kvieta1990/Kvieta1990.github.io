@@ -308,7 +308,7 @@ if (chromeAgent) {
       
 
       <article role="main" class="blog-post">
-        <p>Say we have an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a finite slope. Now if we heat up the sample to above the Néel temperature \(T_N\) and repeat the measurement, we may get another straight line passing through the origin.</p>
+        <p>Consider an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a finite slope. Now if we heat up the sample to above the Néel temperature \(T_N\) and repeat the measurement, we may get another straight line passing through the origin.</p>
 
 <p>There are a couple of questions here. First of all, given that the magnetic moments cancel out each other, where does the finite slope come from? Further, going through \(T_N\), we have lost the long-range magnetic order altogether. How come the two measurements look pretty much the same?</p>
 
@@ -318,15 +318,15 @@ if (chromeAgent) {
 
 <h2 id="magnetization-as-a-function-of-magnetic-field">Magnetization as a function of magnetic field</h2>
 
-<p><strong>Ferromagnet.</strong> Say we cool down a piece of ferromagnetic material to below its Curie temperature \(T_C\), in the absence of an external magnetic field. The magnetic moments are now aligned parallel to each other. So, do we expect to measure a large magnetization?</p>
+<p><strong>Ferromagnet.</strong> For example, imagine cooling a piece of ferromagnetic material to below its Curie temperature \(T_C\) in the absence of an external magnetic field. The magnetic moments are now aligned parallel to each other. So, do we expect to measure a large magnetization?</p>
 
-<p>Here we need to be a bit more specific about what we mean by the magnetic moments being parallel to each other. This is the situation <em>within a magnetic domain</em>. Say half of the sample volume is occupied by domains with the magnetization pointing along \(+z\) and the other half along \(-z\). The magnetization measured along \(z\) would be zero.</p>
+<p>Here we need to be a bit more specific about what we mean by the magnetic moments being parallel to each other. This is the situation <em>within a magnetic domain</em>. Suppose half of the sample volume is occupied by domains with the magnetization pointing along \(+z\) and the other half along \(-z\). The magnetization measured along \(z\) would be zero.</p>
 
-<p>Now let’s apply a magnetic field along \(+z\). Say the volume fraction of the domains pointing along \(+z\) increases from \(1/2\) to \(f\). With \(M_s\) being the magnitude of the magnetization within each domain, we have</p>
+<p>Now let’s apply a magnetic field along \(+z\). Suppose the volume fraction of the domains pointing along \(+z\) increases from \(1/2\) to \(f\). With \(M_s\) being the magnitude of the magnetization within each domain, we have</p>
 
 \[M_z=fM_s-(1-f)M_s=(2f-1)M_s.\]
 
-<p>Say \(f\) goes from 0.5 to 0.6. We already have a magnetization of \(0.2M_s\), without having to change the magnitude of the magnetic moment on any of the atoms. This gives some idea as to why we can have a rather steep increase in the magnetization of a ferromagnet upon applying a small magnetic field.</p>
+<p>For instance, if \(f\) increases from 0.5 to 0.6, we already have a magnetization of \(0.2M_s\) without having to change the magnitude of the magnetic moment on any of the atoms. This gives some idea as to why we can have a rather steep increase in the magnetization of a ferromagnet upon applying a small magnetic field.</p>
 
 <p>In general, we have both the motion of the domain walls and the rotation of the magnetization within the domains. With a sufficiently large field, we approach saturation. Now if we reduce the field back to zero, there is no particular reason why the domain walls should go back to exactly where they were to start with. Some of the domain walls may, e.g., get pinned at defects.</p>
 
@@ -346,9 +346,9 @@ if (chromeAgent) {
 \mathbf L &amp;= \mathbf M_A-\mathbf M_B.
 \end{aligned}\]
 
-<p>The first one is what we measure in a magnetization measurement. The second one, the Néel vector, tells us about the AFM ordering. Say we have \(\mathbf M_A=M_0\hat{\mathbf z}\) and \(\mathbf M_B=-M_0\hat{\mathbf z}\). We have \(\mathbf M=0\) and \(\mathbf L=2M_0\hat{\mathbf z}\).</p>
+<p>The first one is what we measure in a magnetization measurement. The second one, the Néel vector, tells us about the AFM ordering. As a concrete example, take \(\mathbf M_A=M_0\hat{\mathbf z}\) and \(\mathbf M_B=-M_0\hat{\mathbf z}\). Then \(\mathbf M=0\) and \(\mathbf L=2M_0\hat{\mathbf z}\).</p>
 
-<p>Now let’s apply a magnetic field along \(x\). Due to the AFM exchange interaction, the two moments tend to stay antiparallel to each other. On the other hand, both moments would like to line up with the applied field to lower the Zeeman energy. Say each of the two moments tilts towards \(+x\) by a small angle \(\theta\) (the so-called <em>spin canting</em>). We have,</p>
+<p>Now let’s apply a magnetic field along \(x\). Due to the AFM exchange interaction, the two moments tend to stay antiparallel to each other. On the other hand, both moments would like to line up with the applied field to lower the Zeeman energy. Suppose each of the two moments tilts towards \(+x\) by a small angle \(\theta\) (the so-called <em>spin canting</em>). We have,</p>
 
 \[\begin{aligned}
 \mathbf M_A &amp;= M_0(\sin\theta,0,\cos\theta),\\
@@ -427,7 +427,7 @@ M_x\simeq\frac{2\mu_0M_0^2}{A}H.\]
 
 <p><strong>Single crystal vs. powder.</strong> In practice, we can fix the field at a small value and measure \(M\) as a function of temperature. As long as we are in the linear regime with \(M(H)\) passing through the origin, we have \(\chi(T)=M(T)/H\).</p>
 
-<p>For a simple uniaxial AFM such as MnF₂, cooling down through \(T_N\), we would see \(\chi_\parallel\) drop substantially, whereas \(\chi_\perp\) stays more or less constant [1]. Now say we only have a powder sample. How much of a drop should we expect to see?</p>
+<p>For a simple uniaxial AFM such as MnF₂, cooling down through \(T_N\), we would see \(\chi_\parallel\) drop substantially, whereas \(\chi_\perp\) stays more or less constant [1]. If instead we have a powder sample, how much of a drop should we expect to see?</p>
 
 <p>For a grain with its easy axis making an angle \(\alpha\) with the field, the field components parallel and perpendicular to the easy axis are \(H\cos\alpha\) and \(H\sin\alpha\), respectively. Multiplying by the corresponding susceptibilities gives the two components of the magnetization. We still need to project each of the two components back onto the field direction since that is what we measure. So we have</p>
 
@@ -476,7 +476,7 @@ M_x\simeq\frac{2\mu_0M_0^2}{A}H.\]
 <figcaption><strong>Figure 7.</strong> The solid segment is the high-temperature fit. Extend it along the dashed line to read the Weiss temperature at the horizontal intercept. A negative intercept is an extrapolation outside the measured range.</figcaption>
 </figure>
 
-<p>One further point concerning the loss of magnetic order above \(T_N\). Say we pick a particular atom and, at a given instant, its moment happens to be pointing up. Is its nearest neighbor equally likely to be pointing up or down? With appreciable short-range AFM correlations, we would still have a preference for the neighboring moment to be pointing down. Averaging over time in zero field, we can thus have</p>
+<p>One further point concerning the loss of magnetic order above \(T_N\). Consider a particular atom whose moment happens to be pointing up at a given instant. Is its nearest neighbor equally likely to be pointing up or down? With appreciable short-range AFM correlations, we would still have a preference for the neighboring moment to be pointing down. Averaging over time in zero field, we can thus have</p>
 
 \[\langle\mathbf S_i\rangle=\langle\mathbf S_j\rangle=0,
 \qquad
@@ -484,11 +484,11 @@ M_x\simeq\frac{2\mu_0M_0^2}{A}H.\]
 
 <p>This is also where the connection with neutron scattering comes in. Going through \(T_N\) upon heating, we may lose the magnetic Bragg peaks and still have magnetic diffuse scattering. With the magnetic pair distribution function (mPDF), we can further look at which pairs of moments are correlated and how far out in real space the correlations extend.</p>
 
-<p>Along the same line, a compensated collinear altermagnet may give pretty much the same \(M(H)\) and \(M(T)\) curves as a conventional compensated AFM. Going back to the sum and difference we put down earlier, even if we know that \(\mathbf M_A+\mathbf M_B=0\), we have yet to say anything about <em>which symmetry operation relates the two magnetic sublattices</em>. This is precisely one of the questions we need to address in identifying an altermagnet.</p>
+<p>Along the same line, a compensated collinear altermagnet may give pretty much the same \(M(H)\) and \(M(T)\) curves as a conventional compensated AFM. Going back to the sum and difference we put down earlier, even if we know that \(\mathbf M_A+\mathbf M_B=0\), we have yet to specify <em>which symmetry operation relates the two magnetic sublattices</em>. This is precisely one of the questions we need to address in identifying an altermagnet.</p>
 
 <h2 id="exchange-bias">Exchange bias</h2>
 
-<p>Coming back to the hysteresis loop of a ferromagnet, say we sweep the field from positive to negative and the magnetization goes through zero at \(-100\) Oe. Sweeping the field back, we would expect the magnetization to go through zero at \(+100\) Oe for a symmetric loop. Now what if the two values are \(-150\) and \(+50\) Oe instead?</p>
+<p>Coming back to the hysteresis loop of a ferromagnet, suppose we sweep the field from positive to negative and the magnetization goes through zero at \(-100\) Oe. Sweeping the field back, we would expect the magnetization to go through zero at \(+100\) Oe for a symmetric loop. What if the two values are \(-150\) and \(+50\) Oe instead?</p>
 
 <p>In both cases the width of the loop is 200 Oe. What has changed is the position of the center of the loop along the field axis. In the second case, we have</p>
 
@@ -500,9 +500,9 @@ M_x\simeq\frac{2\mu_0M_0^2}{A}H.\]
 <figcaption><strong>Figure 8.</strong> The two zero crossings move from −100 and +100 Oe to −150 and +50 Oe. Their separation stays at 200 Oe. The dotted line marks the midpoint in each example. These are illustrative values, separate from the RuO₂ measurements below.</figcaption>
 </figure>
 
-<p>How do we end up with such a shift? Say we grow a layer of FM material on top of an AFM layer and cool the two layers together in a positive magnetic field. The field favors the magnetization of the FM layer pointing in the positive direction. Through exchange coupling across the interface, some uncompensated moments on the AFM side can acquire a preferred orientation and stay pinned upon cooling.</p>
+<p>How do we end up with such a shift? For example, we could grow a layer of FM material on top of an AFM layer and cool the two layers together in a positive magnetic field. The field favors the magnetization of the FM layer pointing in the positive direction. Through exchange coupling across the interface, some uncompensated moments on the AFM side can acquire a preferred orientation and stay pinned upon cooling.</p>
 
-<p>Once the sample is cold, we can remove the cooling field. The interfacial moments that remain pinned retain a memory of the cooling direction. Now when we sweep the field back and forth, the magnetization of the FM layer reverses whereas these pinned moments stay put. Say the coupling to the pinned moments favors the FM magnetization pointing in the positive direction. It then takes a larger negative field to reverse the FM magnetization and a smaller positive field to bring it back. This gives the shift to the left worked out above, the so-called <em>exchange bias</em>.</p>
+<p>Once the sample is cold, we can remove the cooling field. The interfacial moments that remain pinned retain a memory of the cooling direction. Now when we sweep the field back and forth, the magnetization of the FM layer reverses whereas these pinned moments stay put. If the coupling to the pinned moments favors the FM magnetization pointing in the positive direction, it takes a larger negative field to reverse the FM magnetization and a smaller positive field to bring it back. This gives the shift to the left worked out above, the so-called <em>exchange bias</em>.</p>
 
 <p>One example is the epitaxial RuO₂/La₀.₅Sr₀.₅CoO₃ (LSCO) bilayer [3]. Here LSCO is the ferromagnetic layer. At 10 K, the hysteresis loop shifted to the left or right depending on whether the sample was cooled in \(+7\) or \(-7\) T, respectively. Interestingly, keeping the LSCO layer at 8 nm and reducing the RuO₂ thickness from 12 to 4 nm, the magnitude of the shift increased from 22 to 285 Oe. The authors suggested that oxygen vacancies near the interface help stabilize AFM order in RuO₂. The loop shift alone leaves open the question of whether this order is altermagnetic.</p>
 
@@ -576,7 +576,7 @@ M_x\simeq\frac{2\mu_0M_0^2}{A}H.\]
         
         
         <li class="page-item next">
-          <a class="page-link" href="/2026-12-17-magnetization-measurements/" data-toggle="tooltip" data-placement="top" title="Magnetization measurements — Experimental procedures">Next Post &rarr;</a>
+          <a class="page-link" href="/2026-12-17-ahe_measr/" data-toggle="tooltip" data-placement="top" title="Measuring the Anomalous Hall Effect">Next Post &rarr;</a>
         </li>
         
       </ul>
