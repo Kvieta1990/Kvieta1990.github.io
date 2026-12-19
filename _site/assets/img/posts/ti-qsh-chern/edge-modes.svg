@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 613" width="100%" role="img" aria-labelledby="edge-modes-title edge-modes-desc" style="display:block;max-width:100%;height:auto;margin:0 auto">
+<title id="edge-modes-title">Chiral and helical modes at a single edge</title><desc id="edge-modes-desc">Top views of two insulating sheets and their upper-edge dispersions. One chiral branch crosses the Fermi level going right. The helical pair crosses in both directions, with opposite slopes.</desc>
+<rect width="1000" height="613" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#162e44" stroke-linecap="round" stroke-linejoin="round">
+<path d="M500,12L500,603" fill="none" stroke="#c0ced9" stroke-width="1.6"/>
+<text x="30" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">a</text>
+<text x="254" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Chern insulator</text>
+<text x="530" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">b</text>
+<text x="754" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Quantum spin Hall insulator</text>
+<g transform="translate(0 0)">
+<rect x="85" y="84" width="330" height="106" rx="10" fill="#f0f5f8" stroke="#c0ced9" stroke-width="1.5"/>
+<rect x="85" y="84" width="330" height="106" rx="13" fill="none" stroke="#006a90" stroke-width="5"/>
+<path d="M260,84 241,73.4 241,94.6Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M415,147 425.6,128 404.4,128Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M240,190 259,200.6 259,179.4Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M85,127 74.4,146 95.6,146Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<text x="250" y="145" font-size="23" fill="#4a6173" text-anchor="middle" font-weight="400">Insulating bulk</text>
+<text x="250" y="249" font-size="23" fill="#162e44" text-anchor="middle" font-weight="700">Upper edge  ·  chiral channel</text>
+<path d="M72,282 H446 V360 Q259,310 72,360 Z" fill="#e4ebf2" stroke="none" stroke-width="0"/>
+<path d="M72,530 H446 V468 Q259,518 72,468 Z" fill="#e4ebf2" stroke="none" stroke-width="0"/>
+<text x="259" y="315" font-size="20" fill="#4a6173" text-anchor="middle" font-weight="400">Conduction bands</text>
+<text x="259" y="518" font-size="20" fill="#4a6173" text-anchor="middle" font-weight="400">Valence bands</text>
+<path d="M72,530L72,274.7" fill="none" stroke="#162e44" stroke-width="2"/>
+<path d="M72,267 65.8,278 78.2,278Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<path d="M72,530L455.3,530" fill="none" stroke="#162e44" stroke-width="2"/>
+<path d="M463,530 452,523.8 452,536.2Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<text x="49" y="289" font-size="24" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">E</text>
+<text x="453" y="557" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">k∥</text>
+<path d="M72,387L446,387" fill="none" stroke="#4a6173" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="43" y="394" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400" font-style="italic">E<tspan dy="5" font-size="73%">F</tspan><tspan dy="-5"> </tspan></text>
+<path d="M259,530L259,536" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="259" y="557" font-size="19" fill="#4a6173" text-anchor="middle" font-weight="400">0</text>
+<path d="M163.6,486.5L354.4,341.5" fill="none" stroke="#006a90" stroke-width="5"/>
+<circle cx="294.5" cy="387" r="7.7" stroke="white" stroke-width="2" fill="#006a90"/>
+<path d="M304.5,387L348.7,387" fill="none" stroke="#006a90" stroke-width="3.8"/>
+<path d="M358.5,387 344.5,379.2 344.5,394.8Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<text x="250" y="595" font-size="24" fill="#162e44" text-anchor="middle" font-weight="700">1 right, 0 left   ·   net +1</text>
+</g>
+<g transform="translate(500 0)">
+<rect x="85" y="84" width="330" height="106" rx="10" fill="#f0f5f8" stroke="#c0ced9" stroke-width="1.5"/>
+<rect x="76" y="75" width="348" height="124" rx="13" fill="none" stroke="#006a90" stroke-width="5"/>
+<path d="M260,75 241,64.4 241,85.6Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M424,147 434.6,128 413.4,128Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M240,199 259,209.6 259,188.4Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M76,127 65.4,146 86.6,146Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<rect x="94" y="93" width="312" height="88" rx="13" fill="none" stroke="#b7491b" stroke-width="5"/>
+<path d="M240,93 259,103.6 259,82.4Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M406,127 395.4,146 416.6,146Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M260,181 241,170.4 241,191.6Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M94,147 104.6,128 83.4,128Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<text x="250" y="145" font-size="23" fill="#4a6173" text-anchor="middle" font-weight="400">Insulating bulk</text>
+<text x="250" y="249" font-size="23" fill="#162e44" text-anchor="middle" font-weight="700">Upper edge  ·  helical pair</text>
+<path d="M72,282 H446 V360 Q259,310 72,360 Z" fill="#e4ebf2" stroke="none" stroke-width="0"/>
+<path d="M72,530 H446 V468 Q259,518 72,468 Z" fill="#e4ebf2" stroke="none" stroke-width="0"/>
+<text x="259" y="315" font-size="20" fill="#4a6173" text-anchor="middle" font-weight="400">Conduction bands</text>
+<text x="259" y="518" font-size="20" fill="#4a6173" text-anchor="middle" font-weight="400">Valence bands</text>
+<path d="M72,530L72,274.7" fill="none" stroke="#162e44" stroke-width="2"/>
+<path d="M72,267 65.8,278 78.2,278Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<path d="M72,530L455.3,530" fill="none" stroke="#162e44" stroke-width="2"/>
+<path d="M463,530 452,523.8 452,536.2Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<text x="49" y="289" font-size="24" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">E</text>
+<text x="453" y="557" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">k∥</text>
+<path d="M72,387L446,387" fill="none" stroke="#4a6173" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="43" y="394" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400" font-style="italic">E<tspan dy="5" font-size="73%">F</tspan><tspan dy="-5"> </tspan></text>
+<path d="M259,530L259,536" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="259" y="557" font-size="19" fill="#4a6173" text-anchor="middle" font-weight="400">0</text>
+<path d="M163.6,486.5L354.4,341.5" fill="none" stroke="#006a90" stroke-width="5"/>
+<circle cx="294.5" cy="387" r="7.7" stroke="white" stroke-width="2" fill="#006a90"/>
+<path d="M304.5,387L348.7,387" fill="none" stroke="#006a90" stroke-width="3.8"/>
+<path d="M358.5,387 344.5,379.2 344.5,394.8Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M163.6,341.5L354.4,486.5" fill="none" stroke="#b7491b" stroke-width="5"/>
+<circle cx="223.5" cy="387" r="7.7" stroke="white" stroke-width="2" fill="#b7491b"/>
+<path d="M213.5,387L169.3,387" fill="none" stroke="#b7491b" stroke-width="3.8"/>
+<path d="M159.5,387 173.5,394.8 173.5,379.2Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<text x="250" y="595" font-size="24" fill="#162e44" text-anchor="middle" font-weight="700">1 right, 1 left   ·   1 pair</text>
+</g>
+</g></svg>

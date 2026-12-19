@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators</title>
+        <description>
+          
+          A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....
+        </description>
+        <pubDate>Fri, 18 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-18-ti_ash_ci/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-18-ti_ash_ci/</guid>
+      </item>
+    
+      <item>
         <title>Magnetization measurements — Experimental procedures</title>
         <description>
           An illustrated guide to ZFC, FCC, FCW and field sweeps - 
@@ -218,17 +229,6 @@
         <pubDate>Fri, 28 Aug 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-08-28-decision_tree/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-08-28-decision_tree/</guid>
-      </item>
-    
-      <item>
-        <title>Poisson Distribution</title>
-        <description>
-          
-          Image generated with Gemini with the prompt ‘generate an abstract image for demo of Poisson distribution pictorially. use the Ghibli style’. Introduction Poisson distribution is usually used to describe the distribution of independent discrete events happening in a constant rate. For example, in neutron scattering experiments, detectors record the events...
-        </description>
-        <pubDate>Thu, 27 Aug 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-08-27-poisson_distribution/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-08-27-poisson_distribution/</guid>
       </item>
     
   </channel>

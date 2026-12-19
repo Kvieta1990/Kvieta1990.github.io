@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/random-favicon.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators">
+  <meta property="og:description" content="A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-18T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-18-ti_ash_ci/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-18-ti_ash_ci/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators">
+  <meta property="twitter:description" content="A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🗃️More Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="/cif.html">CIF Viewer</a>
+								  <a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  <a target="_blank" class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📧Contact</a></li></ul>
+  </div>
+
+  
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
+        <div class="post-heading">
+						<h1>Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators</h1>
+          
+
+          
+					<span class="post-meta">Posted on December 18, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 offset-xl-1 col-lg-8 offset-lg-1 col-12 ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p><strong>A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator.</strong> The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge.</p>
+
+<p>A <strong>Chern insulator</strong> is also topological. It breaks time reversal and can show a quantized <em>charge</em> Hall effect at zero applied magnetic field. Many authors use <strong>TI</strong> more narrowly for time-reversal-invariant phases. In that usage, a 2D TI is a QSH insulator, and a TI with a conducting surface usually means a strong 3D TI.</p>
+
+<h2 id="the-comparison-at-a-glance">The comparison at a glance</h2>
+
+<p>We consider charge-conserving band insulators with the Fermi level in the bulk gap. Each has a clean boundary to vacuum that preserves the symmetries of its class.</p>
+
+<div style="overflow-x:auto">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Chern insulator</th>
+        <th>QSH insulator</th>
+        <th>Strong 3D TI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bulk dimension</td>
+        <td>2D</td>
+        <td>2D</td>
+        <td>3D</td>
+      </tr>
+      <tr>
+        <td>Time reversal</td>
+        <td>Broken</td>
+        <td>Preserved</td>
+        <td>Preserved</td>
+      </tr>
+      <tr>
+        <td>Symmetry class</td>
+        <td>A</td>
+        <td>AII, \(\mathcal{T}^2=-1\)</td>
+        <td>AII, \(\mathcal{T}^2=-1\)</td>
+      </tr>
+      <tr>
+        <td>Bulk invariant</td>
+        <td>Integer \(C\ne 0\)</td>
+        <td>\(\mathbb{Z}_2\) index \(\nu=1\)</td>
+        <td>Strong index \(\nu_0=1\)</td>
+      </tr>
+      <tr>
+        <td>Conducting boundary</td>
+        <td>1D chiral edge</td>
+        <td>1D helical edge</td>
+        <td>2D surface</td>
+      </tr>
+      <tr>
+        <td>What topology fixes</td>
+        <td>Net chirality \(C\)</td>
+        <td>Odd number of Kramers pairs</td>
+        <td>Odd number of surface Dirac cones</td>
+      </tr>
+      <tr>
+        <td>Charge Hall response</td>
+        <td>\(Ce^2/h\)</td>
+        <td>Zero</td>
+        <td>Zero while time reversal holds</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Cr-doped (Bi,Sb)₂Te₃ film</td>
+        <td>Inverted HgTe quantum well, monolayer WTe₂</td>
+        <td>Bi₂Se₃, Bi₂Te₃</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h2 id="1-what-moves-along-a-single-edge">1. What moves along a single edge?</h2>
+
+<p><img src="/assets/img/posts/ti-qsh-chern/edge-modes.svg" alt="Two sheets and the bands of their upper edges. One chiral mode crosses the Fermi energy in the Chern case. The QSH case has two crossings with opposite velocities." /></p>
+
+<p><em>Figure 1. Arrows show propagation directions. Each band plot describes the upper edge alone. The two QSH paths are drawn slightly apart to distinguish the time-reversed partners.</em></p>
+
+<p>Read the band plots along the dashed Fermi level \(E_F\). At each crossing, the slope gives the direction of motion through \(v_\parallel=\hbar^{-1}\partial E/\partial k_\parallel\).</p>
+
+<p><strong>Chern insulator.</strong> In panel (a), the upper edge has one right-moving mode. The return path lies on the opposite edge. For a fixed orientation, the protected count is</p>
+
+\[N_R-N_L=C.\]
+
+<p>Two right movers and one left mover would also give \(C=1\).</p>
+
+<p><strong>QSH insulator.</strong> In panel (b), both directions are available on the <em>same</em> edge. The right mover at \(+k\) and the left mover at \(-k\) form a time-reversed <strong>Kramers pair</strong>. A time-reversal-preserving one-electron potential cannot scatter one directly into its partner.</p>
+
+<p>Two pairs can mix and gap each other. With an odd number of pairs, at least one survives. The bulk index thus fixes the parity of the pair count.</p>
+
+\[N_{\mathrm{pairs}}\bmod 2=\nu.\]
+
+<p>Panel (b) shows <strong>two crossings but one pair</strong>. Counting crossings over half the edge Brillouin zone, from \(0\) to \(\pi/a\) for edge period \(a\), also gives one <a href="#ref-1">[1]</a>.</p>
+
+<p><strong>How can the edge conduct if the Hall response is zero?</strong> A voltage between two contacts drives charge <em>along</em> the edges. A Hall measurement probes the response <em>transverse</em> to the applied field. An ideal QSH bar with one ballistic pair per edge has two-terminal conductance \(2e^2/h\) and zero charge Hall conductivity. See the measurements on HgTe quantum wells <a href="#ref-2">[2]</a> and monolayer WTe₂ <a href="#ref-3">[3]</a>.</p>
+
+<p><img src="/assets/img/posts/ti-qsh-chern/QSH_Edge_Accumulation.png" alt="Closed loop illustration and the application of electric bias to give the spin charge flow" /></p>
+
+<p>When a voltage is applied across a rectangular QSH insulator along \(x\), electrons travel along both the upper and lower edges, each contributing \(e^2/h\) to the ideal two-terminal conductance, giving \(G=2e^2/h\). Due to spin–momentum locking, the two edges develop opposite spin polarizations. However, no net transverse charge imbalance develops along \(y\), so the charge Hall conductivity remains zero, \(\sigma_{xy}=0\), despite the finite longitudinal conductance <a href="#ref-4">[4]</a>.</p>
+
+<h2 id="2-how-two-chern-copies-give-a-qsh-insulator">2. How two Chern copies give a QSH insulator</h2>
+
+<p>For a 2D crystal, the total Berry curvature of the occupied states determines the Chern number. We choose the sign convention in which a positive \(C\) gives a positive Hall conductivity.</p>
+
+\[C=\frac{1}{2\pi}\int_{\mathrm{BZ}}
+\mathrm{Tr}\,\mathcal{F}_{xy}(\mathbf{k})\,d^2k,
+\qquad
+\sigma_{xy}=C\frac{e^2}{h}.\]
+
+<p>The trace sums the curvature over the occupied bands. Time reversal makes this sum odd in momentum, so contributions at \(\mathbf{k}\) and \(-\mathbf{k}\) cancel across the Brillouin zone (BZ). Broken time reversal is necessary, though insufficient, for \(C\ne0\).</p>
+
+<p>The integer quantum Hall effect and the <strong>quantum anomalous Hall (QAH) effect</strong> share this quantization <a href="#ref-5">[5]</a>. The conventional effect relies on Landau levels in an applied field. The QAH effect can arise from magnetic exchange and spin–orbit coupling, or even from complex hopping with zero net flux per unit cell, as in Haldane’s spinless model <a href="#ref-6">[6]</a>.</p>
+
+<h3 id="when-spin-is-conserved">When spin is conserved</h3>
+
+<p>If \([H,S_z]=0\), the QSH system splits into two Chern insulators related by time reversal. Their Chern numbers satisfy \(C_\downarrow=-C_\uparrow\). The simplest example is</p>
+
+\[C_\uparrow=+1,\qquad C_\downarrow=-1.\]
+
+<p>Because both the velocity and the spin reverse, the spin currents add. For this pair the spin Hall conductivity has quantized magnitude \(e/(2\pi)\), counting spins as \(\pm\hbar/2\).</p>
+
+<p>The two Chern numbers give the total charge Chern number \(C\) and the \(\mathbb{Z}_2\) index \(\nu\).</p>
+
+\[C=C_\uparrow+C_\downarrow=0,
+\qquad
+\nu=\frac{C_\uparrow-C_\downarrow}{2}\bmod 2.\]
+
+<p>Equivalently, \(\nu=C_\uparrow\bmod 2\). Both \((+1,-1)\) and \((+2,-2)\) give zero charge Hall conductivity. Only the first has \(\nu=1\). The two edge pairs in the second case can gap once spin mixing is allowed <a href="#ref-1">[1]</a> <a href="#ref-7">[7]</a>.</p>
+
+<h3 id="when-spin-is-mixed">When spin is mixed</h3>
+
+<p>Rashba spin–orbit coupling can mix the two spins while preserving time reversal. The ordinary spin-up and spin-down Chern numbers then cease to be well defined. The spin Hall conductivity generally loses its quantization, yet the QSH phase survives as long as time reversal and the bulk gap are preserved.</p>
+
+<p>The <strong>two-copy formula requires spin conservation</strong>. More generally, a bulk Wilson-loop calculation tracks hybrid Wannier centers. An odd number of Kramers partner exchanges over half the BZ gives \(\nu=1\) <a href="#ref-7">[7]</a> <a href="#ref-8">[8]</a>.</p>
+
+<h2 id="3-does-stacking-qsh-layers-give-a-strong-3d-ti">3. Does stacking QSH layers give a strong 3D TI?</h2>
+
+<p><strong>A simple stack of weakly coupled quantum spin Hall (QSH) layers gives a weak 3D topological insulator.</strong> To see why, start with a single sheet and follow its conducting edge as we add more sheets.</p>
+
+<h3 id="31-where-do-the-conducting-states-go">3.1 Where do the conducting states go?</h3>
+
+<p>Imagine a rectangular QSH layer lying in the \(xy\) plane. The interior is insulating, and a pair of helical states runs around its perimeter. Now stack identical sheets along \(z\), one per primitive unit cell.</p>
+
+<p><img src="/assets/img/posts/ti-qsh-chern/QSH_Layers.svg" alt="One QSH sheet conducts along its perimeter. Stacking the sheets produces conducting sides. A strong TI also conducts on the top and bottom faces." /></p>
+
+<p><em>Figure 2. Green marks the conducting regions. The middle panel shows the edges of many QSH sheets lining up along the sides of a crystal. The right panel shows a strong TI with conducting states on every face. All three examples have insulating interiors.</em></p>
+
+<p>Look at the stack from two directions.</p>
+
+<ul>
+  <li><strong>From the side</strong>, we see the conducting edge of every sheet. Electrons can hop between neighboring edges, so these one-dimensional channels combine into two-dimensional conducting surface bands.</li>
+  <li><strong>From above</strong>, we see the broad, insulating interior of the top sheet. The top and bottom faces can therefore remain insulating.</li>
+</ul>
+
+<p>This is a <strong>weak TI</strong>. Its conducting side surfaces depend on the periodic arrangement of the layers. For example, if the surface couples neighboring helical channels in pairs, doubling the surface period, those pairs can open a gap without breaking time reversal.</p>
+
+<p>A <strong>strong TI</strong> has an odd number of Dirac cones on each clean, time-reversal-preserving surface. Pairing up the cones always leaves at least one unpaired. Even the top and bottom faces must then support gapless states <a href="#ref-1">[1]</a> <a href="#ref-9">[9]</a>. Bi₂Se₃ and Bi₂Te₃ are single-cone examples <a href="#ref-10">[10]</a>.</p>
+
+<h3 id="32-what-do-the-two-momentum-space-planes-represent">3.2 What do the two momentum-space planes represent?</h3>
+
+<p>A physical sheet sits at a particular height \(z\). A momentum-space slice at fixed \(k_z\) describes electronic states that extend through the crystal. <strong>Every slice contains information about the entire stack.</strong></p>
+
+<p>To see the difference, let \(c\) be the distance between equivalent sheets. By Bloch’s theorem, translating a state by one layer multiplies its wave function by a phase,</p>
+
+\[\psi_{\mathbf{k}}(x,y,z+c)=e^{ik_zc}\psi_{\mathbf{k}}(x,y,z).\]
+
+<p>Two choices are especially useful.</p>
+
+<div style="overflow-x:auto">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Momentum plane</th>
+        <th>Phase between equivalent sites on adjacent sheets</th>
+        <th>What it means</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>\(k_z=0\)</td>
+        <td>\(e^{i0}=+1\)</td>
+        <td>The wave function repeats with the same sign.</td>
+      </tr>
+      <tr>
+        <td>\(k_z=\pi/c\)</td>
+        <td>\(e^{i\pi}=-1\)</td>
+        <td>The wave function changes sign from one sheet to the next.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>Why choose these two planes? Time reversal sends \(k_z\) to \(-k_z\). Zero maps to itself, and \(-\pi/c\) is equivalent to \(+\pi/c\) because they differ by a reciprocal lattice vector \(2\pi/c\).</p>
+
+<p>Each of these two planes therefore maps back onto itself under time reversal. Holding \(k_z\) fixed on either plane and varying \(k_x\) and \(k_y\) gives a 2D band structure. We can ask the same question we asked for a single QSH sheet. <strong>Is this 2D band structure topologically trivial (\(\nu_{\mathrm{2D}}=0\)) or QSH-like (\(\nu_{\mathrm{2D}}=1\))?</strong></p>
+
+<h3 id="33-how-do-the-two-planes-distinguish-weak-and-strong-topology">3.3 How do the two planes distinguish weak and strong topology?</h3>
+
+<p>The strong index \(\nu_0\) records whether the two answers agree <a href="#ref-9">[9]</a> <a href="#ref-11">[11]</a>.</p>
+
+\[\nu_0=\left[\nu_{\mathrm{2D}}(0)+\nu_{\mathrm{2D}}(\pi/c)\right]\bmod 2.\]
+
+<p><strong>Case 1. A stack of QSH sheets.</strong> First switch off hopping between layers. An electron confined to one sheet is insensitive to the phase on the next sheet. The Hamiltonian is therefore independent of \(k_z\),</p>
+
+\[H(k_x,k_y,k_z)=H_{\mathrm{QSH}}(k_x,k_y).\]
+
+<p>Both planes reproduce the same QSH band structure. Their indices are \(1\) and \(1\), giving \(\nu_0=(1+1)\bmod 2=0\). Switching on weak hopping leaves both indices unchanged as long as time reversal and the bulk gap survive. The stack retains a nonzero weak index along \(z\).</p>
+
+<p><strong>Case 2. A strong TI.</strong> Suppose the \(k_z=0\) plane is QSH-like while the \(k_z=\pi/c\) plane is trivial. Now \(\nu_0=(1+0)\bmod 2=1\). Interchanging the two planes gives the same result.</p>
+
+<p><strong>How can these planes have different topologies if the 3D bulk is insulating?</strong> At an intermediate value of \(k_z\), time reversal generally takes us to a <em>different</em> slice. The usual 2D time-reversal index is therefore undefined on that individual slice. The bands can evolve smoothly between the two special planes without closing the energy gap anywhere in the crystal.</p>
+
+<p>Changing the <em>material</em> from a weak TI to a strong TI is a different operation. If we tune the interlayer hopping while preserving time reversal, the bulk gap must close somewhere during that transition.</p>
+
+<h3 id="34-how-to-read-the-four-indices">3.4 How to read the four indices</h3>
+
+<p>A 3D time-reversal-invariant band insulator has four indices, written as \((\nu_0;\nu_1\nu_2\nu_3)\). The first is the strong index. The three weak indices are the 2D indices on the three Brillouin-zone boundary planes <a href="#ref-9">[9]</a>. For the stack above, \(\nu_3=\nu_{\mathrm{2D}}(\pi/c)=1\).</p>
+
+<div style="overflow-x:auto">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Indices</th>
+        <th>Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>\((0;000)\)</td>
+        <td>Trivial under these four indices</td>
+      </tr>
+      <tr>
+        <td>\((0;100)\)</td>
+        <td>Weak TI corresponding to QSH layers stacked along \(x\)</td>
+      </tr>
+      <tr>
+        <td>\((0;010)\)</td>
+        <td>Weak TI corresponding to QSH layers stacked along \(y\)</td>
+      </tr>
+      <tr>
+        <td>\((0;001)\)</td>
+        <td>Weak TI corresponding to QSH layers stacked along \(z\)</td>
+      </tr>
+      <tr>
+        <td>\((1;000)\) or \((1;111)\)</td>
+        <td>Strong TI in both cases</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>The stacking directions in the table assume orthogonal crystal axes. The terms <em>weak</em> and <em>strong</em> describe topology. A layered crystal can be a strong TI. The decisive question is whether we can continuously turn it into independent QSH sheets while keeping time reversal and the bulk gap intact.</p>
+
+<h2 id="4-what-does-half-a-chern-layer-mean">4. What does “half a Chern layer” mean?</h2>
+
+<p>The “half” refers to the <strong>Hall conductance of a magnetically gapped surface</strong>. A pristine, time-reversal-invariant surface is gapless and has zero charge Hall response <a href="#ref-12">[12]</a>.</p>
+
+<p><img src="/assets/img/posts/ti-qsh-chern/surface-gap.svg" alt="A gapless surface Dirac cone compared with a massive cone. A cut through the Dirac point shows the gap of twice the absolute mass." /></p>
+
+<p><em>Figure 3. For a single surface cone, a perpendicular exchange field produces a mass \(m\). The dashed line places the Fermi level at the original Dirac point. The upper and lower bands separate by \(2\lvert m\rvert\).</em></p>
+
+<p>The curves follow the massive Dirac dispersion \(E_\pm=\pm\sqrt{(\hbar v_F k)^2+m^2}\), where \(k\) measures the distance from the Dirac point in momentum space and \(v_F\) is the Dirac velocity.</p>
+
+<p>The magnetoelectric angle \(\theta\) equals \(\pi\) modulo \(2\pi\) in a strong TI and zero in vacuum. This jump fixes the fractional part of the sheet Hall conductance. For \(E_F\) in both the surface and bulk gaps, we have</p>
+
+\[G_H^{\mathrm{surf}}
+=\left(\frac{\Delta\theta}{2\pi}+n\right)\frac{e^2}{h}
+=\left(n+\frac{1}{2}\right)\frac{e^2}{h},
+\qquad n\in\mathbb{Z}.\]
+
+<p>Why the integer \(n\)? Adding a Chern layer changes the surface conductance by a multiple of \(e^2/h\) without changing the bulk. <strong>The simplest magnetic surface gives \(\pm e^2/(2h)\)</strong>. An isolated 2D band insulator still has an integer Chern number <a href="#ref-13">[13]</a>.</p>
+
+<p><strong>Why do the spin currents add?</strong></p>
+
+<p>In the spin-conserving limit, the spin current depends on both the spin carried by an electron and its direction of motion, \(J_y^{\mathrm{spin}}\propto S_zv_y\). Under an applied electric field along \(x\), opposite spins acquire opposite transverse velocities. Since both the spin and velocity change sign, their product remains positive. Meanwhile, both electrons carry the same charge \(-e\), so their charge currents cancel.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Electron</th>
+      <th>Spin \(S_z\)</th>
+      <th>Velocity \(v_y\)</th>
+      <th>Charge contribution \(qv_y\)</th>
+      <th>Spin contribution \(S_zv_y\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Spin up</td>
+      <td>\(+\hbar/2\)</td>
+      <td>\(+v\)</td>
+      <td>\(-ev\)</td>
+      <td>\(+\hbar v/2\)</td>
+    </tr>
+    <tr>
+      <td>Spin down</td>
+      <td>\(-\hbar/2\)</td>
+      <td>\(-v\)</td>
+      <td>\(+ev\)</td>
+      <td>\(+\hbar v/2\)</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td> </td>
+      <td> </td>
+      <td>\(0\)</td>
+      <td>\(\hbar v\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Why does the QSH phase survive spin mixing?</strong></p>
+
+<p>When spin is conserved, each electronic state can be chosen to carry a definite \(S_z=\pm\hbar/2\). Spin-mixing interactions, such as Rashba SOC, allow states to become superpositions of spin-up and spin-down components. Consequently, the spin expectation value can vary continuously, and the spin Hall conductivity generally loses its quantization. However, the nontrivial \(\mathbb{Z}_2\) topology and helical edge states remain protected as long as time-reversal symmetry and the bulk gap are preserved.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Spin conserved</th>
+      <th>Spin mixed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Definite \(S_z\)</td>
+      <td>Yes</td>
+      <td>Generally no</td>
+    </tr>
+    <tr>
+      <td>Quantized spin Hall conductivity</td>
+      <td>Yes</td>
+      <td>Generally no</td>
+    </tr>
+    <tr>
+      <td>Nontrivial \(\mathbb{Z}_2\) invariant</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Protected helical edge states</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="putting-two-surfaces-together">Putting two surfaces together</h3>
+
+<p><img src="/assets/img/posts/ti-qsh-chern/magnetic-film.svg" alt="Parallel surface magnetizations add the two half contributions to one. Antiparallel magnetizations cancel them to zero." /></p>
+
+<p><em>Figure 4. Arrows now show magnetization. Hall conductances are in units of \(e^2/h\), referred to the same laboratory axes. The model assumes equivalent exchange couplings, weak overlap between the two surfaces and a Fermi level inside both gaps.</em></p>
+
+<p>Parallel magnetizations can give a QAH film with \(C=+1\). Reversing both gives \(C=-1\). Antiparallel magnetizations can give zero net Hall conductance in an axion-insulator configuration <a href="#ref-14">[14]</a>. A zero Hall plateau alone is inconclusive because hybridization in a very thin film can also produce it <a href="#ref-15">[15]</a>.</p>
+
+<p>Chang et al. <a href="#ref-16">[16]</a> measured the QAH response of a Cr-doped (Bi,Sb)₂Te₃ film. Mogi et al. <a href="#ref-17">[17]</a> investigated the half-quantized response using a structure with only <strong>one magnetically gapped face</strong>.</p>
+
+<h2 id="what-to-remember">What to remember</h2>
+
+<ul>
+  <li><strong>Chern insulator</strong> — Count right movers minus left movers on one edge. The integer gives the signed Hall conductance in units of \(e^2/h\).</li>
+  <li><strong>QSH insulator</strong> — Count Kramers pairs on one edge modulo two. An odd result identifies the 2D time-reversal-invariant TI, even when spin is mixed.</li>
+  <li><strong>Strong 3D TI</strong> — Look for an odd number of surface Dirac cones. The half-integer Hall response appears when a magnetic gap makes the surface insulating.</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<p>[1] <span id="ref-1"></span>M. Z. Hasan and C. L. Kane, <a href="https://doi.org/10.1103/RevModPhys.82.3045">Colloquium: Topological insulators</a>, Rev. Mod. Phys. <strong>82</strong>, 3045 (2010). See <a href="https://arxiv.org/pdf/1002.3895">Eqs. (7), (9) and (11)</a> and <a href="https://arxiv.org/pdf/1002.3895#page=10">Section IV.A, Fig. 7</a>.</p>
+
+<p>[2] <span id="ref-2"></span>M. König et al., <a href="https://doi.org/10.1126/science.1148047">Quantum Spin Hall Insulator State in HgTe Quantum Wells</a>, Science <strong>318</strong>, 766 (2007).</p>
+
+<p>[3] <span id="ref-3"></span>S. Wu et al., <a href="https://doi.org/10.1126/science.aan6003">Observation of the quantum spin Hall effect up to 100 kelvin in a monolayer crystal</a>, Science <strong>359</strong>, 76 (2018).</p>
+
+<p>[4] <span id="ref-4"></span>C. L. Kane and E. J. Mele, <a href="https://doi.org/10.1103/PhysRevLett.95.226801">Quantum Spin Hall Effect in Graphene</a>, Phys. Rev. Lett. <strong>95</strong>, 226801 (2005).</p>
+
+<p>[5] <span id="ref-5"></span>D. J. Thouless, M. Kohmoto, M. P. Nightingale and M. den Nijs, <a href="https://doi.org/10.1103/PhysRevLett.49.405">Quantized Hall Conductance in a Two-Dimensional Periodic Potential</a>, Phys. Rev. Lett. <strong>49</strong>, 405 (1982).</p>
+
+<p>[6] <span id="ref-6"></span>F. D. M. Haldane, <a href="https://doi.org/10.1103/PhysRevLett.61.2015">Model for a Quantum Hall Effect without Landau Levels: Condensed-Matter Realization of the “Parity Anomaly”</a>, Phys. Rev. Lett. <strong>61</strong>, 2015 (1988).</p>
+
+<p>[7] <span id="ref-7"></span>C. L. Kane and E. J. Mele, <a href="https://doi.org/10.1103/PhysRevLett.95.146802">Z₂ Topological Order and the Quantum Spin Hall Effect</a>, Phys. Rev. Lett. <strong>95</strong>, 146802 (2005).</p>
+
+<p>[8] <span id="ref-8"></span>R. Yu et al., <a href="https://doi.org/10.1103/PhysRevB.84.075119">Equivalent expression of Z₂ topological invariant for band insulators using the non-Abelian Berry connection</a>, Phys. Rev. B <strong>84</strong>, 075119 (2011).</p>
+
+<p>[9] <span id="ref-9"></span>L. Fu, C. L. Kane and E. J. Mele, <a href="https://doi.org/10.1103/PhysRevLett.98.106803">Topological Insulators in Three Dimensions</a>, Phys. Rev. Lett. <strong>98</strong>, 106803 (2007).</p>
+
+<p>[10] <span id="ref-10"></span>H. Zhang et al., <a href="https://doi.org/10.1038/nphys1270">Topological insulators in Bi₂Se₃, Bi₂Te₃ and Sb₂Te₃ with a single Dirac cone on the surface</a>, Nat. Phys. <strong>5</strong>, 438 (2009).</p>
+
+<p>[11] <span id="ref-11"></span>J. E. Moore and L. Balents, <a href="https://doi.org/10.1103/PhysRevB.75.121306">Topological invariants of time-reversal-invariant band structures</a>, Phys. Rev. B <strong>75</strong>, 121306(R) (2007).</p>
+
+<p>[12] <span id="ref-12"></span>X.-L. Qi and S.-C. Zhang, <a href="https://doi.org/10.1103/RevModPhys.83.1057">Topological insulators and superconductors</a>, Rev. Mod. Phys. <strong>83</strong>, 1057 (2011).</p>
+
+<p>[13] <span id="ref-13"></span>A. M. Essin, J. E. Moore and D. Vanderbilt, <a href="https://doi.org/10.1103/PhysRevLett.102.146805">Magnetoelectric Polarizability and Axion Electrodynamics in Crystalline Insulators</a>, Phys. Rev. Lett. <strong>102</strong>, 146805 (2009).</p>
+
+<p>[14] <span id="ref-14"></span>M. Mogi et al., <a href="https://doi.org/10.1038/nmat4855">A magnetic heterostructure of topological insulators as a candidate for an axion insulator</a>, Nat. Mater. <strong>16</strong>, 516 (2017).</p>
+
+<p>[15] <span id="ref-15"></span>D. Zhuo et al., <a href="https://doi.org/10.1038/s41467-023-43474-x">Axion insulator state in hundred-nanometer-thick magnetic topological insulator sandwich heterostructures</a>, Nat. Commun. <strong>14</strong>, 7596 (2023).</p>
+
+<p>[16] <span id="ref-16"></span>C.-Z. Chang et al., <a href="https://doi.org/10.1126/science.1234414">Experimental Observation of the Quantum Anomalous Hall Effect in a Magnetic Topological Insulator</a>, Science <strong>340</strong>, 167 (2013).</p>
+
+<p>[17] <span id="ref-17"></span>M. Mogi et al., <a href="https://doi.org/10.1038/s41567-021-01490-y">Experimental signature of the parity anomaly in a semi-magnetic topological insulator</a>, Nat. Phys. <strong>18</strong>, 390 (2022).</p>
+
+<h2 id="related-posts">Related posts</h2>
+
+<ul>
+  <li><a href="https://iris2020.net/2026-09-24-berry_ahe/">Berry Physics and Anomalous Hall Effect</a></li>
+  <li><a href="https://iris2020.net/2026-09-26-notes_qhe/">Learning Notes on Quantum Hall Effect</a></li>
+  <li>
+    <p><a href="../assets/files/Topological_Physics_1_Note_9.zip">Axion angle and half Hall response (Topological_Physics_1_Note_9.zip)</a></p>
+
+    <blockquote>
+      <p>The <code class="language-plaintext highlighter-rouge">Topological_Physics_1_Note_9_Note_1.pdf</code> note included in the zip file contains the discussion about the Faraday and Kerr rotation measurement to detect the single phase response.</p>
+    </blockquote>
+  </li>
+</ul>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#physics">physics</a>
+          
+            <a href="/tags#topology">topology</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Topological+Insulators%2C+the+Quantum+Spin+Hall+Effect%2C+and+Chern+Insulators&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-18-ti_ash_ci%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-18-ti_ash_ci%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-18-ti_ash_ci%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-17-mag_measr/" data-toggle="tooltip" data-placement="top" title="Magnetization measurements — Experimental procedures">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

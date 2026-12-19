@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 413" width="100%" role="img" aria-labelledby="bulk-planes-title bulk-planes-desc" style="display:block;max-width:100%;height:auto;margin:0 auto">
+<title id="bulk-planes-title">Weak and strong topological insulators in momentum space</title><desc id="bulk-planes-desc">Two time-reversal-invariant planes in half of the bulk Brillouin zone. Their two-dimensional indices agree for the weak stack and differ in the strong example.</desc>
+<rect width="1000" height="413" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#162e44" stroke-linecap="round" stroke-linejoin="round">
+<path d="M500,12L500,403" fill="none" stroke="#c0ced9" stroke-width="1.6"/>
+<text x="30" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">a</text>
+<text x="254" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Weak TI from QSH layers</text>
+<text x="530" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">b</text>
+<text x="754" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Strong TI example</text>
+<g transform="translate(0 0)">
+<path d="M80,307L80,80.4" fill="none" stroke="#162e44" stroke-width="2.3"/>
+<path d="M80,72 73.3,84 86.7,84Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<text x="58" y="81" font-size="24" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">k<tspan dy="5" font-size="73%">z</tspan><tspan dy="-5"> </tspan></text>
+<path d="M73,123L88,123" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="54" y="131" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400">π</text>
+<path d="M91,123L165,123" fill="none" stroke="#c0ced9" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M73,266L88,266" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="54" y="274" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400">0</text>
+<path d="M91,266L165,266" fill="none" stroke="#c0ced9" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M129,156L129,299" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M365,156L365,299" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M432,90L432,233" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M196,90L196,233" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M129,299 365,299 432,233 196,233Z" fill="#d2eae6" stroke="#007966" stroke-width="2.6"/>
+<text x="280" y="273" font-size="25" fill="#007966" text-anchor="middle" font-weight="700">ν = 1</text>
+<path d="M129,156 365,156 432,90 196,90Z" fill="#d2eae6" stroke="#007966" stroke-width="2.6"/>
+<text x="280" y="130" font-size="25" fill="#007966" text-anchor="middle" font-weight="700">ν = 1</text>
+<text x="254" y="347" font-size="24" fill="#162e44" text-anchor="middle" font-weight="700">ν<tspan dy="5" font-size="73%">0</tspan><tspan dy="-5"> </tspan> = (1 + 1) mod 2 = 0</text>
+<text x="254" y="389" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400">Identical plane indices</text>
+</g>
+<g transform="translate(500 0)">
+<path d="M80,307L80,80.4" fill="none" stroke="#162e44" stroke-width="2.3"/>
+<path d="M80,72 73.3,84 86.7,84Z" fill="#162e44" stroke="none" stroke-width="1.4"/>
+<text x="58" y="81" font-size="24" fill="#162e44" text-anchor="middle" font-weight="400" font-style="italic">k<tspan dy="5" font-size="73%">z</tspan><tspan dy="-5"> </tspan></text>
+<path d="M73,123L88,123" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="54" y="131" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400">π</text>
+<path d="M91,123L165,123" fill="none" stroke="#c0ced9" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M73,266L88,266" fill="none" stroke="#162e44" stroke-width="2"/>
+<text x="54" y="274" font-size="23" fill="#162e44" text-anchor="middle" font-weight="400">0</text>
+<path d="M91,266L165,266" fill="none" stroke="#c0ced9" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M129,156L129,299" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M365,156L365,299" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M432,90L432,233" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M196,90L196,233" fill="none" stroke="#869aa8" stroke-width="1.8" stroke-dasharray="6 7"/>
+<path d="M129,299 365,299 432,233 196,233Z" fill="#d2eae6" stroke="#007966" stroke-width="2.6"/>
+<text x="280" y="273" font-size="25" fill="#007966" text-anchor="middle" font-weight="700">ν = 1</text>
+<path d="M129,156 365,156 432,90 196,90Z" fill="#e4ebf2" stroke="#4a6173" stroke-width="2.6"/>
+<text x="280" y="130" font-size="25" fill="#4a6173" text-anchor="middle" font-weight="700">ν = 0</text>
+<text x="254" y="347" font-size="24" fill="#162e44" text-anchor="middle" font-weight="700">ν<tspan dy="5" font-size="73%">0</tspan><tspan dy="-5"> </tspan> = (1 + 0) mod 2 = 1</text>
+<text x="254" y="389" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400">Different plane indices</text>
+</g>
+</g></svg>

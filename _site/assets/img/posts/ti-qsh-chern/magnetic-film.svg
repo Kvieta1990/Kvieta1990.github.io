@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="100%" role="img" aria-labelledby="magnetic-film-title magnetic-film-desc" style="display:block;max-width:100%;height:auto;margin:0 auto">
+<title id="magnetic-film-title">Two magnetic surfaces can add or cancel</title><desc id="magnetic-film-desc">For the same exchange coupling and weakly hybridized surfaces, parallel magnetizations add two positive halves. Antiparallel magnetizations cancel the two sheet Hall conductances.</desc>
+<rect width="1000" height="414" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#162e44" stroke-linecap="round" stroke-linejoin="round">
+<path d="M500,12L500,404" fill="none" stroke="#c0ced9" stroke-width="1.6"/>
+<text x="30" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">a</text>
+<text x="254" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Parallel magnetizations</text>
+<text x="530" y="39" font-size="28" fill="#006a90" text-anchor="middle" font-weight="700">b</text>
+<text x="754" y="39" font-size="27" fill="#162e44" text-anchor="middle" font-weight="700">Antiparallel magnetizations</text>
+<g transform="translate(0 0)">
+<path d="M49,243 248,243 294,214 95,214Z" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M248,243 294,214 294,229 248,258Z" fill="#88bdd5" stroke="#006a90" stroke-width="1.6"/>
+<rect x="49" y="243" width="199" height="15" rx="0" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M49,133 248,133 294,104 95,104Z" fill="#f0f5f8" stroke="#899eaf" stroke-width="1.6"/>
+<path d="M248,133 294,104 294,214 248,243Z" fill="#d3e0e9" stroke="#899eaf" stroke-width="1.6"/>
+<rect x="49" y="133" width="199" height="110" rx="0" fill="#f0f5f8" stroke="#899eaf" stroke-width="1.6"/>
+<text x="149" y="195" font-size="23" fill="#162e44" text-anchor="middle" font-weight="700">TI bulk</text>
+<path d="M49,118 248,118 294,89 95,89Z" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M248,118 294,89 294,104 248,133Z" fill="#88bdd5" stroke="#006a90" stroke-width="1.6"/>
+<rect x="49" y="118" width="199" height="15" rx="0" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M106,103L106,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M106,64 97.6,79 114.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M106,309L106,277.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M106,267 97.6,282 114.4,282Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M172,103L172,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M172,64 163.6,79 180.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M172,309L172,277.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M172,267 163.6,282 180.4,282Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M238,103L238,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M238,64 229.6,79 246.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M238,309L238,277.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M238,267 229.6,282 246.4,282Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M291,104L335,104" fill="none" stroke="#006a90" stroke-width="1.8"/>
+<circle cx="291" cy="104" r="4" stroke="#006a90" stroke-width="0" fill="#006a90"/>
+<text x="397" y="98" font-size="21" fill="#4a6173" text-anchor="middle" font-weight="400">Top</text>
+<text x="397" y="130" font-size="30" fill="#006a90" text-anchor="middle" font-weight="700">+½</text>
+<path d="M291,230L335,230" fill="none" stroke="#006a90" stroke-width="1.8"/>
+<circle cx="291" cy="230" r="4" stroke="#006a90" stroke-width="0" fill="#006a90"/>
+<text x="397" y="224" font-size="21" fill="#4a6173" text-anchor="middle" font-weight="400">Bottom</text>
+<text x="397" y="256" font-size="30" fill="#006a90" text-anchor="middle" font-weight="700">+½</text>
+<path d="M43,329L457,329" fill="none" stroke="#c0ced9" stroke-width="1.4"/>
+<text x="250" y="369" font-size="29" fill="#162e44" text-anchor="middle" font-weight="700">½ + ½ = 1</text>
+<text x="250" y="401" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400">Quantum anomalous Hall state</text>
+</g>
+<g transform="translate(500 0)">
+<path d="M49,243 248,243 294,214 95,214Z" fill="#f7d7c4" stroke="#b7491b" stroke-width="1.6"/>
+<path d="M248,243 294,214 294,229 248,258Z" fill="#e3a380" stroke="#b7491b" stroke-width="1.6"/>
+<rect x="49" y="243" width="199" height="15" rx="0" fill="#f7d7c4" stroke="#b7491b" stroke-width="1.6"/>
+<path d="M49,133 248,133 294,104 95,104Z" fill="#f0f5f8" stroke="#899eaf" stroke-width="1.6"/>
+<path d="M248,133 294,104 294,214 248,243Z" fill="#d3e0e9" stroke="#899eaf" stroke-width="1.6"/>
+<rect x="49" y="133" width="199" height="110" rx="0" fill="#f0f5f8" stroke="#899eaf" stroke-width="1.6"/>
+<text x="149" y="195" font-size="23" fill="#162e44" text-anchor="middle" font-weight="700">TI bulk</text>
+<path d="M49,118 248,118 294,89 95,89Z" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M248,118 294,89 294,104 248,133Z" fill="#88bdd5" stroke="#006a90" stroke-width="1.6"/>
+<rect x="49" y="118" width="199" height="15" rx="0" fill="#c2e3f2" stroke="#006a90" stroke-width="1.6"/>
+<path d="M106,103L106,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M106,64 97.6,79 114.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M106,269L106,296.5" fill="none" stroke="#b7491b" stroke-width="4.6"/>
+<path d="M106,307 114.4,292 97.6,292Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M172,103L172,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M172,64 163.6,79 180.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M172,269L172,296.5" fill="none" stroke="#b7491b" stroke-width="4.6"/>
+<path d="M172,307 180.4,292 163.6,292Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M238,103L238,74.5" fill="none" stroke="#006a90" stroke-width="4.6"/>
+<path d="M238,64 229.6,79 246.4,79Z" fill="#006a90" stroke="none" stroke-width="1.4"/>
+<path d="M238,269L238,296.5" fill="none" stroke="#b7491b" stroke-width="4.6"/>
+<path d="M238,307 246.4,292 229.6,292Z" fill="#b7491b" stroke="none" stroke-width="1.4"/>
+<path d="M291,104L335,104" fill="none" stroke="#006a90" stroke-width="1.8"/>
+<circle cx="291" cy="104" r="4" stroke="#006a90" stroke-width="0" fill="#006a90"/>
+<text x="397" y="98" font-size="21" fill="#4a6173" text-anchor="middle" font-weight="400">Top</text>
+<text x="397" y="130" font-size="30" fill="#006a90" text-anchor="middle" font-weight="700">+½</text>
+<path d="M291,230L335,230" fill="none" stroke="#b7491b" stroke-width="1.8"/>
+<circle cx="291" cy="230" r="4" stroke="#b7491b" stroke-width="0" fill="#b7491b"/>
+<text x="397" y="224" font-size="21" fill="#4a6173" text-anchor="middle" font-weight="400">Bottom</text>
+<text x="397" y="256" font-size="30" fill="#b7491b" text-anchor="middle" font-weight="700">−½</text>
+<path d="M43,329L457,329" fill="none" stroke="#c0ced9" stroke-width="1.4"/>
+<text x="250" y="369" font-size="29" fill="#162e44" text-anchor="middle" font-weight="700">½ − ½ = 0</text>
+<text x="250" y="401" font-size="22" fill="#4a6173" text-anchor="middle" font-weight="400">Zero net Hall conductance</text>
+</g>
+</g></svg>
