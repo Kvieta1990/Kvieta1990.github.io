@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" role="img"><title>RuO2/TiO2/RuO2 altermagnetic tunnel junction</title><style>
+text{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.t{font-size:14px;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.th{font-size:14px;font-weight:600;fill:#1f2328}
+.arr{stroke:#57606a;stroke-width:1.5;fill:none}.leader{stroke:#8c959f;stroke-width:.8;stroke-dasharray:4 3;fill:none}
+.c-teal rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.6}.c-teal text{fill:#085041}
+.c-coral rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.6}.c-coral text{fill:#712B13}
+.c-purple rect,rect.c-purple{fill:#EEEDFE;stroke:#534AB7;stroke-width:.6}.c-purple text{fill:#3C3489}
+.c-gray rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.6}.c-gray text{fill:#444444}
+.c-teal text.ts,.c-coral text.ts,.c-purple text.ts,.c-gray text.ts{opacity:.85}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="310" rx="12" fill="#ffffff"/>
+<g class="c-gray"><rect x="140" y="30" width="240" height="26" rx="4"/><text class="ts" x="260" y="43" text-anchor="middle" dominant-baseline="central">top contact</text></g>
+<g class="c-coral"><rect x="140" y="56" width="240" height="60" rx="4"/><text class="th" x="260" y="76" text-anchor="middle" dominant-baseline="central">Free RuO₂ (altermagnet)</text><text class="ts" x="260" y="96" text-anchor="middle" dominant-baseline="central">Néel vector L₁ = stored bit</text></g>
+<g class="c-gray"><rect x="140" y="116" width="240" height="22" rx="2"/><text class="ts" x="260" y="127" text-anchor="middle" dominant-baseline="central">TiO₂ barrier, ~1 nm</text></g>
+<g class="c-purple"><rect x="140" y="138" width="240" height="60" rx="4"/><text class="th" x="260" y="158" text-anchor="middle" dominant-baseline="central">Fixed RuO₂ (altermagnet)</text><text class="ts" x="260" y="178" text-anchor="middle" dominant-baseline="central">Néel vector L₂ pinned</text></g>
+<g class="c-gray"><rect x="140" y="198" width="240" height="26" rx="4"/><text class="ts" x="260" y="211" text-anchor="middle" dominant-baseline="central">bottom contact, substrate</text></g>
+<line x1="110" y1="202" x2="110" y2="52" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow)"/>
+<text class="ts" x="102" y="112" text-anchor="end">read:</text><text class="ts" x="102" y="128" text-anchor="end">electrons</text><text class="ts" x="102" y="144" text-anchor="end">tunnel up</text>
+<line x1="400" y1="86" x2="440" y2="86" class="leader"/><text class="ts" x="446" y="82">write: spin-splitter or</text><text class="ts" x="446" y="98">spin-orbit torque, or strain</text>
+<line x1="400" y1="127" x2="440" y2="140" class="leader"/><text class="ts" x="446" y="138">epitaxial barrier keeps k∥</text><text class="ts" x="446" y="154">(the key requirement)</text>
+<line x1="400" y1="168" x2="440" y2="190" class="leader"/><text class="ts" x="446" y="194">reference layer</text>
+<text class="ts" x="340" y="260" text-anchor="middle">L₁ parallel to L₂: low resistance.  L₁ reversed (−L₂): high resistance.</text>
+<text class="ts" x="340" y="280" text-anchor="middle">Neither layer has a net magnetic moment.</text></svg>

@@ -20,13 +20,13 @@
 
   
 
-  <title>Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse</title>
+  <title>A typical application of altermagnetic materials for neuromorphic computation</title>
 
   
   <meta name="author" content="Yuanpeng Zhang">
   
 
-  <meta name="description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+  <meta name="description" content="This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A...">
 
   
 
@@ -94,8 +94,8 @@
 
   
   <meta property="og:site_name" content="Yuanpeng's Blog">
-  <meta property="og:title" content="Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse">
-  <meta property="og:description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+  <meta property="og:title" content="A typical application of altermagnetic materials for neuromorphic computation">
+  <meta property="og:description" content="This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A...">
 
   
   <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
@@ -115,8 +115,8 @@
   <meta name="twitter:site" content="@">
   <meta name="twitter:creator" content="@">
 
-  <meta property="twitter:title" content="Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse">
-  <meta property="twitter:description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+  <meta property="twitter:title" content="A typical application of altermagnetic materials for neuromorphic computation">
+  <meta property="twitter:description" content="This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A...">
 
   
   <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
@@ -202,7 +202,7 @@
           </li>
         
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🗃️More Links</a>
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🔗More Links</a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
 								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
 								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
@@ -220,7 +220,7 @@
           </li>
         
           <li class="nav-item">
-              <a class="nav-link" href="/contact">📧Contact</a></li></ul>
+              <a class="nav-link" href="/contact">📱Contact</a></li></ul>
   </div>
 
   
@@ -273,7 +273,7 @@ if (chromeAgent) {
     <div class="row">
       <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
         <div class="post-heading">
-						<h1>Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse</h1>
+						<h1>A typical application of altermagnetic materials for neuromorphic computation</h1>
           
 
           
@@ -304,20 +304,20 @@ if (chromeAgent) {
       
 
       <article role="main" class="blog-post">
-        <p>These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you can set and that stays put is exactly what an artificial synapse needs.</p>
+        <p>This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A settable resistance that remains stable is a key requirement for an artificial synapse.</p>
 
-<p>I follow this order:</p>
+<p>The discussion follows this order:</p>
 
 <ol>
   <li>what the device looks like;</li>
-  <li>how you write and read it, and why two states exist at zero field;</li>
+  <li>how the device is written and read, and why two states exist at zero field;</li>
   <li>what the 109° switch in PMN-PT really is (with a 3D model);</li>
   <li>why strain changes the resistance;</li>
   <li>how this plugs into neuromorphic computing;</li>
   <li>why an altermagnet is a good choice for it.</li>
 </ol>
 
-<p>The figures are my own schematics. Where I give numbers, they come from the paper.</p>
+<p>The figures are original schematics. Numerical values are taken from the published work.</p>
 
 <h2 id="1-the-device">1. The device</h2>
 
@@ -326,13 +326,13 @@ if (chromeAgent) {
 <p>The stack, from top to bottom:</p>
 
 <ul>
-  <li><strong>MnTe flake.</strong> This is the altermagnet, and its resistance is what we read.</li>
+  <li><strong>MnTe flake.</strong> This is the altermagnet, and its resistance is the measured quantity.</li>
   <li><strong>Pt top electrode</strong> (10 nm).</li>
-  <li><strong>PMN-PT substrate</strong>, (001)-cut 0.7PMN–0.3PT. A <em>piezoelectric</em> crystal changes shape when you put an electric field across it.</li>
+  <li><strong>PMN-PT substrate</strong>, (001)-cut 0.7PMN–0.3PT. A <em>piezoelectric</em> crystal changes shape when an electric field is applied across it.</li>
   <li><strong>Ag paint bottom electrode.</strong></li>
 </ul>
 
-<p>The field $E$ is applied <strong>across the substrate</strong> (out of plane). The resistance of the MnTe is read with four probes <strong>in the plane</strong> of the flake. The two jobs use separate electrodes, and the leakage current through the substrate is only in the nA range. So writing costs very little energy: you charge a capacitor, you don’t push a current through the magnet.</p>
+<p>The field $E$ is applied <strong>across the substrate</strong> (out of plane). The resistance of the MnTe is read with four probes <strong>in the plane</strong> of the flake. The two functions use separate electrodes, and the leakage current through the substrate is only in the nA range. Thus, writing costs very little energy: it charges a capacitor rather than pushing a current through the magnet.</p>
 
 <p>The chain of cause and effect (right side of the figure):</p>
 
@@ -352,7 +352,7 @@ if (chromeAgent) {
 
 <p><img src="/assets/img/posts/mnte-write-read.svg" alt="Write and read cycle" /></p>
 
-<p>Read the figure left to right. The top line is the voltage on the substrate, the middle row is the substrate seen from above, and the bottom row is what we measure.</p>
+<p>The figure proceeds from left to right. The top line shows the voltage on the substrate, the middle row shows the substrate from above, and the bottom row shows the measured resistance.</p>
 
 <ol>
   <li><strong>Start ($E=0$).</strong> The in-plane part of the PMN-PT polarization points along $x’$, so the substrate is very slightly longer along $x’$. The MnTe flake is glued to it and gets the same stretch. Reading the resistance gives $R_1$.</li>
@@ -369,19 +369,19 @@ if (chromeAgent) {
 
 <p><img src="/assets/img/posts/mnte-strain-loop.svg" alt="Full butterfly sweep versus stopping after the 109 degree switch" /></p>
 
-<p>This was the part that confused me most, so here it is slowly.</p>
+<p>The sweep behavior is described step by step below.</p>
 
-<p><strong>Left panel: the full sweep.</strong> Sweep $E$ all the way from large positive to large negative and back. The strain traces a “butterfly”. The solid curve (going up) and the dashed curve (coming down) cross at $E=0$ at a <strong>single</strong> point. Why only one? In a full sweep the polarization ends up flipped by 180°. A 180° flip reverses the arrow but leaves it on the same axis, and the crystal’s <em>shape</em> depends only on the axis, not on which way the arrow points. Same shape means same strain, so the two branches meet at one point.</p>
+<p><strong>Left panel: the full sweep.</strong> The field $E$ is swept from large positive to large negative and back. The strain traces a “butterfly”. The solid curve (going up) and the dashed curve (coming down) cross at $E=0$ at a <strong>single</strong> point. In a full sweep the polarization ends up flipped by 180°. A 180° flip reverses the arrow but leaves it on the same axis, and the crystal’s <em>shape</em> depends only on the axis, not on which way the arrow points. Because both directions have the same shape, the same strain is recovered and the two branches meet at one point.</p>
 
-<p><strong>Right panel: stop halfway.</strong> Now do a different sweep:</p>
+<p><strong>Right panel: partial sweep.</strong> A different sweep follows this sequence:</p>
 
 <ul>
-  <li>start at <strong>A</strong> ($E=0$, after a large $+E$ pulse);</li>
-  <li>go negative only until just past the coercive field $-E_c$, where the 109° switch happens (red jump);</li>
-  <li>then come back to $E=0$ immediately.</li>
+  <li>The sweep starts at <strong>A</strong> ($E=0$, after a large $+E$ pulse);</li>
+  <li>the field is swept negative only until just past the coercive field $-E_c$, where the 109° switch happens (red jump);</li>
+  <li>the field returns to $E=0$ immediately.</li>
 </ul>
 
-<p>You land at <strong>B</strong>: a different strain at the same $E=0$. The two black dots are these two remanent states, A and B. A large $+E$ pulse (grey dashed path) takes you from B back to A.</p>
+<p>The sweep lands at <strong>B</strong>: a different strain at the same $E=0$. The two black dots represent these two remanent states, A and B. A large $+E$ pulse (grey dashed path) takes the system from B back to A.</p>
 
 <p>The spikes near $\pm1$ kV/cm in the measured butterfly loops are the signature of this: for a moment the domains pass through the 109° configuration, and the strain jumps.</p>
 
@@ -394,20 +394,20 @@ if (chromeAgent) {
 <p>The substrate surface is the (001) plane, so what the MnTe flake feels is the <strong>shadow of $\mathbf P$ on the floor</strong>, its in-plane part. For $\mathbf P \parallel [1\,1\,1]$ the shadow is $[1\,1\,0]$, a <strong>face diagonal</strong> of the floor square.</p>
 
 <blockquote>
-  <p><strong>Clarification.</strong> When I wrote earlier “the in-plane part lies along $x$” and “the crystal is now longer along $y$”, the $x$ and $y$ were these two face diagonals,
+  <p><strong>Clarification.</strong> Earlier in the article, “the in-plane part lies along $x$” and “the crystal is now longer along $y$” referred to these two face diagonals,
 \(x' = [1\,1\,0], \qquad y' = [\bar 1\,1\,0],\)
-and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ from now on.</p>
+rather than the cube edges $[100]$, $[010]$. From this point onward, $x’$ and $y’$ are used consistently.</p>
 </blockquote>
 
 <p><img src="/assets/img/posts/pmnpt-polarization-switching.svg" alt="PMN-PT polarization along body diagonals: 109 versus 180 degree switching" /></p>
 
 <h3 id="32-why-109-71-and-180">3.2 Why 109°, 71° and 180°?</h3>
 
-<p>Take two body diagonals $\mathbf a$ and $\mathbf b$, each of length $\sqrt3$. The angle between them is</p>
+<p>For two body diagonals $\mathbf a$ and $\mathbf b$, each of length $\sqrt3$, the angle between them is</p>
 
 \[\cos\theta = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|} = \frac{\mathbf a\cdot\mathbf b}{3}.\]
 
-<p>Starting from $\mathbf a = [1\,1\,1]$:</p>
+<p>Beginning with $\mathbf a = [1\,1\,1]$:</p>
 
 <table>
   <thead>
@@ -450,13 +450,13 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
 
 <p>The field is along $z$, so every switch it drives flips the out-of-plane part of $\mathbf P$. Only the <strong>109°</strong> switch also turns the in-plane axis. That is why it is the only one that changes the strain the MnTe feels, and why it is the one that creates two states.</p>
 
-<h3 id="33-play-with-it">3.3 Play with it</h3>
+<h3 id="33-interactive-model">3.3 Interactive model</h3>
 
-<p>Drag to rotate, scroll to zoom, and press the buttons to switch. Watch the green arrow (the in-plane part) and the orange flake.</p>
+<p>The interactive model supports rotation and zoom, with buttons for switching between polarization states. The green arrow indicates the in-plane part, and the orange shape indicates the flake.</p>
 
 <iframe src="/assets/html/posts/pmnpt-polarization-3d.html" width="100%" height="480" style="border:0;border-radius:10px" loading="lazy" title="Interactive 3D model of PMN-PT polarization switching"></iframe>
 
-<p>In the model the stretch is hugely exaggerated. The real strain is under $0.1\%$, which you would never see by eye.</p>
+<p>In the model, the stretch is hugely exaggerated. The real strain is under $0.1\%$, far too small to be visible directly.</p>
 
 <h2 id="4-why-does-strain-change-the-resistance">4. Why does strain change the resistance?</h2>
 
@@ -484,14 +484,14 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
 
 <p><img src="/assets/img/posts/mnte-spin-disorder-resistance.svg" alt="Spin-disorder resistance with and without field" /></p>
 
-<p>How to read this figure. Each curve is a temperature sweep with the substrate field <strong>held fixed</strong>:</p>
+<p>The figure shows a temperature sweep for each fixed substrate field:</p>
 
 <ul>
   <li>solid: $E=0$, kink at 310 K;</li>
   <li>dashed: $E=6$ kV/cm, kink moved to 328 K.</li>
 </ul>
 
-<p>The vertical gap between them at one temperature is the $\Delta R$ you can switch. It is largest between the two kinks: there the field turns order <strong>on</strong> (dashed curve already ordered, solid curve still disordered). This is why $\Delta R/R$ peaks near 328 K. Well above both kinks both are disordered and $\Delta R\to 0$.</p>
+<p>The vertical gap between the curves at a given temperature is the switchable $\Delta R$. It is largest between the two kinks: at those temperatures, the field turns order <strong>on</strong> (the dashed curve is already ordered, while the solid curve is still disordered). This is why $\Delta R/R$ peaks near 328 K. Well above both kinks, both curves describe disordered states and $\Delta R\to 0$.</p>
 
 <h3 id="43-caveats">4.3 Caveats</h3>
 
@@ -515,7 +515,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
 
 <h3 id="52-the-fix-compute-where-the-weights-are">5.2 The fix: compute where the weights are</h3>
 
-<p>Put a programmable resistor at every crossing of a wire grid (a <em>crossbar</em>). Store each weight as a conductance $G_{ij}=1/R_{ij}$. Apply input voltages $V_i$ on the rows. Ohm’s law ($I=GV$) does the multiplication, and Kirchhoff’s current law adds the currents on each column:</p>
+<p>A programmable resistor is placed at every crossing of a wire grid (a <em>crossbar</em>). Each weight is stored as a conductance $G_{ij}=1/R_{ij}$. Input voltages $V_i$ are applied to the rows. Ohm’s law ($I=GV$) performs the multiplication, and Kirchhoff’s current law adds the currents on each column:</p>
 
 \[I_j = \sum_i G_{ij}\, V_i .\]
 
@@ -532,7 +532,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
   </thead>
   <tbody>
     <tr>
-      <td>a resistance you can set</td>
+      <td>a resistance that can be set</td>
       <td>yes: set by the strain state</td>
     </tr>
     <tr>
@@ -561,7 +561,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
 <ul>
   <li>Size: $N = 16384$ neurons storing 8 patterns.</li>
   <li>Result: 100% recall of the stored patterns with 10–40% of the input pixels corrupted.</li>
-  <li>Energy estimate: about 1 fJ per read operation. This rests on assumed device dimensions and read conditions, so treat it as an order-of-magnitude estimate.</li>
+  <li>Energy estimate: about 1 fJ per read operation. This rests on assumed device dimensions and read conditions, so it should be treated as an order-of-magnitude estimate.</li>
 </ul>
 
 <p>This is a simulation that uses measured device values, not a hardware crossbar. It shows that the resistance window and the levels are good enough for this kind of task.</p>
@@ -609,7 +609,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
 
 <h2 id="references">References</h2>
 
-<p>[1] MnTe/PMN-PT altermagnetic synapse. arXiv:2512.10405. https://arxiv.org/abs/2512.10405</p>
+<p>[1] Z. Duan, P. Qin, C. Zhong, S. Zhang, L. Liu, G. Zhao, X. Wang, H. Chen, Z. Meng, J. Li, S. Jiang, X. Tan, Q. Wu, Y. Liu, Z. Liu, “Electric-Field-Controlled Altermagnetic Transition for Neuromorphic Computing,” <em>J. Am. Chem. Soc.</em>, 147, 47330-47338 (2025). https://doi.org/10.1021/jacs.5c15276</p>
 
 <p>[2] Related reading on electrical control in altermagnets. arXiv:2609.06159. https://arxiv.org/abs/2609.06159</p>
 
@@ -621,13 +621,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
           
             <a href="/tags#altermagnet">altermagnet</a>
           
-            <a href="/tags#MnTe">MnTe</a>
-          
-            <a href="/tags#PMN-PT">PMN-PT</a>
-          
-            <a href="/tags#strain">strain</a>
-          
-            <a href="/tags#neuromorphic computing">neuromorphic computing</a>
+            <a href="/tags#application">application</a>
           
             <a href="/tags#learning notes">learning notes</a>
           
@@ -646,7 +640,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
   <span class="sr-only">Share: </span>
 
   
-    <a target="_blank" href="https://twitter.com/intent/tweet?text=Squeezing+a+magnet+to+store+a+weight%3A+the+MnTe%2FPMN-PT+altermagnetic+synapse&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-19-mnte-am-nc%2F"
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=A+typical+application+of+altermagnetic+materials+for+neuromorphic+computation&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-19-mnte-am-nc%2F"
       class="btn btn-social-icon btn-twitter" title="Share on Twitter">
       <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
       <span class="sr-only">Twitter</span>
@@ -680,7 +674,7 @@ and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ f
       <ul class="pagination blog-pager">
         
         <li class="page-item previous">
-          <a class="page-link" href="/2026-12-18-ti_ash_ci/" data-toggle="tooltip" data-placement="top" title="Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators">&larr; Previous Post</a>
+          <a class="page-link" href="/2026-12-19-altermagnetic-tunnel-junction/" data-toggle="tooltip" data-placement="top" title="Altermagnetic tunnel junctions -- reading a magnet with no net moment">&larr; Previous Post</a>
         </li>
         
         
