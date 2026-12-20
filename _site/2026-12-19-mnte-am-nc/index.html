@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/random-favicon.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse">
+  <meta property="og:description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-19T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-19-mnte-am-nc/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-19-mnte-am-nc/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse">
+  <meta property="twitter:description" content="These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you...">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🗃️More Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="/cif.html">CIF Viewer</a>
+								  <a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  <a target="_blank" class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📧Contact</a></li></ul>
+  </div>
+
+  
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
+        <div class="post-heading">
+						<h1>Squeezing a magnet to store a weight: the MnTe/PMN-PT altermagnetic synapse</h1>
+          
+
+          
+					<span class="post-meta">Posted on December 19, 2026, by </span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 offset-xl-1 col-lg-8 offset-lg-1 col-12 ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>These are my learning notes on a recent proposal [1] for a small memory device. It is built from an altermagnet, MnTe, sitting on a piezoelectric crystal, PMN-PT. The idea is simple. A voltage squeezes the crystal, the squeeze changes the magnet, and the magnet’s resistance changes. A resistance you can set and that stays put is exactly what an artificial synapse needs.</p>
+
+<p>I follow this order:</p>
+
+<ol>
+  <li>what the device looks like;</li>
+  <li>how you write and read it, and why two states exist at zero field;</li>
+  <li>what the 109° switch in PMN-PT really is (with a 3D model);</li>
+  <li>why strain changes the resistance;</li>
+  <li>how this plugs into neuromorphic computing;</li>
+  <li>why an altermagnet is a good choice for it.</li>
+</ol>
+
+<p>The figures are my own schematics. Where I give numbers, they come from the paper.</p>
+
+<h2 id="1-the-device">1. The device</h2>
+
+<p><img src="/assets/img/posts/mnte-device.svg" alt="MnTe on PMN-PT device and the control chain" /></p>
+
+<p>The stack, from top to bottom:</p>
+
+<ul>
+  <li><strong>MnTe flake.</strong> This is the altermagnet, and its resistance is what we read.</li>
+  <li><strong>Pt top electrode</strong> (10 nm).</li>
+  <li><strong>PMN-PT substrate</strong>, (001)-cut 0.7PMN–0.3PT. A <em>piezoelectric</em> crystal changes shape when you put an electric field across it.</li>
+  <li><strong>Ag paint bottom electrode.</strong></li>
+</ul>
+
+<p>The field $E$ is applied <strong>across the substrate</strong> (out of plane). The resistance of the MnTe is read with four probes <strong>in the plane</strong> of the flake. The two jobs use separate electrodes, and the leakage current through the substrate is only in the nA range. So writing costs very little energy: you charge a capacitor, you don’t push a current through the magnet.</p>
+
+<p>The chain of cause and effect (right side of the figure):</p>
+
+\[E \;\xrightarrow{\text{piezo}}\; \varepsilon_{\text{PMN-PT}} \;\xrightarrow{\text{clamping}}\; \varepsilon_{\text{MnTe}} \;\xrightarrow{\text{exchange}}\; T_N,\ m \;\xrightarrow{\text{scattering}}\; R\]
+
+<p>Rough sizes from the paper:</p>
+
+<ul>
+  <li>strain about $0.053\%$ at 300 K and $0.069\%$ at 328 K, at $+6$ kV/cm;</li>
+  <li>Néel temperature $T_N$ raised from about 310 K to about 328 K;</li>
+  <li>resistance change $\Delta R/R \approx 6.5\%$ at 300 K, peaking near $9.7\%$ around 328 K.</li>
+</ul>
+
+<h2 id="2-working-protocol-writing-and-reading">2. Working protocol: writing and reading</h2>
+
+<h3 id="21-the-cycle">2.1 The cycle</h3>
+
+<p><img src="/assets/img/posts/mnte-write-read.svg" alt="Write and read cycle" /></p>
+
+<p>Read the figure left to right. The top line is the voltage on the substrate, the middle row is the substrate seen from above, and the bottom row is what we measure.</p>
+
+<ol>
+  <li><strong>Start ($E=0$).</strong> The in-plane part of the PMN-PT polarization points along $x’$, so the substrate is very slightly longer along $x’$. The MnTe flake is glued to it and gets the same stretch. Reading the resistance gives $R_1$.</li>
+  <li><strong>Write (pulse on).</strong> A field pulse makes the polarization jump to a different direction, a <strong>109° switch</strong> (section 3). Seen from above, the in-plane part turns by 90°, from $x’$ to $y’$. The substrate is now longer along $y’$.</li>
+  <li><strong>Field off ($E=0$ again).</strong> The new polarization does <strong>not</strong> fall back. Ferroelectric domains are stable on their own: this is <em>remanence</em>. The substrate stays longer along $y’$, the MnTe keeps the new strain, and the reading gives $R_2 \neq R_1$.</li>
+  <li><strong>Reset.</strong> A pulse of the other kind brings the polarization back to the starting family, and the reading is $R_1$ again.</li>
+</ol>
+
+<p>The key point is that <strong>both $R_1$ and $R_2$ are read at $E=0$</strong>. The memory needs no power to hold its value. It is <em>non-volatile</em>.</p>
+
+<p>Reading is just a small current through the MnTe at zero substrate field. It does not disturb the PMN-PT, so reading does not erase the state.</p>
+
+<h3 id="22-where-do-two-zero-field-states-come-from-the-sweep-curve">2.2 Where do two zero-field states come from? The sweep curve</h3>
+
+<p><img src="/assets/img/posts/mnte-strain-loop.svg" alt="Full butterfly sweep versus stopping after the 109 degree switch" /></p>
+
+<p>This was the part that confused me most, so here it is slowly.</p>
+
+<p><strong>Left panel: the full sweep.</strong> Sweep $E$ all the way from large positive to large negative and back. The strain traces a “butterfly”. The solid curve (going up) and the dashed curve (coming down) cross at $E=0$ at a <strong>single</strong> point. Why only one? In a full sweep the polarization ends up flipped by 180°. A 180° flip reverses the arrow but leaves it on the same axis, and the crystal’s <em>shape</em> depends only on the axis, not on which way the arrow points. Same shape means same strain, so the two branches meet at one point.</p>
+
+<p><strong>Right panel: stop halfway.</strong> Now do a different sweep:</p>
+
+<ul>
+  <li>start at <strong>A</strong> ($E=0$, after a large $+E$ pulse);</li>
+  <li>go negative only until just past the coercive field $-E_c$, where the 109° switch happens (red jump);</li>
+  <li>then come back to $E=0$ immediately.</li>
+</ul>
+
+<p>You land at <strong>B</strong>: a different strain at the same $E=0$. The two black dots are these two remanent states, A and B. A large $+E$ pulse (grey dashed path) takes you from B back to A.</p>
+
+<p>The spikes near $\pm1$ kV/cm in the measured butterfly loops are the signature of this: for a moment the domains pass through the 109° configuration, and the strain jumps.</p>
+
+<h2 id="3-what-is-the-109-switch-a-3d-picture">3. What is the “109° switch”? A 3D picture</h2>
+
+<h3 id="31-body-diagonals-and-face-diagonals">3.1 Body diagonals and face diagonals</h3>
+
+<p>In the rhombohedral phase of PMN-PT, the polarization $\mathbf P$ points along one of the eight <strong>body diagonals</strong> of the (pseudo)cubic cell, the $\langle 111\rangle$ directions. The cell is very slightly stretched along whichever diagonal $\mathbf P$ chooses.</p>
+
+<p>The substrate surface is the (001) plane, so what the MnTe flake feels is the <strong>shadow of $\mathbf P$ on the floor</strong>, its in-plane part. For $\mathbf P \parallel [1\,1\,1]$ the shadow is $[1\,1\,0]$, a <strong>face diagonal</strong> of the floor square.</p>
+
+<blockquote>
+  <p><strong>Clarification.</strong> When I wrote earlier “the in-plane part lies along $x$” and “the crystal is now longer along $y$”, the $x$ and $y$ were these two face diagonals,
+\(x' = [1\,1\,0], \qquad y' = [\bar 1\,1\,0],\)
+and <strong>not</strong> the cube edges $[100]$, $[010]$. I use $x’$, $y’$ from now on.</p>
+</blockquote>
+
+<p><img src="/assets/img/posts/pmnpt-polarization-switching.svg" alt="PMN-PT polarization along body diagonals: 109 versus 180 degree switching" /></p>
+
+<h3 id="32-why-109-71-and-180">3.2 Why 109°, 71° and 180°?</h3>
+
+<p>Take two body diagonals $\mathbf a$ and $\mathbf b$, each of length $\sqrt3$. The angle between them is</p>
+
+\[\cos\theta = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|} = \frac{\mathbf a\cdot\mathbf b}{3}.\]
+
+<p>Starting from $\mathbf a = [1\,1\,1]$:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>New direction $\mathbf b$</th>
+      <th>$\mathbf a\cdot\mathbf b$</th>
+      <th>Angle</th>
+      <th>Out-of-plane part</th>
+      <th>In-plane axis</th>
+      <th>Shape change?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>$[1\,1\,\bar1]$</td>
+      <td>$1$</td>
+      <td>$\cos^{-1}(1/3)\approx 70.5^\circ$</td>
+      <td>flips</td>
+      <td>same ($x’$)</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>$[\bar1\,1\,\bar1]$</td>
+      <td>$-1$</td>
+      <td>$\cos^{-1}(-1/3)\approx 109.5^\circ$</td>
+      <td>flips</td>
+      <td><strong>turns 90° to $y’$</strong></td>
+      <td><strong>yes</strong></td>
+    </tr>
+    <tr>
+      <td>$[\bar1\,\bar1\,\bar1]$</td>
+      <td>$-3$</td>
+      <td>$180^\circ$</td>
+      <td>flips</td>
+      <td>same axis ($-x’$)</td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The field is along $z$, so every switch it drives flips the out-of-plane part of $\mathbf P$. Only the <strong>109°</strong> switch also turns the in-plane axis. That is why it is the only one that changes the strain the MnTe feels, and why it is the one that creates two states.</p>
+
+<h3 id="33-play-with-it">3.3 Play with it</h3>
+
+<p>Drag to rotate, scroll to zoom, and press the buttons to switch. Watch the green arrow (the in-plane part) and the orange flake.</p>
+
+<iframe src="/assets/html/posts/pmnpt-polarization-3d.html" width="100%" height="480" style="border:0;border-radius:10px" loading="lazy" title="Interactive 3D model of PMN-PT polarization switching"></iframe>
+
+<p>In the model the stretch is hugely exaggerated. The real strain is under $0.1\%$, which you would never see by eye.</p>
+
+<h2 id="4-why-does-strain-change-the-resistance">4. Why does strain change the resistance?</h2>
+
+<h3 id="41-the-chain-in-plain-words">4.1 The chain in plain words</h3>
+
+<ul>
+  <li>Squeezing or stretching MnTe changes the Mn–Te–Mn distances and bond angles a little.</li>
+  <li>The magnetic <strong>exchange coupling</strong> $J$ depends on these very sensitively, so $J$ changes.</li>
+  <li>A stronger $J$ means magnetic order survives to a higher temperature: $T_N$ goes from about 310 K to 328 K.</li>
+  <li>At a fixed temperature near $T_N$, that means <strong>more ordered spins</strong> (larger order parameter $m$).</li>
+  <li>Electrons scatter off spins that point in random directions. More order means less randomness, so less scattering.</li>
+</ul>
+
+<h3 id="42-a-little-math-spin-disorder-scattering">4.2 A little math: spin-disorder scattering</h3>
+
+<p>In the simplest picture, the part of the resistivity that comes from spin disorder is</p>
+
+\[\rho_{\text{spin}}(T) \;\propto\; 1 - m(T)^2 ,\]
+
+<p>where $m$ is the normalized sublattice magnetization ($m=0$ above $T_N$, $m\to1$ at low $T$). Close to $T_N$, mean-field theory gives</p>
+
+\[m(T)^2 \approx 3\left(1-\frac{T}{T_N}\right), \qquad T&lt;T_N .\]
+
+<p>So $\rho_{\text{spin}}$ is flat above $T_N$ (fully disordered) and drops once order sets in. The curve has a <strong>kink at $T_N$</strong>.</p>
+
+<p><img src="/assets/img/posts/mnte-spin-disorder-resistance.svg" alt="Spin-disorder resistance with and without field" /></p>
+
+<p>How to read this figure. Each curve is a temperature sweep with the substrate field <strong>held fixed</strong>:</p>
+
+<ul>
+  <li>solid: $E=0$, kink at 310 K;</li>
+  <li>dashed: $E=6$ kV/cm, kink moved to 328 K.</li>
+</ul>
+
+<p>The vertical gap between them at one temperature is the $\Delta R$ you can switch. It is largest between the two kinks: there the field turns order <strong>on</strong> (dashed curve already ordered, solid curve still disordered). This is why $\Delta R/R$ peaks near 328 K. Well above both kinks both are disordered and $\Delta R\to 0$.</p>
+
+<h3 id="43-caveats">4.3 Caveats</h3>
+
+<ul>
+  <li><strong>Not always downward.</strong> In some antiferromagnets, ordering opens small gaps on the Fermi surface (“superzone gaps”). That <em>removes</em> carriers, and $R$ can go up on ordering instead. The sign is material-specific.</li>
+  <li><strong>Other effects add in.</strong> Strain can also rotate the Néel vector, which changes the anisotropic magnetoresistance.</li>
+  <li><strong>The Néel vector was not measured directly.</strong> The paper infers the magnetic change from transport and $T_N$. So the microscopic picture above is the most likely story, not a proven one.</li>
+</ul>
+
+<h2 id="5-where-this-is-useful-neuromorphic-computing">5. Where this is useful: neuromorphic computing</h2>
+
+<h3 id="51-the-problem">5.1 The problem</h3>
+
+<p><img src="/assets/img/posts/neuromorphic-crossbar.svg" alt="Von Neumann computer versus neuromorphic crossbar" /></p>
+
+<p>A neural network mostly computes weighted sums:</p>
+
+\[y = f\!\left(\sum_i w_i x_i\right).\]
+
+<p>In a normal computer the weights $w_i$ sit in memory and get shipped to the processor for every multiplication. Moving the data costs far more time and energy than the arithmetic itself. This is the <em>memory bottleneck</em>.</p>
+
+<h3 id="52-the-fix-compute-where-the-weights-are">5.2 The fix: compute where the weights are</h3>
+
+<p>Put a programmable resistor at every crossing of a wire grid (a <em>crossbar</em>). Store each weight as a conductance $G_{ij}=1/R_{ij}$. Apply input voltages $V_i$ on the rows. Ohm’s law ($I=GV$) does the multiplication, and Kirchhoff’s current law adds the currents on each column:</p>
+
+\[I_j = \sum_i G_{ij}\, V_i .\]
+
+<p>The whole matrix–vector product happens in one step, inside the memory.</p>
+
+<h3 id="53-what-the-device-needs-and-what-mntepmn-pt-offers">5.3 What the device needs, and what MnTe/PMN-PT offers</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>A good synapse needs</th>
+      <th>MnTe/PMN-PT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>a resistance you can set</td>
+      <td>yes: set by the strain state</td>
+    </tr>
+    <tr>
+      <td>holds without power</td>
+      <td>yes: remanent polarization (A and B at $E=0$)</td>
+    </tr>
+    <tr>
+      <td>several levels (analog weights)</td>
+      <td>intermediate states from partial switching</td>
+    </tr>
+    <tr>
+      <td>low write energy</td>
+      <td>field-driven, nA leakage, no current through the magnet</td>
+    </tr>
+    <tr>
+      <td>reading does not erase</td>
+      <td>yes: read at $E=0$</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="54-the-demonstration-in-the-paper">5.4 The demonstration in the paper</h3>
+
+<p>The authors took the measured resistance levels, mapped them onto weights between $-1$ and $1$, and used them in a simulated <strong>Hopfield network</strong>. That is a network that stores patterns and recovers a full pattern from a noisy one.</p>
+
+<ul>
+  <li>Size: $N = 16384$ neurons storing 8 patterns.</li>
+  <li>Result: 100% recall of the stored patterns with 10–40% of the input pixels corrupted.</li>
+  <li>Energy estimate: about 1 fJ per read operation. This rests on assumed device dimensions and read conditions, so treat it as an order-of-magnitude estimate.</li>
+</ul>
+
+<p>This is a simulation that uses measured device values, not a hardware crossbar. It shows that the resistance window and the levels are good enough for this kind of task.</p>
+
+<h2 id="6-why-use-an-altermagnet">6. Why use an altermagnet?</h2>
+
+<p><img src="/assets/img/posts/magnet-types-comparison.svg" alt="Ferromagnet, antiferromagnet and altermagnet compared" /></p>
+
+<p>An altermagnet combines the good parts of the two older kinds of magnet.</p>
+
+<p><strong>Like an antiferromagnet:</strong></p>
+
+<ul>
+  <li><strong>No net moment, so no stray field.</strong> Densely packed devices don’t disturb each other through magnetic fields, which matters for a big crossbar.</li>
+  <li><strong>Robust against outside magnetic fields.</strong> A stray magnet nearby won’t erase the stored weights.</li>
+  <li><strong>Fast intrinsic dynamics.</strong> Antiparallel sublattices respond on picosecond (THz) timescales, versus nanoseconds for ferromagnets.</li>
+</ul>
+
+<p><strong>Like a ferromagnet:</strong></p>
+
+<ul>
+  <li><strong>Spin-split bands.</strong> The two sublattices sit in rotated surroundings, so spin-↑ and spin-↓ bands split in momentum space, with a sign that alternates between directions. This gives ferromagnet-like transport signals (spin-polarized currents, anomalous Hall effect, sizeable magnetoresistance) even though the net moment is zero. An ordinary antiferromagnet has spin-degenerate bands, which makes its magnetic state hard to read electrically.</li>
+</ul>
+
+<p><strong>Specific to MnTe:</strong></p>
+
+<ul>
+  <li>$T_N \approx 310$ K is <strong>just above room temperature</strong>. That is the regime where a small strain shifts $T_N$, and with it the resistance, the most. Working near the ordering temperature turns a tiny strain into a usable $\Delta R$.</li>
+  <li>It is a well-studied, simple compound, and one of the first altermagnets confirmed by experiment.</li>
+</ul>
+
+<p><strong>And the electric-field control</strong> (from the PMN-PT, not the altermagnet itself) avoids the large currents that spin–orbit-torque switching needs.</p>
+
+<p>The honest trade-off: right now the effect relies on operating close to $T_N$, so it is temperature-sensitive. $\Delta R/R$ of a few percent is modest compared with, for example, ferromagnetic tunnel junctions. Raising the window, and checking that the Néel vector really does what transport suggests, are the obvious next steps.</p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>A field across PMN-PT makes a <strong>109° polarization switch</strong>. This turns the in-plane stretch of the substrate by 90°, and it <strong>stays</strong> after the field is removed.</li>
+  <li>The MnTe flake is clamped to the substrate, so it gets two different, stable strain states (A and B) at $E=0$.</li>
+  <li>Strain changes the exchange coupling, which shifts $T_N$ (310 → 328 K) and the amount of spin order. That changes spin-disorder scattering, $\rho_{\text{spin}}\propto 1-m^2$, and so the resistance (up to about 10%).</li>
+  <li>Stable, settable, cheaply written resistance levels are what a crossbar synapse needs; a simulated Hopfield network with the measured levels recalls noisy patterns perfectly.</li>
+  <li>The altermagnet gives zero stray field and fast dynamics (like an antiferromagnet) together with spin-split, readable transport (like a ferromagnet).</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<p>[1] MnTe/PMN-PT altermagnetic synapse. arXiv:2512.10405. https://arxiv.org/abs/2512.10405</p>
+
+<p>[2] Related reading on electrical control in altermagnets. arXiv:2609.06159. https://arxiv.org/abs/2609.06159</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#altermagnet">altermagnet</a>
+          
+            <a href="/tags#MnTe">MnTe</a>
+          
+            <a href="/tags#PMN-PT">PMN-PT</a>
+          
+            <a href="/tags#strain">strain</a>
+          
+            <a href="/tags#neuromorphic computing">neuromorphic computing</a>
+          
+            <a href="/tags#learning notes">learning notes</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Squeezing+a+magnet+to+store+a+weight%3A+the+MnTe%2FPMN-PT+altermagnetic+synapse&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-19-mnte-am-nc%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-19-mnte-am-nc%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-19-mnte-am-nc%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-18-ti_ash_ci/" data-toggle="tooltip" data-placement="top" title="Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

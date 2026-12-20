@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMN-PT polarization switching in 3D</title>
+<style>
+:root{--ink:#1f2328;--mut:#57606a;--line:#d0d7de;--acc:#534AB7}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;padding:10px}
+@media(max-width:640px){.wrap{grid-template-columns:minmax(0,1fr)}}
+#view{width:100%;height:440px;border:1px solid var(--line);border-radius:10px;touch-action:none;position:relative}
+.side h3{margin:4px 0 8px;font-size:15px}
+.btns{display:grid;gap:6px}
+button{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #b9bec7;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;min-height:40px}
+button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#info{margin-top:10px;font-size:14px;color:var(--mut)}
+#info b{color:var(--ink)}
+.legend{font-size:13px;color:var(--mut);margin-top:10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+#err{display:none;padding:20px;color:#a00}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="view" aria-label="3D view of a PMN-PT unit cell with its polarization arrow"></div>
+  <div class="side">
+    <h3>Switch the polarization</h3>
+    <div class="btns">
+      <button data-k="start" class="on">Start: P ∥ [1 1 1]</button>
+      <button data-k="s71">71° switch → [1 1 −1]</button>
+      <button data-k="s109">109° switch → [−1 1 −1]</button>
+      <button data-k="s180">180° switch → [−1 −1 −1]</button>
+    </div>
+    <div id="info"></div>
+    <div class="legend">
+      <div><span class="sw" style="background:#534AB7"></span>polarization P</div>
+      <div><span class="sw" style="background:#0F6E56"></span>its in-plane part</div>
+      <div><span class="sw" style="background:#E8A87C"></span>MnTe flake on top (stretch exaggerated)</div>
+      <div style="margin-top:6px">Drag to rotate, scroll or pinch to zoom.</div>
+    </div>
+  </div>
+</div>
+<div id="err">The 3D view could not load (it needs WebGL and the three.js library). See the static figure in the post instead.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const view=document.getElementById('view'),info=document.getElementById('info');
+try{
+  const T=THREE;
+  const scene=new T.Scene();scene.background=new T.Color(0xffffff);
+  const cam=new T.PerspectiveCamera(35,view.clientWidth/view.clientHeight,0.1,100);
+  cam.up.set(0,0,1);cam.position.set(5.2,-6.4,3.6);
+  const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio));
+  ren.setSize(view.clientWidth,view.clientHeight);view.appendChild(ren.domElement);
+  const ctl=new T.OrbitControls(cam,ren.domElement);ctl.target.set(0,0,0.15);ctl.enableDamping=true;ctl.update();
+  scene.add(new T.AmbientLight(0xffffff,0.75));const dl=new T.DirectionalLight(0xffffff,0.6);dl.position.set(3,-4,6);scene.add(dl);
+
+  // cell
+  const cube=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2,2,2)),new T.LineBasicMaterial({color:0x8c959f}));scene.add(cube);
+  const floor=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({color:0xE1F5EE,transparent:true,opacity:0.8,side:T.DoubleSide}));floor.position.z=-1;scene.add(floor);
+  // labels
+  function label(txt,pos,size=0.32,color='#57606a'){
+    const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');
+    g.font='500 30px Inter, Arial, sans-serif';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,32);
+    const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.scale.set(size*4,size,1);s.position.copy(pos);scene.add(s);return s;}
+  const ax=[[1,0,0,'x [100]'],[0,1,0,'y [010]'],[0,0,1,'z [001] (field)']];
+  ax.forEach(([x,y,z,t])=>{const o=new T.Vector3(-1.6,-1.6,-1);const d=new T.Vector3(x,y,z);scene.add(new T.ArrowHelper(d,o,0.8,0x1f2328,0.14,0.08));label(t,o.clone().add(d.multiplyScalar(1.05)),0.2,'#1f2328');});
+  // face-diagonal guides on the floor
+  const gm=new T.LineDashedMaterial({color:0x8c959f,dashSize:0.08,gapSize:0.06});
+  [[[-1,-1],[1,1]],[[1,-1],[-1,1]]].forEach(([a,b])=>{const g=new T.BufferGeometry().setFromPoints([new T.Vector3(a[0],a[1],-0.995),new T.Vector3(b[0],b[1],-0.995)]);const l=new T.Line(g,gm);l.computeLineDistances();scene.add(l);});
+  label("x′ = [1 1 0]",new T.Vector3(1.25,1.25,-1),0.2);label("y′ = [−1 1 0]",new T.Vector3(-1.3,1.3,-1),0.2);
+
+  // polarization arrow and in-plane arrow
+  const pArr=new T.ArrowHelper(new T.Vector3(1,1,1).normalize(),new T.Vector3(0,0,0),1.5,0x534AB7,0.26,0.14);scene.add(pArr);
+  const qArr=new T.ArrowHelper(new T.Vector3(1,1,0).normalize(),new T.Vector3(0,0,-0.99),1.2,0x0F6E56,0.22,0.12);scene.add(qArr);
+  const drop=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineDashedMaterial({color:0x8c959f,dashSize:0.06,gapSize:0.05}));scene.add(drop);
+  // footprint oval on floor + MnTe flake on top
+  const oval=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshBasicMaterial({color:0x0F6E56,transparent:true,opacity:0.22,side:T.DoubleSide}));oval.position.z=-0.985;scene.add(oval);
+  const flake=new T.Mesh(new T.BoxGeometry(1.5,1.5,0.1),new T.MeshLambertMaterial({color:0xE8A87C}));flake.position.z=1.08;scene.add(flake);
+  label('MnTe flake',new T.Vector3(0,0,1.45),0.22,'#712B13');
+
+  const targets={start:[1,1,1],s71:[1,1,-1],s109:[-1,1,-1],s180:[-1,-1,-1]};
+  const texts={
+   start:'<b>Start.</b> P points along the body diagonal [1 1 1]. Its in-plane part lies along the face diagonal x′, so the cell (and the flake) is slightly longer along x′.',
+   s71:'<b>71° switch.</b> Only the vertical part of P flips. The in-plane part stays along x′, so the in-plane shape does <b>not</b> change.',
+   s109:'<b>109° switch.</b> P jumps to [−1 1 −1]. Its in-plane part turns by 90° to y′, so the cell and the flake are now longer along y′: a <b>new strain state</b> that stays after the field is removed.',
+   s180:'<b>180° switch.</b> P reverses. The in-plane part reverses too but stays on the same axis x′, so the shape is the <b>same</b> as at the start.'};
+  let cur=new T.Vector3(1,1,1),from=cur.clone(),to=cur.clone(),t0=0,dur=700;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(v){
+    const L=v.length();
+    if(L>1e-3){pArr.visible=true;pArr.setDirection(v.clone().normalize());pArr.setLength(1.5*L/Math.sqrt(3),0.26,0.14);}else pArr.visible=false;
+    const q=new T.Vector3(v.x,v.y,0),lq=q.length();
+    if(lq>1e-3){qArr.visible=true;qArr.setDirection(q.clone().normalize());qArr.setLength(1.2*lq/Math.SQRT2,0.22,0.12);}else qArr.visible=false;
+    const tip=v.clone().multiplyScalar(1.5/Math.sqrt(3));drop.geometry.setFromPoints([tip,new T.Vector3(tip.x,tip.y,-0.99)]);drop.computeLineDistances();
+    const ang=Math.atan2(v.y,v.x),e=0.35*Math.min(1,lq/Math.SQRT2);
+    oval.rotation.z=ang;oval.scale.set(0.55*(1+e),0.55*(1-e),1);
+    flake.rotation.z=ang;flake.scale.set(1+0.6*e,1-0.6*e,1);
+  }
+  function go(k){
+    document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    from=cur.clone();to=new T.Vector3(...(k==='start'?targets.start:targets[k]));
+    if(k!=='start'){from=new T.Vector3(1,1,1);} t0=performance.now();if(reduce)t0-=dur;
+    info.innerHTML=texts[k];
+  }
+  document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
+  info.innerHTML=texts.start;apply(cur);
+  function loop(now){
+    const f=Math.min(1,(now-t0)/dur),s=f*f*(3-2*f);
+    cur=from.clone().lerp(to,s);apply(cur);ctl.update();ren.render(scene,cam);requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  const ro=new ResizeObserver(()=>{cam.aspect=view.clientWidth/view.clientHeight;cam.updateProjectionMatrix();ren.setSize(view.clientWidth,view.clientHeight);});ro.observe(view);
+}catch(e){document.getElementById('err').style.display='block';view.style.display='none';}
+}
+</script>
+</body>
+</html>

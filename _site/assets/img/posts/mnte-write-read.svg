@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img"><title>Write and read cycle of the MnTe/PMN-PT synapse</title><style>
+text{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.t{font-size:14px;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.th{font-size:14px;font-weight:600;fill:#1f2328}
+.arr{stroke:#57606a;stroke-width:1.5;fill:none}.box{fill:#f6f8fa;stroke:#b9bec7}
+.c-teal rect,.c-teal circle,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.6}.c-teal text{fill:#085041}
+.c-coral rect,.c-coral circle,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.6}.c-coral text{fill:#712B13}
+.c-purple rect,.c-purple circle,rect.c-purple{fill:#EEEDFE;stroke:#534AB7;stroke-width:.6}.c-purple text{fill:#3C3489}
+.c-pink rect,.c-pink circle{fill:#FBEAF0;stroke:#993556;stroke-width:.6}.c-pink text{fill:#72243E}
+.c-gray rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.6}.c-gray text{fill:#444444}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="400" rx="12" fill="#ffffff"/>
+<text class="ts" x="20" y="64">field</text>
+<line x1="70" y1="90" x2="640" y2="90" stroke="#d0d7de" stroke-width=".8"/>
+<polyline points="70,90 220,90 220,52 300,52 300,90 500,90 500,128 580,128 580,90 640,90" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text class="ts" x="260" y="44" text-anchor="middle">write pulse</text><text class="ts" x="540" y="146" text-anchor="middle">reset pulse</text>
+<text class="ts" x="140" y="82" text-anchor="middle">E = 0</text><text class="ts" x="400" y="82" text-anchor="middle">E = 0</text>
+<text class="th" x="140" y="174" text-anchor="middle">1. Start</text><text class="th" x="260" y="174" text-anchor="middle">2. Write</text><text class="th" x="400" y="174" text-anchor="middle">3. Field off</text><text class="th" x="540" y="174" text-anchor="middle">4. Reset</text>
+<g class="c-teal"><rect x="100" y="192" width="80" height="52" rx="4"/><rect x="234" y="184" width="52" height="80" rx="4"/><rect x="374" y="184" width="52" height="80" rx="4"/><rect x="500" y="192" width="80" height="52" rx="4"/></g>
+<g stroke="#0F6E56" stroke-width="2.6"><line x1="118" y1="218" x2="162" y2="218" marker-end="url(#arrow)"/><line x1="260" y1="246" x2="260" y2="202" marker-end="url(#arrow)"/><line x1="400" y1="246" x2="400" y2="202" marker-end="url(#arrow)"/><line x1="518" y1="218" x2="562" y2="218" marker-end="url(#arrow)"/></g>
+<text class="ts" x="140" y="284" text-anchor="middle">stretched along x′</text><text class="ts" x="260" y="284" text-anchor="middle">109° switch:</text><text class="ts" x="260" y="300" text-anchor="middle">now along y′</text>
+<text class="ts" x="400" y="284" text-anchor="middle">stays along y′</text><text class="ts" x="400" y="300" text-anchor="middle">(remanence)</text><text class="ts" x="540" y="284" text-anchor="middle">back along x′</text>
+<g class="c-purple"><rect x="95" y="320" width="90" height="40" rx="6"/><text class="th" x="140" y="340" text-anchor="middle" dominant-baseline="central">read: R₁</text></g>
+<g class="c-pink"><rect x="355" y="320" width="90" height="40" rx="6"/><text class="th" x="400" y="340" text-anchor="middle" dominant-baseline="central">read: R₂</text></g>
+<g class="c-purple"><rect x="580" y="320" width="90" height="40" rx="6"/><text class="th" x="625" y="340" text-anchor="middle" dominant-baseline="central">R₁ again</text></g>
+<text class="ts" x="20" y="222">substrate</text><text class="ts" x="20" y="238">(top view)</text>
+<text class="ts" x="20" y="336">MnTe</text><text class="ts" x="20" y="352">read at E = 0</text>
+<text class="ts" x="340" y="392" text-anchor="middle">Arrow: in-plane part of the PMN-PT polarization (x′ = [1 1 0], y′ = [−1 1 0]). The MnTe flake feels the substrate's shape.</text></svg>
