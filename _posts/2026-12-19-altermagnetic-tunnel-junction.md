@@ -178,38 +178,116 @@ Reading uses a small vertical tunneling current, which does not disturb the doma
 
 To change $x$, a torque must act on the free layer. Besides spin-orbit torque from a heavy metal and strain from a piezoelectric substrate (as in the MnTe device), altermagnets offer a third option that relies again on their spin-split bands: the **spin-splitter effect** [9].
 
-**The mechanism.** Because the ↑ and ↓ Fermi surfaces are stretched along different directions, the two spins conduct electricity differently. Their conductivity tensors are rotated relative to each other. In the plane containing the current ($x$) and a second axis ($z$), a minimal form is
+**Conductivity is a matrix.** In a crystal, Ohm's law reads $\mathbf j=\sigma\,\mathbf E$, where $\sigma$ is a matrix rather than a single number. The current therefore does not have to run parallel to the field: it leans toward the direction in which the crystal conducts best. In the plane containing the current ($x$) and a second axis ($z$), a symmetric conductivity tensor has the general form
+
+$$
+\sigma=\begin{pmatrix}\sigma_{xx} & \sigma_{xz}\\ \sigma_{xz} & \sigma_{zz}\end{pmatrix}.
+$$
+
+The diagonal entries say how well each axis conducts. The off-diagonal entry $\sigma_{xz}$ is what bends the current: a field along $x$ alone produces a current with a $z$ part equal to $\sigma_{xz}E$.
+
+**One tensor per spin.** Because the ↑ and ↓ Fermi surfaces are stretched along different directions (Section 2.2), the two spins conduct differently, and each has its own conductivity tensor. A minimal form is
 
 $$
 \sigma^{\uparrow}=\begin{pmatrix}\sigma_0 & \sigma_1\\ \sigma_1 & \sigma_0\end{pmatrix},\qquad
 \sigma^{\downarrow}=\begin{pmatrix}\sigma_0 & -\sigma_1\\ -\sigma_1 & \sigma_0\end{pmatrix}.
 $$
 
-For an electric field along $x$, $\mathbf E=E\,\hat x$, the two spin currents are
+Two choices are built in. First, $\sigma_{xx}=\sigma_{zz}=\sigma_0$: on average both axes conduct equally well. Second, the off-diagonal term is $+\sigma_1$ for ↑ and $-\sigma_1$ for ↓, and this sign is the only difference between the spins.
+
+The minus sign is not an arbitrary choice. In an altermagnet the ↓ band is the ↑ band rotated by $90^\circ$; this rotation is the symmetry that links the two magnetic sublattices. Rotating the ↑ tensor by $90^\circ$ with $$R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$$ gives
 
 $$
-\mathbf j^{\uparrow}=E\,(\sigma_0,\ \sigma_1),\qquad \mathbf j^{\downarrow}=E\,(\sigma_0,\ -\sigma_1).
+R\,\sigma^{\uparrow}R^{T}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}\sigma_0&\sigma_1\\ \sigma_1&\sigma_0\end{pmatrix}
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+=\begin{pmatrix}\sigma_0&-\sigma_1\\ -\sigma_1&\sigma_0\end{pmatrix}=\sigma^{\downarrow}.
 $$
 
-The ↑ electrons drift slightly toward $+z$ and the ↓ electrons toward $-z$. The charge current, $\mathbf j^{\uparrow}+\mathbf j^{\downarrow}=2\sigma_0E\,\hat x$, flows straight along the field, but a pure spin current flows sideways:
+So "the ↓ Fermi surface is the ↑ one turned by $90^\circ$" translates directly into "the off-diagonal term changes sign."
+
+**Where each spin conducts best.** The directions in which the current runs exactly parallel to the field are the eigenvectors of the tensor:
 
 $$
+\sigma^{\uparrow}\begin{pmatrix}1\\1\end{pmatrix}=(\sigma_0+\sigma_1)\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\sigma^{\uparrow}\begin{pmatrix}1\\-1\end{pmatrix}=(\sigma_0-\sigma_1)\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+↑ electrons conduct best along the $+45^\circ$ diagonal, with conductivity $\sigma_0+\sigma_1$, and worst along $-45^\circ$, with $\sigma_0-\sigma_1$. For ↓ electrons the two diagonals are swapped.
+
+**The two spin currents.** Now apply a field along $x$, $\mathbf E=E\,\hat x=(E,0)$. Each current component is a row of the matrix times the field. Because $E_z=0$, only the first column of each matrix matters:
+
+$$
+\mathbf j^{\uparrow}=\begin{pmatrix}\sigma_0&\sigma_1\\ \sigma_1&\sigma_0\end{pmatrix}\begin{pmatrix}E\\0\end{pmatrix}=\begin{pmatrix}\sigma_0E\\ \sigma_1E\end{pmatrix},\qquad
+\mathbf j^{\downarrow}=\begin{pmatrix}\sigma_0&-\sigma_1\\ -\sigma_1&\sigma_0\end{pmatrix}\begin{pmatrix}E\\0\end{pmatrix}=\begin{pmatrix}\sigma_0E\\ -\sigma_1E\end{pmatrix}.
+$$
+
+The $x$ parts are equal and the $z$ parts are opposite: the ↑ electrons drift slightly toward $+z$ and the ↓ electrons toward $-z$. Adding and subtracting the two currents separates what charge does from what spin does:
+
+$$
+\mathbf j^{\uparrow}+\mathbf j^{\downarrow}=2\sigma_0E\,\hat x,\qquad
 j_s^{z}=j^{\uparrow}_z-j^{\downarrow}_z=2\sigma_1E .
 $$
 
-Each spin current is tilted from $x$ by $\theta=\arctan(\sigma_1/\sigma_0)$, so the two separate by $2\theta$. For RuO₂, calculations give a separation of about 34° between the ↑ and ↓ currents, corresponding to $\sigma_1/\sigma_0=\tan 17^\circ\approx0.31$ [9].
+The charge current flows straight along the field, while no net charge moves along $z$. Spin does move along $z$, however: ↑ goes up and ↓ goes down. This is a **pure spin current** flowing sideways. (A conventional spin current also carries a factor $\hbar/2e$, which is left out here.)
+
+Each spin current is tilted from $x$ by
+
+$$
+\theta=\arctan\frac{\sigma_1E}{\sigma_0E}=\arctan\frac{\sigma_1}{\sigma_0},
+$$
+
+so the two separate by $2\theta$. For RuO₂, calculations give a separation of about 34° between the ↑ and ↓ currents, corresponding to $\sigma_1/\sigma_0=\tan 17^\circ\approx0.31$ [9].
 
 ![Spin-splitter current in an altermagnet]({{ '/assets/img/posts/altermagnet-spin-splitter.svg' | relative_url }})
+
+**Reading panel (a).** Each ellipse is a picture of one spin's tensor. Let a unit field $\hat{\mathbf E}$ point in every direction around the dotted circle, and draw the current $\sigma\hat{\mathbf E}$ it produces each time. The tips of these current vectors trace out an ellipse:
+
+- its long axis lies along the best-conducting direction and has length $\sigma_0+\sigma_1$;
+- its short axis lies along the worst-conducting direction and has length $\sigma_0-\sigma_1$.
+
+The solid coral ellipse belongs to ↑ and is tilted toward $+45^\circ$; the dashed green one belongs to ↓ and is tilted toward $-45^\circ$. They are the conductivity counterparts of the stretched ↑ and ↓ Fermi surfaces of Section 2.2, but drawn in real space ($x$, $z$) rather than in momentum space. A field along $x$ lies on neither long axis, so each spin's current is pulled toward its own long axis: ↑ tilts up and ↓ tilts down. For $\hat{\mathbf E}=\hat x$ the two currents are $(\sigma_0,\pm\sigma_1)$, and their tips sit exactly on the corresponding ellipses. The panel is drawn to scale with $\sigma_1/\sigma_0=0.31$.
 
 **Realizing it in a device.** Panel (b) shows the arrangement. An altermagnetic write line is placed against the free layer, and an in-plane charge current is passed through it. For the sideways spin current to point *out of the plane* and into the free layer, the splitting plane of the crystal must be tilted relative to the film surface; this is achieved by choosing the film orientation. For RuO₂, (100)- or (101)-oriented films produce an out-of-plane spin current, whereas in (110)-oriented films the current gives only a spin polarization along the current direction and no transverse spin current [9, 11]. The spins arriving at the interface exert a torque on the free layer and move its domains.
 
 **Why it is attractive.**
 
 - It needs no spin-orbit coupling: it comes from the exchange splitting itself, and the calculated spin conductivity of RuO₂ is about three times larger than the best value found in a survey of 20,000 non-magnetic spin-Hall materials [9].
-- The spin direction of the current follows the Néel vector of the write line, so it can be set by design, including orientations that conventional spin-Hall materials cannot supply.
+- The spin direction of the current follows the Néel vector of the write line. Through the choice of film orientation it can include out-of-plane components that ordinary heavy metals such as Pt or W cannot supply (see the side note below).
 - Reversing the write line's Néel vector swaps ↑ and ↓ and reverses the spin current, an extra control knob.
 
+:::info
+**Side note: why the spin direction can be chosen.**
+
+The question is which way the spins *point* when they reach the free layer. In a heavy metal, geometry alone decides this; in an altermagnet, the Néel vector $\mathbf L$ decides it.
+
+*Heavy metal (spin Hall effect).* In a Pt, W or Ta write line, spin-orbit coupling deflects the two spins sideways. Three directions are involved, and they are all perpendicular to one another: the charge current ($\hat x$), the direction in which the spin current flows ($\hat z$, up into the free layer), and the direction in which the arriving spins point ($\hat{\mathbf s}$). The spin Hall effect requires
+
+$$
+\hat{\mathbf s}\parallel\hat z\times\hat x=\hat y .
+$$
+
+Once the current direction and the stacking direction are fixed, the spins can only point along $\pm\hat y$, in the plane of the film. Reversing the current flips the sign, but nothing tilts them. This matters for a free layer magnetized perpendicular to the film ($\pm z$), the preferred geometry for dense memory: a torque from $\hat y$-polarized spins does not favour $+z$ over $-z$, so switching needs an additional in-plane magnetic field to break the tie.
+
+*Altermagnet (spin splitter).* Here "↑" and "↓" do not refer to a laboratory axis. They mean spin parallel and antiparallel to the Néel vector $\mathbf L$. The splitting comes from the exchange interaction rather than spin-orbit coupling, and exchange keeps the spin aligned with $\mathbf L$. The sideways spin current therefore carries spins polarized along $\mathbf L$:
+
+$$
+j_s^{z}=2\sigma_1E,\qquad \hat{\mathbf s}\parallel\hat{\mathbf L}.
+$$
+
+The flow direction is still set by the tensor geometry above, but the spin direction becomes a property of the material:
+
+- **Tilting $\mathbf L$ out of the plane.** In RuO₂ the Néel vector lies along the crystal's $c$ axis. In a (101) film that axis is tilted away from the surface normal, so the arriving spins have an out-of-plane component, reported as a "tilted" spin current by Bose *et al.* [10].
+- **A $\hat z$ component without an external field.** This breaks the $+z/-z$ tie and opens the way to field-free switching of a perpendicular free layer.
+- **Flipping $\mathbf L$** reverses $\hat{\mathbf s}$.
+
+![Spin direction from a heavy metal versus an altermagnet write line]({{ '/assets/img/posts/altermagnet-spin-direction.svg' | relative_url }})
+
+Two qualifications apply. The direction is set through the crystal, not freely: in RuO₂, $\mathbf L$ stays along $c$, so the spin direction is chosen by picking the film orientation, and the same orientation decides whether a transverse spin current exists at all, as noted above for (110) films. And the advantage is over ordinary heavy metals: some low-symmetry materials, such as WTe₂, can also produce out-of-plane spins through spin-orbit coupling [14].
+
 Spin-splitter torque has been reported in RuO₂/ferromagnet bilayers [10–12], subject to the same question about RuO₂'s magnetic state noted in Section 3.
+:::
 
 ### 4.4 Summary of the roles
 
@@ -249,3 +327,5 @@ The comparison with the MnTe/PMN-PT device is the point of this post. There, the
 [12] S. Karube, T. Tanaka, D. Sugawara, N. Kadoguchi, M. Kohda, and J. Nitta, "Observation of spin-splitter torque in collinear antiferromagnetic RuO₂," *Phys. Rev. Lett.* **129**, 137201 (2022).
 
 [13] Z. Yang, X. Yang, J. Wang, R. Peng, C. H. Lee, L. K. Ang, J. Lu, Y. S. Ang, and S. Fang, "Unconventional tunnel magnetoresistance scaling with altermagnets," [arXiv:2505.17192](https://arxiv.org/abs/2505.17192) (2025).
+
+[14] D. MacNeill, G. M. Stiehl, M. H. D. Guimarães, R. A. Buhrman, J. Park, and D. C. Ralph, "Control of spin–orbit torques through crystal symmetry in WTe₂/ferromagnet bilayers," *Nat. Phys.* **13**, 300 (2017).
