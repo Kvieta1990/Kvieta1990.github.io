@@ -7,8 +7,8 @@
     
     <description>Yuanpeng&apos;s Blog RSS Feed</description>
     
-    <link>http://localhost:8000/</link>
-    <atom:link href="http://localhost:8000/feed.xml" rel="self" type="application/rss+xml" />
+    <link>https://iris2020.net/</link>
+    <atom:link href="https://iris2020.net/feed.xml" rel="self" type="application/rss+xml" />
     
     
       <item>
@@ -18,8 +18,8 @@
           This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A...
         </description>
         <pubDate>Sat, 19 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-19-mnte-am-nc/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-19-mnte-am-nc/</guid>
+        <link>https://iris2020.net/2026-12-19-mnte-am-nc/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-19-mnte-am-nc/</guid>
       </item>
     
       <item>
@@ -29,8 +29,8 @@
           A previous post described a MnTe/PMN-PT memory element in which strain shifts the Néel temperature and changes the resistance. That device works, but nothing in its mechanism needs an altermagnet: any magnet with a strain-sensitive ordering temperature near room temperature would do. The property that sets altermagnets apart, the momentum-dependent...
         </description>
         <pubDate>Sat, 19 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-19-altermagnetic-tunnel-junction/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-19-altermagnetic-tunnel-junction/</guid>
+        <link>https://iris2020.net/2026-12-19-altermagnetic-tunnel-junction/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-19-altermagnetic-tunnel-junction/</guid>
       </item>
     
       <item>
@@ -40,8 +40,8 @@
           A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....
         </description>
         <pubDate>Fri, 18 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-18-ti_ash_ci/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-18-ti_ash_ci/</guid>
+        <link>https://iris2020.net/2026-12-18-ti_ash_ci/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-18-ti_ash_ci/</guid>
       </item>
     
       <item>
@@ -51,8 +51,8 @@
           Say we cool a powder sample down to 2 K, apply a field of 100 Oe and measure the magnetization as we warm it up. We then repeat the experiment with just one change. This time we apply the 100 Oe field before cooling the sample. At 40 K on...
         </description>
         <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-17-mag_measr/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-17-mag_measr/</guid>
+        <link>https://iris2020.net/2026-12-17-mag_measr/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-17-mag_measr/</guid>
       </item>
     
       <item>
@@ -62,8 +62,8 @@
           The anomalous Hall effect (AHE) is a natural property to optimize for when searching for topological magnets, e.g., in a Bayesian optimization (BO) loop that tunes the synthesis conditions (precursors, growth temperatures, annealing, quenching rates) towards a large anomalous Hall/Nernst response. Two practical questions immediately come up – can the...
         </description>
         <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-17-ahe_measr/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-17-ahe_measr/</guid>
+        <link>https://iris2020.net/2026-12-17-ahe_measr/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-17-ahe_measr/</guid>
       </item>
     
       <item>
@@ -73,8 +73,8 @@
           Consider an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a finite slope....
         </description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-15-mag_fm_afm/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-15-mag_fm_afm/</guid>
+        <link>https://iris2020.net/2026-12-15-mag_fm_afm/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-15-mag_fm_afm/</guid>
       </item>
     
       <item>
@@ -84,8 +84,8 @@
           In this post, I am going to put down some notes about the spin splitting of electronic bands. In the literature about altermagnets, two terms keep showing up – relativistic spin splitting and non-relativistic spin splitting. The big selling point of altermagnets is that they host the non-relativistic one, so...
         </description>
         <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-11-spin_splitting/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-11-spin_splitting/</guid>
+        <link>https://iris2020.net/2026-12-11-spin_splitting/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-11-spin_splitting/</guid>
       </item>
     
       <item>
@@ -95,8 +95,8 @@
           In the earlier post about Bloch’s theorem (see here), electrons in a crystal are labeled with a wave vector \(k\), and it is often said that the crystal momentum \(\hbar k\) is conserved – but only up to a reciprocal lattice vector \(G\). For free electrons, the statement that the...
         </description>
         <pubDate>Sat, 05 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-05-crystal_momentum/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-05-crystal_momentum/</guid>
+        <link>https://iris2020.net/2026-12-05-crystal_momentum/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-05-crystal_momentum/</guid>
       </item>
     
       <item>
@@ -106,8 +106,8 @@
           In this post, I am going to put down the methodology for going from density functional theory (DFT) calculations to tight-binding (TB) models, and further to calculations of electronic and topological properties. Apart from introducing the general workflow, I will focus on explaining how the tight-binding Hamiltonian is constructed, why...
         </description>
         <pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-02-dft_to_tb/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-02-dft_to_tb/</guid>
+        <link>https://iris2020.net/2026-12-02-dft_to_tb/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-02-dft_to_tb/</guid>
       </item>
     
       <item>
@@ -117,8 +117,8 @@
           In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading...
         </description>
         <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-01-quantum_oscillations/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-01-quantum_oscillations/</guid>
+        <link>https://iris2020.net/2026-12-01-quantum_oscillations/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-12-01-quantum_oscillations/</guid>
       </item>
     
       <item>
@@ -128,8 +128,8 @@
           In this post, I am going to put down the learning notes for the lecture notes by Prof. David Tong [1]. Direction setup See the figure on Wikipedia page here for all directions involved in the discussion. The classical Hall effect A particle of charge $-e$ in $\mathbf{B}=B\hat{z}$ moves in...
         </description>
         <pubDate>Sat, 26 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-26-notes_qhe/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-26-notes_qhe/</guid>
+        <link>https://iris2020.net/2026-09-26-notes_qhe/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-26-notes_qhe/</guid>
       </item>
     
       <item>
@@ -139,8 +139,8 @@
           In reciprocal space, some certain combinations of \(hkl\) indices are not observable for certain types of structures. When the missing pattern of \(hkl\) is systematic, we call it systematic absence. For example, for body centered Bravais lattices (oI, tI and cI), only those \((hkl)\) reflections that satisfy the condition \(h...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-systematic_absences/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-systematic_absences/</guid>
+        <link>https://iris2020.net/2026-09-24-systematic_absences/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-24-systematic_absences/</guid>
       </item>
     
       <item>
@@ -150,8 +150,8 @@
           In this post, I am going to put down the derivation of the Fermi-Dirac distribution and talk about the chemical potential and the Fermi level. Lagrange multiplier To prepare for the derivation, we need to first take a look at the mathematical method for finding optima given constraints, using the...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-fermi_dirac/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-fermi_dirac/</guid>
+        <link>https://iris2020.net/2026-09-24-fermi_dirac/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-24-fermi_dirac/</guid>
       </item>
     
       <item>
@@ -161,8 +161,8 @@
           Recall the Bloch’s theorem Some basic results of the Bloch’s theorem is reproduced here. For more detailed discussion, refer to my earlier post here. The Bloch function, \[\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} u_{n\mathbf{k}}(\mathbf{r})\] where $u_{n\mathbf{k}}(\mathbf{r})$ is periodic with the lattice periodicity. Substituting into the full Schrödinger equation $H\psi_{n\mathbf{k}} = E_{n\mathbf{k}}\psi_{n\mathbf{k}}$ gives an...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-berry_ahe/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-berry_ahe/</guid>
+        <link>https://iris2020.net/2026-09-24-berry_ahe/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-24-berry_ahe/</guid>
       </item>
     
       <item>
@@ -172,8 +172,8 @@
           In solid states physics, a very fundamental building block for explaining and understanding all sorts of phenomena is the band structure. What is it? In quantum mechanics, we know that the energy levels of atoms are not continuous – they come in discrete levels. Usually when we draw atomic energy...
         </description>
         <pubDate>Mon, 21 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-21-bloch_band/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-21-bloch_band/</guid>
+        <link>https://iris2020.net/2026-09-21-bloch_band/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-21-bloch_band/</guid>
       </item>
     
       <item>
@@ -183,8 +183,8 @@
           We all know different colors in the sun light will be separated by a prism due to the different refraction index of light with different wavelength. Saying that, we basically mean that the refraction index \(n\) is a function of the wavelength \(\lambda\). The specific functional relation depends on the...
         </description>
         <pubDate>Sun, 20 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-20-dispersion/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-20-dispersion/</guid>
+        <link>https://iris2020.net/2026-09-20-dispersion/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-20-dispersion/</guid>
       </item>
     
       <item>
@@ -194,8 +194,8 @@
           \(R3m\) Diagram Let’s continue the discussion on some (random) topics about crystallography, and this time, I will start with looking at the diagram for the space group \(R3m\). Meaning carried by those symbols in the diagram are well explained in Refs. [1, 2] and I won’t reproduce them here. I...
         </description>
         <pubDate>Fri, 18 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-18-crystallography_r2/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-18-crystallography_r2/</guid>
+        <link>https://iris2020.net/2026-09-18-crystallography_r2/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-18-crystallography_r2/</guid>
       </item>
     
       <item>
@@ -205,8 +205,8 @@
           This series of posts are not meant to be a systematic note about a specific topic. It’s a collection of learning notes on a few basic topics on crystallography and may come in a sort of random order, which may seem a bit messy at a first (second, or maybe...
         </description>
         <pubDate>Thu, 17 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-17-crystallography_r1/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-17-crystallography_r1/</guid>
+        <link>https://iris2020.net/2026-09-17-crystallography_r1/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-17-crystallography_r1/</guid>
       </item>
     
       <item>
@@ -216,8 +216,8 @@
           In a previous post about enantiomorph, I mentioned the affine space in which we locate ourselves for talking about the space groups. Staying in the affine space, we have 230 space groups in total, and if we do not care about the handedness, we have 219 inequivalent space groups in...
         </description>
         <pubDate>Tue, 15 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-15-abstract_algebra/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-15-abstract_algebra/</guid>
+        <link>https://iris2020.net/2026-09-15-abstract_algebra/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-15-abstract_algebra/</guid>
       </item>
     
       <item>
@@ -227,8 +227,8 @@
           Mirror Translation &amp;amp; Rotation Pause Reset Enantiomorph An enantiomorph is a mirrored structure of an original structure – it can be obtained via reflection as shown in the animation above. After the reflection, all the basic metrics (distance and angle) are kept – the two structures are basically the same...
         </description>
         <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-14-enantiomorph/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-14-enantiomorph/</guid>
+        <link>https://iris2020.net/2026-09-14-enantiomorph/</link>
+        <guid isPermaLink="true">https://iris2020.net/2026-09-14-enantiomorph/</guid>
       </item>
     
   </channel>

@@ -32,6 +32,13 @@ div.index_bottom {
   max-width: 1000px;
 }
 
+.contact-info {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
 .column {
   float: left;
   width: 25%;

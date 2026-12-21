@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D map: Institute for Advanced Materials &amp; Manufacturing, Knoxville</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+      integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<style>
+  :root { --accent: #ff8200; --ink: #22282e; --muted: #5a646e; --line: #d5dade; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #e9ecee; }
+  #map { position: absolute; inset: 0; }
+
+  .bar { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 70px); }
+  .group { display: flex; background: #fff; border-radius: 6px; box-shadow: 0 0 0 2px rgba(0,0,0,.1); overflow: hidden; }
+  .group button { font: inherit; font-weight: 500; color: var(--ink); background: none; border: 0; padding: 7px 12px; cursor: pointer; }
+  .group button + button { border-left: 1px solid var(--line); }
+  .group button:hover { background: #f1f3f4; }
+  .group button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .group button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .maplibregl-popup-content { font: inherit; padding: 11px 30px 12px 13px; border-radius: 6px; }
+  .maplibregl-popup-close-button { font-size: 18px; width: 26px; height: 26px; color: var(--muted); }
+  .place strong { display: block; font-size: 14px; line-height: 1.3; }
+  .place span { display: block; color: var(--muted); font-size: 13px; margin: 3px 0 6px; }
+  .place a { color: #a34f00; font-size: 13px; font-weight: 600; }
+
+  #fallback { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #e9ecee; }
+  #fallback[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Interactive 3D map"></div>
+
+<div class="bar" id="bar">
+  <div class="group" role="group" aria-label="Map style">
+    <button type="button" id="btn-map" aria-pressed="true">Map</button>
+    <button type="button" id="btn-aerial" aria-pressed="false">Aerial</button>
+  </div>
+  <div class="group" role="group" aria-label="Camera">
+    <button type="button" id="btn-spin" aria-pressed="false">Rotate</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+</div>
+
+<div id="fallback" hidden>
+  <p>The 3D map could not load here.<br>
+  <a href="https://www.openstreetmap.org/?mlat=35.94243&amp;mlon=-83.95225#map=17/35.94243/-83.95225" target="_blank" rel="noopener">Open this location on OpenStreetMap</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"
+        integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Settings you may want to change ---------- */
+  const PLACE = {
+    name: 'Institute for Advanced Materials & Manufacturing',
+    address: '2641 Osprey Vista Way, Knoxville, TN 37920',
+    pin: [-83.95225, 35.94243]            /* longitude, latitude */
+  };
+  const VIEW = { center: [-83.95235, 35.94262], zoom: 16.6, pitch: 60, bearing: 25 };
+  const BUILDING_COLOR = '#ff8200';
+  const BUILDING_HEIGHT = 15;             /* metres; an estimate */
+  const TERRAIN_EXAGGERATION = 1.3;       /* 1 = true scale */
+  const START_IN_AERIAL = false;
+
+  /* Building outline, traced from OpenStreetMap */
+  const FOOTPRINT = { type: 'Polygon', coordinates: [[
+    [-83.953320, 35.942877], [-83.953325, 35.942795], [-83.953029, 35.942772], [-83.953032, 35.942746],
+    [-83.953078, 35.942748], [-83.953124, 35.942538], [-83.953092, 35.942531], [-83.953086, 35.942492],
+    [-83.952430, 35.942445], [-83.952430, 35.942434], [-83.952320, 35.942427], [-83.952300, 35.942415],
+    [-83.952269, 35.942415], [-83.952260, 35.942475], [-83.952171, 35.942471], [-83.952171, 35.942434],
+    [-83.952130, 35.942431], [-83.952130, 35.942417], [-83.951851, 35.942401], [-83.951822, 35.942664],
+    [-83.951834, 35.942667], [-83.951825, 35.942704], [-83.951776, 35.942702], [-83.951779, 35.942734],
+    [-83.952070, 35.942758], [-83.952073, 35.942797], [-83.953320, 35.942877]
+  ]] };
+  /* ----------------------------------------------------- */
+
+  const $ = function (id) { return document.getElementById(id); };
+  const fail = function () { $('fallback').hidden = false; $('bar').hidden = true; };
+
+  if (!window.maplibregl) { fail(); return; }
+
+  let map;
+  try {
+    map = new maplibregl.Map(Object.assign({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      minZoom: 9,
+      maxZoom: 19,
+      maxPitch: 78,
+      cooperativeGestures: true,          /* page scrolling is not hijacked */
+      attributionControl: { compact: true }
+    }, VIEW));
+  } catch (e) { fail(); return; }
+
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-left');
+
+  let ready = false;
+  map.on('error', function (e) {
+    console.warn('3D map:', e.error || e);
+    /* Only a failed base style is fatal; a missing tile is not */
+    if (!ready && !e.sourceId && !map.getStyle()) fail();
+  });
+
+  /* Pin and label */
+  const card = document.createElement('div');
+  card.className = 'place';
+  const title = document.createElement('strong');
+  title.textContent = PLACE.name;
+  const addr = document.createElement('span');
+  addr.textContent = PLACE.address;
+  const link = document.createElement('a');
+  link.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACE.address);
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Get directions';
+  card.append(title, addr, link);
+
+  const popup = new maplibregl.Popup({ offset: 38, maxWidth: '250px', focusAfterOpen: false }).setDOMContent(card);
+  const openCard = function () { if (!popup.isOpen()) popup.setLngLat(PLACE.pin).addTo(map); };
+
+  /* The card is not bound with setPopup(): a bound card closes whenever terrain briefly covers the pin */
+  const pin = new maplibregl.Marker({ color: BUILDING_COLOR, opacityWhenCovered: '1' }).setLngLat(PLACE.pin).addTo(map).getElement();
+  pin.style.cursor = 'pointer';
+  pin.tabIndex = 0;
+  pin.setAttribute('role', 'button');
+  pin.setAttribute('aria-label', 'Show details for ' + PLACE.name);
+  const pinAction = function (e) {
+    e.stopPropagation();
+    if (popup.isOpen()) popup.remove(); else openCard();
+  };
+  pin.addEventListener('click', pinAction);
+  pin.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinAction(e); }
+  });
+
+  /* Layers added on top of the base style */
+  const labelPaint = {};
+
+  map.on('load', function () {
+    ready = true;
+    const dem = {
+      type: 'raster-dem',
+      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 15,
+      attribution: 'Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen/AWS, USGS</a>'
+    };
+    /* MapLibre recommends separate sources for terrain and hillshade */
+    map.addSource('terrain', dem);
+    map.addSource('hillshade', dem);
+    map.addSource('aerial', {
+      type: 'raster',
+      tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],
+      tileSize: 256,
+      maxzoom: 16,
+      attribution: 'Imagery: USDA, USGS The National Map'
+    });
+    map.addSource('place', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: FOOTPRINT } });
+
+    const below = map.getLayer('building') ? 'building' : undefined;
+    const shadeBelow = map.getLayer('waterway_tunnel') ? 'waterway_tunnel' : below;
+
+    map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'hillshade',
+      paint: { 'hillshade-exaggeration': 0.35, 'hillshade-shadow-color': '#5b6b5a' } }, shadeBelow);
+    map.addLayer({ id: 'aerial', type: 'raster', source: 'aerial', layout: { visibility: 'none' } }, below);
+
+    if (map.getLayer('building-3d')) {
+      /* Hide the base map's grey copy of this building so it does not fight with the highlight */
+      map.setFilter('building-3d', ['all', ['!', ['has', 'hide_3d']], ['>', ['distance', FOOTPRINT], 3]]);
+    }
+    const firstLabel = map.getStyle().layers.find(function (l) {
+      return l.type === 'symbol' && l.layout && l.layout['text-field'];
+    });
+    map.addLayer({ id: 'place-3d', type: 'fill-extrusion', source: 'place',
+      paint: {
+        'fill-extrusion-color': BUILDING_COLOR,
+        'fill-extrusion-height': BUILDING_HEIGHT,
+        'fill-extrusion-opacity': 0.92
+      } }, firstLabel && firstLabel.id);
+
+    map.setTerrain({ source: 'terrain', exaggeration: TERRAIN_EXAGGERATION });
+    map.setSky({
+      'sky-color': '#8fbfe8', 'horizon-color': '#e6eef4', 'fog-color': '#e6eef4',
+      'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85
+    });
+
+    map.getStyle().layers.forEach(function (l) {
+      if (l.type === 'symbol' && l.layout && l.layout['text-field'] && !/shield/.test(l.id)) {
+        labelPaint[l.id] = {
+          'text-color': map.getPaintProperty(l.id, 'text-color'),
+          'text-halo-color': map.getPaintProperty(l.id, 'text-halo-color'),
+          'text-halo-width': map.getPaintProperty(l.id, 'text-halo-width')
+        };
+      }
+    });
+
+    /* Deferred so the same click does not immediately close the card */
+    map.on('click', 'place-3d', function () { setTimeout(openCard, 0); });
+    map.on('mouseenter', 'place-3d', function () { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'place-3d', function () { map.getCanvas().style.cursor = ''; });
+
+    if (map.getContainer().clientHeight >= 340) openCard();
+    setAerial(START_IN_AERIAL);
+  });
+
+  /* Map / Aerial switch */
+  function setAerial(on) {
+    if (!ready) return;
+    map.setLayoutProperty('aerial', 'visibility', on ? 'visible' : 'none');
+    Object.keys(labelPaint).forEach(function (id) {
+      const p = on ? { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,0.75)', 'text-halo-width': 1.4 } : labelPaint[id];
+      Object.keys(p).forEach(function (k) { map.setPaintProperty(id, k, p[k]); });
+    });
+    $('btn-map').setAttribute('aria-pressed', String(!on));
+    $('btn-aerial').setAttribute('aria-pressed', String(on));
+  }
+  $('btn-map').onclick = function () { setAerial(false); };
+  $('btn-aerial').onclick = function () { setAerial(true); };
+
+  /* Slow orbit, off until asked for; any touch of the map stops it */
+  let spinning = false, last = 0;
+  function frame(t) {
+    if (!spinning) return;
+    if (last) map.setBearing(map.getBearing() + Math.min(t - last, 100) * 0.008);
+    last = t;
+    requestAnimationFrame(frame);
+  }
+  function setSpin(on) {
+    if (on === spinning) return;
+    spinning = on;
+    last = 0;
+    $('btn-spin').setAttribute('aria-pressed', String(on));
+    if (on) requestAnimationFrame(frame);
+  }
+  $('btn-spin').onclick = function () { map.stop(); setSpin(!spinning); };
+  ['mousedown', 'touchstart', 'keydown'].forEach(function (ev) {
+    map.getCanvasContainer().addEventListener(ev, function () { setSpin(false); }, { passive: true });
+  });
+
+  $('btn-reset').onclick = function () { setSpin(false); map.flyTo(VIEW); };
+})();
+</script>
+</body>
+</html>
