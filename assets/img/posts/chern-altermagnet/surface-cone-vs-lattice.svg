@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="390" viewBox="0 0 680 390"><title>Continuum Dirac cone versus full lattice Chern number</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="390" fill="#ffffff"/>
+<path d="M40 50 L40 130 Q180 170 320 130 L320 50 Z" fill="#378ADD" opacity="0.18"/>
+<path d="M40 330 L40 250 Q180 210 320 250 L320 330 Z" fill="#378ADD" opacity="0.18"/>
+<path d="M100 140 Q180 225 260 140" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<path d="M100 240 Q180 155 260 240" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<rect x="138" y="163" width="84" height="54" rx="4" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="ts" x="180" y="80" text-anchor="middle">bulk conduction bands</text>
+<text class="ts" x="180" y="306" text-anchor="middle">bulk valence bands</text>
+<text class="th" x="180" y="352" text-anchor="middle">TI film: E vs k∥</text>
+<text class="ts" x="180" y="372" text-anchor="middle">dashed box = continuum model valid</text>
+<circle cx="510" cy="190" r="110" fill="#1D9E75" opacity="0.12"/>
+<circle cx="510" cy="190" r="110" fill="none" stroke="#666" stroke-width="1"/>
+<ellipse cx="510" cy="95" rx="55" ry="14" fill="none" stroke="#0F6E56" stroke-width="2"/>
+<ellipse cx="510" cy="135" rx="95" ry="24" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<ellipse cx="510" cy="190" rx="110" ry="28" fill="none" stroke="#878787" stroke-width="1" stroke-dasharray="5 4"/>
+<ellipse cx="510" cy="245" rx="95" ry="24" fill="none" stroke="#F0997B" stroke-width="2"/>
+<ellipse cx="510" cy="285" rx="55" ry="14" fill="none" stroke="#D85A30" stroke-width="2"/>
+<circle cx="510" cy="80" r="4" fill="#0F6E56"/>
+<circle cx="510" cy="300" r="4" fill="#D85A30"/>
+<text class="ts" x="510" y="64" text-anchor="middle">k = 0: d̂ along sgn(m) ẑ</text>
+<text class="ts" x="510" y="324" text-anchor="middle">k → ∞: d̂ along −sgn(B) ẑ</text>
+<text class="th" x="510" y="352" text-anchor="middle">Mass m − Bk² (m, B same sign)</text>
+<text class="ts" x="510" y="372" text-anchor="middle">whole sphere covered → C = ±1</text></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340"><title>No twist versus twist</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style><marker id="arrow-534AB7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="340" fill="#ffffff"/>
+<rect x="70" y="50" width="200" height="200" fill="#D85A30" opacity="0.30"/>
+<rect x="70" y="50" width="200" height="200" fill="none" stroke="#666" stroke-width="1"/>
+<text class="th" x="170" y="146" text-anchor="middle">form A everywhere</text>
+<text class="ts" x="170" y="166" text-anchor="middle">smooth, no patches</text>
+<rect x="410" y="50" width="200" height="200" fill="#D85A30" opacity="0.30"/>
+<circle cx="510" cy="150" r="55" fill="#1D9E75" opacity="0.35"/>
+<circle cx="510" cy="150" r="55" fill="none" stroke="#0F6E56" stroke-width="2"/>
+<rect x="410" y="50" width="200" height="200" fill="none" stroke="#666" stroke-width="1"/>
+<text class="ts" x="510" y="146" text-anchor="middle">form B</text>
+<text class="ts" x="510" y="162" text-anchor="middle">(near Γ)</text>
+<text class="ts" x="432" y="72">form A</text>
+<line x1="565" y1="150" x2="587" y2="150" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="549" y1="111" x2="564" y2="96" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="510" y1="95" x2="510" y2="73" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="471" y1="111" x2="456" y2="96" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="455" y1="150" x2="433" y2="150" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="471" y1="189" x2="456" y2="204" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="510" y1="205" x2="510" y2="227" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<line x1="549" y1="189" x2="564" y2="204" stroke="#534AB7" stroke-width="2" marker-end="url(#arrow-534AB7)"/>
+<text class="th" x="170" y="284" text-anchor="middle">u = −2.5: no twist</text>
+<text class="ts" x="170" y="304" text-anchor="middle">C = 0</text>
+<text class="th" x="510" y="284" text-anchor="middle">u = −1: twist</text>
+<text class="ts" x="510" y="304" text-anchor="middle">phase φ (arrows) turns once on the loop → C = 1</text></svg>

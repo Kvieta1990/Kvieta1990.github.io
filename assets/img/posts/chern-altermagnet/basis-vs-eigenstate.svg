@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340"><title>Basis states versus the eigenstate, and the Berry calculation chain</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style><marker id="arrow-1D9E75" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrow-534AB7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrow-666666" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#666666" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrow-D85A30" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="340" fill="#ffffff"/>
+<line x1="80" y1="270" x2="330" y2="270" class="arr" marker-end="url(#arrow-666666)"/>
+<line x1="80" y1="270" x2="80" y2="40" class="arr" marker-end="url(#arrow-666666)"/>
+<text class="ts" x="320" y="292" text-anchor="middle">basis |A⟩ = (1, 0)</text>
+<text class="ts" x="90" y="34">basis |B⟩ = (0, 1)</text>
+<path d="M280 270 A200 200 0 0 0 80 70" fill="none" stroke="#bbbbbb" stroke-width="0.8" stroke-dasharray="4 4"/>
+<line x1="80" y1="270" x2="274" y2="270" stroke="#D85A30" stroke-width="3" marker-end="url(#arrow-D85A30)"/>
+<line x1="80" y1="270" x2="217" y2="133" stroke="#1D9E75" stroke-width="3" marker-end="url(#arrow-1D9E75)"/>
+<line x1="80" y1="270" x2="80" y2="78" stroke="#534AB7" stroke-width="3" marker-end="url(#arrow-534AB7)"/>
+<text class="ts" x="250" y="256" text-anchor="middle">at X: all A</text>
+<text class="ts" x="226" y="124">on loop: ½ A + ½ B</text>
+<text class="ts" x="92" y="92">at Γ: all B</text>
+<text class="ts" x="190" y="322" text-anchor="middle">eigenstate |u₋(k)⟩ turns as k moves (u = −1)</text>
+<rect class="box" x="400" y="30" width="250" height="50" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="55" text-anchor="middle" dominant-baseline="central">H(k): 2×2 in basis A, B</text>
+<line x1="525" y1="80" x2="525" y2="98" class="arr" marker-end="url(#arrow-666666)"/>
+<rect class="box" x="400" y="100" width="250" height="50" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="125" text-anchor="middle" dominant-baseline="central">eigenvector (α(k), β(k))</text>
+<line x1="525" y1="150" x2="525" y2="168" class="arr" marker-end="url(#arrow-666666)"/>
+<rect class="box" x="400" y="170" width="250" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="190" text-anchor="middle" dominant-baseline="central">Berry connection</text>
+<text class="ts" x="525" y="210" text-anchor="middle" dominant-baseline="central">i(α*∇α + β*∇β)</text>
+<line x1="525" y1="226" x2="525" y2="244" class="arr" marker-end="url(#arrow-666666)"/>
+<rect class="box" x="400" y="246" width="250" height="50" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="271" text-anchor="middle" dominant-baseline="central">Ω = ∇ × connection → C</text></svg>

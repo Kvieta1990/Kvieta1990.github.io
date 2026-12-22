@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290"><title>Weight of the two basis states in the occupied eigenstate</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="290" fill="#ffffff"/>
+<rect x="210" y="30" width="14" height="14" fill="#D85A30" opacity="0.8"/>
+<text class="ts" x="230" y="41">basis state A</text>
+<rect x="340" y="30" width="14" height="14" fill="#534AB7" opacity="0.8"/>
+<text class="ts" x="360" y="41">basis state B</text>
+<rect x="70" y="70" width="140" height="120" fill="#D85A30" opacity="0.8"/>
+<rect x="70" y="70" width="140" height="120" fill="none" stroke="#666" stroke-width="0.8"/>
+<text class="th" x="140" y="135" text-anchor="middle" style="fill:#ffffff">A: 1</text>
+<rect x="270" y="70" width="140" height="60" fill="#534AB7" opacity="0.8"/>
+<rect x="270" y="130" width="140" height="60" fill="#D85A30" opacity="0.8"/>
+<rect x="270" y="70" width="140" height="120" fill="none" stroke="#666" stroke-width="0.8"/>
+<text class="th" x="340" y="104" text-anchor="middle" style="fill:#ffffff">B: ½</text>
+<text class="th" x="340" y="164" text-anchor="middle" style="fill:#ffffff">A: ½</text>
+<rect x="470" y="70" width="140" height="120" fill="#534AB7" opacity="0.8"/>
+<rect x="470" y="70" width="140" height="120" fill="none" stroke="#666" stroke-width="0.8"/>
+<text class="th" x="540" y="135" text-anchor="middle" style="fill:#ffffff">B: 1</text>
+<text class="th" x="140" y="220" text-anchor="middle">South pole, θ = π</text>
+<text class="ts" x="140" y="240" text-anchor="middle">u = −1: at X, Y, M</text>
+<text class="th" x="340" y="220" text-anchor="middle">Equator, θ = π/2</text>
+<text class="ts" x="340" y="240" text-anchor="middle">u = −1: on the d_z = 0 loop</text>
+<text class="th" x="540" y="220" text-anchor="middle">North pole, θ = 0</text>
+<text class="ts" x="540" y="240" text-anchor="middle">u = −1: at Γ</text></svg>

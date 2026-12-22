@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="390" viewBox="0 0 680 390"><title>Where the half Chern numbers live</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="390" fill="#ffffff"/>
+<rect x="60" y="60" width="220" height="220" fill="#7F77DD" opacity="0.08" stroke="#666" stroke-width="1"/>
+<circle cx="170" cy="170" r="6" fill="#D85A30"/>
+<circle cx="280" cy="170" r="6" fill="#D85A30"/>
+<circle cx="170" cy="60" r="6" fill="#D85A30"/>
+<circle cx="280" cy="60" r="6" fill="#7F77DD"/>
+<text class="ts" x="170" y="194" text-anchor="middle">Γ: +½</text>
+<text class="ts" x="292" y="174">X: +½</text>
+<text class="ts" x="170" y="44" text-anchor="middle">Y: +½</text>
+<text class="ts" x="292" y="56">M: −½</text>
+<text class="th" x="170" y="320" text-anchor="middle">2D crystal: one Brillouin zone</text>
+<text class="ts" x="170" y="340" text-anchor="middle">partner cones at X, Y, M</text>
+<text class="ts" x="170" y="360" text-anchor="middle">total C = 1 inside the same zone</text>
+<rect x="410" y="96" width="220" height="14" fill="#D85A30" opacity="0.55"/>
+<rect x="410" y="110" width="220" height="120" fill="#878787" opacity="0.18"/>
+<rect x="410" y="230" width="220" height="14" fill="#D85A30" opacity="0.55"/>
+<rect x="410" y="96" width="220" height="148" fill="none" stroke="#666" stroke-width="1"/>
+<text class="ts" x="520" y="80" text-anchor="middle">top surface cone: ½ sgn(m_top)</text>
+<text class="ts" x="520" y="164" text-anchor="middle">insulating 3D bulk</text>
+<text class="ts" x="520" y="184" text-anchor="middle">(θ = π)</text>
+<text class="ts" x="520" y="266" text-anchor="middle">bottom surface cone: ½ sgn(m_bot)</text>
+<text class="th" x="520" y="320" text-anchor="middle">TI film: side view</text>
+<text class="ts" x="520" y="340" text-anchor="middle">partner cone on the other surface</text>
+<text class="ts" x="520" y="360" text-anchor="middle">integer only for the whole film</text></svg>

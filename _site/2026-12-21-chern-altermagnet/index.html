@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/random-favicon.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="These notes collect a series of questions that came up while working through the Hall responses of topological insulators and altermagnets. The two-band model \(H=\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\) is the thread that connects all of them. It explains why the Bloch sphere keeps appearing whenever a topological invariant is computed, why...">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model">
+  <meta property="og:description" content="These notes collect a series of questions that came up while working through the Hall responses of topological insulators and altermagnets. The two-band model \(H=\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\) is the thread that connects all of them. It explains why the Bloch sphere keeps appearing whenever a topological invariant is computed, why...">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-21T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-21-chern-altermagnet/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-21-chern-altermagnet/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model">
+  <meta property="twitter:description" content="These notes collect a series of questions that came up while working through the Hall responses of topological insulators and altermagnets. The two-band model \(H=\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\) is the thread that connects all of them. It explains why the Bloch sphere keeps appearing whenever a topological invariant is computed, why...">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🔗More Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="/cif.html">CIF Viewer</a>
+								  <a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  <a target="_blank" class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📱Contact</a></li></ul>
+  </div>
+
+  
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12 offset-lg-1">
+        <div class="post-heading">
+						<h1>Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model</h1>
+          
+
+          
+					<span class="post-meta">Posted on December 21, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 offset-xl-1 col-lg-8 offset-lg-1 col-12 ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>These notes collect a series of questions that came up while working through the Hall responses of topological insulators and altermagnets. The two-band model \(H=\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\) is the thread that connects all of them. It explains why the Bloch sphere keeps appearing whenever a topological invariant is computed, why a single massive Dirac cone gives half of \(e^2/h\), why a 2D crystal never does, and which kinds of topological altermagnets can be expected to show a quantized Hall response. The last part builds a concrete lattice model, clarifies how its eigenstates relate to the basis states (weights and unmixed energies), and looks at the trivial case \(\lvert u\rvert&gt;2\) from several angles, ending with what “twisting” and Stokes’ theorem have to do with the Chern number.</p>
+
+<h2 id="1-why-do-we-keep-mapping-onto-the-bloch-sphere">1. Why do we keep mapping onto the Bloch sphere?</h2>
+
+<p>Any two-band Hamiltonian can be written as</p>
+
+\[H(\mathbf k)=d_0(\mathbf k)\,\mathbb 1+\mathbf d(\mathbf k)\cdot\boldsymbol\sigma ,\]
+
+<p>and the term \(d_0\) only shifts both bands together, so it plays no role in the topology. The two eigenstates are a “spin” pointing along \(\pm\hat{\mathbf d}=\pm\mathbf d/\lvert\mathbf d\rvert\), with energies \(d_0\pm\lvert\mathbf d\rvert\). Everything about the eigenstates is therefore encoded in the unit vector \(\hat{\mathbf d}(\mathbf k)\), which is a point on the unit (Bloch) sphere. Moving \(\mathbf k\) around the Brillouin zone drags \(\hat{\mathbf d}\) around the sphere.</p>
+
+<p>Working out the eigenstates and inserting them into the definition of the <strong>Berry curvature</strong> \(\Omega=\nabla_{\mathbf k}\times\mathbf A\), with <strong>Berry connection</strong> \(\mathbf A=i\langle u\vert\nabla_{\mathbf k}u\rangle\), gives a compact result entirely in terms of \(\hat{\mathbf d}\) <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a>:</p>
+
+\[\Omega_\mp(\mathbf k)=\pm\frac12\,\hat{\mathbf d}\cdot\left(\partial_{k_x}\hat{\mathbf d}\times\partial_{k_y}\hat{\mathbf d}\right),
+\qquad
+\sigma_{xy}=\frac{e^2}{h}\,\frac{1}{4\pi}\int d^2k\;\hat{\mathbf d}\cdot\left(\partial_{k_x}\hat{\mathbf d}\times\partial_{k_y}\hat{\mathbf d}\right)\]
+
+<p>(the overall sign depends on convention). The integrand is the area element on the unit sphere swept by \(\hat{\mathbf d}\) as \(\mathbf k\) moves over \(d^2k\). The full sphere has area \(4\pi\), so dividing by \(4\pi\) counts <strong>how many times \(\hat{\mathbf d}\) wraps the sphere</strong>. This is the reason the Bloch-sphere picture appears every time a Chern number is computed.</p>
+
+<h2 id="2-why-does-one-massive-dirac-cone-give-half-of-e2h">2. Why does one massive Dirac cone give half of \(e^2/h\)?</h2>
+
+<p>The two-band picture applies directly to the surface of a 3D topological insulator (TI). Without magnetism, the surface hosts a gapless Dirac cone, i.e. two surface bands that cross at the Dirac point. A surface magnetization breaks time reversal and opens a gap, and the gapped cone is a two-band problem <a href="#ref-3">[3]</a>, <a href="#ref-4">[4]</a>:</p>
+
+\[H_\text{surf}(\mathbf k)=v\left(k_x\sigma_y-k_y\sigma_x\right)+m\,\sigma_z,
+\qquad
+\mathbf d=(-vk_y,\;vk_x,\;m),\qquad \lvert\mathbf d\rvert=\sqrt{v^2k^2+m^2},\]
+
+<p>where the mass \(m\) is set by the surface magnetization (\(m\propto M_z\), or the surface-layer component of the Néel vector \(\mathbf L\)).</p>
+
+<p><strong>The sign function.</strong> The result will contain \(\operatorname{sgn}(m)\), which keeps only the sign of \(m\):</p>
+
+\[\operatorname{sgn}(m)=\begin{cases}+1, &amp; m&gt;0\\ -1, &amp; m&lt;0\end{cases}\]
+
+<p>For \(m=0\) the cone is gapless and the argument below does not apply.</p>
+
+<p><strong>Following \(\hat{\mathbf d}\) across the plane.</strong> The \(z\)-component of \(\hat{\mathbf d}\) tells where on the sphere the vector sits,</p>
+
+\[\hat d_z=\cos\theta=\frac{m}{\sqrt{v^2k^2+m^2}} .\]
+
+<p>At \(k=0\), \(\hat d_z=\operatorname{sgn}(m)\), so \(\hat{\mathbf d}\) sits on the north pole for \(m&gt;0\) or on the south pole for \(m&lt;0\). As \(k\) grows, \(\hat d_z\) decreases smoothly and approaches zero, i.e. the equator, but never crosses it, since \(\hat d_z\) always has the sign of \(m\). The in-plane part \((-vk_y,vk_x)\) is \(\mathbf k\) rotated by \(90^\circ\), so one loop around a circle of constant \(\lvert\mathbf k\rvert\) is one loop around a circle of latitude. Together, the whole infinite plane maps onto the cap from the pole down to the equator, <strong>exactly one hemisphere</strong>, with solid angle \(2\pi\) (Fig. 1).</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/dhat-hemisphere.svg" alt="Map from the k-plane to the Bloch sphere" />
+<em>Figure 1. Circles of constant \(\lvert\mathbf k\rvert\) map onto circles of latitude. The centre \(k=0\) maps to the pole \(\operatorname{sgn}(m)\hat z\) and \(k\to\infty\) approaches the equator, so the image is one hemisphere.</em></p>
+
+<p><strong>Doing the integral.</strong> With \(\partial_{k_x}\mathbf d=(0,v,0)\) and \(\partial_{k_y}\mathbf d=(-v,0,0)\), the cross product is \((0,0,v^2)\) and</p>
+
+\[\hat{\mathbf d}\cdot\left(\partial_{k_x}\hat{\mathbf d}\times\partial_{k_y}\hat{\mathbf d}\right)
+=\frac{\mathbf d\cdot(\partial_{k_x}\mathbf d\times\partial_{k_y}\mathbf d)}{\lvert\mathbf d\rvert^3}
+=\frac{mv^2}{(v^2k^2+m^2)^{3/2}} .\]
+
+<p>Integrating in polar coordinates,</p>
+
+\[\int d^2k\,\frac{mv^2}{(v^2k^2+m^2)^{3/2}}
+=2\pi mv^2\int_0^\infty\frac{k\,dk}{(v^2k^2+m^2)^{3/2}}
+=2\pi mv^2\cdot\frac{1}{v^2\lvert m\rvert}=2\pi\operatorname{sgn}(m),\]
+
+<p>so that</p>
+
+\[\sigma_{xy}=\frac{e^2}{h}\cdot\frac{1}{4\pi}\cdot2\pi\operatorname{sgn}(m)=\operatorname{sgn}(m)\,\frac{e^2}{2h}.\]
+
+<p>Two features stand out. The sign comes from \(m\) in the integrand: for \(m&lt;0\) the southern hemisphere is swept with the opposite orientation. The size \(\lvert m\rvert\) drops out: a larger gap spreads the Berry curvature over a wider region (\(k\sim\lvert m\rvert/v\)) but lowers its peak, keeping the total fixed. This is why the surface response is “half-quantized” and why only the direction of the magnetization matters <a href="#ref-3">[3]</a>.</p>
+
+<p><strong>Why the plane cannot give an integer.</strong> An integer wrapping number needs a closed surface mapped onto the sphere. One way to close the plane \(\mathbb R^2\) is the <strong>one-point compactification</strong>: the whole rim at infinity is glued into a single point. That gluing is allowed only if \(\hat{\mathbf d}\) approaches a single value in every direction. Writing \(\mathbf k=k(\cos\phi,\sin\phi)\),</p>
+
+\[\hat{\mathbf d}\;\xrightarrow{\;k\to\infty\;}\;(-\sin\phi,\;\cos\phi,\;0),\]
+
+<p>which depends on the direction \(\phi\) (Fig. 2). Walking outward along different rays ends at different points of the equator, so the rim maps onto a whole circle rather than one point. The map tears at the glued point, and an integer degree is not defined. The integral still converges, to \(\pm\tfrac12\), but it no longer counts whole wraps.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/dhat-limit-infinity.svg" alt="Direction-dependent limit of d-hat at large k" />
+<em>Figure 2. Four rays in the \(k\)-plane (left) end at four different points of the equator (right, upper hemisphere seen from above). The rim at infinity maps onto the whole equator, leaving the image with an open boundary.</em></p>
+
+<h2 id="3-how-is-a-2d-crystal-different-from-the-surface-of-a-3d-ti">3. How is a 2D crystal different from the surface of a 3D TI?</h2>
+
+<p>Near the Dirac point the two cases are described by exactly the same Hamiltonian. The difference is global: it concerns what happens away from the cone and where the “other half” of the Chern number lives.</p>
+
+<p><strong>The continuum model is a zoom-in.</strong> The surface states of a TI are interesting only inside the bulk gap, a small window around the surface Dirac point \(\bar\Gamma\). Expanding the true surface Hamiltonian near \(\bar\Gamma\) to linear order gives \(H_\text{surf}\), which is accurate only for small \(k\). Extending it to \(k\to\infty\) is a mathematical convenience. In the real material the cone merges into the bulk conduction and valence bands (Fig. 3, left). Since the Berry curvature of the cone decays as \(1/k^3\), the region near \(\bar\Gamma\) dominates and the \(\pm\tfrac12\) is a reliable answer to a narrow question: how much Hall response comes from the neighbourhood of one cone.</p>
+
+<p><strong>What the “full evaluation” contains.</strong> A Chern number is a sum over all occupied bands across the entire Brillouin zone <a href="#ref-1">[1]</a>:</p>
+
+\[C=\frac{1}{2\pi}\sum_{n\,\in\,\text{occ}}\int_\text{BZ}\Omega_n(\mathbf k)\,d^2k\;\in\;\mathbb Z .\]
+
+<p>The continuum model leaves out two contributions: the large-\(k\) region, where the states belong to bulk-like bands, and the partner cones that must exist elsewhere. Adding a lattice-like correction \(-Bk^2\) to the mass makes the first point explicit,</p>
+
+\[H=v\left(k_x\sigma_y-k_y\sigma_x\right)+\left(m-Bk^2\right)\sigma_z .\]
+
+<p>Now \(\hat d_z\) starts at \(\operatorname{sgn}(m)\) at \(k=0\) and ends at \(-\operatorname{sgn}(B)\) for \(k\to\infty\), in every direction. If \(m\) and \(B\) share a sign, \(\hat{\mathbf d}\) runs from one pole to the other and covers the whole sphere (Fig. 3, right); otherwise it leaves the pole and comes back, covering nothing on net. In compact form,</p>
+
+\[C=\tfrac12\left[\operatorname{sgn}(m)+\operatorname{sgn}(B)\right],\]
+
+<p>where the first half comes from near \(k=0\) (the Dirac cone) and the second from the high-\(k\) part of the bands.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/surface-cone-vs-lattice.svg" alt="Continuum cone versus lattice" />
+<em>Figure 3. Left: in a TI film the gapped surface cone (orange) lives inside the bulk gap and merges into the bulk bands; the continuum model is accurate only inside the dashed box. Right: with the mass \(m-Bk^2\), \(\hat{\mathbf d}\) runs from one pole to the other and the sphere is covered once.</em></p>
+
+<p><strong>A genuine 2D lattice.</strong> On a lattice, \(H(\mathbf k)\) must be periodic and is built from \(\sin k\) and \(\cos k\). The simplest example is the Qi–Wu–Zhang model <a href="#ref-7">[7]</a>, discussed in detail in Section 5. Near \(\mathbf k=0\), with \(\sin k\approx k\) and \(\cos k\approx1-k^2/2\), it reduces to the Dirac form plus the \(Bk^2\) correction. But \(\sin k\) vanishes at both \(k=0\) and \(k=\pi\), so Dirac points appear at all four points \(\Gamma=(0,0)\), \(X=(\pi,0)\), \(Y=(0,\pi)\) and \(M=(\pi,\pi)\), each with its own mass \(m_i\) and handedness \(\chi_i=\pm1\). In the parametrization of Section 5 (\(m_i=d_z\) at each point):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Point</th>
+      <th>Mass \(m_i\)</th>
+      <th>Handedness \(\chi_i\)</th>
+      <th>\(\tfrac12\chi_i\operatorname{sgn}(m_i)\) for \(-2&lt;u&lt;0\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\Gamma\)</td>
+      <td>\(u+2\)</td>
+      <td>\(+1\)</td>
+      <td>\(+\tfrac12\)</td>
+    </tr>
+    <tr>
+      <td>\(X\)</td>
+      <td>\(u\)</td>
+      <td>\(-1\)</td>
+      <td>\(+\tfrac12\)</td>
+    </tr>
+    <tr>
+      <td>\(Y\)</td>
+      <td>\(u\)</td>
+      <td>\(-1\)</td>
+      <td>\(+\tfrac12\)</td>
+    </tr>
+    <tr>
+      <td>\(M\)</td>
+      <td>\(u-2\)</td>
+      <td>\(+1\)</td>
+      <td>\(-\tfrac12\)</td>
+    </tr>
+  </tbody>
+</table>
+
+\[C=\tfrac12\sum_i\chi_i\operatorname{sgn}(m_i)=\tfrac12(1+1+1-1)=1 .\]
+
+<p>Every cone still gives a half, but the periodic lattice always groups them so that they add up to an integer. This is the <strong>fermion doubling</strong> theorem at work <a href="#ref-6">[6]</a>: in a 2D crystal, the partners of a Dirac cone live in the same Brillouin zone.</p>
+
+<p><strong>The TI surface has no lattice form of its own.</strong> A surface state decays into the bulk as \(e^{-z/\xi(\mathbf k)}\). As \(\lvert\mathbf k\rvert\) grows, \(\xi\) grows, and at the bulk band edge the state dissolves into the bulk continuum; the surface band simply ends. It never runs around the surface Brillouin zone as a closed band, so no doubler has to appear on the same surface. The doubling theorem still holds for the whole film, which is a genuine 2D lattice: there the partner cone sits on the opposite surface, at the same \(\mathbf k\) but separated in real space by the insulating bulk (Fig. 4),</p>
+
+\[C_\text{slab}=\tfrac12\operatorname{sgn}(m_\text{top})+\tfrac12\operatorname{sgn}(m_\text{bottom})\;\in\;\{+1,0,-1\}.\]
+
+<p>Parallel magnetizations give the quantum anomalous Hall state and antiparallel ones give the axion insulator with zero Hall plateau. The nontrivial bulk (\(\mathbb Z_2\) or \(\theta=\pi\)) is what forces exactly one cone onto each surface <a href="#ref-3">[3]</a>, <a href="#ref-5">[5]</a>.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/halves-crystal-vs-film.svg" alt="Where the half Chern numbers live" />
+<em>Figure 4. Left: in a 2D crystal the four half contributions sit in one Brillouin zone and always add to an integer. Right: in a TI film the two halves sit on opposite surfaces, and only the film as a whole is constrained to an integer.</em></p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>2D crystal</th>
+      <th>Surface of a 3D TI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Near the cone</td>
+      <td>\(v(k_x\sigma_y-k_y\sigma_x)+m\sigma_z\)</td>
+      <td>the same</td>
+    </tr>
+    <tr>
+      <td>Periodic \(H(\mathbf k)\) of its own</td>
+      <td>yes, built from \(\sin k\) and \(\cos k\)</td>
+      <td>no; the surface band ends in the bulk continuum</td>
+    </tr>
+    <tr>
+      <td>Where the other half lives</td>
+      <td>other cones in the same zone</td>
+      <td>the opposite surface</td>
+    </tr>
+    <tr>
+      <td>What can be measured</td>
+      <td>only the integer total</td>
+      <td>each surface separately (local probes), film total still an integer</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The \(\tfrac12\) is the same quantity in both cases. A 2D crystal packs its halves together where they cannot be separated, while a 3D TI spreads them onto two surfaces that are physically apart. That separation is the reason a half-quantized surface Hall response has meaning only for a 3D topological bulk.</p>
+
+<h2 id="4-what-does-this-mean-for-altermagnets">4. What does this mean for altermagnets?</h2>
+
+<p>An ordinary altermagnet has a topologically trivial bulk and is in practice almost always a metal. Its anomalous Hall effect (AHE) is real, and its sign follows \(\mathbf L\), but its size is whatever the Berry curvature of the occupied states adds up to <a href="#ref-2">[2]</a>, <a href="#ref-9">[9]</a>, <a href="#ref-10">[10]</a>:</p>
+
+\[\sigma_{xy}=-\frac{e^2}{\hbar}\sum_n\int\frac{d^3k}{(2\pi)^3}\,f_n(\mathbf k)\,\Omega^z_n(\mathbf k).\]
+
+<p>What really prevents quantization is the <strong>Fermi surface</strong>, not only the trivial topology. In a metal, \(f_n(\mathbf k)\) cuts bands partway through, so the integral does not run over closed bands and cannot be a whole number (Section 5 shows this explicitly). For the same reason many topological altermagnets do not show a quantized AHE either. Note also that an ordinary altermagnet has no surface Dirac cone to begin with, so the massive-Dirac argument of Section 2 applies to it only if such a cone happens to be present.</p>
+
+<p>A convenient way to sort the cases is to ask two questions in order: is the Fermi level inside a bulk gap, and if so, which invariant is nontrivial (Fig. 5)? We call the metallic and semimetallic branch <strong>type A</strong> and the insulating branch <strong>type B</strong>.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/am-hall-decision-tree.svg" alt="Decision tree for altermagnetic Hall responses" />
+<em>Figure 5. Type A (metals and semimetals) shows Berry-curvature AHE without quantization; type B (bulk insulators) can quantize, in a way set by the nontrivial invariant.</em></p>
+
+<h3 id="41-type-a-weyl-and-nodal-line-altermagnets">4.1 Type A: Weyl and nodal-line altermagnets</h3>
+
+<blockquote>
+  <p><strong>Weyl altermagnets (CrSb).</strong> The topology lives in protected band crossings. Each Weyl node is a source or sink of Berry curvature, with charge \(\chi=\pm1\). The protected features are the nodes and the spin-polarized Fermi arcs, not a quantized Hall value. Weyl nodes can boost the AHE: in an idealized Weyl semimetal with \(E_F\) at the nodes, \(\sigma_{xy}\approx\frac{e^2}{h}\frac{\Delta k}{2\pi}\) for one pair separated by \(\Delta k\). But that depends on the node separation, so it is not a universal quantized number <a href="#ref-11">[11]</a>, <a href="#ref-12">[12]</a>, <a href="#ref-13">[13]</a>.</p>
+</blockquote>
+
+<p>Both Weyl nodes and nodal lines rest on one idea: Berry curvature acts like a magnetic field in momentum space, and band crossings are where it comes from. A Weyl node is a point “charge” of that field. A nodal line is more like a current-carrying wire, which is why it behaves differently.</p>
+
+<p><strong>A Weyl node is a monopole.</strong> Near a node, the Hamiltonian is the 3D version of the Dirac cone,</p>
+
+\[H_\text{W}(\mathbf q)=\chi\,v\,\mathbf q\cdot\boldsymbol\sigma,\qquad \mathbf q=\mathbf k-\mathbf k_\text{node},\]
+
+<p>so \(\mathbf d=\chi v\mathbf q\) points straight away from the node (or toward it for \(\chi=-1\)). The Berry curvature is radial, like the field of a point charge, and Gauss’s law applies <a href="#ref-11">[11]</a>:</p>
+
+\[\boldsymbol\Omega(\mathbf q)=\chi\,\frac{\hat{\mathbf q}}{2q^2},\qquad
+\frac{1}{2\pi}\oint_{\text{sphere around node}}\boldsymbol\Omega\cdot d\mathbf S=\chi .\]
+
+<p><strong>Why the AHE scales with the node separation.</strong> Cut the 3D Brillouin zone into 2D slices at fixed \(k_z\). Each slice is a closed torus and, with \(E_F\) at the nodes, a gapped 2D system with an integer \(C(k_z)\). That number changes only where a slice crosses a node, and then by \(\chi\) (Fig. 6). The crystal behaves like a stack of quantum anomalous Hall layers, but only for the slices between the nodes <a href="#ref-12">[12]</a>:</p>
+
+\[\sigma_{xy}=\frac{e^2}{h}\int\frac{dk_z}{2\pi}\,C(k_z)=\frac{e^2}{h}\,\frac{\Delta k}{2\pi}.\]
+
+<p>Each slice is perfectly quantized, but the number of slices that count is set by \(\Delta k\), which depends on exchange, spin–orbit coupling, strain and doping. Real materials such as CrSb have nodes only near \(E_F\) and additional Fermi pockets, which add their own non-quantized contribution. The <strong>Fermi arcs</strong> are the surface view of the same slicing: every \(C=1\) slice is a 2D Chern insulator with one edge state, and lined up across the slices those edge states form an arc between the projections of the two nodes. In an altermagnet, the two bands that cross have the same spin, so the arc is spin-polarized. This is the sense of “chiral and spin-polarized surface states” in CrSb <a href="#ref-13">[13]</a>.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/weyl-pair-slices.svg" alt="Weyl pair and kz slices" />
+<em>Figure 6. A source (\(\chi=+1\)) and a sink (\(\chi=-1\)) on the \(k_z\) axis. Slices between them have \(C=1\), slices outside have \(C=0\).</em></p>
+
+<p><strong>Why many nodes can still give zero AHE.</strong> With more than one pair, the Hall vector measures the “dipole moment” of the Weyl charges (for \(E_F\) at the nodes, up to a sign convention):</p>
+
+\[h_l=\frac{e^2}{h}\,\frac{1}{2\pi}\sum_i\chi_i\,k_{i,l}.\]
+
+<p>For one pair at \(k_z=\pm\Delta k/2\), \(\sum_i\chi_ik_{i,z}=\Delta k\), consistent with the formula above. Crystal and magnetic symmetries create copies of every node, and if the copies come in mirror-image pairs with opposite dipoles, the sum vanishes (Fig. 7, left). Whether the dipoles add or cancel is decided by the magnetic space group, which in an altermagnet depends on the direction of \(\mathbf L\) <a href="#ref-9">[9]</a>, <a href="#ref-10">[10]</a>.</p>
+
+<p><strong>Nodal lines.</strong> In a mirror-invariant plane (for example \(k_z=0\) or \(k_z=\pi\)), every Bloch state is also an eigenstate of the mirror \(M_z\) with eigenvalue \(\pm i\). Two bands with different mirror eigenvalues cannot hybridize, so they are free to cross, and in a 2D plane two crossing bands generically meet along a curve: the nodal loop, protected as long as the mirror survives <a href="#ref-14">[14]</a>, <a href="#ref-16">[16]</a>. In the minimal altermagnet models of Antonenko et al., the crossing exists for \(\lvert JN/4t_d\rvert&lt;1\), so temperature (through \(N\)) and strain (through \(t_d\)) can switch it on and off <a href="#ref-14">[14]</a>; Cr\(_7\)Se\(_8\) shows mirror-protected nodal loops in the \(k_z=0\) plane <a href="#ref-15">[15]</a>. Around a nodal line, the Berry curvature circulates around the line, like the magnetic field around a wire (Fig. 7, right). The loop carries a Berry phase or a mirror-Chern label but no net charge \(\chi\), so there is no Weyl dipole to produce a Hall vector. The same mirror can also force Hall components to vanish; in the models of Ref. <a href="#ref-14">[14]</a>, out-of-plane moments forbid the AHE altogether. If the moment direction removes the mirror, spin–orbit coupling gaps the line, and the small gap concentrates Berry curvature in that region, just as a small \(\lvert m\rvert\) concentrated it for the massive Dirac cone. The AHE can then be strongly enhanced, but the system is still a metal and the value is not quantized.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/weyl-dipole-nodal-loop.svg" alt="Weyl dipoles and a nodal loop" />
+<em>Figure 7. Left: two Weyl pairs whose dipoles point in opposite directions give zero net AHE. Right: a nodal loop in a mirror plane, around which the Berry curvature circulates without a point charge.</em></p>
+
+<p>:::info
+<strong>Drumhead surface states.</strong> First, recall that a <strong>nodal loop</strong> is a closed loop in momentum space along which two bulk energy bands cross.</p>
+
+<p>Now imagine cutting the crystal to create a surface.</p>
+
+<ul>
+  <li>The bulk electrons can move along all three directions, described by \((k_x,k_y,k_z)\).</li>
+  <li>The surface electrons are confined near the surface and are described by \((k_x,k_y)\).</li>
+</ul>
+
+<p>When we project the bulk nodal loop onto the surface Brillouin zone, it forms a closed boundary.</p>
+
+<h3 id="why-do-surface-states-appear-inside-the-loop">Why do surface states appear inside the loop?</h3>
+
+<p>For each fixed \((k_x,k_y)\), we can think of the crystal as a one-dimensional atomic chain extending from the surface into the bulk.</p>
+
+<p>Depending on where we choose \((k_x,k_y)\), this chain has different topological properties.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Position</th>
+      <th style="text-align: left">1D chain</th>
+      <th style="text-align: left">Surface state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Outside the loop</td>
+      <td style="text-align: left">Topologically trivial</td>
+      <td style="text-align: left">Absent</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">On the loop</td>
+      <td style="text-align: left">Gap closes</td>
+      <td style="text-align: left">Merges with bulk</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Inside the loop</td>
+      <td style="text-align: left">Topologically nontrivial</td>
+      <td style="text-align: left">Present</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This describes the idealized SSH-like model. A topologically nontrivial chain supports an electronic state localized at its end, which is precisely the crystal surface.</p>
+
+<p><strong>Putting all these surface states together, they fill the interior of the projected nodal loop, just like the membrane stretched across the rim of a drum.</strong> Hence the name <em>drumhead surface states</em>. The band is nearly flat, with residual dispersion from terms that break particle–hole symmetry, so it carries a large density of states that makes it a natural place for interaction effects <a href="#ref-16">[16]</a>, <a href="#ref-17">[17]</a>. In an altermagnet the two crossing bands have the same spin, so the drumhead states can be spin-polarized.
+:::</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Weyl node</th>
+      <th>Nodal line</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shape of the crossing</td>
+      <td>point in 3D</td>
+      <td>closed loop in a mirror plane</td>
+    </tr>
+    <tr>
+      <td>Berry curvature</td>
+      <td>radial, like a point charge (\(\chi=\pm1\))</td>
+      <td>circulates around the line, no net charge</td>
+    </tr>
+    <tr>
+      <td>Protection</td>
+      <td>none needed locally; nodes annihilate only in pairs of opposite \(\chi\)</td>
+      <td>the mirror (different eigenvalues)</td>
+    </tr>
+    <tr>
+      <td>Surface signature</td>
+      <td>Fermi arcs</td>
+      <td>drumhead states</td>
+    </tr>
+    <tr>
+      <td>AHE</td>
+      <td>proportional to the Weyl dipole; can cancel by symmetry; not quantized</td>
+      <td>none directly; enhanced when spin–orbit coupling gaps the line; not quantized</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The nodal line is the more fragile of the two. A Weyl node survives any small perturbation, because it can only disappear by meeting a partner of opposite \(\chi\). A nodal line depends on a mirror, so local mirror-breaking distortions (vacancies, tilts, domain walls) can gap it locally, which makes it a natural target for local-structure studies.</p>
+
+<h3 id="42-type-b-altermagnetic-topological-insulators">4.2 Type B: altermagnetic topological insulators</h3>
+
+<p>Only with the Fermi level inside a bulk gap does quantization appear, and the same two-band reasoning as in Sections 1–3 applies. Which response is quantized depends on the nontrivial invariant:</p>
+
+<ul>
+  <li><strong>Altermagnetic Chern insulator.</strong> \(\sigma_{xy}=C\,e^2/h\), a quantum anomalous Hall effect with zero net magnetization. Since \(C(-\mathbf L)=-C(\mathbf L)\), the sign of the Néel vector would be read as a quantized, dissipationless signal. To our knowledge this has not yet been realized.</li>
+  <li><strong>Altermagnetic mirror Chern insulator.</strong> The total \(C=0\), so the charge Hall response vanishes, while a mirror Chern number \(C_M\neq0\) gives a quantized spin Hall response, as long as the mirror holds and spin mixing is weak. This is the 2D case of Antonenko et al. <a href="#ref-14">[14]</a> and the prediction for Fe\(_2\)Te\(_2\)O <a href="#ref-18">[18]</a>.</li>
+  <li><strong>Altermagnetic axion insulator.</strong> An inversion-protected \(\theta=\pi\) gives zero bulk Hall response and \(\pm e^2/2h\) on each gapped surface, with the film total \(e^2/h\) or \(0\), exactly as in Section 3 <a href="#ref-3">[3]</a>.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>System</th>
+      <th>AHE exists?</th>
+      <th>Quantized?</th>
+      <th>What topology protects</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ordinary metallic altermagnet</td>
+      <td>if symmetry allows</td>
+      <td>no</td>
+      <td>nothing; the sign follows \(\mathbf L\)</td>
+    </tr>
+    <tr>
+      <td>Weyl or nodal-line altermagnet</td>
+      <td>if symmetry allows; often enhanced</td>
+      <td>no</td>
+      <td>crossings, Fermi arcs, surface states</td>
+    </tr>
+    <tr>
+      <td>Altermagnetic Chern insulator</td>
+      <td>yes</td>
+      <td>\(C\,e^2/h\)</td>
+      <td>Chern number</td>
+    </tr>
+    <tr>
+      <td>Altermagnetic mirror Chern insulator</td>
+      <td>charge: no</td>
+      <td>spin Hall only</td>
+      <td>mirror Chern number (needs the mirror)</td>
+    </tr>
+    <tr>
+      <td>Altermagnetic axion insulator</td>
+      <td>bulk: no</td>
+      <td>\(\pm e^2/2h\) per surface</td>
+      <td>\(\theta=\pi\) (needs inversion or similar)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The type-B invariants beyond the plain Chern number are crystalline, so their quantization is only as good as the mirror or inversion that protects them in the real, locally distorted material.</p>
+
+<h2 id="5-a-two-band-lattice-model-to-play-with">5. A two-band lattice model to play with</h2>
+
+<p>To see the statements above at work, we use the two-band Chern lattice model of Qi, Wu and Zhang <a href="#ref-7">[7]</a> (lattice constant \(a=1\), hopping \(t=1\)), a close relative of the Haldane model <a href="#ref-8">[8]</a>:</p>
+
+\[\begin{align}
+H(\mathbf k)
+&amp;=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+\left(u+\cos k_x+\cos k_y\right)\sigma_z\\
+&amp;=\begin{pmatrix} d_z &amp; \sin k_x-i\sin k_y\\[2pt] \sin k_x+i\sin k_y &amp; -d_z\end{pmatrix}.
+\end{align}\]
+
+<p>with \(d_z=u+\cos k_x+\cos k_y\). In real space this is a square lattice with two orbitals per site, an on-site term \(u\,\sigma_z\) and nearest-neighbour hoppings that mix the orbitals,</p>
+
+\[H=\sum_{\mathbf r}\left[c^\dagger_{\mathbf r+\hat x}\,\frac{\sigma_z+i\sigma_x}{2}\,c_{\mathbf r}+c^\dagger_{\mathbf r+\hat y}\,\frac{\sigma_z+i\sigma_y}{2}\,c_{\mathbf r}+\text{h.c.}\right]+u\sum_{\mathbf r}c^\dagger_{\mathbf r}\sigma_zc_{\mathbf r},\]
+
+<p>using \(c_{\mathbf r}=N^{-1/2}\sum_{\mathbf k}e^{i\mathbf k\cdot\mathbf r}c_{\mathbf k}\). The bands are \(E_\pm=\pm\lvert\mathbf d\rvert\). The lower band has \(C=\pm1\) for \(0&lt;\lvert u\rvert&lt;2\), with the sign flipping at \(u=0\), and \(C=0\) for \(\lvert u\rvert&gt;2\); the gap closes at \(u=0,\pm2\).</p>
+
+<p>The interactive figure below computes, on a \(100\times100\) \(k\)-grid,</p>
+
+\[\sigma_{xy}=\frac{e^2}{h}\,\frac{1}{2\pi}\sum_{n=\pm}\int_\text{BZ}f_n(\mathbf k)\,\Omega_n(\mathbf k)\,d^2k,\qquad f_n=\theta(E_F-E_n),\]
+
+<p>together with the band structure and the occupied states of the band that the Fermi level cuts.</p>
+
+<figure style="margin: 0 0 1rem;">
+<iframe src="/assets/img/posts/chern-altermagnet/qwz-interactive.html" title="Two-band Chern lattice model: bands, Berry curvature and Hall conductivity" width="100%" height="800" style="display:block;border:none;" loading="lazy"></iframe>
+<figcaption style="margin-top:-10rem;font-style:italic;">Figure 8. Interactive two-band model. Top left: bands along $\Gamma$–X–M–$\Gamma$, with occupied states drawn thick. Top right: occupied states in the Brillouin zone, coloured by the sign of the Berry curvature. Bottom: $\sigma_{xy}$ versus $E_F$.</figcaption>
+</figure>
+
+<p>A few things to look at:</p>
+
+<ol>
+  <li><strong>\(E_F=0\) (in the gap).</strong> The lower band is completely full, the whole map is coloured, and \(\sigma_{xy}\) sits exactly on an integer (\(\lvert C\rvert=1\) for \(u=-1\)). Moving \(E_F\) anywhere inside the gap does not change it. This plateau is what quantization means.</li>
+  <li><strong>\(E_F\) inside the lower band (between \(-1\) and \(-3\) for \(u=-1\)).</strong> The map develops a hole whose edge is the Fermi surface, and \(\sigma_{xy}\) changes smoothly with \(E_F\).</li>
+  <li><strong>\(E_F\) inside the upper band.</strong> The partly filled upper band adds curvature of the opposite sign, and \(\sigma_{xy}\) returns to \(0\) once both bands are full (\(C+(-C)=0\)).</li>
+  <li><strong>Changing \(u\).</strong> For \(\lvert u\rvert&gt;2\) the plateau sits at \(0\), but \(\sigma_{xy}\) is still nonzero once \(E_F\) enters a band. A trivial metal can have an AHE, which is the situation of an ordinary altermagnet in miniature.</li>
+</ol>
+
+<p>The Fermi surface breaks the integer for the same reason a single Dirac cone gives a half. An integer Chern number counts wraps of the sphere and needs a closed domain, the full torus. In a metal the occupied part of a band is a patch of the torus with an edge (the Fermi surface), and its image on the sphere is a patch with an edge, whose area divided by \(4\pi\) can be any number.</p>
+
+<p><strong>What the colours in the map mean.</strong> Each pixel is one \(\mathbf k\)-point; purple is \(\Omega&gt;0\) and orange is \(\Omega&lt;0\) (in the convention where the full lower band gives \(C=+1\)), and darker means larger \(\lvert\Omega\rvert\) on a square-root scale (Fig. 9). The axes run from \(-\pi\) to \(\pi\), so \(\Gamma\) is at the centre, X and Y at the edge midpoints and M at the corners. The purple cross is set by the gap: along \(k_y=0\) at \(u=-1\),</p>
+
+\[\lvert\mathbf d\rvert^2=\sin^2k_x+0+\cos^2k_x=1,\]
+
+<p>and likewise along \(k_x=0\), so these two lines are where the gap is smallest and the curvature piles up. At M, \(\mathbf d=(0,0,u-2)=(0,0,-3)\): the gap is large and \(d_z\) has the opposite sign from \(\Gamma\), so the curvature is weak and negative. Roughly, \(\Gamma\), X and Y each contribute \(+\tfrac12\) and M contributes \(-\tfrac12\), the bookkeeping of Section 3.</p>
+
+<figure style="margin: 0 0 1rem;">
+<img src="/assets/img/posts/chern-altermagnet/berry-curvature-map.svg" alt="Berry curvature map" style="display:block;width:100%;" />
+<figcaption style="margin-top:0.25rem;font-style:italic;">Figure 9. Berry curvature of the lower band at $u=-1$ on a square-root colour scale. The cross through $\Gamma$, X and Y marks the smallest gap; the corners (M) carry weak curvature of the opposite sign.</figcaption>
+</figure>
+
+<p>This also explains the shape of the \(\sigma_{xy}(E_F)\) curve. Lowering \(E_F\) below \(-1\) first empties the top of the lower band, which is exactly the purple cross, so \(\sigma_{xy}\) drops steeply. In the middle of the band mostly orange states remain, and the curve dips slightly below zero, before returning to \(0\) when the last states near M empty out at \(E_F=-3\).</p>
+
+<h2 id="6-basis-states-eigenstates-weights-and-unmixed-energies">6. Basis states, eigenstates, weights and unmixed energies</h2>
+
+<p>Before using the model to discuss the trivial case, it helps to be precise about four terms that appear below: basis state, eigenstate, weight and unmixed energy. They all describe the same occupied eigenstate, seen through the basis in which \(H\) is written.</p>
+
+<p><strong>Basis states versus eigenstates.</strong> \(H(\mathbf k)\) is a \(2\times2\) matrix, and its rows and columns refer to two fixed states, the <strong>basis</strong>:</p>
+
+\[\lvert A\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad \lvert B\rangle=\begin{pmatrix}0\\1\end{pmatrix}.\]
+
+<p>Physically, they are the two degrees of freedom the model is built from: spin up and spin down for the TI surface of Section 2, two orbitals per site (for example s-like and p-like, as in HgTe <a href="#ref-5">[5]</a>) for the lattice model of Section 5, or the two sublattices in graphene. We call them basis states A and B, or orbitals A and B when the basis is made of orbitals. (The plain letter A labels a basis state; the bold \(\mathbf A\) below is the Berry connection.) They are the same at every \(\mathbf k\). The <strong>eigenstate</strong> obtained by diagonalising \(H(\mathbf k)\) is a \(\mathbf k\)-dependent mixture of them,</p>
+
+\[\lvert u_-(\mathbf k)\rangle=\begin{pmatrix}\alpha(\mathbf k)\\ \beta(\mathbf k)\end{pmatrix}=\alpha(\mathbf k)\lvert A\rangle+\beta(\mathbf k)\lvert B\rangle,\qquad \lvert\alpha\rvert^2+\lvert\beta\rvert^2=1 .\]
+
+<p>The basis states are fixed axes, and the eigenstate is an arrow that turns between them as \(\mathbf k\) moves (Fig. 10). An eigenstate is therefore not an orbital: it is a combination of orbitals. The Berry curvature is computed from the eigenstate, and in practice from its components:</p>
+
+\[\mathbf A(\mathbf k)=i\langle u_-\vert\nabla_{\mathbf k}u_-\rangle=i\left(\alpha^*\nabla_{\mathbf k}\alpha+\beta^*\nabla_{\mathbf k}\beta\right),\qquad \Omega=\nabla_{\mathbf k}\times\mathbf A .\]
+
+<p><img src="/assets/img/posts/chern-altermagnet/basis-vs-eigenstate.svg" alt="Basis states versus the eigenstate" />
+<em>Figure 10. Left: the two basis states are fixed axes; the occupied eigenstate at \(u=-1\) turns from pure A at X, through an equal mixture on the band-inversion loop, to pure B at \(\Gamma\) (magnitudes of the components shown). Right: how the components enter the Berry calculation.</em></p>
+
+<p><strong>Eigenvalues and eigenvectors.</strong> From \(\det(H-E\,\mathbb 1)=E^2-d_x^2-d_y^2-d_z^2=0\),</p>
+
+\[E_\pm(\mathbf k)=\pm\sqrt{\sin^2k_x+\sin^2k_y+\left(u+\cos k_x+\cos k_y\right)^2}=\pm\lvert\mathbf d(\mathbf k)\rvert .\]
+
+<p>Writing \(\hat{\mathbf d}=(\sin\theta\cos\phi,\;\sin\theta\sin\phi,\;\cos\theta)\), one solution for the lower band is</p>
+
+\[\lvert u_-\rangle=\begin{pmatrix}\sin\frac\theta2\\[2pt]-e^{i\phi}\cos\frac\theta2\end{pmatrix},\]
+
+<p>which can be checked directly with \(\hat{\mathbf d}\cdot\boldsymbol\sigma\,\lvert u_-\rangle=-\lvert u_-\rangle\).</p>
+
+<p><strong>Why the basis enters the Berry calculation.</strong> An eigenstate is defined only up to an overall phase: if \(\lvert u_-\rangle\) solves \(H\lvert u_-\rangle=E_-\lvert u_-\rangle\), so does \(e^{i\chi(\mathbf k)}\lvert u_-\rangle\) for any \(\chi(\mathbf k)\). Under this change \(\Omega\) stays the same (it is gauge invariant), while \(\mathbf A\to\mathbf A-\nabla_{\mathbf k}\chi\). To evaluate \(\mathbf A\) at all, the phase has to be fixed at every \(\mathbf k\), and the simplest way is to make one component real and positive. Making \(\alpha\) real gives the solution above (“form A”); making \(\beta\) real gives a second one (“form B”, Section 8). Dividing out the phase of a component is impossible where that component is zero, since zero has no phase. Whether one smooth choice exists over the whole Brillouin zone is exactly what the Chern number decides <a href="#ref-19">[19]</a>.</p>
+
+<p><strong>Weight.</strong> The weight of basis state A in the occupied state is \(\lvert\alpha\rvert^2=\lvert\langle A\vert u_-\rangle\rvert^2\), the probability of finding the electron in A; the weight of B is \(\lvert\beta\rvert^2\), and the two add up to 1. This is the same quantity that orbital-projected (“fat”) band plots show in DFT, for example with PyProcar <a href="#ref-21">[21]</a>. For the eigenvector above,</p>
+
+\[\text{weight of A}=\sin^2\frac\theta2=\frac{1-\cos\theta}{2}=\frac12\left(1-\frac{d_z}{\lvert\mathbf d\rvert}\right),\qquad \text{weight of B}=\cos^2\frac\theta2 .\]
+
+<p>The phase \(e^{i\phi}\) drops out, so the weight depends only on how high \(\hat{\mathbf d}\) sits on the Bloch sphere, not on its azimuth (Fig. 11). Along \(\Gamma\)–X–M–\(\Gamma\), the weight of A is a fat-band plot of orbital A for the occupied band (Fig. 12): for \(u=-2.5\) it never drops below about 0.86, while for \(u=-1\) it vanishes at \(\Gamma\), where the occupied state is purely B.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/orbital-weight-cases.svg" alt="Weight of the basis states" />
+<em>Figure 11. Weight of basis states A and B in the occupied eigenstate at three heights on the Bloch sphere, and where they occur in the Brillouin zone for \(u=-1\).</em></p>
+
+<figure style="margin: 0 0 1rem;">
+<img src="/assets/img/posts/chern-altermagnet/orbital-a-weight.svg" alt="Orbital-A weight" style="display:block;width:100%;" />
+<figcaption style="margin-top:0.25rem;font-style:italic;">Figure 12. Weight of basis state A in the occupied band along $\Gamma$–X–M–$\Gamma$. For $u=-2.5$ it never drops below about 0.86; for $u=-1$ it vanishes at $\Gamma$, where the occupied state is purely B.</figcaption>
+</figure>
+
+<p><strong>Unmixed energies.</strong> The diagonal entries of \(H\) in this basis,</p>
+
+\[\begin{align}
+H(\mathbf k) &amp; = \begin{pmatrix} H_{AA} &amp; H_{AB}\\ H_{BA} &amp; H_{BB}\end{pmatrix}=\begin{pmatrix} d_z &amp; d_x-i\,d_y\\ d_x+i\,d_y &amp; -d_z\end{pmatrix}\\
+\varepsilon_A &amp; \equiv\langle A\vert H\vert A\rangle=d_z,\quad \varepsilon_B\equiv\langle B\vert H\vert B\rangle=-d_z ,
+\end{align}\]
+
+<p>are the energies an electron would have at \(\mathbf k\) if it were forced to stay in one basis state, i.e. with the mixing term \(H_{AB}=d_x-i\,d_y\) switched off. They are the two <strong>unmixed (unhybridised) bands</strong>, like the bare s-like and p-like bands of HgTe before hybridisation, and they are expectation values of \(H\) rather than its eigenvalues. When the basis is made of orbitals they are often called orbital energies. Turning the mixing back on gives</p>
+
+\[E_\pm=\pm\sqrt{\varepsilon_A^2+\lvert H_{AB}\rvert^2},\qquad E_-\le\min(\varepsilon_A,\varepsilon_B),\quad E_+\ge\max(\varepsilon_A,\varepsilon_B),\]
+
+<p>so mixing always pushes the levels apart. Where the unmixed bands cross (\(\varepsilon_A=\varepsilon_B\), i.e. \(d_z=0\)), \(\lvert H_{AB}\rvert\) keeps the gap open and the eigenvalues avoid the crossing (Fig. 13). Away from the crossing each eigenvalue band follows the nearer unmixed band and takes on its character, so passing through the crossing swaps the character of the lower band. This swap is <strong>band inversion</strong>. Fig. 14 shows the same thing in the lattice model: for \(u=-2.5\) the unmixed energies never cross, while for \(u=-1\) they cross on the loop \(\cos k_x+\cos k_y=1\), and the lower band is mostly B inside the loop and mostly A outside it.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/avoided-crossing.svg" alt="Avoided crossing" />
+<em>Figure 13. Along a cut through the band-inversion loop, the unmixed energies (dashed) cross while the eigenvalues (solid) are pushed apart by the mixing, leaving a gap \(2\lvert H_{AB}\rvert\). The lower band is mostly B on one side and mostly A on the other.</em></p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/eigen-orbital-energies.svg" alt="Eigenvalues and unmixed energies" />
+<em>Figure 14. Eigenvalues (solid) and unmixed energies (dashed) along \(\Gamma\)–X–M–\(\Gamma\). For \(u=-2.5\) the unmixed energies never cross; for \(u=-1\) they cross on the band-inversion loop, while the gap stays open.</em></p>
+
+<p>In short, the weights say how much of each basis state the eigenstate actually contains, and the unmixed energies say which basis state each band would follow without mixing. Both are views of the same eigenstate, which is what the Berry curvature is built from.</p>
+
+<h2 id="7-why-does-sigma_xy-vanish-for-lvert-urvert2">7. Why does \(\sigma_{xy}\) vanish for \(\lvert u\rvert&gt;2\)?</h2>
+
+<p><strong>The mathematical reason.</strong> The Chern number counts how many times \(\hat{\mathbf d}\) wraps the sphere. To wrap even once, \(\hat{\mathbf d}\) has to reach both poles, i.e. \(d_z\) must be positive somewhere and negative somewhere else. Since \(\cos k_x+\cos k_y\in[-2,2]\),</p>
+
+\[d_z\in[u-2,\;u+2],\qquad \lvert u\rvert&gt;2\;\Rightarrow\;\operatorname{sgn}d_z(\mathbf k)=\operatorname{sgn}(u)\quad\forall\,\mathbf k .\]
+
+<p>\(\hat{\mathbf d}\) stays in one hemisphere, can be smoothly pulled back to a single pole, and the net wrapping is zero.</p>
+
+<p><strong>The physical reason: no band inversion.</strong> In terms of the unmixed energies of Section 6, \(\varepsilon_A=d_z\) and \(\varepsilon_B=-d_z\), with the hopping adding a \(\mathbf k\)-dependent shift of at most \(\pm2\) to \(u\). For \(\lvert u\rvert&gt;2\) the on-site splitting wins everywhere: \(\varepsilon_A\) and \(\varepsilon_B\) never cross, the same basis state stays lower at every \(\mathbf k\), and for \(u&lt;-2\) the occupied band is mostly A everywhere (Fig. 14, left). Turning the hopping off smoothly leads to isolated atoms without closing the gap, the trivial atomic limit, and isolated atoms carry no Hall current. For \(\lvert u\rvert&lt;2\) the hopping wins in part of the zone: the unmixed energies cross on the loop \(\cos k_x+\cos k_y=-u\), and the occupied band switches from mostly A outside the loop to mostly B inside it (Fig. 15). This is the band inversion behind topological insulators in general <a href="#ref-4">[4]</a>, <a href="#ref-5">[5]</a>. The make-up of the occupied band has to twist across that loop, and the twist cannot be undone without closing the gap.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/band-inversion.svg" alt="Band inversion" />
+<em>Figure 15. Sign of \(d_z\) across the Brillouin zone. For \(u=-2.5\) the occupied band has the same basis-state character everywhere; for \(u=-1\) a region around \(\Gamma\) is inverted.</em></p>
+
+<h2 id="8-another-angle-smooth-gauges-and-twisting">8. Another angle: smooth gauges and twisting</h2>
+
+<p><strong>The eigenvalues alone do not decide.</strong> For \(u&lt;-2\), \(\lvert d_z\rvert\ge\lvert u\rvert-2\), so</p>
+
+\[E_+-E_-=2\lvert\mathbf d\rvert\ge2\lvert d_z\rvert\ge2(\lvert u\rvert-2)&gt;0,\]
+
+<p>with the bound reached at \(\Gamma\), where \(\mathbf d=(0,0,u+2)\). One eigenvalue therefore stays below the other everywhere, with a gap of \(2(\lvert u\rvert-2)\). The same ordering holds for \(\lvert u\rvert&lt;2\) as long as \(u\neq0\), so the eigenvalues alone do not separate the two phases. The unmixed energies and weights of Section 6 do, and the eigenstates make the statement precise.</p>
+
+<p><strong>Two phase conventions and “twisting”.</strong> Fixing the phase by making one component real (Section 6) gives two forms of the same lower-band eigenstate, differing only by \(e^{-i\phi}\):</p>
+
+\[\lvert u^{A}_-\rangle=\begin{pmatrix}\sin\frac\theta2\\[2pt]-e^{i\phi}\cos\frac\theta2\end{pmatrix},\qquad
+\lvert u^{B}_-\rangle=e^{-i\phi}\,\lvert u^{A}_-\rangle=\begin{pmatrix}e^{-i\phi}\sin\frac\theta2\\[2pt]-\cos\frac\theta2\end{pmatrix}.\]
+
+<p>“No twist” means one smooth formula, phase included, describes the occupied state over the whole Brillouin zone. “Twist” means no such formula exists, and the Chern number counts how badly every formula has to break <a href="#ref-19">[19]</a>.</p>
+
+<p>Form A makes the A-component \(\sin\frac\theta2\) real and positive. That is possible wherever this component is nonzero, so form A fails only at the north pole (\(\theta=0\)), where the state is purely B. Form B, by the same logic, fails only at the south pole, where the state is purely A. For \(u&lt;-2\) the weight of A is always above \(\tfrac12\) because \(d_z&lt;0\) everywhere (Fig. 12), so form A’s reference component never vanishes and form A is smooth over the whole zone. There is a subtlety: \(\phi\) is undefined wherever \((\sin k_x,\sin k_y)=0\), i.e. at \(\Gamma\), X, Y and M. For \(u&lt;-2\) all four sit at the south pole, where \(\cos\frac\theta2=0\), so the undefined phase multiplies zero and the state \((1,0)^T\) is well defined. For \(u=-1\), \(\Gamma\) sits at the north pole, \(\mathbf d=(0,0,1)\): there \(\phi\) is undefined and multiplies \(\cos\frac\theta2=1\), a genuine singularity.</p>
+
+<p>For \(u=-1\) the best one can do is to use form B in the inverted region around \(\Gamma\) and form A outside. On the boundary loop the two forms differ by \(e^{-i\phi}\), where \(\phi\) is the direction of \((\sin k_x,\sin k_y)\approx(k_x,k_y)\), which turns once around the loop (Fig. 16). Since \(\mathbf A^B=\mathbf A^A+\nabla\phi\),</p>
+
+\[\begin{align}
+C &amp; =\frac{1}{2\pi}\left[\int_\text{inside}\nabla\times\mathbf A^B+\int_\text{outside}\nabla\times\mathbf A^A\right]\\
+ &amp; =\frac{1}{2\pi}\oint_\text{loop}\left(\mathbf A^B-\mathbf A^A\right)\cdot d\mathbf k\\
+ &amp; =\frac{1}{2\pi}\oint_\text{loop}\nabla\phi\cdot d\mathbf k=1
+\end{align}\]
+
+<p>(up to a convention-dependent sign). The twist is this winding of the mismatch phase, and a winding number is automatically an integer that can change only when the gap closes. A belt is a useful everyday picture: a belt buckled flat can always be laid flat, while a belt buckled with one full twist cannot be untwisted without unbuckling it, the analogue of closing the gap.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/twist-patches.svg" alt="Two patches and the phase winding" />
+<em>Figure 16. For \(u=-2.5\) one smooth form covers the whole zone. For \(u=-1\) two patches are needed, and the mismatch phase \(\phi\) (arrows) turns once around the patch boundary.</em></p>
+
+<p><strong>Why a smooth formula forces \(C=0\): Stokes’ theorem on a torus.</strong> For a smooth vector field on a region \(S\), the curl integrated over the inside equals the circulation around the edge,</p>
+
+\[\int_S\left(\partial_{k_x}A_y-\partial_{k_y}A_x\right)d^2k=\oint_{\partial S}\mathbf A\cdot d\mathbf k .\]
+
+<p>The Chern number is \(\frac{1}{2\pi}\int\Omega\,d^2k\) with \(\Omega=\nabla\times\mathbf A\), so it equals the circulation of the Berry connection around the edge of the Brillouin zone. Drawn as a square, the zone has four sides, but periodicity makes the right side the same set of states as the left side, and the top the same as the bottom:</p>
+
+\[\oint\mathbf A\cdot d\mathbf k=\int_{-\pi}^{\pi}\left[A_y(\pi,k_y)-A_y(-\pi,k_y)\right]dk_y+\int_{-\pi}^{\pi}\left[A_x(k_x,-\pi)-A_x(k_x,\pi)\right]dk_x .\]
+
+<p>If \(\mathbf A\) is smooth and periodic, both brackets vanish: opposite sides are walked in opposite directions with identical values of \(\mathbf A\), and they cancel (Fig. 17, left). This is what “an edge that does not exist” means: the torus has no boundary, so \(C=0\). When form A is singular at \(\Gamma\), Stokes cannot be applied across that point. Cutting out a small disk around \(\Gamma\) fixes this. The outer square still cancels, but the edge of the hole is a genuine edge,</p>
+
+\[2\pi C=\int_{\text{BZ}\setminus\text{hole}}\Omega\,d^2k+\int_\text{hole}\Omega\,d^2k\;\longrightarrow\;-\oint_\text{hole}\mathbf A^A\cdot d\mathbf k\quad(\text{hole}\to0),\]
+
+<p>and since \(\phi\) turns once around \(\Gamma\), the circulation is \(\mp2\pi\) and \(C=\pm1\) (Fig. 17, right), the same result as the two-patch argument with the inner patch shrunk to a point.</p>
+
+<p><img src="/assets/img/posts/chern-altermagnet/stokes-torus.svg" alt="Stokes on the torus" />
+<em>Figure 17. Left: with one smooth Berry connection, opposite sides of the Brillouin zone cancel and \(C=0\). Right: a singularity at \(\Gamma\) forces a hole whose edge carries circulation \(2\pi C\).</em></p>
+
+<p>The same structure appears in electromagnetism. With \(\mathbf B=\nabla\times\mathbf A\) and \(\mathbf A\) smooth everywhere, the magnetic flux through any closed surface vanishes by exactly this cancellation. A magnetic monopole gives nonzero flux only because its vector potential cannot be smooth everywhere and needs a Dirac string <a href="#ref-20">[20]</a>. A nonzero Chern number is net Berry flux through the closed Brillouin zone, and it forces every phase convention to break somewhere. Note also that \(C=0\) does not mean \(\Omega=0\): for \(u=-2.5\) the curvature map still shows positive and negative patches; Stokes only constrains their total.</p>
+
+<h2 id="what-to-remember">What to remember</h2>
+
+<ul>
+  <li>For a two-band model, the eigenstates are a point \(\hat{\mathbf d}\) on the Bloch sphere, and the Chern number counts how many times \(\hat{\mathbf d}\) wraps it.</li>
+  <li>A single massive Dirac cone sweeps one hemisphere and gives \(\operatorname{sgn}(m)\,e^2/2h\). The size of the gap drops out; only the direction of the magnetization matters.</li>
+  <li>In a 2D crystal the partners of every cone live in the same Brillouin zone and the halves always add to an integer. In a 3D TI the partner sits on the opposite surface, so each surface can show \(\pm e^2/2h\) while the film total stays an integer.</li>
+  <li>In metals the Fermi surface cuts the bands and quantization is lost, whether or not the bands are topological. Type-A (metallic, Weyl, nodal-line) altermagnets show sign-switchable but non-quantized AHE; type-B (insulating) altermagnets can quantize, in a way fixed by the nontrivial invariant.</li>
+  <li>An eigenstate is a \(\mathbf k\)-dependent mixture of fixed basis states (orbitals, spins or sublattices). Its weights and the unmixed (diagonal) energies describe which basis state the occupied band follows; band inversion is a swap of that character.</li>
+  <li>For \(\lvert u\rvert&gt;2\) in the lattice model, \(d_z\) never changes sign, there is no band inversion, one smooth formula describes the occupied state everywhere, and Stokes’ theorem on the boundaryless torus gives \(C=0\). A nonzero Chern number is exactly the obstruction to such a formula.</li>
+</ul>
+
+<blockquote>
+  <p>Related posts: <a href="/2026-09-24-berry_ahe/">Berry Physics and Anomalous Hall Effect</a>; <a href="/2026-12-18-ti_ash_ci/">Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators</a>; <a href="/2026-12-11-spin_splitting/">Relativistic and Non-relativistic Spin Splitting</a>; <a href="/2026-12-02-dft_to_tb/">From DFT to Tight-Binding Models and Topological Properties</a>.</p>
+</blockquote>
+
+<h2 id="references">References</h2>
+
+<p><a id="ref-1"></a>[1] D. J. Thouless, M. Kohmoto, M. P. Nightingale, and M. den Nijs, <a href="https://doi.org/10.1103/PhysRevLett.49.405">Quantized Hall conductance in a two-dimensional periodic potential</a>, Phys. Rev. Lett. <strong>49</strong>, 405 (1982).</p>
+
+<p><a id="ref-2"></a>[2] D. Xiao, M.-C. Chang, and Q. Niu, <a href="https://doi.org/10.1103/RevModPhys.82.1959">Berry phase effects on electronic properties</a>, Rev. Mod. Phys. <strong>82</strong>, 1959 (2010).</p>
+
+<p><a id="ref-3"></a>[3] X.-L. Qi, T. L. Hughes, and S.-C. Zhang, <a href="https://doi.org/10.1103/PhysRevB.78.195424">Topological field theory of time-reversal invariant insulators</a>, Phys. Rev. B <strong>78</strong>, 195424 (2008).</p>
+
+<p><a id="ref-4"></a>[4] M. Z. Hasan and C. L. Kane, <a href="https://doi.org/10.1103/RevModPhys.82.3045">Colloquium: Topological insulators</a>, Rev. Mod. Phys. <strong>82</strong>, 3045 (2010).</p>
+
+<p><a id="ref-5"></a>[5] X.-L. Qi and S.-C. Zhang, <a href="https://doi.org/10.1063/1.3293411">The quantum spin Hall effect and topological insulators</a>, Phys. Today <strong>63</strong>(1), 33 (2010).</p>
+
+<p><a id="ref-6"></a>[6] H. B. Nielsen and M. Ninomiya, <a href="https://doi.org/10.1016/0550-3213%2881%2990361-8">Absence of neutrinos on a lattice (I). Proof by homotopy theory</a>, Nucl. Phys. B <strong>185</strong>, 20 (1981).</p>
+
+<p><a id="ref-7"></a>[7] X.-L. Qi, Y.-S. Wu, and S.-C. Zhang, <a href="https://doi.org/10.1103/PhysRevB.74.085308">Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors</a>, Phys. Rev. B <strong>74</strong>, 085308 (2006).</p>
+
+<p><a id="ref-8"></a>[8] F. D. M. Haldane, <a href="https://doi.org/10.1103/PhysRevLett.61.2015">Model for a quantum Hall effect without Landau levels: Condensed-matter realization of the “parity anomaly”</a>, Phys. Rev. Lett. <strong>61</strong>, 2015 (1988).</p>
+
+<p><a id="ref-9"></a>[9] L. Šmejkal, J. Sinova, and T. Jungwirth, <a href="https://doi.org/10.1103/PhysRevX.12.040501">Emerging research landscape of altermagnetism</a>, Phys. Rev. X <strong>12</strong>, 040501 (2022).</p>
+
+<p><a id="ref-10"></a>[10] C.-C. Wei, E. Lawrence, A. Tran, and H. Ji, <a href="https://doi.org/10.1021/acsorginorgau.4c00064">Crystal chemistry and design principles of altermagnets</a>, ACS Org. Inorg. Au <strong>4</strong>, 604 (2024).</p>
+
+<p><a id="ref-11"></a>[11] N. P. Armitage, E. J. Mele, and A. Vishwanath, <a href="https://doi.org/10.1103/RevModPhys.90.015001">Weyl and Dirac semimetals in three-dimensional solids</a>, Rev. Mod. Phys. <strong>90</strong>, 015001 (2018).</p>
+
+<p><a id="ref-12"></a>[12] A. A. Burkov and L. Balents, <a href="https://doi.org/10.1103/PhysRevLett.107.127205">Weyl semimetal in a topological insulator multilayer</a>, Phys. Rev. Lett. <strong>107</strong>, 127205 (2011).</p>
+
+<p><a id="ref-13"></a>[13] C. Li, M. Hu, Z. Li, <em>et al.</em>, <a href="https://doi.org/10.1038/s42005-025-02232-9">Topological Weyl altermagnetism in CrSb</a>, Commun. Phys. <strong>8</strong>, 311 (2025).</p>
+
+<p><a id="ref-14"></a>[14] D. S. Antonenko, R. M. Fernandes, and J. W. F. Venderbos, <a href="https://doi.org/10.1103/PhysRevLett.134.096703">Mirror Chern bands and Weyl nodal loops in altermagnets</a>, Phys. Rev. Lett. <strong>134</strong>, 096703 (2025).</p>
+
+<p><a id="ref-15"></a>[15] C.-C. Wei, X. Li, S. Adams, <em>et al.</em>, <a href="https://arxiv.org/abs/2606.02527">Symmetry-protected Weyl band crossings in a triangular altermagnet</a>, arXiv:2606.02527 (2026).</p>
+
+<p><a id="ref-16"></a>[16] A. A. Burkov, M. D. Hook, and L. Balents, <a href="https://doi.org/10.1103/PhysRevB.84.235126">Topological nodal semimetals</a>, Phys. Rev. B <strong>84</strong>, 235126 (2011).</p>
+
+<p><a id="ref-17"></a>[17] C. Fang, H. Weng, X. Dai, and Z. Fang, <a href="https://doi.org/10.1088/1674-1056/25/11/117106">Topological nodal line semimetals</a>, Chin. Phys. B <strong>25</strong>, 117106 (2016).</p>
+
+<p><a id="ref-18"></a>[18] R.-W. Zhang <em>et al.</em>, <a href="https://doi.org/10.1103/s9mm-5662">Quantized spin Hall conductivity in altermagnetic Fe\(_2\)Te\(_2\)O with mirror-spin coupling</a>, Phys. Rev. B <strong>113</strong>, L161115 (2026).</p>
+
+<p><a id="ref-19"></a>[19] M. Kohmoto, <a href="https://doi.org/10.1016/0003-4916%2885%2990148-4">Topological invariant and the quantization of the Hall conductance</a>, Ann. Phys. <strong>160</strong>, 343 (1985).</p>
+
+<p><a id="ref-20"></a>[20] P. A. M. Dirac, <a href="https://doi.org/10.1098/rspa.1931.0130">Quantised singularities in the electromagnetic field</a>, Proc. R. Soc. Lond. A <strong>133</strong>, 60 (1931).</p>
+
+<p><a id="ref-21"></a>[21] U. Herath, P. Tavadze, X. He, E. Bousquet, S. Singh, F. Muñoz, and A. H. Romero, <a href="https://doi.org/10.1016/j.cpc.2019.107080">PyProcar: A Python library for electronic structure pre/post-processing</a>, Comput. Phys. Commun. <strong>251</strong>, 107080 (2020).</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#altermagnet">altermagnet</a>
+          
+            <a href="/tags#learning notes">learning notes</a>
+          
+            <a href="/tags#topology">topology</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Half-quantized+Hall+response%2C+Chern+numbers+and+topological+altermagnets+through+a+two-band+model&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-21-chern-altermagnet%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-21-chern-altermagnet%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-21-chern-altermagnet%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-19-mnte-am-nc/" data-toggle="tooltip" data-placement="top" title="A typical application of altermagnetic materials for neuromorphic computation">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>
