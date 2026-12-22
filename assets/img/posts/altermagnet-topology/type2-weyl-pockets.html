@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type-II Weyl node: electron and hole pockets</title>
+<style>
+:root{--text-primary:#222;--text-secondary:#5f5f5f;--border-strong:rgba(0,0,0,0.25);--surface-1:#f7f7f5}
+body{margin:0;padding:8px 10px;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text-primary);background:#ffffff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=range]{accent-color:#534AB7}
+button{font:inherit;padding:6px 12px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;cursor:pointer}
+button[aria-pressed="true"]{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+select{font:inherit;padding:4px 6px;border-radius:6px}
+</style></head><body>
+<h2 class="sr-only">Interactive tilted Weyl cone. Left: bands along qx with the Fermi level at the node; the electron pocket (upper band below the Fermi level) and the hole pocket (lower band above it) are shaded. Right: the Fermi surface in the qx-qy plane, showing an electron pocket and a hole pocket that touch at the node once the tilt exceeds the cone velocity.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-top:4px">
+<div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Bands along qx (qy = 0); dashed = E_F at the node</div><canvas id="c1" role="img" aria-label="Band cut" style="width:100%;height:260px;display:block"></canvas></div>
+<div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Fermi surface in (qx, qy) at E_F = node energy</div><canvas id="c2" role="img" aria-label="Fermi surface pockets" style="width:100%;height:260px;display:block"></canvas></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:13px;color:var(--text-secondary)">
+<span><span style="display:inline-block;width:12px;height:12px;background:#D85A30;opacity:.6;border-radius:2px;vertical-align:-1px"></span> electron pocket: upper band below E_F</span>
+<span><span style="display:inline-block;width:12px;height:12px;background:#378ADD;opacity:.6;border-radius:2px;vertical-align:-1px"></span> hole pocket: lower band above E_F</span>
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#534AB7;vertical-align:-1px"></span> Weyl node</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;margin-top:14px"><label for="tt" style="font-size:14px;color:var(--text-secondary);min-width:90px">Tilt t / v</label><input type="range" id="tt" min="0" max="2" step="0.02" value="1.5" style="flex:1"><span id="to" style="font-size:14px;font-weight:500;min-width:40px;text-align:right">1.50</span></div>
+<div id="out" aria-live="polite" aria-atomic="true" style="margin-top:12px;font-size:14px;color:var(--text-secondary)"></div>
+<script>
+const v=1,b=0.35;let t=1.5;
+function Ep(qx,qy){const q=Math.hypot(qx,qy);return t*qx+v*q+b*q*q;}
+function Em(qx,qy){const q=Math.hypot(qx,qy);return t*qx-v*q-b*q*q;}
+function prep(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return [x,r.width,r.height];}
+function col(n,f){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f;}
+const Q=4;
+function draw1(){const [x,w,h]=prep(document.getElementById('c1'));const tc=col('--text-secondary','#777');const l=34,r=8,tp=8,bt=22,pw=w-l-r,ph=h-tp-bt;const ER=6;const X=q=>l+(q+Q)/(2*Q)*pw,Y=e=>tp+(ER-e)/(2*ER)*ph;x.strokeStyle='rgba(128,128,128,.5)';x.lineWidth=.5;x.strokeRect(l,tp,pw,ph);const n=300;x.globalAlpha=0.35;for(let i=0;i<n;i++){const q=-Q+2*Q*(i+0.5)/n;const ep=Ep(q,0),em=Em(q,0);const xx=X(q),dw=pw/n+0.5;if(ep<0){x.fillStyle='#D85A30';x.fillRect(xx-dw/2,Y(0),dw,Y(Math.max(ep,-ER))-Y(0));}if(em>0){x.fillStyle='#378ADD';x.fillRect(xx-dw/2,Y(Math.min(em,ER)),dw,Y(0)-Y(Math.min(em,ER)));}}x.globalAlpha=1;[[Ep,'#D85A30'],[Em,'#378ADD']].forEach(([F,c])=>{x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=n;i++){const q=-Q+2*Q*i/n;let e=F(q,0);e=Math.max(-ER,Math.min(ER,e));i?x.lineTo(X(q),Y(e)):x.moveTo(X(q),Y(e));}x.stroke();});x.setLineDash([5,4]);x.strokeStyle='#BA7517';x.lineWidth=1.5;x.beginPath();x.moveTo(l,Y(0));x.lineTo(l+pw,Y(0));x.stroke();x.setLineDash([]);x.fillStyle='#534AB7';x.beginPath();x.arc(X(0),Y(0),4.5,0,2*Math.PI);x.fill();x.fillStyle=tc;x.font='12px sans-serif';x.textAlign='center';x.fillText('qx',l+pw/2,h-6);x.textAlign='left';x.fillText('E_F',l+4,Y(0)-6);}
+function draw2(){const [x,w,h]=prep(document.getElementById('c2'));const tc=col('--text-secondary','#777');const sz=Math.min(w,h)-20,ox=(w-sz)/2,oy=4;const P=(qx,qy)=>[ox+(qx+Q)/(2*Q)*sz,oy+(Q-qy)/(2*Q)*sz];const n=140,cs=sz/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const qx=-Q+2*Q*(i+0.5)/n,qy=-Q+2*Q*(j+0.5)/n;const [px,py]=P(qx,qy);if(Ep(qx,qy)<0){x.fillStyle='rgba(216,90,48,0.45)';x.fillRect(px-cs/2,py-cs/2,cs+0.6,cs+0.6);}else if(Em(qx,qy)>0){x.fillStyle='rgba(55,138,221,0.45)';x.fillRect(px-cs/2,py-cs/2,cs+0.6,cs+0.6);}}x.strokeStyle='rgba(128,128,128,.5)';x.lineWidth=.5;x.strokeRect(ox,oy,sz,sz);x.beginPath();const [a1,b1]=P(-Q,0),[a2,b2]=P(Q,0);x.moveTo(a1,b1);x.lineTo(a2,b2);const [c1x,c1y]=P(0,-Q),[c2x,c2y]=P(0,Q);x.moveTo(c1x,c1y);x.lineTo(c2x,c2y);x.stroke();const [nx,ny]=P(0,0);x.fillStyle='#534AB7';x.beginPath();x.arc(nx,ny,4.5,0,2*Math.PI);x.fill();x.fillStyle=tc;x.font='12px sans-serif';x.textAlign='center';x.fillText('qx',ox+sz/2,oy+sz+14);x.fillText('qy',ox-10,oy+12);}
+function update(){draw1();draw2();document.getElementById('out').textContent=t>v?'Type II (t/v = '+t.toFixed(2)+' > 1): the cone is tipped over. On the left the upper band dips below E_F (electron pocket), on the right the lower band rises above E_F (hole pocket). The two pockets meet only at the node.':'Type I (t/v = '+t.toFixed(2)+' < 1): the cone is upright. The upper band stays above E_F and the lower band below it everywhere except at the node, so the Fermi surface is a single point and there are no pockets.';}
+document.getElementById('tt').addEventListener('input',e=>{t=parseFloat(e.target.value);document.getElementById('to').textContent=t.toFixed(2);update();});
+update();new ResizeObserver(update).observe(document.getElementById('c2'));
+</script>
+
+<script>(function(){function send(){parent.postMessage({iframeHeight:document.documentElement.scrollHeight},'*');}new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);setTimeout(send,500);})();</script>
+</body></html>

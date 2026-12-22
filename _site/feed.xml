@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Topology in altermagnets: opposite-spin and same-spin band crossings</title>
+        <description>
+          
+          Altermagnets combine compensated collinear magnetic order with a spin splitting of the bands that depends on momentum, is even in \(\mathbf k\) and alternates in sign under a crystal rotation [1]. Bands of opposite spin therefore cross along whole lines and planes of the Brillouin zone, and bands of the...
+        </description>
+        <pubDate>Tue, 22 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-22-altermagnet-topology/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-22-altermagnet-topology/</guid>
+      </item>
+    
+      <item>
         <title>Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model</title>
         <description>
           
@@ -218,17 +229,6 @@
         <pubDate>Thu, 17 Sep 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-09-17-crystallography_r1/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-09-17-crystallography_r1/</guid>
-      </item>
-    
-      <item>
-        <title>Some Useful Abstract Algebra</title>
-        <description>
-          
-          In a previous post about enantiomorph, I mentioned the affine space in which we locate ourselves for talking about the space groups. Staying in the affine space, we have 230 space groups in total, and if we do not care about the handedness, we have 219 inequivalent space groups in...
-        </description>
-        <pubDate>Tue, 15 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-15-abstract_algebra/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-15-abstract_algebra/</guid>
       </item>
     
   </channel>

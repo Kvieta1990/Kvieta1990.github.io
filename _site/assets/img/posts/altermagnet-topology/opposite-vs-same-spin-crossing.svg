@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="343" viewBox="0 17 680 343"><title>Opposite-spin versus same-spin band crossings</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="360" fill="#ffffff"/>
+<line x1="60" y1="70" x2="300" y2="250" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="60" y1="250" x2="300" y2="70" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M60 76 Q180 140 300 76" fill="none" stroke="#878787" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M60 244 Q180 180 300 244" fill="none" stroke="#878787" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="ts" x="306" y="74">↓</text>
+<text class="ts" x="306" y="254">↑</text>
+<text class="th" x="180" y="40" text-anchor="middle">Opposite-spin crossing</text>
+<text class="ts" x="180" y="278" text-anchor="middle">no SOC: crosses freely (S_z conserved)</text>
+<text class="ts" x="180" y="296" text-anchor="middle">no invariant attached to the crossing</text>
+<text class="ts" x="180" y="314" text-anchor="middle">dashed: SOC mixes ↑, ↓ and gaps it (mostly)</text>
+<line x1="380" y1="70" x2="620" y2="250" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="380" y1="250" x2="620" y2="70" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="9 4"/>
+<text class="ts" x="626" y="74">↑, M = −i</text>
+<text class="ts" x="626" y="254">↑, M = +i</text>
+<text class="th" x="500" y="40" text-anchor="middle">Same-spin crossing</text>
+<text class="ts" x="500" y="278" text-anchor="middle">different mirror labels: mixing forbidden</text>
+<text class="ts" x="500" y="296" text-anchor="middle">band inversion inside the ↑ sector</text>
+<text class="ts" x="500" y="314" text-anchor="middle">→ surface states, spin-polarized (↑)</text>
+<text class="ts" x="340" y="346" text-anchor="middle">orange = spin ↑, blue = spin ↓</text></svg>

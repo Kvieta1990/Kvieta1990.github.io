@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="215" viewBox="0 67 680 215"><title>A nodal plane cut by the Fermi surface gives a ring</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="300" fill="#ffffff"/>
+<path d="M60 220 L140 80 L240 80 L160 220 Z" fill="#7F77DD" opacity="0.22" stroke="#7F77DD" stroke-width="1"/>
+<text class="th" x="150" y="250" text-anchor="middle">Nodal plane</text>
+<text class="ts" x="150" y="268" text-anchor="middle">↑ = ↓ at every energy</text>
+<text class="t" x="262" y="156" text-anchor="middle">∩</text>
+<circle cx="340" cy="150" r="60" fill="#BA7517" opacity="0.18" stroke="#BA7517" stroke-width="1"/>
+<text class="th" x="340" y="250" text-anchor="middle">Fermi surface</text>
+<text class="ts" x="340" y="268" text-anchor="middle">fixes the energy at E_F</text>
+<text class="t" x="425" y="156" text-anchor="middle">=</text>
+<circle cx="530" cy="150" r="60" fill="#BA7517" opacity="0.10" stroke="#BA7517" stroke-width="0.8"/>
+<path d="M455 205 L495 95 L605 95 L565 205 Z" fill="#7F77DD" opacity="0.08"/>
+<ellipse cx="530" cy="150" rx="26" ry="60" fill="none" stroke="#534AB7" stroke-width="3" transform="rotate(20 530 150)"/>
+<text class="th" x="530" y="250" text-anchor="middle">Ring</text>
+<text class="ts" x="530" y="268" text-anchor="middle">where the ↑ and ↓ Fermi sheets touch</text></svg>

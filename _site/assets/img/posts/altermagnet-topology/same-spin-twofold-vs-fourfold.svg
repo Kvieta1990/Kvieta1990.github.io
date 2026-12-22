@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="319" viewBox="0 11 680 319"><title>Why the same-spin crossing is twofold in an altermagnet</title><defs><style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#222}.ts{font-size:12px;fill:#555}.th{font-size:14px;font-weight:600;fill:#222}
+.arr{stroke:#666;stroke-width:1.5;fill:none}
+.leader{stroke:#888;stroke-width:0.6;stroke-dasharray:3 3;fill:none}
+.box{fill:#f4f4f2;stroke:#999}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+</style></defs><rect width="680" height="330" fill="#ffffff"/>
+<text class="th" x="170" y="34" text-anchor="middle">No spin splitting</text>
+<text class="th" x="510" y="34" text-anchor="middle">Altermagnetic spin splitting</text>
+<line x1="70" y1="80" x2="270" y2="240" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="70" y1="240" x2="270" y2="80" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="70" y1="80" x2="270" y2="240" stroke="#378ADD" stroke-width="2.5" stroke-dasharray="7 7"/>
+<line x1="70" y1="240" x2="270" y2="80" stroke="#378ADD" stroke-width="2.5" stroke-dasharray="7 7"/>
+<circle cx="170" cy="160" r="6" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text class="ts" x="170" y="268" text-anchor="middle">↑↑ and ↓↓ crossings coincide</text>
+<text class="ts" x="170" y="286" text-anchor="middle">→ fourfold point (4 bands meet)</text>
+<line x1="390" y1="80" x2="550" y2="240" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="390" y1="240" x2="550" y2="80" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="470" y1="80" x2="630" y2="240" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="470" y1="240" x2="630" y2="80" stroke="#378ADD" stroke-width="2.5"/>
+<circle cx="470" cy="160" r="6" fill="none" stroke="#D85A30" stroke-width="1.5"/>
+<circle cx="550" cy="160" r="6" fill="none" stroke="#378ADD" stroke-width="1.5"/>
+<text class="ts" x="470" y="268" text-anchor="middle">↑A meets ↑B</text>
+<text class="ts" x="560" y="268" text-anchor="middle">↓A meets ↓B</text>
+<text class="ts" x="510" y="286" text-anchor="middle">→ two separate twofold, same-spin crossings</text>
+<text class="ts" x="340" y="318" text-anchor="middle">orange = spin ↑ (sublattices A, B), blue = spin ↓</text></svg>

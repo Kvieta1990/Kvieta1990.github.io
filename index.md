@@ -49,7 +49,7 @@ About Me
   }
 </style>
 
-<div markdown="0" style="position: relative; max-width: 760px; margin: 0 auto;">
+<div markdown="0" style="position: relative; width: 100%; max-width: 760px; margin: 0 auto;">
   <span id="symmetry-reminder" style="position: absolute; top: 33%; left: 50%; z-index: 1; transform: translate(-50%, -50%); color: #b00020; font-size: 1.6em; font-weight: bold; white-space: nowrap; pointer-events: none;"></span>
   <div id="symmetry-cursor-hint" aria-hidden="true">
     <svg class="trail" style="animation-delay: 0.32s;" viewBox="0 0 24 24" width="32" height="32" overflow="visible"><g opacity="0.12" transform="translate(3 2) scale(0.7) translate(-3 -2)"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L14.5 21.6 L11 14.2 L17.5 14.2 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
@@ -58,7 +58,7 @@ About Me
     <svg class="trail" style="animation-delay: 0.08s;" viewBox="0 0 24 24" width="32" height="32" overflow="visible"><g opacity="0.5" transform="translate(3 2) scale(0.93) translate(-3 -2)"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L14.5 21.6 L11 14.2 L17.5 14.2 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
     <svg class="lead" style="animation-delay: 0s;" viewBox="0 0 24 24" width="32" height="32" overflow="visible"><g opacity="1" transform="translate(3 2) scale(1) translate(-3 -2)"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L14.5 21.6 L11 14.2 L17.5 14.2 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
   </div>
-  <canvas id="symmetry-canvas" width="760" height="650" role="img" aria-label="Interactive three-fold rotational, mirror, and 3_1 screw symmetry figure" style="display: block; width: 100%; height: auto; cursor: none; touch-action: none;"></canvas>
+  <canvas id="symmetry-canvas" width="760" height="650" role="img" aria-label="Interactive three-fold rotational, mirror, and 3_1 screw symmetry figure" style="display: block; width: 100%; max-width: 100%; height: auto; cursor: none; touch-action: none;"></canvas>
 </div>
 
 <p style="text-align: center; color: #b00020; font-style: italic; font-weight: bold">We all have moments up and down like those red triangles (hover mouse over the image to see them). However, life is all symmetric, and we can always choose to look at those up pointing ones.</p>

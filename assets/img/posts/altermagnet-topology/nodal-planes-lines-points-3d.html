@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodal planes, lines and pinch points</title>
+<style>
+:root{--text-primary:#222;--text-secondary:#5f5f5f;--border-strong:rgba(0,0,0,0.25);--surface-1:#f7f7f5}
+body{margin:0;padding:8px 10px;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text-primary);background:#ffffff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=range]{accent-color:#534AB7}
+button{font:inherit;padding:6px 12px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;cursor:pointer}
+button[aria-pressed="true"]{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+select{font:inherit;padding:4px 6px;border-radius:6px}
+</style></head><body>
+<h2 class="sr-only">Interactive 3D Brillouin zone of a tetragonal d-wave altermagnet. Without spin-orbit coupling, spin degeneracy lies on the nodal planes kx = ky and kx = -ky, which cut a schematic Fermi surface along two rings. With spin-orbit coupling the planes are gapped and degeneracy survives only on three lines along the kx, ky and kz axes, which meet the Fermi surface at six pinch points.</h2>
+<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+<button id="b0" aria-pressed="true">No SOC: nodal planes</button>
+<button id="b1" aria-pressed="false">With SOC: lines and points</button>
+<label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-secondary);margin-left:8px"><input type="checkbox" id="fs" checked> Fermi surface</label>
+</div>
+<div id="wrap" role="img" aria-label="3D Brillouin zone with nodal planes" style="position:relative;width:100%;height:440px;border-radius:12px;overflow:hidden;background:var(--surface-1)"></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--text-secondary)">
+<span id="lg0"><span style="display:inline-block;width:12px;height:12px;background:#7F77DD;opacity:.6;border-radius:2px;vertical-align:-1px"></span> nodal planes kx = ±ky (↑, ↓ degenerate)</span>
+<span id="lg1"><span style="display:inline-block;width:12px;height:4px;background:#534AB7;vertical-align:2px"></span> where ↑, ↓ Fermi sheets touch</span>
+<span id="lg2" style="display:none"><span style="display:inline-block;width:12px;height:4px;background:#D85A30;vertical-align:2px"></span> Lx <span style="display:inline-block;width:12px;height:4px;background:#1D9E75;vertical-align:2px;margin-left:6px"></span> Ly <span style="display:inline-block;width:12px;height:4px;background:#378ADD;vertical-align:2px;margin-left:6px"></span> Lz nodal lines</span>
+<span id="lg3" style="display:none"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #534AB7;vertical-align:-1px"></span> pinch points (type-II Weyl-like)</span>
+</div>
+<div id="out" aria-live="polite" aria-atomic="true" style="margin-top:12px;font-size:14px;color:var(--text-secondary)"></div>
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script>
+const PI=Math.PI,R=1.75;
+const wrap=document.getElementById('wrap');let W=wrap.clientWidth,H=440;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(window.devicePixelRatio||1);renderer.setSize(W,H);wrap.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,W/H,0.1,100);camera.position.set(8.5,5.5,9);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.update();
+scene.add(new THREE.AmbientLight(0xffffff,0.65));const dl=new THREE.DirectionalLight(0xffffff,0.5);dl.position.set(5,9,7);scene.add(dl);
+scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2*PI,2*PI,2*PI)),new THREE.LineBasicMaterial({color:0x9a9a9a})));
+function axisLine(a,b){return new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:0xbbbbbb}));}
+scene.add(axisLine(new THREE.Vector3(-PI,0,0),new THREE.Vector3(PI,0,0)));scene.add(axisLine(new THREE.Vector3(0,-PI,0),new THREE.Vector3(0,PI,0)));scene.add(axisLine(new THREE.Vector3(0,0,-PI),new THREE.Vector3(0,0,PI)));
+function label(text,x,y,z,parent){const cv=document.createElement('canvas');cv.width=128;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#6b6b6b';c.font='32px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,64,32);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.position.set(x,y,z);sp.scale.set(0.9,0.45,1);(parent||scene).add(sp);}
+label('kx',PI+0.6,0,0);label('kz',0,PI+0.5,0);label('ky',0,0,PI+0.6);label('Γ',0.3,-0.3,0.3);
+const planes=new THREE.Group();scene.add(planes);
+[-PI/4,PI/4].forEach(th=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(2*PI*Math.SQRT2,2*PI),new THREE.MeshBasicMaterial({color:0x7F77DD,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false}));p.rotation.y=th;planes.add(p);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*PI*Math.SQRT2,2*PI)),new THREE.LineBasicMaterial({color:0x7F77DD}));e.rotation.y=th;planes.add(e);});
+const fsMesh=new THREE.Mesh(new THREE.SphereGeometry(R,48,32),new THREE.MeshPhongMaterial({color:0xBA7517,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false,shininess:20}));scene.add(fsMesh);
+const rings=new THREE.Group();scene.add(rings);
+[[1,1],[1,-1]].forEach(([a,b])=>{const u=new THREE.Vector3(a,0,b).normalize(),v=new THREE.Vector3(0,1,0);const pts=[];for(let i=0;i<=96;i++){const t=2*PI*i/96;pts.push(u.clone().multiplyScalar(R*Math.cos(t)).add(v.clone().multiplyScalar(R*Math.sin(t))));}rings.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),160,0.035,6,true),new THREE.MeshBasicMaterial({color:0x534AB7})));});
+const lines=new THREE.Group();scene.add(lines);
+function tube(a,b,color){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),40,0.045,8,false),new THREE.MeshBasicMaterial({color}));}
+lines.add(tube(new THREE.Vector3(-PI,0,0),new THREE.Vector3(PI,0,0),0xD85A30));
+lines.add(tube(new THREE.Vector3(0,0,-PI),new THREE.Vector3(0,0,PI),0x1D9E75));
+lines.add(tube(new THREE.Vector3(0,-PI,0),new THREE.Vector3(0,PI,0),0x378ADD));
+label('Lx',PI-0.3,0.4,0,lines);label('Ly',0,0.4,PI-0.3,lines);label('Lz',0.4,PI-0.3,0,lines);
+const pts=new THREE.Group();scene.add(pts);
+[[R,0,0],[-R,0,0],[0,R,0],[0,-R,0],[0,0,R],[0,0,-R]].forEach(p=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x333333}));s.position.set(...p);pts.add(s);});
+let soc=false;
+const fsOn=()=>document.getElementById('fs').checked;
+function setStage(s){soc=s;document.getElementById('b0').setAttribute('aria-pressed',String(!s));document.getElementById('b1').setAttribute('aria-pressed',String(s));planes.visible=!s;rings.visible=!s&&fsOn();lines.visible=s;pts.visible=s&&fsOn();fsMesh.visible=fsOn();['lg0','lg1'].forEach(id=>document.getElementById(id).style.display=s?'none':'inline');['lg2','lg3'].forEach(id=>document.getElementById(id).style.display=s?'inline':'none');document.getElementById('out').textContent=s?'With SOC: the nodal planes are gapped. Spin degeneracy survives only on three lines, Lx (ky = kz = 0), Ly (kx = kz = 0) and Lz (kx = ky = 0). A closed Fermi surface meets them at six points, where the two spin-split sheets still touch; near each point the dispersion is a tilted cone, like a type-II Weyl node.':'No SOC: ↑ and ↓ are degenerate on the whole planes kx = ky and kx = −ky (for every kz). A closed Fermi surface cuts each plane along a ring, so the two spin-split Fermi sheets touch along two rings.';document.getElementById('wrap').setAttribute('aria-label',s?'3D Brillouin zone with three nodal lines and six pinch points':'3D Brillouin zone with two nodal planes');}
+document.getElementById('b0').addEventListener('click',()=>setStage(false));
+document.getElementById('b1').addEventListener('click',()=>setStage(true));
+document.getElementById('fs').addEventListener('change',()=>setStage(soc));
+setStage(false);
+(function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);})();
+new ResizeObserver(()=>{W=wrap.clientWidth;renderer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix();}).observe(wrap);
+</script>
+
+<script>(function(){function send(){parent.postMessage({iframeHeight:document.documentElement.scrollHeight},'*');}new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);setTimeout(send,500);})();</script>
+</body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-band d-wave altermagnet: spin-split bands in 3D</title>
+<style>
+:root{--text-primary:#222;--text-secondary:#5f5f5f;--border-strong:rgba(0,0,0,0.25);--surface-1:#f7f7f5}
+body{margin:0;padding:8px 10px;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text-primary);background:#ffffff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=range]{accent-color:#534AB7}
+button{font:inherit;padding:6px 12px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;cursor:pointer}
+button[aria-pressed="true"]{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+select{font:inherit;padding:4px 6px;border-radius:6px}
+</style></head><body>
+<h2 class="sr-only">Interactive 3D plot of a single-band d-wave altermagnet without spin-orbit coupling: spin-up and spin-down band surfaces, the crossing curve, its projection onto the momentum plane as the nodal line, and the points where it pierces the Fermi level.</h2>
+<div id="wrap" role="img" aria-label="3D band surfaces of a d-wave altermagnet with nodal line projection" style="position:relative;width:100%;height:440px;border-radius:12px;overflow:hidden;background:var(--surface-1)"></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:13px;color:var(--text-secondary)">
+<span><span style="display:inline-block;width:12px;height:12px;background:#D85A30;border-radius:2px;vertical-align:-1px"></span> spin ↑</span>
+<span><span style="display:inline-block;width:12px;height:12px;background:#378ADD;border-radius:2px;vertical-align:-1px"></span> spin ↓</span>
+<span><span style="display:inline-block;width:12px;height:4px;background:#534AB7;vertical-align:2px"></span> crossing curve in (k, E)</span>
+<span><span style="display:inline-block;width:12px;border-top:2px dashed #534AB7;vertical-align:3px"></span> nodal line in k (floor)</span>
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #534AB7;vertical-align:-1px"></span> pierces E_F (↑, ↓ Fermi surfaces touch)</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;margin-top:14px">
+<div style="display:flex;align-items:center;gap:10px"><label for="form" style="font-size:14px;color:var(--text-secondary);min-width:96px">d-wave form</label><select id="form" style="flex:1"><option value="x2y2">d(x²−y²): cos kx − cos ky</option><option value="xy">d(xy): 2 sin kx sin ky</option></select></div>
+<div style="display:flex;align-items:center;gap:10px"><label for="jj" style="font-size:14px;color:var(--text-secondary);min-width:96px">Splitting J</label><input type="range" id="jj" min="0" max="1.5" step="0.05" value="0.8" style="flex:1"><span id="jo" style="font-size:14px;font-weight:500;min-width:36px;text-align:right">0.80</span></div>
+<div style="display:flex;align-items:center;gap:10px"><label for="ef" style="font-size:14px;color:var(--text-secondary);min-width:96px">Fermi level</label><input type="range" id="ef" min="-4" max="4" step="0.05" value="-1" style="flex:1"><span id="efo" style="font-size:14px;font-weight:500;min-width:36px;text-align:right">-1.00</span></div>
+<div style="display:flex;align-items:center;gap:14px;font-size:14px;color:var(--text-secondary);flex-wrap:wrap">
+<label><input type="checkbox" id="su" checked> ↑</label>
+<label><input type="checkbox" id="sd" checked> ↓</label>
+<label><input type="checkbox" id="sf" checked> Fermi plane</label>
+<label><input type="checkbox" id="sn" checked> nodal lines</label>
+</div>
+</div>
+<div id="out" aria-live="polite" aria-atomic="true" style="margin-top:12px;font-size:14px;color:var(--text-secondary)"></div>
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script>
+const PI=Math.PI,N=90,SY=0.42,YB=-(4+3)*SY-0.1;
+const wrap=document.getElementById('wrap');
+let W=wrap.clientWidth,H=440;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(window.devicePixelRatio||1);renderer.setSize(W,H);wrap.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,W/H,0.1,100);camera.position.set(8,5.5,8);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0,-0.6,0);controls.enableDamping=true;controls.update();
+scene.add(new THREE.AmbientLight(0xffffff,0.62));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,10,6);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-6,-4,-5);scene.add(dl2);
+let form='x2y2',J=0.8,EF=-1;
+function f(kx,ky){return form==='x2y2'?Math.cos(kx)-Math.cos(ky):2*Math.sin(kx)*Math.sin(ky);}
+function eps(kx,ky){return -2*(Math.cos(kx)+Math.cos(ky));}
+function E(kx,ky,s){return eps(kx,ky)+s*J*f(kx,ky);}
+function makeSurf(color){const g=new THREE.BufferGeometry();const pos=new Float32Array((N+1)*(N+1)*3);g.setAttribute('position',new THREE.BufferAttribute(pos,3));const idx=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+1,c=a+N+1,d=c+1;idx.push(a,c,b,b,c,d);}g.setIndex(idx);const m=new THREE.MeshLambertMaterial({color,transparent:true,opacity:0.8,side:THREE.DoubleSide});const mesh=new THREE.Mesh(g,m);scene.add(mesh);return mesh;}
+const up=makeSurf(0xD85A30),dn=makeSurf(0x378ADD);
+function fillSurf(mesh,s){const p=mesh.geometry.attributes.position.array;let k=0;for(let i=0;i<=N;i++){const kx=-PI+2*PI*i/N;for(let j=0;j<=N;j++){const ky=-PI+2*PI*j/N;p[k++]=kx;p[k++]=E(kx,ky,s)*SY;p[k++]=ky;}}mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.computeVertexNormals();}
+const nodal=new THREE.Group();scene.add(nodal);
+const nodalMat=new THREE.MeshBasicMaterial({color:0x534AB7});
+const dashMat=new THREE.LineDashedMaterial({color:0x534AB7,dashSize:0.18,gapSize:0.12});
+const dotMat=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x222222});
+const dotRing=new THREE.MeshBasicMaterial({color:0x534AB7});
+function lines(){return form==='x2y2'?[s=>[s,s],s=>[s,-s]]:[s=>[s,0],s=>[0,s],s=>[PI,s],s=>[s,PI]];}
+function buildNodal(){while(nodal.children.length){const c=nodal.children.pop();if(c.geometry)c.geometry.dispose();}lines().forEach(fn=>{const pts=[],fl=[];for(let i=0;i<=80;i++){const s=-PI+2*PI*i/80;const [kx,ky]=fn(s);pts.push(new THREE.Vector3(kx,eps(kx,ky)*SY+0.01,ky));fl.push(new THREE.Vector3(kx,YB+0.01,ky));}nodal.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,0.035,6,false),nodalMat));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(fl),dashMat);ln.computeLineDistances();nodal.add(ln);});buildDots();}
+const dots=new THREE.Group();scene.add(dots);
+function buildDots(){while(dots.children.length){const c=dots.children.pop();c.geometry.dispose();}lines().forEach(fn=>{const M=600;let prev=null;for(let i=0;i<=M;i++){const s=-PI+2*PI*i/M;const [kx,ky]=fn(s);const g=eps(kx,ky)-EF;if(prev&&(prev.g<0)!==(g<0)){const t=prev.g/(prev.g-g);const x=prev.kx+(kx-prev.kx)*t,z=prev.ky+(ky-prev.ky)*t;const sp=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),dotMat);sp.position.set(x,EF*SY+0.01,z);dots.add(sp);const rg=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,24),dotRing);rg.position.copy(sp.position);rg.rotation.x=PI/2;dots.add(rg);}prev={g,kx,ky};}});}
+const fplane=new THREE.Mesh(new THREE.PlaneGeometry(2*PI,2*PI),new THREE.MeshBasicMaterial({color:0xBA7517,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));fplane.rotation.x=-PI/2;scene.add(fplane);
+function contourLines(s,color){const v=[];for(let i=0;i<=N;i++){v.push([]);const kx=-PI+2*PI*i/N;for(let j=0;j<=N;j++){const ky=-PI+2*PI*j/N;v[i].push(E(kx,ky,s)-EF);}}const seg=[];const K=i=>-PI+2*PI*i/N;function ip(i1,j1,i2,j2){const a=v[i1][j1],b=v[i2][j2],t=a/(a-b);return [K(i1)+(K(i2)-K(i1))*t,K(j1)+(K(j2)-K(j1))*t];}for(let i=0;i<N;i++)for(let j=0;j<N;j++){const pts=[];const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];for(let e=0;e<4;e++){const p=c[e],q=c[(e+1)%4];const a=v[p[0]][p[1]],b=v[q[0]][q[1]];if((a<0)!==(b<0))pts.push(ip(p[0],p[1],q[0],q[1]));}for(let k=0;k+1<pts.length;k+=2){seg.push(pts[k][0],EF*SY+0.012,pts[k][1],pts[k+1][0],EF*SY+0.012,pts[k+1][1]);}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color}));}
+let cu=null,cd=null;
+function buildContours(){[cu,cd].forEach(c=>{if(c){scene.remove(c);c.geometry.dispose();}});cu=contourLines(1,0x993C1D);cd=contourLines(-1,0x185FA5);scene.add(cu);scene.add(cd);fplane.position.y=EF*SY;}
+const frame=new THREE.Group();scene.add(frame);
+function label(text,x,y,z){const cv=document.createElement('canvas');cv.width=128;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#6b6b6b';c.font='32px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,64,32);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.position.set(x,y,z);sp.scale.set(0.9,0.45,1);frame.add(sp);}
+(function buildFrame(){const floor=new THREE.Mesh(new THREE.PlaneGeometry(2*PI,2*PI),new THREE.MeshBasicMaterial({color:0x9a9a9a,transparent:true,opacity:0.07,side:THREE.DoubleSide,depthWrite:false}));floor.rotation.x=-PI/2;floor.position.y=YB;frame.add(floor);const pts=[[-PI,YB,-PI],[PI,YB,-PI],[PI,YB,PI],[-PI,YB,PI],[-PI,YB,-PI]].map(p=>new THREE.Vector3(...p));frame.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x9a9a9a})));frame.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-PI,YB,-PI),new THREE.Vector3(-PI,-YB,-PI)]),new THREE.LineBasicMaterial({color:0x9a9a9a})));label('kx',PI+0.6,YB,-PI);label('ky',-PI,YB,PI+0.6);label('E',-PI,-YB+0.35,-PI);label('Γ',0,YB,0);label('X',PI,YB,0);label('M',PI,YB,PI);label('Y',0,YB,PI);})();
+function readout(n){const where=form==='x2y2'?'kx = ±ky (the diagonals)':'kx = 0, ky = 0 and the zone edges';document.getElementById('out').textContent='Nodal lines in k-space: '+where+'. The purple curve lifts them to the energy where E↑ = E↓; the dashed floor lines are their projection. At E_F = '+EF.toFixed(2)+' the curve pierces the Fermi plane at '+n+' point'+(n===1?'':'s')+', where the ↑ and ↓ Fermi surfaces touch.';}
+function applyVis(){up.visible=document.getElementById('su').checked;dn.visible=document.getElementById('sd').checked;const fp=document.getElementById('sf').checked;fplane.visible=fp;cu.visible=fp&&up.visible;cd.visible=fp&&dn.visible;const nv=document.getElementById('sn').checked;nodal.visible=nv;dots.visible=nv;}
+function rebuild(){fillSurf(up,1);fillSurf(dn,-1);buildNodal();buildContours();applyVis();readout(dots.children.length/2);}
+document.getElementById('form').addEventListener('change',e=>{form=e.target.value;rebuild();});
+document.getElementById('jj').addEventListener('input',e=>{J=parseFloat(e.target.value);document.getElementById('jo').textContent=J.toFixed(2);rebuild();});
+document.getElementById('ef').addEventListener('input',e=>{EF=parseFloat(e.target.value);document.getElementById('efo').textContent=EF.toFixed(2);buildDots();buildContours();applyVis();readout(dots.children.length/2);});
+['su','sd','sf','sn'].forEach(id=>document.getElementById(id).addEventListener('change',applyVis));
+rebuild();
+(function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);})();
+new ResizeObserver(()=>{W=wrap.clientWidth;renderer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix();}).observe(wrap);
+</script>
+
+<script>(function(){function send(){parent.postMessage({iframeHeight:document.documentElement.scrollHeight},'*');}new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);setTimeout(send,500);})();</script>
+</body></html>

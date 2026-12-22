@@ -30,6 +30,7 @@ div.index_bottom {
 .page_body {
   margin: auto;
   max-width: 1000px;
+  min-width: 0;
 }
 
 .contact-info {
