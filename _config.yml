@@ -48,6 +48,7 @@ navbar-links:
     - Board: "https://wbo.iris-home.net"
     - Plane Hunt Game: "plane_hunt.html"
     - Soccer Leagues Table: "/nav_pages/soccer_leagues"
+    - Upcoming Soccer Matches: "/nav_pages/soccer_fixtures"
   📱Contact: "contact"
 
 # --- Logo --- #
