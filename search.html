@@ -1,14 +1,21 @@
 ---
 layout: default
+title: Search Posts
 ---
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/instantsearch.css@8/themes/reset-min.css" />
 
 <style>
+  /* The default layout adds an empty spacer header below the page title;
+     hide it here so the search box sits close to the title. */
+  .intro-header:empty {
+    display: none;
+  }
+
   .search-wrapper {
     max-width: 860px;
     margin: 0 auto;
-    padding: 20px 0 40px;
+    padding: 0 0 40px;
   }
 
   .ais-SearchBox {
@@ -234,7 +241,7 @@ layout: default
     search.addWidgets([
       instantsearch.widgets.searchBox({
         container: '#searchbox',
-        placeholder: 'Search posts\u2026',
+        placeholder: 'Type in keywords to search posts...',
         autofocus: true,
         showLoadingIndicator: true,
       }),

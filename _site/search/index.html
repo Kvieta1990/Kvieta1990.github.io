@@ -3,13 +3,13 @@
 <!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
 <head>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/random-favicon.svg">
-<link rel="icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
 <link rel="manifest" href="/assets/img/site.webmanifest">
-<link rel="mask-icon" href="/assets/img/random-favicon.svg" color="#202A44">
-<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/random-favicon.svg">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
 <meta name="msapplication-TileColor" content="#202A44">
 <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
 <meta name="theme-color" content="#ffffff">
@@ -20,7 +20,7 @@
 
   
 
-  <title>Yuanpeng&apos;s Blog</title>
+  <title>Search Posts</title>
 
   
   <meta name="author" content="Yuanpeng Zhang">
@@ -94,7 +94,7 @@
 
   
   <meta property="og:site_name" content="Yuanpeng's Blog">
-  <meta property="og:title" content="Yuanpeng&apos;s Blog">
+  <meta property="og:title" content="Search Posts">
   <meta property="og:description" content="&amp;#9888;&amp;#65039; Could not connect to the search server. Please check back later.">
 
   
@@ -113,7 +113,7 @@
   <meta name="twitter:site" content="@">
   <meta name="twitter:creator" content="@">
 
-  <meta property="twitter:title" content="Yuanpeng&apos;s Blog">
+  <meta property="twitter:title" content="Search Posts">
   <meta property="twitter:description" content="&amp;#9888;&amp;#65039; Could not connect to the search server. Please check back later.">
 
   
@@ -205,8 +205,8 @@
 								  <a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
 								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
 								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
-								  <a target="_blank" class="dropdown-item" href="https://info.iris-home.net">Info Hub</a>
 								  
+                    <a class="dropdown-item" href="/info.html">Info Hub</a>
                     <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
 								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
 								  <a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
@@ -214,8 +214,8 @@
 								  
                     <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
 								  
-                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a><a target="_blank" class="dropdown-item" href="https://info.iris-home.net">Info Hub</a>
-								  
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+                    <a class="dropdown-item" href="/info.html">Info Hub</a>
             </div>
           </li>
         
@@ -270,7 +270,29 @@ if (chromeAgent) {
 
 
 
-<div class="intro-header"></div>
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="page-heading">
+						<h1>Search Posts</h1>
+          
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
 
 
 
@@ -284,10 +306,16 @@ if (chromeAgent) {
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/instantsearch.css@8/themes/reset-min.css" />
 
 <style>
+  /* The default layout adds an empty spacer header below the page title;
+     hide it here so the search box sits close to the title. */
+  .intro-header:empty {
+    display: none;
+  }
+
   .search-wrapper {
     max-width: 860px;
     margin: 0 auto;
-    padding: 20px 0 40px;
+    padding: 0 0 40px;
   }
 
   .ais-SearchBox {
@@ -513,7 +541,7 @@ if (chromeAgent) {
     search.addWidgets([
       instantsearch.widgets.searchBox({
         container: '#searchbox',
-        placeholder: 'Search posts\u2026',
+        placeholder: 'Type in keywords to search posts...',
         autofocus: true,
         showLoadingIndicator: true,
       }),

@@ -11,7 +11,7 @@ layout: base
 
 <div class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
   <div class="row">
-    <div class="{% if page.full-width %} col {% elsif show_toc %} col-xl-8 offset-xl-1 col-lg-8 offset-lg-1 col-12 {% else %} col-xl-10 offset-xl-1 col-lg-12 offset-lg-1 {% endif %}">
+    <div class="{% if page.full-width %} col {% elsif show_toc %} col-xl-8 col-lg-9 col-12 post-col-with-toc {% else %} col-xl-10 offset-xl-1 col-lg-12 offset-lg-1 {% endif %}">
 
       {% if page.gh-repo %}
         {% assign gh_split =  page.gh-repo | split:'/'  %}
@@ -85,7 +85,7 @@ layout: base
     </div>
 
     {% if show_toc %}
-    <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block order-first toc-col">
       <nav id="toc-container" class="toc-sidebar">
         <div class="toc-title">Contents</div>
         <ul id="toc-list"></ul>

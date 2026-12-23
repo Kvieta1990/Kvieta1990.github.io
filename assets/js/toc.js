@@ -15,6 +15,16 @@
     );
 
     if (headings.length < 2) {
+      // No TOC: hide its (left) column and centre the post instead.
+      var tocCol = tocContainer.closest('.toc-col');
+      if (tocCol) {
+        tocCol.classList.remove('d-lg-block');
+      }
+      var postCol = document.querySelector('.post-col-with-toc');
+      if (postCol) {
+        postCol.classList.add('offset-xl-2', 'offset-lg-1', 'col-lg-10');
+        postCol.classList.remove('col-lg-9');
+      }
       tocContainer.style.display = 'none';
       return;
     }

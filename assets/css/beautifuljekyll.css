@@ -437,11 +437,30 @@ img {
         }
  }
 
+/* Sticky footer: on pages shorter than the window, the footer sits at the
+   bottom of the screen. body::after is a flexible spacer placed (via `order`)
+   just before the footer, so the footer keeps its own margins (including the
+   home page's negative top margin). */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body::after {
+  content: "";
+  flex: 1 0 0;
+  order: 1;
+}
+body > footer,
+body > footer ~ * {
+  order: 2;
+}
+
 footer {
   padding: 1.875rem 0;
   border-top: 1px #EAEAEA solid;
   margin-top: 3.125rem;
-  margin-bottom:-100px;
+  margin-bottom: 0;
   /*margin-top: -200px;*/
   font-size: 0.875rem;
   background-color: {{ site.footer-col | default: "#EAEAEA" }};
@@ -1076,8 +1095,8 @@ pre {
   top: 5.3125rem;
   max-height: calc(100vh - 6.5625rem);
   overflow-y: auto;
-  padding: 0.9375rem 0 0.9375rem 1.25rem;
-  border-left: 0.0625rem solid #e0e0e0;
+  padding: 0.9375rem 1.25rem 0.9375rem 0;
+  border-right: 0.0625rem solid #e0e0e0;
   font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 0.875rem;
 }
@@ -1108,7 +1127,6 @@ pre {
   line-height: 1.3;
   border-left: 0.125rem solid transparent;
   padding-left: 0.625rem;
-  margin-left: -0.75rem;
 }
 
 .toc-sidebar .toc-link:hover {
