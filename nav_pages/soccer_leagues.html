@@ -1,0 +1,298 @@
+---
+layout: page
+title: Soccer Leagues Table
+subtitle: Premier League, La Liga and Bundesliga, live from ESPN
+permalink: /nav_pages/soccer_leagues/
+comments: false
+margin-bg: false
+js:
+  - "/assets/js/soccer-pitch.js"
+---
+
+<style>
+#pl-wrap { --pl-ink:#17232f; --pl-muted:#64748b; --pl-line:#e5eaf0; --pl-head:#f5f7fa;
+  --pl-ucl:#1f8a5b; --pl-uel:#2f6fb2; --pl-uecl:#c58a12; --pl-relpo:#e07a3a; --pl-rel:#c43d3d;
+  font-variant-numeric: tabular-nums; color: var(--pl-ink); }
+#pl-wrap .pl-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; margin-bottom:1.5rem; }
+#pl-wrap .pl-jump { display:flex; flex-wrap:wrap; gap:.4rem; }
+#pl-wrap .pl-jump a { border:1px solid var(--pl-line); border-radius:999px; padding:.2rem .8rem; font-size:.85rem; color:var(--pl-ink); text-decoration:none; background:#fff; }
+#pl-wrap .pl-jump a:hover { background:var(--pl-head); }
+#pl-wrap .pl-meta { color:var(--pl-muted); font-size:.875rem; display:flex; align-items:center; gap:.6rem; }
+#pl-wrap .pl-refresh { border:1px solid var(--pl-line); background:#fff; border-radius:6px; padding:.15rem .6rem; font-size:.8rem; color:var(--pl-ink); cursor:pointer; }
+#pl-wrap .pl-refresh:hover { background:var(--pl-head); }
+#pl-wrap .pl-league { margin-bottom:2.75rem; scroll-margin-top:90px; }
+#pl-wrap .pl-season { font-size:1.35rem; font-weight:700; margin:0 0 .75rem; }
+#pl-wrap .pl-card { border:1px solid var(--pl-line); border-radius:10px; overflow-x:auto; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,.06); }
+#pl-wrap table { width:100%; border-collapse:collapse; margin:0; font-size:.95rem; }
+#pl-wrap th, #pl-wrap td { padding:.55rem .5rem; text-align:center; border:0; white-space:nowrap; }
+#pl-wrap thead th { background:var(--pl-head); color:var(--pl-muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--pl-line); }
+#pl-wrap tbody tr { border-bottom:1px solid var(--pl-line); }
+#pl-wrap tbody tr:last-child { border-bottom:0; }
+#pl-wrap tbody tr:hover { background:#f8fafc; }
+#pl-wrap tbody tr.pl-cut td { border-bottom:2px dashed #cbd5e1; }
+#pl-wrap td.pl-pos { width:3rem; font-weight:600; position:relative; }
+#pl-wrap td.pl-pos::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--zone, transparent); }
+#pl-wrap .pl-mv { display:inline-block; width:.8rem; font-size:.6rem; margin-left:.15rem; vertical-align:middle; }
+#pl-wrap .pl-up { color:var(--pl-ucl); } #pl-wrap .pl-down { color:var(--pl-rel); }
+#pl-wrap th.pl-club, #pl-wrap td.pl-club { text-align:left; }
+#pl-wrap td.pl-club a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:.6rem; font-weight:500; }
+#pl-wrap td.pl-club a:hover { text-decoration:underline; }
+#pl-wrap td.pl-club img { width:24px; height:24px; object-fit:contain; flex:none; }
+#pl-wrap .pl-abbr { display:none; }
+#pl-wrap td.pl-pts { font-weight:700; font-size:1rem; }
+#pl-wrap th.pl-pts { color:var(--pl-ink); }
+#pl-wrap td.pl-gd-pos { color:var(--pl-ucl); } #pl-wrap td.pl-gd-neg { color:var(--pl-rel); }
+#pl-wrap .pl-dim { color:var(--pl-muted); }
+#pl-wrap td.pl-form { padding-left:.9rem; }
+#pl-wrap .pl-f { display:inline-flex; align-items:center; justify-content:center; width:1.25rem; height:1.25rem; border-radius:50%; margin:0 1px; font-size:.65rem; font-weight:700; color:#fff; cursor:default; }
+#pl-wrap .pl-f-W { background:var(--pl-ucl); } #pl-wrap .pl-f-D { background:#94a3b8; } #pl-wrap .pl-f-L { background:var(--pl-rel); }
+#pl-wrap .pl-f-none { background:transparent; border:1px dashed #cbd5e1; }
+#pl-wrap .pl-f-W:last-child { box-shadow:0 0 0 2px #fff, 0 0 0 3px var(--pl-ucl); }
+#pl-wrap .pl-f-D:last-child { box-shadow:0 0 0 2px #fff, 0 0 0 3px #94a3b8; }
+#pl-wrap .pl-f-L:last-child { box-shadow:0 0 0 2px #fff, 0 0 0 3px var(--pl-rel); }
+#pl-wrap .pl-legend { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:.8rem; font-size:.85rem; color:var(--pl-muted); }
+#pl-wrap .pl-legend span::before { content:""; display:inline-block; width:.75rem; height:.75rem; border-radius:2px; background:var(--zone); margin-right:.4rem; vertical-align:-1px; }
+#pl-wrap .pl-note { margin-top:.6rem; font-size:.8rem; color:var(--pl-muted); }
+#pl-wrap .pl-status { padding:2rem; text-align:center; color:var(--pl-muted); }
+@media (max-width: 640px) {
+  #pl-wrap .pl-hide-sm { display:none; }
+  #pl-wrap .pl-name { display:none; }
+  #pl-wrap .pl-abbr { display:inline; }
+  #pl-wrap th, #pl-wrap td { padding:.5rem .35rem; }
+  #pl-wrap .pl-f { width:1rem; height:1rem; font-size:.55rem; margin:0; }
+}
+</style>
+
+<div id="pl-wrap">
+  <div class="pl-top">
+    <nav class="pl-jump" id="pl-jump" aria-label="Jump to league"></nav>
+    <div class="pl-meta"><span id="pl-updated">Loading…</span><button type="button" class="pl-refresh" id="pl-refresh">Refresh</button></div>
+  </div>
+  <div id="pl-leagues"></div>
+  <p class="pl-note">Data: ESPN. Qualification zones are as ESPN reports them and can shift with cup winners. Form shows the last five league matches, newest on the right (ringed); hover a dot for the score.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LEAGUES = [
+    { code: "eng.1", name: "Premier League" },
+    { code: "esp.1", name: "La Liga" },
+    { code: "ger.1", name: "Bundesliga" }
+  ];
+  var API = "https://site.api.espn.com/apis/";
+  var CACHE_KEY = "soccer-tables-v1";
+  var CACHE_MS = 10 * 60 * 1000;
+  var ZONES = [
+    { re: /champions/i,  color: "var(--pl-ucl)"   },
+    { re: /conference/i, color: "var(--pl-uecl)"  },
+    { re: /europa/i,     color: "var(--pl-uel)"   },
+    { re: /playoff/i,    color: "var(--pl-relpo)" },
+    { re: /relegat/i,    color: "var(--pl-rel)"   }
+  ];
+  var COLS = 11;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function getJSON(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  function zoneColor(note) {
+    if (!note || !note.description) return "";
+    for (var i = 0; i < ZONES.length; i++) if (ZONES[i].re.test(note.description)) return ZONES[i].color;
+    var m = /#?([0-9a-f]{6})/i.exec(note.color || "");
+    return m ? "#" + m[1] : "";
+  }
+
+  // ---------- data ----------
+
+  function parseTable(data) {
+    var st = data.children[0].standings;
+    var rows = st.entries.map(function (e) {
+      var s = {};
+      (e.stats || []).forEach(function (x) { s[x.name] = x.value; });
+      var t = e.team || {};
+      var link = (t.links || []).filter(function (l) { return /^https:\/\/www\.espn\.com\//.test(l.href); })[0];
+      return {
+        id: String(t.id), rank: s.rank, move: s.rankChange || 0,
+        name: t.displayName || t.name, abbr: t.abbreviation,
+        logo: t.logos && t.logos[0] ? t.logos[0].href : "",
+        link: link ? link.href : "",
+        p: s.gamesPlayed, w: s.wins, d: s.ties, l: s.losses,
+        gf: s.pointsFor, ga: s.pointsAgainst, gd: s.pointDifferential, pts: s.points,
+        zone: e.note ? e.note.description : "", color: zoneColor(e.note)
+      };
+    });
+    rows.sort(function (a, b) {
+      return (a.rank || 99) - (b.rank || 99) || b.pts - a.pts || b.gd - a.gd || b.gf - a.gf;
+    });
+    return { season: st.seasonDisplayName || data.name, rows: rows };
+  }
+
+  // Last five completed league matches for one team, oldest first.
+  function fetchForm(code, id) {
+    return getJSON(API + "site/v2/sports/soccer/" + code + "/teams/" + id + "/schedule")
+      .then(function (data) {
+        var games = [];
+        (data.events || []).forEach(function (ev) {
+          var c = ev.competitions && ev.competitions[0];
+          if (!c || !c.status || !c.status.type || !c.status.type.completed) return;
+          var me = null, op = null;
+          (c.competitors || []).forEach(function (x) {
+            if (String(x.team && x.team.id) === id) me = x; else op = x;
+          });
+          if (!me || !op) return;
+          var sc = function (x) { return parseInt(x.score && x.score.displayValue != null ? x.score.displayValue : x.score, 10); };
+          var a = sc(me), b = sc(op);
+          if (isNaN(a) || isNaN(b)) return;
+          games.push({
+            t: Date.parse(ev.date), r: a > b ? "W" : a < b ? "L" : "D",
+            s: a + "\u2013" + b, op: (op.team && op.team.abbreviation) || "", h: me.homeAway === "home"
+          });
+        });
+        games.sort(function (x, y) { return x.t - y.t; });
+        return games.slice(-5);
+      })
+      .catch(function () { return null; });
+  }
+
+  // ---------- view ----------
+
+  function formHTML(f) {
+    if (!f) return '<span class="pl-dim">&ndash;</span>';
+    var out = f.map(function (g) {
+      var tip = { W: "Won", D: "Drew", L: "Lost" }[g.r] + " " + g.s + (g.h ? " vs " : " at ") + g.op + ", " +
+        new Date(g.t).toLocaleDateString([], { day: "numeric", month: "short" });
+      return '<span class="pl-f pl-f-' + g.r + '" title="' + esc(tip) + '">' + g.r + '</span>';
+    });
+    while (out.length < 5) out.unshift('<span class="pl-f pl-f-none"></span>');
+    return out.join("");
+  }
+
+  function status(msg) {
+    return '<tr><td colspan="' + COLS + '" class="pl-status">' + msg + '</td></tr>';
+  }
+
+  // Build an empty section per league, in order.
+  function scaffold() {
+    $("pl-jump").innerHTML = LEAGUES.map(function (L) {
+      return '<a href="#lg-' + L.code + '">' + esc(L.name) + '</a>';
+    }).join("");
+    $("pl-leagues").innerHTML = LEAGUES.map(function (L) {
+      var id = "lg-" + L.code;
+      return '<section class="pl-league" id="' + id + '">' +
+        '<h2 class="pl-season" id="' + id + '-title">' + esc(L.name) + '</h2>' +
+        '<div class="pl-card"><table aria-labelledby="' + id + '-title"><thead><tr>' +
+          '<th scope="col" title="Position">#</th>' +
+          '<th scope="col" class="pl-club">Club</th>' +
+          '<th scope="col" title="Played">P</th>' +
+          '<th scope="col" title="Won">W</th>' +
+          '<th scope="col" title="Drawn">D</th>' +
+          '<th scope="col" title="Lost">L</th>' +
+          '<th scope="col" class="pl-hide-sm" title="Goals for">GF</th>' +
+          '<th scope="col" class="pl-hide-sm" title="Goals against">GA</th>' +
+          '<th scope="col" title="Goal difference">GD</th>' +
+          '<th scope="col" class="pl-pts" title="Points">Pts</th>' +
+          '<th scope="col" class="pl-form" title="Last five league matches, oldest to newest">Form</th>' +
+        '</tr></thead><tbody id="' + id + '-body">' + status("Loading the latest table…") + '</tbody></table></div>' +
+        '<div class="pl-legend" id="' + id + '-legend"></div>' +
+        '</section>';
+    }).join("");
+  }
+
+  function renderLeague(L, t) {
+    var id = "lg-" + L.code;
+    $(id + "-title").textContent = t.season || L.name;
+
+    var legend = {}, order = [];
+    $(id + "-body").innerHTML = t.rows.map(function (r, i) {
+      if (r.zone && !legend[r.zone]) { legend[r.zone] = r.color; order.push(r.zone); }
+      var next = t.rows[i + 1];
+      var cut = next && next.zone !== r.zone && (r.zone || next.zone) ? "pl-cut" : "";
+      var mv = r.move > 0 ? '<span class="pl-mv pl-up" title="Up ' + r.move + '">&#9650;</span>'
+             : r.move < 0 ? '<span class="pl-mv pl-down" title="Down ' + (-r.move) + '">&#9660;</span>'
+             : '<span class="pl-mv"></span>';
+      var gd = r.gd > 0 ? "+" + r.gd : String(r.gd);
+      var club = '<img src="' + esc(r.logo) + '" alt="" loading="lazy">' +
+                 '<span class="pl-name">' + esc(r.name) + '</span><span class="pl-abbr">' + esc(r.abbr) + '</span>';
+      return '<tr class="' + cut + '"' + (r.zone ? ' title="' + esc(r.zone) + '"' : "") + '>' +
+        '<td class="pl-pos" style="--zone:' + (r.color || "transparent") + '">' + r.rank + mv + '</td>' +
+        '<td class="pl-club">' + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + club + '</a>' : club) + '</td>' +
+        '<td>' + r.p + '</td><td>' + r.w + '</td><td>' + r.d + '</td><td>' + r.l + '</td>' +
+        '<td class="pl-hide-sm pl-dim">' + r.gf + '</td><td class="pl-hide-sm pl-dim">' + r.ga + '</td>' +
+        '<td class="' + (r.gd > 0 ? "pl-gd-pos" : r.gd < 0 ? "pl-gd-neg" : "") + '">' + gd + '</td>' +
+        '<td class="pl-pts">' + r.pts + '</td>' +
+        '<td class="pl-form">' + (t.form ? formHTML(t.form[r.id]) : '<span class="pl-dim">&hellip;</span>') + '</td></tr>';
+    }).join("");
+
+    $(id + "-legend").innerHTML = order.map(function (z) {
+      return '<span style="--zone:' + legend[z] + '">' + esc(z) + '</span>';
+    }).join("");
+  }
+
+  function stamp(t) {
+    $("pl-updated").textContent = "Updated " + new Date(t).toLocaleString([], {
+      month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  // ---------- load ----------
+
+  function readCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      return c && Date.now() - c.t < CACHE_MS ? c : null;
+    } catch (e) { return null; }
+  }
+
+  function loadLeague(L) {
+    return getJSON(API + "v2/sports/soccer/" + L.code + "/standings").then(function (data) {
+      var table = parseTable(data);
+      renderLeague(L, table);
+      return Promise.all(table.rows.map(function (r) { return fetchForm(L.code, r.id); })).then(function (forms) {
+        table.form = {};
+        table.rows.forEach(function (r, i) { table.form[r.id] = forms[i]; });
+        renderLeague(L, table);
+        return table;
+      });
+    }).catch(function () {
+      var body = $("lg-" + L.code + "-body");
+      if (!body.querySelector(".pl-pos")) body.innerHTML = status("This table could not be loaded right now. Please try Refresh in a moment.");
+      return null;
+    });
+  }
+
+  function load(force) {
+    var c = !force && readCache();
+    if (c) {
+      LEAGUES.forEach(function (L) { if (c.tables[L.code]) renderLeague(L, c.tables[L.code]); });
+      stamp(c.t);
+      return;
+    }
+    $("pl-updated").textContent = "Loading…";
+    var now = Date.now();
+    Promise.all(LEAGUES.map(loadLeague)).then(function (tables) {
+      var ok = tables.every(Boolean);
+      if (tables.some(Boolean)) stamp(now); else $("pl-updated").textContent = "Could not reach ESPN";
+      if (ok) {
+        var store = { t: now, tables: {} };
+        LEAGUES.forEach(function (L, i) { store.tables[L.code] = tables[i]; });
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+    });
+  }
+
+  scaffold();
+  $("pl-refresh").addEventListener("click", function () { load(true); });
+  load(false);
+})();
+</script>

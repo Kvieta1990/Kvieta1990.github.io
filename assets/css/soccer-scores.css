@@ -1,0 +1,119 @@
+---
+layout: null
+---
+
+/* Latest soccer results in the navbar, mirrored around the centred avatar.
+   See assets/js/soccer-scores.js. */
+
+.soccer-scores {
+  /* distance from the page centre to the inner edge of each column:
+     half the avatar width + breathing room */
+  --ss-gap: 2.3rem;                       /* avatar 3.125rem wide below 1200px */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity .4s ease-in-out;
+}
+
+@media (min-width: 1200px) {
+  .navbar-custom.top-nav-regular .soccer-scores { --ss-gap: 4.1rem; }   /* avatar 6.25rem */
+}
+/* Avatar fades out once the page scrolls; the columns close in on the centre. */
+.navbar-custom.top-nav-short .soccer-scores { --ss-gap: 0.4rem; }
+.navbar-custom.top-nav-expanded .soccer-scores,
+.soccer-scores.ss-hidden,
+.soccer-scores.ss-empty {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.soccer-scores .ss-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: left .5s ease-in-out, right .5s ease-in-out;
+}
+.soccer-scores .ss-left  { right: calc(50% + var(--ss-gap)); align-items: flex-end; }
+.soccer-scores .ss-right { left:  calc(50% + var(--ss-gap)); align-items: flex-start; }
+
+.soccer-scores .ss-card {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.375rem;
+  padding: 0 0.45rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: {{ site.navbar-text-col | default: "#404040" }};
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition: background .2s, box-shadow .2s;
+}
+.soccer-scores a.ss-card:hover,
+.soccer-scores a.ss-card:focus {
+  background: #fff;
+  color: {{ site.hover-col | default: "#0085A1" }};
+  text-decoration: none;
+}
+
+.soccer-scores .ss-crest {
+  width: 1.125rem;
+  height: 1.125rem;
+  object-fit: contain;
+}
+.soccer-scores .ss-abbr { font-size: 0.625rem; letter-spacing: .03em; }
+.soccer-scores .ss-score {
+  min-width: 1.9rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Result from the followed club's point of view: a thin underline. */
+.soccer-scores .ss-card::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 1px;
+}
+.soccer-scores .ss-win::after  { background: #2e9d5b; }
+.soccer-scores .ss-draw::after { background: #9a9a9a; }
+.soccer-scores .ss-loss::after { background: #d0453b; }
+
+/* In-progress match: pulsing dot. */
+.soccer-scores .ss-live::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e53935;
+  animation: ss-pulse 1.6s ease-in-out infinite;
+}
+/* Short (~50px) navbar: scrolled, or below the xl breakpoint. */
+.navbar-custom.top-nav-short .soccer-scores .ss-side { gap: 0.2rem; }
+.navbar-custom.top-nav-short .soccer-scores .ss-card { height: 1.2rem; }
+@media (max-width: 1199px) {
+  .soccer-scores .ss-side { gap: 0.2rem; }
+  .soccer-scores .ss-card { height: 1.2rem; }
+}
+
+@keyframes ss-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .soccer-scores .ss-live::before { animation: none; }
+  .soccer-scores .ss-side { transition: none; }
+}

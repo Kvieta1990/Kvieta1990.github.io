@@ -51,7 +51,7 @@ $$
 
 so a spin-up band and a spin-down band cannot hybridize. Whenever $$E_\uparrow(\mathbf k)=E_\downarrow(\mathbf k)$$ they simply pass through each other. This is a single condition on $$\mathbf k$$, so opposite-spin crossings generically form lines in a 2D Brillouin zone and surfaces in a 3D one.
 
-Such a crossing is protected, but only by symmetry: by spin conservation, and for the nodal planes also by the spin-group operation that maps the up sublattice onto the down sublattice. It is not topological. Each block $$H_\uparrow$$ or $$H_\downarrow$$ is perfectly smooth through the crossing; neither spin sector sees a band inversion, a Berry-phase singularity or a monopole there, and a loop in $$\mathbf k$$-space that passes through the crossing picks up no quantized Zak phase. There is therefore no invariant attached to the crossing and no bulk–boundary correspondence that would force a surface state.
+Such a crossing is protected, but only by symmetry: by spin conservation, and for the nodal planes also by the spin-group operation that maps the up sublattice onto the down sublattice. `It is not topological`. Each block $$H_\uparrow$$ or $$H_\downarrow$$ is perfectly smooth through the crossing; neither spin sector sees a band inversion, a Berry-phase singularity or a monopole there, and a loop in $$\mathbf k$$-space that passes through the crossing picks up no quantized Zak phase. There is therefore no invariant attached to the crossing and no bulk–boundary correspondence that would force a surface state.
 
 The rule behind both cases is that **bands that can mix avoid each other, while bands that cannot mix are free to cross**. Within one spin, two orbitals $$a$$ and $$b$$ mix through a hybridization $$V$$, and their bands repel:
 
@@ -80,6 +80,19 @@ Hybridization is the cause and the avoided crossing is the effect (Fig. 2); the 
 
 ![Mixing versus crossing](/assets/img/posts/altermagnet-topology/mixing-vs-crossing.svg)
 *Figure 2. Left: within one spin, the orbital bands (dashed) would cross, but the hybridization $$V$$ pushes the eigenbands (solid) apart by at least $$2\lvert V\rvert$$. Right: a spin-up and a spin-down band have no term that mixes them, so they cross.*
+
+:::info
+**Side note: crossing versus avoided crossing.** The diagonal entries $$\varepsilon_a(\mathbf k)$$ and $$\varepsilon_b(\mathbf k)$$ are the orbital energies the bands would have if the orbitals did not couple, $$V=0$$. These unmixed bands cross wherever $$\varepsilon_a=\varepsilon_b$$, i.e. $$\delta=0$$. With $$V\neq0$$ the eigenvalues are
+
+$$
+E_\pm=\bar\varepsilon\pm\sqrt{\delta^2+V^2},\qquad \bar\varepsilon=\frac{\varepsilon_a+\varepsilon_b}{2},
+$$
+
+and their separation $$2\sqrt{\delta^2+V^2}$$ can vanish only if $$\delta=0$$ and $$V=0$$ hold together. The gap is therefore at least $$2\lvert V\rvert$$, smallest exactly where the unmixed bands would have crossed. Far from that point each eigenband follows one unmixed band and is almost a pure orbital. At $$\delta=0$$ both are equal mixtures, and across it each band swaps character, so the upper band changes from mostly $$b$$ to mostly $$a$$ (Fig. S1). Two bands of the same spin always have such a $$V$$ unless a symmetry forbids it, so they avoid each other. Between opposite spins the off-diagonal entry is exactly zero without SOC, so those bands behave like the unmixed lines and cross.
+
+![Avoided crossing and orbital character](/assets/img/posts/altermagnet-topology/avoided-crossing-character.svg)
+*Figure S1. Unmixed orbital bands $$\varepsilon_a$$ and $$\varepsilon_b$$ (dashed) cross, while the eigenvalues $$E_\pm$$ (solid, $$V=0.4$$) are separated by at least $$2\lvert V\rvert$$ and swap orbital character across the would-be crossing.*
+:::
 
 **Lines and loops in a two-orbital altermagnet.** With $$\varepsilon_{a,b}=\mp2t(\cos k_x+\cos k_y)\pm\Delta$$ and $$f=\cos k_x-\cos k_y$$, the model above has four bands, two per spin, and two kinds of opposite-spin crossings (Fig. 3).
 
@@ -120,9 +133,22 @@ The altermagnetic splitting also explains why a same-spin crossing is **twofold*
 
 ## 4. Same-spin crossings in 2D: Dirac or Weyl points, and mirror Chern bands
 
-In 2D, a same-spin crossing is a point. Antonenko, Fernandes and Venderbos found such crossings in minimal models of 2D and 3D altermagnets, between bands of the same spin but opposite sublattice. In 2D, SOC gaps them out, resulting in mirror Chern bands that enable the quantum spin Hall effect and that become trivial as the magnetic moment grows [[2]](#ref-2). For the out-of-plane Néel direction, gapping these points produces the topological quantum spin Hall state [[4]](#ref-4). The monolayer Fe$$_2$$Te$$_2$$O follows the same route from a material calculation. Without SOC it is an altermagnetic Weyl semimetal with two Weyl points per spin channel near the Fermi level, and with SOC it becomes a magnetic mirror Chern insulator with $$C_+=1$$, $$C_-=-1$$ and $$C_m=1$$ [[5]](#ref-5).
+In 2D, a same-spin crossing is a point. Antonenko, Fernandes and Venderbos found such crossings in minimal models of 2D and 3D altermagnets, between bands of the same spin but opposite sublattice. In 2D, SOC gaps them out, resulting in mirror Chern bands that enable the quantum spin Hall effect and that become trivial as the magnetic moment grows [[2]](#ref-2). `For the out-of-plane Néel direction, gapping these points produces the topological quantum spin Hall state` [[4]](#ref-4). The monolayer Fe$$_2$$Te$$_2$$O follows the same route from a material calculation. Without SOC it is an altermagnetic Weyl semimetal with two Weyl points per spin channel near the Fermi level, and with SOC it becomes a magnetic mirror Chern insulator with $$C_+=1$$, $$C_-=-1$$ and $$C_m=1$$ [[5]](#ref-5).
 
-The two papers describe the same object under different names. In 2D, a twofold linear crossing is often called a **Dirac point**, following graphene, because its low-energy Hamiltonian is a 2D massless Dirac Hamiltonian $$H=v(q_x\sigma_x+q_y\sigma_y)$$. It is also called a **Weyl point**, which emphasises that the crossing bands are non-degenerate and spin-polarized. The real distinction is with 3D. A 2D crossing is not a monopole and can be gapped by a mass term, here supplied by SOC, whereas a 3D Weyl node carries a charge $$\chi$$ and survives any small perturbation.
+:::info
+**A quantum spin Hall state without time reversal.** The magnetic order breaks time reversal, and the Kane–Mele $$\mathbb Z_2$$ topological insulator requires it [[10]](#ref-10). The term "quantum spin Hall" here refers to the edge phenomenology rather than to that phase: two counter-propagating, oppositely spin-polarized edge channels, which give no charge Hall response but a spin Hall response. What differs is the symmetry that keeps the two channels from backscattering into each other (Fig. S2). In the Kane–Mele insulator it is time reversal, through Kramers' theorem. In the altermagnet it is the horizontal mirror $$M_z$$, which an out-of-plane Néel vector preserves because the moment is an axial vector, $$m_z\to+m_z$$. Every state then carries a mirror label $$\pm i$$, and gapping the same-spin crossings gives $$C_{+i}=+1$$ and $$C_{-i}=-1$$, one chiral edge channel per sector, running in opposite directions. Antiunitary operations such as $$C_4T$$ survive the order, exchange the two sectors and reverse the Berry curvature, which forces $$C=0$$. The invariant is therefore the mirror Chern number $$C_M=1$$, not $$\mathbb Z_2$$: the phase is a mirror Chern insulator with quantum spin Hall–like edges.
+
+| | Kane–Mele $$\mathbb Z_2$$ insulator | Altermagnetic mirror Chern insulator |
+|---|---|---|
+| Protecting symmetry | time reversal | the mirror $$M_z$$ |
+| Compatible with magnetic order | no | yes; the order is part of it |
+| Destroyed by | magnetic impurities, a Zeeman field | anything that breaks $$M_z$$: buckling, an in-plane tilt of the Néel vector, an asymmetric substrate |
+
+![Quantum spin Hall edge protected by time reversal or by a mirror](/assets/img/posts/altermagnet-topology/qsh-protection-tr-vs-mirror.svg)
+*Figure S2. The same quantum spin Hall–like edge, with two different protections. Left: in the Kane–Mele insulator the counter-propagating channels form a Kramers pair protected by time reversal. Right: in an altermagnet with an out-of-plane Néel vector, time reversal is broken but the channels carry opposite mirror eigenvalues and are protected by $$M_z$$.*
+:::
+
+The two papers (Refs. [[2]](#ref-2), [[5]](#ref-5)) describe the same object under different names. In 2D, a twofold linear crossing is often called a **Dirac point**, following graphene, because its low-energy Hamiltonian is a 2D massless Dirac Hamiltonian $$H=v(q_x\sigma_x+q_y\sigma_y)$$. It is also called a **Weyl point**, which emphasises that the crossing bands are non-degenerate and spin-polarized. The real distinction is with 3D. A 2D crossing is not a monopole and can be gapped by a mass term, here supplied by SOC, whereas a 3D Weyl node carries a charge $$\chi$$ and survives any small perturbation.
 
 A gapped 2D crossing is a massive Dirac cone. Each one contributes $$\pm\tfrac12$$ to the Chern number of its own spin (or mirror) sector, exactly as in Section 2 of the previous post. With two crossings per sector gapped with the same sign, the two sectors end up with opposite Chern numbers (Fig. 6). The signs of the individual contributions depend on convention; the structure of two halves per sector, opposite between sectors, does not.
 
@@ -188,6 +214,39 @@ which can be nonzero (Fig. 7). Physically, the mirror plane hosts two Chern insu
 
 **Mirror–spin coupling and the quantized spin Hall response.** In Fe$$_2$$Te$$_2$$O the mirror eigenvalue is tied to spin. Each band's spin polarization depends on its mirror eigenvalue, and two symmetry-connected bands with different mirror eigenvalues have opposite spin polarizations. This mirror–spin coupling arises in 2D altermagnets with an out-of-plane Néel vector and a horizontal mirror $$M_z$$, because the spin-flipping operations anticommute with $$M_z$$ [[5]](#ref-5). The two mirror sectors are then essentially spin-up and spin-down. The counter-propagating edge states are almost entirely spin-up and spin-down, close to 100% spin-polarized, and the spin Hall conductivity is quantized at $$e/4\pi$$ inside the bulk gap [[5]](#ref-5). The quantization is approximate: with SOC the residual spin hybridization is described as negligible, not zero. The motivation is that helical edge states of an ordinary quantum spin Hall insulator lack persistent spin polarization, so its spin Hall conductivity is generally not constant within the gap [[5]](#ref-5). Later work characterizes such phases by a mirror-spin Chern number and shows that spin-Chern and mirror-Chern numbers coincide when this symmetry holds [[8]](#ref-8); altermagnetic bilayers then reach a plateau $$\lvert\sigma_{xy}\rvert=4e/4\pi$$ [[8]](#ref-8). A broader survey of 2D altermagnetic mirror Chern insulators reaches the same conclusion: with SOC the spin Hall conductivity is not strictly quantized but forms a nearly quantized plateau, tied to $$C_m=1$$ and to mirror-protected helical edge states [[9]](#ref-9).
 
+:::info
+**Origin of mirror–spin coupling.** For a spin-½ electron the horizontal mirror acts on both the position and the spin,
+
+$$
+M_z=\mathcal P_z\otimes i\sigma_z,\qquad M_z^2=-1,
+$$
+
+where $$\mathcal P_z$$ sends $$z\to-z$$. Spin is an axial vector, so $$S_z$$ is unchanged by $$M_z$$ while $$S_x$$ and $$S_y$$ reverse. A state with orbital parity $$p=\pm1$$ under $$z\to-z$$ and spin $$\sigma=\pm1$$ therefore has the mirror eigenvalue
+
+$$
+M_z\lvert\psi\rangle=i\,p\,\sigma\,\lvert\psi\rangle .
+$$
+
+When the relevant bands share one orbital parity, as for in-plane $$d$$ orbitals with $$p=+1$$, the mirror label is fixed by the spin: $$+i\leftrightarrow\uparrow$$ and $$-i\leftrightarrow\downarrow$$.
+
+The operations that map the spin-up sublattice onto the spin-down one flip the spin. A unitary spin flip contains $$\sigma_x$$ or $$\sigma_y$$, which anticommute with $$\sigma_z$$, so $$UM_z=-M_zU$$ and
+
+$$
+M_z\,(U\lvert\psi\rangle)=-U M_z\lvert\psi\rangle=-i\,(U\lvert\psi\rangle).
+$$
+
+An antiunitary operation containing $$T$$ reaches the same result by complex-conjugating the factor $$i$$. Either way, two bands related by such an operation carry opposite spins and opposite mirror eigenvalues. This is the mirror–spin coupling.
+
+The orientation of the Néel vector decides whether $$M_z$$ survives once SOC is included. Magnetic moments transform as axial vectors:
+
+| Néel vector | Under $$M_z$$ | Consequence |
+|---|---|---|
+| out of plane, $$m_z$$ | $$m_z\to+m_z$$ | $$M_z$$ is a symmetry; every $$\mathbf k$$ of the 2D zone carries a $$\pm i$$ label |
+| in plane, $$m_{x,y}$$ | $$m_{x,y}\to-m_{x,y}$$ | $$M_z$$ is broken; only the antiunitary $$M_zT$$ remains, which provides no labels |
+
+Because a 2D layer has no $$k_z$$, an out-of-plane Néel vector splits the entire Brillouin zone into $$+i$$ and $$-i$$ sectors, which are essentially spin-up and spin-down. The coupling is not exact. SOC preserves $$M_z$$ but not $$\sigma_z$$, so it can mix states with the same label but opposite spin, such as $$(p,\sigma)=(+1,\uparrow)$$ with $$(-1,\downarrow)$$. When the opposite-parity orbitals lie far from the Fermi level this admixture is small. The edge states are then close to, but not exactly, 100% spin-polarized, and the spin Hall conductivity is only approximately quantized.
+:::
+
 **In 3D crystals**, $$C_M$$ is defined on any mirror plane that is gapped and gives surface states on mirror-preserving surfaces. If the mirror plane instead hosts a nodal loop (Section 6), the plane is gapless and $$C_M$$ is not defined there; the mirror labels then protect the loop itself.
 
 | Invariant | What gets labelled | Protected by | Boundary signature | Typical response |
@@ -200,7 +259,7 @@ Because $$C_M$$ is crystalline, the edge modes survive only while the mirror sur
 
 ## 6. Same-spin crossings in 3D: nodal loops and Weyl nodes
 
-In 3D the same-spin crossings no longer have to be gapped by SOC. In the rutile-like model of Antonenko et al., they persist with SOC and form Weyl nodal loops protected by mirror symmetry, because the crossing bands carry different mirror eigenvalues [[2]](#ref-2). The same models report fully gapped opposite-spin crossings along ZR and RA, a property of those models rather than a general rule (Section 7). Cr$$_7$$Se$$_8$$, a triangular odd-parity altermagnet with coplanar order, shows mirror-protected nodal loops near the Fermi level in the $$k_z=0$$ plane; with SOC, the Dirac-like nodes along K–Γ–K gap out while part of the Weyl-like crossings stay protected, giving a Weyl point-nodal semimetal [[11]](#ref-11). On a surface parallel to the plane of such a loop, the loop produces drumhead surface states, discussed in Section 4.1 of the previous post; in an altermagnet they can be spin-polarized.
+In 3D the same-spin crossings no longer have to be gapped by SOC (i.e., band crossing can persists with SOC). In the rutile-like model of Antonenko et al., they persist with SOC and form Weyl nodal loops protected by mirror symmetry, because the crossing bands carry different mirror eigenvalues [[2]](#ref-2). The same models report fully gapped opposite-spin crossings along ZR and RA, a property of those models rather than a general rule (Section 7). Cr$$_7$$Se$$_8$$, a triangular odd-parity altermagnet with coplanar order, shows mirror-protected nodal loops near the Fermi level in the $$k_z=0$$ plane; with SOC, the Dirac-like nodes along K–Γ–K gap out while part of the Weyl-like crossings stay protected, giving a Weyl point-nodal semimetal [[11]](#ref-11). On a surface parallel to the plane of such a loop, the loop produces drumhead surface states, discussed in Section 4.1 of the previous post; in an altermagnet they can be spin-polarized.
 
 CrSb is the clearest experimental case. Its electronic structure hosts two distinct types of Weyl nodes [[3]](#ref-3). The same-spin ones are described as "purely altermagnetic": their splitting is governed by the exchange energy scale, they appear as nodal lines in one spin channel without SOC and become Weyl points with SOC, and they carry chirality $$\pm1$$ with $$\lvert\langle S_z\rangle\rvert>0.9$$ [[3]](#ref-3). The surface Fermi arcs connect same-spin Weyl points of opposite chirality and are fully spin-polarized in the altermagnetic limit [[3]](#ref-3); more generally, Fermi arcs connecting Weyl points with the same total spin are spin-polarized [[12]](#ref-12). This is the precise meaning of "chiral and spin-polarized surface states": the protected surface band as a whole carries one spin, because it grows out of a band inversion inside one spin sector. Without SOC, every state of a collinear altermagnet has definite spin, so "spin-polarized" is automatic for a single state. The special property is that the whole protected surface band inherits one spin.
 
@@ -219,6 +278,69 @@ Sections 2 and 3 might suggest that SOC simply gaps every opposite-spin crossing
 <iframe src="/assets/img/posts/altermagnet-topology/nodal-planes-lines-points-3d.html" title="Nodal planes, lines and pinch points" width="100%" height="600" style="display:block;border:none;" loading="lazy"></iframe>
 <figcaption style="margin-top:-1.3rem;font-style:italic;">Figure 10. Interactive 3D Brillouin zone of a tetragonal d-wave altermagnet. Without SOC, the spins are degenerate on the planes $k_x=\pm k_y$, and a closed (schematic, spherical) Fermi surface meets them along two rings. With SOC, degeneracy survives only on the lines $L_x$, $L_y$ and $L_z$, which meet the Fermi surface at six type-II Weyl-like pinch points. Which lines survive depends on the point group and the Néel direction.</figcaption>
 </figure>
+
+:::info
+**Why SOC turns nodal planes into nodal lines.** The momentum-dependent spin splitting can be written as an effective Zeeman field acting on the electron spin,
+
+$$
+H(\mathbf k)=\varepsilon(\mathbf k)\,\sigma_0+\mathbf B(\mathbf k)\cdot\boldsymbol\sigma,\qquad E_\pm(\mathbf k)=\varepsilon(\mathbf k)\pm\lvert\mathbf B(\mathbf k)\rvert .
+$$
+
+The "Zeeman splitting" is $$2\lvert\mathbf B(\mathbf k)\rvert$$. No external field is involved; $$\mathbf B(\mathbf k)$$ is produced by the magnetic order. The two bands are degenerate only where $$\lvert\mathbf B(\mathbf k)\rvert=0$$.
+
+*Without SOC there is one form factor.* The spin is decoupled from the lattice, so the field points along the Néel vector $$\hat{\mathbf n}$$ everywhere and only its size depends on $$\mathbf k$$:
+
+$$
+\mathbf B(\mathbf k)=J\,f(\mathbf k)\,\hat{\mathbf n}.
+$$
+
+The degeneracy condition $$f(\mathbf k)=0$$ is a single equation in 3D momentum space, so its solutions are surfaces: the nodal planes of Section 1.
+
+*With SOC each component has its own form factor.* Once the spin is locked to the lattice, each component $$B_i$$ must transform under the crystal operations like the magnetization component $$m_i$$, an axial vector. Since $$m_x$$, $$m_y$$ and $$m_z$$ generally transform differently, so do the three components of the field:
+
+$$
+\mathbf B(\mathbf k)=\big(f_x(\mathbf k),\,f_y(\mathbf k),\,f_z(\mathbf k)\big),\qquad \lvert\mathbf B\rvert=\sqrt{f_x^2+f_y^2+f_z^2}.
+$$
+
+This holds even for a Néel vector along $$z$$. Any term allowed by the symmetry of the ordered state appears in $$H$$. A term $$f_x(\mathbf k)\,\sigma_x$$ is allowed if it has the same symmetry as $$f_z(\mathbf k)\,\sigma_z$$, and because $$\sigma_x$$ and $$\sigma_z$$ transform differently, $$f_x$$ must be a different function of $$\mathbf k$$. These extra components require both the order and SOC, so they are small. They also change sign across the zone and average to zero. They tilt the spins of individual Bloch states, much like a Rashba or Dresselhaus spin texture, without tilting the ordered moments.
+
+*Counting conditions.* A degeneracy now requires $$f_x=f_y=f_z=0$$ at once. Three equations in a 3D space generically leave at most isolated points, so extended nodal lines need help from symmetry. A mirror supplies it. The plane $$k_x=0$$ is invariant under $$M_x: x\to-x$$, and an axial vector transforms as
+
+$$
+(B_x,B_y,B_z)\ \xrightarrow{M_x}\ (B_x,\,-B_y,\,-B_z).
+$$
+
+If $$M_x$$ is a symmetry of the magnetic state, $$\mathbf B$$ must equal its own mirror image on that plane, which forces $$B_y=B_z=0$$ throughout the plane at no cost. Only $$B_x(k_y,k_z)$$ remains, and $$B_x=0$$ is one equation in a 2D plane, so its solutions are curves, like a coastline on a height map.
+
+| Where | Components forced to zero by symmetry | Equations left | Dimension of the degenerate set |
+|---|---|---|---|
+| generic $$\mathbf k$$ (3D) | none | 3 | $$3-3=0$$: isolated points at most |
+| mirror plane (2D) | 2 ($$B_y$$, $$B_z$$) | 1 ($$B_x=0$$) | $$2-1=1$$: lines |
+
+The mirror does not make the plane degenerate. It removes two of the three equations. The resulting lines cannot be gapped without breaking the mirror, and a magnetic field perpendicular to the mirror plane respects it and only shifts them [[13]](#ref-13).
+
+*A toy model.* Take, for illustration only (these are not the form factors of Ref. [[13]](#ref-13)), a tetragonal case with $$\hat{\mathbf n}\parallel z$$ and
+
+$$
+f_z\propto k_xk_y,\qquad f_x\propto k_yk_z,\qquad f_y\propto k_xk_z .
+$$
+
+Without SOC only $$f_z$$ exists, and the bands are degenerate on the two whole planes $$k_x=0$$ and $$k_y=0$$. With SOC all three must vanish. A product vanishes when any one factor does, so it is enough for any two of $$k_x$$, $$k_y$$, $$k_z$$ to be zero. For example, $$k_x=k_y=0$$ makes all three products zero for any $$k_z$$. The degenerate set is therefore the three coordinate axes, not only the origin, which is merely where they meet (Fig. S1).
+
+| Set to zero | Free | Degenerate line |
+|---|---|---|
+| $$k_x=k_y=0$$ | $$k_z$$ | $$L_z$$ |
+| $$k_y=k_z=0$$ | $$k_x$$ | $$L_x$$ |
+| $$k_x=k_z=0$$ | $$k_y$$ | $$L_y$$ |
+
+![Toy model: nodal planes become nodal lines](/assets/img/posts/altermagnet-topology/soc-planes-to-lines.svg)
+*Figure S1. Toy model. Left: without SOC, $$f_z\propto k_xk_y$$ vanishes on the full planes $$k_x=0$$ and $$k_y=0$$, which cross along the $$k_z$$ axis. Right: with SOC, all three components vanish only on the axes $$L_x$$, $$L_y$$ and $$L_z$$.*
+
+The mirror argument can be read off the same model. On $$k_x=0$$, $$f_z$$ and $$f_y$$ vanish automatically, while $$B_x\propto k_yk_z$$ changes sign from quadrant to quadrant and vanishes on $$k_y=0$$ and $$k_z=0$$, i.e. on $$L_z$$ and $$L_y$$ (Fig. S2). A closed Fermi surface crosses each of the three lines twice, which gives six pinch points, as in Fig. 10. The actual form factors depend on the point group and the Néel direction. In the model of Fig. 10 the nodal planes are $$k_x=\pm k_y$$, and $$L_x$$ and $$L_y$$ lie outside them.
+
+![Sign of B_x on the mirror plane](/assets/img/posts/altermagnet-topology/mirror-plane-bx-sign.svg)
+*Figure S2. The mirror plane $$k_x=0$$ of the toy model. $$B_y=B_z=0$$ everywhere on it by symmetry, while $$B_x\propto k_yk_z$$ changes sign between quadrants. The bands are degenerate only on the purple lines where $$B_x=0$$, not on the whole plane.*
+:::
 
 **Opposite-spin Weyl nodes in CrSb and beyond.** In CrSb, the second type of Weyl node comes from opposite-spin bands. These crossings can be symmetry-enforced, for example at a mirror plane, or accidental. SOC lifts the spin degeneracy for most, but not all, momenta on the nodal lines, and the surviving nodes are doublets with vanishing total spin projection $$S^z=0$$. They carry chirality $$\pm1$$ but no net magnetic moment, and some of them lie on high-symmetry planes such as $$k_z=0$$ [[3]](#ref-3). In the words of a recent review, splitting the $$k_z=0$$ nodal plane of CrSb by SOC leads to pairs of Weyl points and thus Fermi surface arcs, where the Weyl points result from the crossing of bands with opposite spin [[12]](#ref-12). The same mechanism appears in other materials: in CoNb$$_4$$Se$$_8$$ the bulk Weyl points emerge as remnants of SOC-gapped altermagnetic nodal lines [[15]](#ref-15), and Mn$$_2$$(PO$$_4$$)O hosts spin-resolved nodal lines together with SOC-induced Weyl points [[16]](#ref-16). Fig. 11 summarizes the idea schematically.
 

@@ -6,6 +6,7 @@
 
 {% if layout.common-js %}
   {% for js in layout.common-js %}
+    {% if page.margin-bg == false and js contains 'margin-bg' %}{% continue %}{% endif %}
     <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
     {% if js contains 'jquery' %}
       <script>

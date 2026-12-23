@@ -47,6 +47,7 @@ navbar-links:
     - CIF Viewer: "cif.html"
     - Board: "https://wbo.iris-home.net"
     - Plane Hunt Game: "plane_hunt.html"
+    - Soccer Leagues Table: "/nav_pages/soccer_leagues"
   📱Contact: "contact"
 
 # --- Logo --- #
