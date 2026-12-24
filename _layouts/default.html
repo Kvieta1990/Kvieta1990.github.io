@@ -8,7 +8,7 @@ layout: base
 {% include mathjax_support.html %}
 {% endif %}
 
-<div class="intro-header"></div>
+{% unless page.no-header-gap %}<div class="intro-header"></div>{% endunless %}
 
 <div role="main" class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
   {% if page.before-content %}
