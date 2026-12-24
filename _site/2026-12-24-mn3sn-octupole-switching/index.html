@@ -616,7 +616,58 @@ if (chromeAgent) {
 
 <p>For comparing the numbers, 1 MA/cm\(^2\) is \(10^{10}\) A/m\(^2\). The last row shows that the heavy metal is the common route but not the only one.</p>
 
-<h2 id="7-what-to-remember">7. What to remember</h2>
+<h2 id="7-ahe-without-net-magnetization">7. AHE without net magnetization</h2>
+
+<p>The anomalous Hall effect (AHE) in MnTe and Mn\(_5\)Si\(_3\) is often described as an “AHE without net magnetization” <a href="#ref-9">[9]</a>, <a href="#ref-10">[10]</a>. Strictly speaking, the net magnetization is <em>very small</em> here, but it is not forbidden.</p>
+
+<p><strong>Allowed together.</strong> The Hall vector \(\mathbf h=(\sigma_{yz},\sigma_{zx},\sigma_{xy})\) and the net magnetization \(\mathbf M\) respond in the same way to every symmetry operation. Both flip under time reversal, both stay the same under inversion, and both rotate and reflect alike. So, with the spin–orbit coupling included, the magnetic symmetry gives the same verdict for the two,</p>
+
+\[\mathbf h\ \text{allowed}\quad\Longleftrightarrow\quad\mathbf M\ \text{allowed}\]
+
+<p>If the symmetry forbids \(\mathbf M\), it forbids the spontaneous AHE as well. For example, in MnTe with the Néel vector \(\mathbf L\) in the plane, both \(\sigma_{xy}\) and \(M_z\) follow the same \(\cos3\phi\) rule, with \(\phi\) being the angle of \(\mathbf L\) from an easy line of the crystal.</p>
+
+<p><strong>But the sizes have different origins.</strong> Symmetry only tells what is allowed, and it says nothing about how large it is.</p>
+
+<ul>
+  <li>\(\mathbf M\) is small for a reason, not by accident. The exchange interaction keeps the two sublattices antiparallel and equal, so they would cancel exactly without the spin–orbit coupling. The spin–orbit coupling upsets the balance only slightly.</li>
+  <li>\(\mathbf h\) comes from the Berry curvature of the electronic bands. It also needs the spin–orbit coupling, but it acts on bands that are already strongly spin-split by the magnetic order. So the outcome can be sizable.</li>
+</ul>
+
+<p>The reported net moments are about \(10^{-3}\) \(\mu_B\) per Mn in MnTe <a href="#ref-11">[11]</a> and “vanishingly small” in the Mn\(_5\)Si\(_3\) films <a href="#ref-10">[10]</a>. For MnTe, the weak moment was indeed found to coexist with the AHE <a href="#ref-12">[12]</a>.</p>
+
+<p><strong>The small moment is not what causes the AHE.</strong> Mn\(_3\)Sn itself makes a good example. The numbers for iron are rough textbook values,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Material</th>
+      <th>Moment per magnetic atom</th>
+      <th>Anomalous Hall conductivity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fe</td>
+      <td>about 2.2 \(\mu_B\)</td>
+      <td>about 1000 S/cm</td>
+    </tr>
+    <tr>
+      <td>Mn\(_3\)Sn</td>
+      <td>about 0.002 \(\mu_B\) <a href="#ref-5">[5]</a></td>
+      <td>about 20 S/cm at room temperature <a href="#ref-1">[1]</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If the AHE simply scaled with \(\mathbf M\), Mn\(_3\)Sn should only give</p>
+
+\[1000\times\frac{0.002}{2.2}\approx 1\ \text{S/cm}\]
+
+<p>The measured value is about 20 times larger. So the AHE comes from the compensated magnetic order itself, and the weak moment only comes along because the same symmetry allows it. This also means that “allowed together” does not mean “proportional to each other”. One can change with temperature or doping while the other barely does.</p>
+
+<p><strong>In short,</strong> a more precise statement is: <em>a spontaneous AHE with negligible net magnetization has been reported in MnTe and Mn\(_5\)Si\(_3\). A weak moment is allowed by symmetry, but it is far too small to account for the AHE.</em></p>
+
+<h2 id="8-what-to-remember">8. What to remember</h2>
 
 <ul>
   <li>The bit in Mn\(_3\)Sn is a 120° spin pattern and its fully reversed copy.</li>
@@ -650,6 +701,14 @@ if (chromeAgent) {
 <p><a id="ref-7"></a>[7] B. Pal, B. K. Hazra, B. Göbel, <em>et al.</em>, <a href="https://doi.org/10.1126/sciadv.abo5930">Setting of the magnetic structure of chiral kagome antiferromagnets by a seeded spin-orbit torque</a>, Sci. Adv. <strong>8</strong>, eabo5930 (2022).</p>
 
 <p><a id="ref-8"></a>[8] Y. Deng, X. Liu, Y. Chen, <em>et al.</em>, <a href="https://doi.org/10.1093/nsr/nwac154">All-electrical switching of a topological non-collinear antiferromagnet at room temperature</a>, Natl. Sci. Rev. <strong>10</strong>, nwac154 (2023).</p>
+
+<p><a id="ref-9"></a>[9] R. D. Gonzalez Betancourt, J. Zubáč, R. Gonzalez-Hernandez, <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevLett.130.036702">Spontaneous anomalous Hall effect arising from an unconventional compensated magnetic phase in a semiconductor</a>, Phys. Rev. Lett. <strong>130</strong>, 036702 (2023).</p>
+
+<p><a id="ref-10"></a>[10] H. Reichlova, R. Lopes Seeger, R. González-Hernández, <em>et al.</em>, <a href="https://doi.org/10.1038/s41467-024-48493-w">Observation of a spontaneous anomalous Hall response in the Mn\(_5\)Si\(_3\) d-wave altermagnet candidate</a>, Nat. Commun. <strong>15</strong>, 4961 (2024).</p>
+
+<p><a id="ref-11"></a>[11] O. J. Amin, A. Dal Din, E. Golias, <em>et al.</em>, <a href="https://doi.org/10.1038/s41586-024-08234-x">Nanoscale imaging and control of altermagnetism in MnTe</a>, Nature <strong>636</strong>, 348 (2024).</p>
+
+<p><a id="ref-12"></a>[12] K. P. Kluczyk, K. Gas, M. J. Grzybowski, <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevB.110.155201">Coexistence of anomalous Hall effect and weak magnetization in a nominally collinear antiferromagnet MnTe</a>, Phys. Rev. B <strong>110</strong>, 155201 (2024).</p>
 
       </article>
 
@@ -715,6 +774,10 @@ if (chromeAgent) {
           <a class="page-link" href="/2026-12-23-hall-vector-symmetry/" data-toggle="tooltip" data-placement="top" title="Symmetry behind the anomalous Hall effect: Hall vector, Néel vector and magnetization">&larr; Previous Post</a>
         </li>
         
+        
+        <li class="page-item next">
+          <a class="page-link" href="/2026-12-24-mnte-xmld-xmcd-domains/" data-toggle="tooltip" data-placement="top" title="Seeing altermagnetic domains in MnTe -- XMLD, XMCD and how the film is prepared">Next Post &rarr;</a>
+        </li>
         
       </ul>
       

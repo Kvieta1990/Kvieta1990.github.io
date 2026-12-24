@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430" width="700" height="430" role="img" font-family="Helvetica, Arial, sans-serif"><title>Easy cut and hard cut</title><desc>L follows the edge in both, but XMCD is strong only for the easy cut</desc><rect width="700" height="430" fill="white"/><text x="180" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">Cut along an easy line</text>
+<g transform="rotate(0 180 130)"><rect x="75" y="98" width="210" height="64" fill="#A6DFC9"/><path d="M75 98h210M75 162h210" stroke="#555555" stroke-width="4"/></g>
+<line x1="50.0" y1="130.0" x2="310.0" y2="130.0" stroke="#6A60CF" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="180.0" y1="130.0" x2="251.0" y2="130.0" stroke="#D85A30" stroke-width="5"/>
+<polygon points="262.0,130.0 249.0,137.2 249.0,122.8" fill="#D85A30"/>
+<circle cx="180.0" cy="130.0" r="4" fill="#555555"/>
+<text x="160" y="250" font-size="16" text-anchor="middle" fill="#222222">φ = 0°</text>
+<rect x="210" y="230" width="40" height="30" fill="rgb(240,240,240)" stroke="#999999"/>
+<text x="180" y="288" font-size="15" text-anchor="middle" fill="#222222">XMCD at its strongest</text>
+<text x="520" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">Cut along a hard line</text>
+<g transform="rotate(-30 520 130)"><rect x="415" y="98" width="210" height="64" fill="#A6DFC9"/><path d="M415 98h210M415 162h210" stroke="#555555" stroke-width="4"/></g>
+<line x1="390.0" y1="130.0" x2="650.0" y2="130.0" stroke="#6A60CF" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="520.0" y1="130.0" x2="581.5" y2="94.5" stroke="#D85A30" stroke-width="5"/>
+<polygon points="591.0,89.0 583.3,101.7 576.2,89.3" fill="#D85A30"/>
+<circle cx="520.0" cy="130.0" r="4" fill="#555555"/>
+<text x="500" y="250" font-size="16" text-anchor="middle" fill="#222222">φ = 30°</text>
+<rect x="550" y="230" width="40" height="30" fill="rgb(128,128,128)" stroke="#999999"/>
+<text x="520" y="288" font-size="15" text-anchor="middle" fill="#222222">XMCD vanishes</text>
+<line x1="60.0" y1="330.0" x2="105.0" y2="330.0" stroke="#6A60CF" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="116" y="335" font-size="14" text-anchor="start" fill="#222222">easy line of the crystal (φ starts here)</text>
+<line x1="420.0" y1="330.0" x2="454.0" y2="330.0" stroke="#D85A30" stroke-width="5"/>
+<polygon points="465.0,330.0 452.0,337.1 452.0,322.9" fill="#D85A30"/>
+<text x="476" y="335" font-size="14" text-anchor="start" fill="#222222">L (φ ends here)</text>
+<line x1="60.0" y1="365.0" x2="105.0" y2="365.0" stroke="#555555" stroke-width="4"/>
+<text x="116" y="370" font-size="14" text-anchor="start" fill="#222222">cut edges</text>
+<rect x="420" y="352" width="40" height="26" fill="rgb(240,240,240)" stroke="#999999"/><rect x="462" y="352" width="40" height="26" fill="rgb(128,128,128)" stroke="#999999"/>
+<text x="512" y="370" font-size="14" text-anchor="start" fill="#222222">shade in the XMCD image</text>
+<text x="350" y="408" font-size="13" text-anchor="middle" fill="#222222">Both strips are seen from above. The opposite direction of L is equally possible without a field.</text></svg>

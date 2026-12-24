@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450" role="img" font-family="Helvetica, Arial, sans-serif"><title>PEEM with polarized X-rays</title><desc>X-rays flood the film, domains that absorb more emit more electrons, and lenses magnify them into an image</desc><rect width="700" height="450" fill="white"/><rect x="195" y="20" width="420" height="48" rx="5" fill="#EEEEEE" stroke="#999999"/>
+<text x="405" y="50" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Camera image</text>
+<line x1="405.0" y1="125.0" x2="405.0" y2="85.0" stroke="#D85A30" stroke-width="3"/>
+<polygon points="405.0,76.0 411.1,87.0 398.9,87.0" fill="#D85A30"/>
+<rect x="195" y="128" width="420" height="48" rx="5" fill="#EEEEEE" stroke="#999999"/>
+<text x="405" y="158" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Electron lenses</text>
+<line x1="229.0" y1="262.0" x2="229.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="229.0,186.0 234.5,196.0 223.5,196.0" fill="#D85A30"/>
+<line x1="247.0" y1="262.0" x2="247.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="247.0,186.0 252.5,196.0 241.5,196.0" fill="#D85A30"/>
+<line x1="265.0" y1="262.0" x2="265.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="265.0,186.0 270.5,196.0 259.5,196.0" fill="#D85A30"/>
+<line x1="352.0" y1="262.0" x2="352.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="352.0,186.0 357.5,196.0 346.5,196.0" fill="#D85A30"/>
+<line x1="439.0" y1="262.0" x2="439.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="439.0,186.0 444.5,196.0 433.5,196.0" fill="#D85A30"/>
+<line x1="457.0" y1="262.0" x2="457.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="457.0,186.0 462.5,196.0 451.5,196.0" fill="#D85A30"/>
+<line x1="475.0" y1="262.0" x2="475.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="475.0,186.0 480.5,196.0 469.5,196.0" fill="#D85A30"/>
+<line x1="562.0" y1="262.0" x2="562.0" y2="194.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="562.0,186.0 567.5,196.0 556.5,196.0" fill="#D85A30"/>
+<line x1="80.0" y1="175.0" x2="171.7" y2="254.8" stroke="#7F77DD" stroke-width="3.5"/>
+<polygon points="180.0,262.0 165.5,258.9 174.9,248.1" fill="#7F77DD"/>
+<text x="22" y="135" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">Polarized</text>
+<text x="22" y="157" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">X-rays</text>
+<rect x="195" y="268" width="105" height="42" fill="#5DCAA5"/>
+<rect x="300" y="268" width="105" height="42" fill="#0F6E56"/>
+<rect x="405" y="268" width="105" height="42" fill="#5DCAA5"/>
+<rect x="510" y="268" width="105" height="42" fill="#0F6E56"/>
+<rect x="195" y="310" width="420" height="22" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<text x="405" y="356" font-size="14" text-anchor="middle" fill="#222222">MnTe film (green) on its substrate (gray)</text>
+<line x1="70.0" y1="392.0" x2="104.0" y2="392.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="112.0,392.0 102.0,397.5 102.0,386.5" fill="#D85A30"/>
+<text x="122" y="397" font-size="14" text-anchor="start" fill="#222222">electrons leaving the surface</text>
+<rect x="360" y="381" width="22" height="22" fill="#5DCAA5"/><rect x="386" y="381" width="22" height="22" fill="#0F6E56"/>
+<text x="418" y="397" font-size="14" text-anchor="start" fill="#222222">domains absorbing more / less</text>
+<text x="350" y="434" font-size="13" text-anchor="middle" fill="#222222">Drawn with a tilted beam for clarity; the actual beam came straight down onto the film.</text></svg>

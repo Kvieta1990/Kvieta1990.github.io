@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Seeing altermagnetic domains in MnTe -- XMLD, XMCD and how the film is prepared</title>
+        <description>
+          
+          An altermagnet has two sublattices with opposite spins, \(\mathbf M_1\) and \(\mathbf M_2\), so there is (almost) no net magnetization. The order is described by the Néel vector \(\mathbf L=\mathbf M_1-\mathbf M_2\) instead. Then how do we see the magnetic domains in such a material, and how do we tell...
+        </description>
+        <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-24-mnte-xmld-xmcd-domains/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-24-mnte-xmld-xmcd-domains/</guid>
+      </item>
+    
+      <item>
         <title>Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole</title>
         <description>
           
@@ -218,17 +229,6 @@
         <pubDate>Mon, 21 Sep 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-09-21-bloch_band/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-09-21-bloch_band/</guid>
-      </item>
-    
-      <item>
-        <title>A Piece of Note on Refraction and Dispersion</title>
-        <description>
-          
-          We all know different colors in the sun light will be separated by a prism due to the different refraction index of light with different wavelength. Saying that, we basically mean that the refraction index \(n\) is a function of the wavelength \(\lambda\). The specific functional relation depends on the...
-        </description>
-        <pubDate>Sun, 20 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-20-dispersion/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-20-dispersion/</guid>
       </item>
     
   </channel>

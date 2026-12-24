@@ -200,7 +200,43 @@ Say, we have a piece of wax with a stamp on it. Softening the wax erases the old
 
 For comparing the numbers, 1 MA/cm$$^2$$ is $$10^{10}$$ A/m$$^2$$. The last row shows that the heavy metal is the common route but not the only one.
 
-## 7. What to remember
+## 7. AHE without net magnetization
+
+The anomalous Hall effect (AHE) in MnTe and Mn$$_5$$Si$$_3$$ is often described as an "AHE without net magnetization" [[9]](#ref-9), [[10]](#ref-10). Strictly speaking, the net magnetization is *very small* here, but it is not forbidden.
+
+**Allowed together.** The Hall vector $$\mathbf h=(\sigma_{yz},\sigma_{zx},\sigma_{xy})$$ and the net magnetization $$\mathbf M$$ respond in the same way to every symmetry operation. Both flip under time reversal, both stay the same under inversion, and both rotate and reflect alike. So, with the spin–orbit coupling included, the magnetic symmetry gives the same verdict for the two,
+
+$$
+\mathbf h\ \text{allowed}\quad\Longleftrightarrow\quad\mathbf M\ \text{allowed}
+$$
+
+If the symmetry forbids $$\mathbf M$$, it forbids the spontaneous AHE as well. For example, in MnTe with the Néel vector $$\mathbf L$$ in the plane, both $$\sigma_{xy}$$ and $$M_z$$ follow the same $$\cos3\phi$$ rule, with $$\phi$$ being the angle of $$\mathbf L$$ from an easy line of the crystal.
+
+**But the sizes have different origins.** Symmetry only tells what is allowed, and it says nothing about how large it is.
+
+- $$\mathbf M$$ is small for a reason, not by accident. The exchange interaction keeps the two sublattices antiparallel and equal, so they would cancel exactly without the spin–orbit coupling. The spin–orbit coupling upsets the balance only slightly.
+- $$\mathbf h$$ comes from the Berry curvature of the electronic bands. It also needs the spin–orbit coupling, but it acts on bands that are already strongly spin-split by the magnetic order. So the outcome can be sizable.
+
+The reported net moments are about $$10^{-3}$$ $$\mu_B$$ per Mn in MnTe [[11]](#ref-11) and "vanishingly small" in the Mn$$_5$$Si$$_3$$ films [[10]](#ref-10). For MnTe, the weak moment was indeed found to coexist with the AHE [[12]](#ref-12).
+
+**The small moment is not what causes the AHE.** Mn$$_3$$Sn itself makes a good example. The numbers for iron are rough textbook values,
+
+| Material | Moment per magnetic atom | Anomalous Hall conductivity |
+|---|---|---|
+| Fe | about 2.2 $$\mu_B$$ | about 1000 S/cm |
+| Mn$$_3$$Sn | about 0.002 $$\mu_B$$ [[5]](#ref-5) | about 20 S/cm at room temperature [[1]](#ref-1) |
+
+If the AHE simply scaled with $$\mathbf M$$, Mn$$_3$$Sn should only give
+
+$$
+1000\times\frac{0.002}{2.2}\approx 1\ \text{S/cm}
+$$
+
+The measured value is about 20 times larger. So the AHE comes from the compensated magnetic order itself, and the weak moment only comes along because the same symmetry allows it. This also means that "allowed together" does not mean "proportional to each other". One can change with temperature or doping while the other barely does.
+
+**In short,** a more precise statement is: *a spontaneous AHE with negligible net magnetization has been reported in MnTe and Mn$$_5$$Si$$_3$$. A weak moment is allowed by symmetry, but it is far too small to account for the AHE.*
+
+## 8. What to remember
 
 - The bit in Mn$$_3$$Sn is a 120° spin pattern and its fully reversed copy.
 - To write it, a current pulse in a heavy metal is converted into a spin current by the spin Hall effect. The spin current exerts a torque on the Mn spins, and the direction of the pulse selects the state.
@@ -230,3 +266,11 @@ So the sentence at the beginning can now be written in a longer but clearer way:
 <a id="ref-7"></a>[7] B. Pal, B. K. Hazra, B. Göbel, *et al.*, [Setting of the magnetic structure of chiral kagome antiferromagnets by a seeded spin-orbit torque](https://doi.org/10.1126/sciadv.abo5930), Sci. Adv. **8**, eabo5930 (2022).
 
 <a id="ref-8"></a>[8] Y. Deng, X. Liu, Y. Chen, *et al.*, [All-electrical switching of a topological non-collinear antiferromagnet at room temperature](https://doi.org/10.1093/nsr/nwac154), Natl. Sci. Rev. **10**, nwac154 (2023).
+
+<a id="ref-9"></a>[9] R. D. Gonzalez Betancourt, J. Zubáč, R. Gonzalez-Hernandez, *et al.*, [Spontaneous anomalous Hall effect arising from an unconventional compensated magnetic phase in a semiconductor](https://doi.org/10.1103/PhysRevLett.130.036702), Phys. Rev. Lett. **130**, 036702 (2023).
+
+<a id="ref-10"></a>[10] H. Reichlova, R. Lopes Seeger, R. González-Hernández, *et al.*, [Observation of a spontaneous anomalous Hall response in the Mn$$_5$$Si$$_3$$ d-wave altermagnet candidate](https://doi.org/10.1038/s41467-024-48493-w), Nat. Commun. **15**, 4961 (2024).
+
+<a id="ref-11"></a>[11] O. J. Amin, A. Dal Din, E. Golias, *et al.*, [Nanoscale imaging and control of altermagnetism in MnTe](https://doi.org/10.1038/s41586-024-08234-x), Nature **636**, 348 (2024).
+
+<a id="ref-12"></a>[12] K. P. Kluczyk, K. Gas, M. J. Grzybowski, *et al.*, [Coexistence of anomalous Hall effect and weak magnetization in a nominally collinear antiferromagnet MnTe](https://doi.org/10.1103/PhysRevB.110.155201), Phys. Rev. B **110**, 155201 (2024).

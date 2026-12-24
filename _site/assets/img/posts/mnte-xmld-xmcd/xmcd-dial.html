@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XMCD and XMLD against the direction of L</title><style>*{box-sizing:border-box}body{margin:0;padding:10px;font:15px/1.45 Helvetica,Arial,sans-serif;color:#222;background:#fff}button{font:inherit;padding:5px 12px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222;cursor:pointer}button[aria-pressed=true]{border-color:#534AB7;color:#534AB7;background:#EEEDFE}.r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}svg{display:block;width:100%}svg text{font:14px Helvetica,Arial,sans-serif;fill:#222}.m{min-height:44px;margin:8px 0}.k{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:14px}
+#dv{height:380px;pointer-events:none}#dp{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}</style></head><body>
+<div id="dp" tabindex="0" role="slider" aria-label="Angle of L in degrees" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><svg id="dv" viewBox="0 0 380 384" aria-hidden="true"></svg></div>
+<div class="r"><button data-a="0">0°</button><button data-a="30">30°</button><button data-a="60">60°</button><button data-a="90">90°</button><button data-a="120">120°</button></div>
+<p class="m" id="dm" aria-live="polite"></p>
+<div class="k"><span><b style="color:#D85A30">➜</b> L, drag to turn</span><span><b style="color:#878787">■</b> shade of the spot in the XMCD image, with its signal</span><span><b style="color:#7F77DD">━</b> line seen by XMLD</span><span><b style="color:#378ADD">━</b> cos 3φ</span><span><b style="color:#D85A30">●</b> current value</span></div>
+<script>
+(function(){
+var a=30,D=Math.PI/180,$=function(i){return document.getElementById(i)},p=$('dp'),v=$('dv'),cx=115,cy=125,R=80;
+function pt(t,r){return [cx+r*Math.cos(t*D),cy-r*Math.sin(t*D)];}
+function L(x1,y1,x2,y2,c,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>';}
+function T(x,y,t,b){return '<text x="'+x+'" y="'+y+'" text-anchor="middle"'+(b?' style="font-weight:bold"':'')+'>'+t+'</text>';}
+function draw(){var c=Math.cos(3*a*D),z=Math.abs(c)<0.005,o='<circle cx="115" cy="125" r="80" fill="none" stroke="#878787"/>',i,q,r,g=Math.round(128+112*c),d='';
+for(i=0;i<360;i+=30){q=pt(i,R-5);r=pt(i,R+5);o+=L(q[0],q[1],r[0],r[1],'#878787',1.5);r=pt(i,R+21);o+=T(r[0],r[1]+5,i+'°');}
+o+='<g transform="translate(115 125) rotate('+(-a)+')"><path d="M0 0H58" stroke="#D85A30" stroke-width="5"/><path d="M72 0L54 -9V9Z" fill="#D85A30"/></g>';
+o+=T(300,28,'XMCD image',1)+'<rect x="265" y="38" width="70" height="60" rx="4" fill="rgb('+g+','+g+','+g+')" stroke="#878787"/>'+T(300,118,z?'0':(c>0?'+':'−')+Math.abs(c).toFixed(2));
+o+=T(300,154,'XMLD line',1)+'<rect x="265" y="164" width="70" height="60" rx="4" fill="#fff" stroke="#aaa"/>';
+var x=22*Math.cos(a*D),y=22*Math.sin(a*D);o+=L(300-x,194+y,300+x,194-y,'#7F77DD',5);
+for(i=0;i<=360;i+=4)d+=(i?'L':'M')+(40+i*300/360).toFixed(1)+' '+(312-36*Math.cos(3*i*D)).toFixed(1);
+o+=T(190,264,'XMCD signal against the angle φ of L',1)+L(40,312,340,312,'#999',1)+'<path d="'+d+'" fill="none" stroke="#378ADD" stroke-width="2.5"/><circle cx="'+(40+a*300/360)+'" cy="'+(312-36*c)+'" r="6.5" fill="#D85A30"/>';
+o+=T(24,281,'+1')+T(28,317,'0')+T(24,353,'−1')+T(40,372,'0°')+T(140,372,'120°')+T(240,372,'240°')+T(340,372,'360°');
+v.innerHTML=o;p.setAttribute('aria-valuenow',a);
+[].forEach.call(document.querySelectorAll('[data-a]'),function(b){b.setAttribute('aria-pressed',+b.dataset.a===a);});
+$('dm').textContent=z?'φ = '+a+'°: the XMCD signal is zero and the spot is gray. The spins are still fully ordered, and XMLD still sees the line.':'φ = '+a+'°: the XMCD signal is '+(c>0?'positive (bright).':'negative (dark).');}
+function set(t){t=((Math.round(t)%360)+360)%360;var n=Math.round(t/30)*30;if(Math.abs(t-n)<=2)t=n%360;a=t;draw();}
+var on=false;function mv(e){var b=v.getBoundingClientRect(),s=Math.min(b.width/380,b.height/384),ox=b.left+(b.width-380*s)/2,oy=b.top+(b.height-384*s)/2;set(Math.atan2(cy-(e.clientY-oy)/s,(e.clientX-ox)/s-cx)/D);}
+p.addEventListener('pointerdown',function(e){on=true;p.setPointerCapture(e.pointerId);mv(e);});
+p.addEventListener('pointermove',function(e){if(on)mv(e);});
+['pointerup','pointercancel'].forEach(function(n){p.addEventListener(n,function(){on=false;});});
+p.addEventListener('keydown',function(e){var k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k){e.preventDefault();a=(a+k+360)%360;draw();}});
+[].forEach.call(document.querySelectorAll('[data-a]'),function(b){b.onclick=function(){set(+b.dataset.a);};});draw();
+})();
+</script></body></html>

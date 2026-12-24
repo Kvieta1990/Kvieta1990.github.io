@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domains and the Hall signal</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:10px;font:15px/1.45 Helvetica,Arial,sans-serif;color:#222;background:#fff}.r button{font:inherit;padding:5px 12px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222;cursor:pointer}.r button[aria-pressed=true]{border-color:#534AB7;color:#534AB7;background:#EEEDFE}.r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.w{max-width:560px;margin:0 auto}#gr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#gr button{height:84px;padding:0;border:1px solid #999;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center}svg{display:block}.m{min-height:44px;margin:4px 0 8px}.k{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:14px}.k span{display:inline-flex;align-items:center;gap:6px}.q{width:18px;height:18px;border:1px solid #999}</style></head><body><div class="w">
+<div class="r"><button id="mx">Mixed domains</button><button id="up">Cooled, field up</button><button id="dn">Cooled, field down</button></div>
+<div id="gr"></div>
+<div style="margin-top:12px">Total Hall signal, relative to a single domain: <b id="hv"></b></div>
+<svg width="100%" viewBox="0 0 380 46" role="img" aria-label="Hall signal from minus one to plus one"><rect x="20" y="8" width="340" height="14" rx="4" fill="#fff" stroke="#aaa"/><rect id="br" y="8" height="14" fill="#1D9E75"/><path d="M190 3V27" stroke="#555" stroke-width="1.5"/><g font-size="11" fill="#222"><text x="20" y="40">−1</text><text x="190" y="40" text-anchor="middle">0</text><text x="360" y="40" text-anchor="end">+1</text></g></svg>
+<p class="m" id="hm" aria-live="polite"></p>
+<div class="k"><span><svg width="34" height="14" viewBox="0 0 34 14"><path d="M0 7H24" stroke="#D85A30" stroke-width="4"/><path d="M34 7L21 0V14Z" fill="#D85A30"/></svg>L in that domain</span><span><i class="q" style="background:#F0F0F0"></i>XMCD positive</span><span><i class="q" style="background:#101010"></i>XMCD negative</span><span><i class="q" style="background:#1D9E75"></i>total Hall signal</span><span>Each square is one domain seen from above. Clicking a square turns its L by 60°.</span></div></div>
+<script>
+(function(){
+var S={mx:[0,1,4,3,5,2,1,0],up:[0,0,2,2,4,0,2,4],dn:[3,3,5,5,1,3,5,1]},k,g=document.getElementById('gr'),T=[],i,$=function(i){return document.getElementById(i)};
+for(i=0;i<8;i++)(function(n){var b=document.createElement('button');b.onclick=function(){k[n]=(k[n]+1)%6;draw();};g.appendChild(b);T.push(b);})(i);
+function draw(){var s=0;Object.keys(S).forEach(function(n){$(n).setAttribute('aria-pressed',S[n].join()===k.join());});k.forEach(function(q,n){var p=q%2===0;s+=p?1:-1;T[n].style.background=p?'#F0F0F0':'#101010';T[n].setAttribute('aria-label','Domain '+(n+1)+', L at '+q*60+' degrees, XMCD '+(p?'positive':'negative'));
+T[n].innerHTML='<svg width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="rotate('+(-q*60)+')"><path d="M-24 0H12" stroke="#D85A30" stroke-width="5"/><path d="M25 0L8 -9V9Z" fill="#D85A30"/></g></svg>';});
+var h=s/8,w=170*Math.abs(h),u=(8+s)/2;$('br').setAttribute('x',h>0?190:190-w);$('br').setAttribute('width',w);
+$('hv').textContent=(h>0?'+':h<0?'−':'')+Math.abs(h).toFixed(2);
+$('hm').textContent=u+' positive and '+(8-u)+' negative. '+(h===0?'They cancel. There is no Hall signal, although every domain is ordered.':Math.abs(h)===1?'All have the same sign, and the Hall signal is at its maximum even though the arrows may point in different directions.':'They partly cancel.');}
+Object.keys(S).forEach(function(n){$(n).onclick=function(){k=S[n].slice();draw();};});$('mx').click();
+})();
+</script></body></html>

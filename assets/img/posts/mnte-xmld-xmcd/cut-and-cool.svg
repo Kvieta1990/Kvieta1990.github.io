@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" font-family="Helvetica, Arial, sans-serif"><title>Cutting and field cooling</title><desc>Six choices in the plain film, two in the strip, one after cooling in a field</desc><rect width="760" height="500" fill="white"/><text x="135" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">1. Plain film</text>
+<rect x="30" y="60" width="210" height="150" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="30" y="60" width="210" height="150" fill="#A6DFC9" stroke="#1D9E75"/>
+<line x1="147.0" y1="135.0" x2="184.0" y2="135.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="195.0,135.0 182.0,142.2 182.0,127.8" fill="#D85A30"/>
+<line x1="141.0" y1="124.6" x2="159.5" y2="92.6" stroke="#D85A30" stroke-width="4"/>
+<polygon points="165.0,83.0 164.7,97.9 152.3,90.7" fill="#D85A30"/>
+<line x1="129.0" y1="124.6" x2="110.5" y2="92.6" stroke="#D85A30" stroke-width="4"/>
+<polygon points="105.0,83.0 117.7,90.7 105.3,97.9" fill="#D85A30"/>
+<line x1="123.0" y1="135.0" x2="86.0" y2="135.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="75.0,135.0 88.0,127.8 88.0,142.2" fill="#D85A30"/>
+<line x1="129.0" y1="145.4" x2="110.5" y2="177.4" stroke="#D85A30" stroke-width="4"/>
+<polygon points="105.0,187.0 105.3,172.1 117.7,179.3" fill="#D85A30"/>
+<line x1="141.0" y1="145.4" x2="159.5" y2="177.4" stroke="#D85A30" stroke-width="4"/>
+<polygon points="165.0,187.0 152.3,179.3 164.7,172.1" fill="#D85A30"/>
+<text x="135" y="236" font-size="16" text-anchor="middle" fill="#222222">6 choices</text>
+<rect x="30" y="340" width="210" height="24" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="30.0" y="326" width="210" height="14" fill="#A6DFC9" stroke="#1D9E75"/>
+<text x="380" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">2. Cut into a strip</text>
+<rect x="275" y="60" width="210" height="150" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="275" y="105" width="210" height="60" fill="#A6DFC9"/>
+<line x1="275.0" y1="105.0" x2="485.0" y2="105.0" stroke="#555555" stroke-width="4"/>
+<line x1="275.0" y1="165.0" x2="485.0" y2="165.0" stroke="#555555" stroke-width="4"/>
+<line x1="392.0" y1="135.0" x2="449.0" y2="135.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="460.0,135.0 447.0,142.2 447.0,127.8" fill="#D85A30"/>
+<line x1="368.0" y1="135.0" x2="311.0" y2="135.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="300.0,135.0 313.0,127.8 313.0,142.2" fill="#D85A30"/>
+<text x="380" y="236" font-size="16" text-anchor="middle" fill="#222222">2 choices</text>
+<rect x="275" y="340" width="210" height="24" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="350.0" y="326" width="60" height="14" fill="#A6DFC9" stroke="#1D9E75"/>
+<text x="625" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">3. Cooled in a field</text>
+<rect x="520" y="60" width="210" height="150" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="520" y="105" width="210" height="60" fill="#A6DFC9"/>
+<line x1="520.0" y1="105.0" x2="730.0" y2="105.0" stroke="#555555" stroke-width="4"/>
+<line x1="520.0" y1="165.0" x2="730.0" y2="165.0" stroke="#555555" stroke-width="4"/>
+<line x1="565.0" y1="135.0" x2="684.0" y2="135.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="695.0,135.0 682.0,142.2 682.0,127.8" fill="#D85A30"/>
+<text x="625" y="236" font-size="16" text-anchor="middle" fill="#222222">1 choice</text>
+<rect x="520" y="340" width="210" height="24" rx="0" fill="#E3E3E3" stroke="#999999"/>
+<rect x="595.0" y="326" width="60" height="14" fill="#A6DFC9" stroke="#1D9E75"/>
+<line x1="565.0" y1="318.0" x2="565.0" y2="292.0" stroke="#7F77DD" stroke-width="3.5"/>
+<polygon points="565.0,282.0 571.6,294.0 558.4,294.0" fill="#7F77DD"/>
+<line x1="625.0" y1="318.0" x2="625.0" y2="292.0" stroke="#7F77DD" stroke-width="3.5"/>
+<polygon points="625.0,282.0 631.6,294.0 618.4,294.0" fill="#7F77DD"/>
+<line x1="685.0" y1="318.0" x2="685.0" y2="292.0" stroke="#7F77DD" stroke-width="3.5"/>
+<polygon points="685.0,282.0 691.6,294.0 678.4,294.0" fill="#7F77DD"/>
+<text x="16" y="52" font-size="14" text-anchor="start" fill="#555555">From above</text>
+<text x="16" y="272" font-size="14" text-anchor="start" fill="#555555">From the side (looking along the strip)</text>
+<rect x="40" y="395" width="26" height="16" fill="#A6DFC9" stroke="#1D9E75"/>
+<text x="76" y="408" font-size="14" text-anchor="start" fill="#222222">MnTe film, 30 nm thick</text>
+<rect x="290" y="395" width="26" height="16" fill="#E3E3E3" stroke="#999999"/>
+<text x="326" y="408" font-size="14" text-anchor="start" fill="#222222">substrate</text>
+<line x1="500.0" y1="403.0" x2="540.0" y2="403.0" stroke="#555555" stroke-width="4"/>
+<text x="550" y="408" font-size="14" text-anchor="start" fill="#222222">cut edge (the film ends)</text>
+<line x1="40.0" y1="440.0" x2="69.0" y2="440.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="80.0,440.0 67.0,447.1 67.0,432.9" fill="#D85A30"/>
+<text x="90" y="445" font-size="14" text-anchor="start" fill="#222222">allowed direction of L</text>
+<line x1="300.0" y1="452.0" x2="300.0" y2="438.0" stroke="#7F77DD" stroke-width="3.5"/>
+<polygon points="300.0,428.0 306.6,440.0 293.4,440.0" fill="#7F77DD"/>
+<text x="316" y="445" font-size="14" text-anchor="start" fill="#222222">magnetic field, out of the film plane</text>
+<text x="380" y="482" font-size="13" text-anchor="middle" fill="#222222">Not to scale: the real strip is about 2 µm wide, some 70 times its thickness.</text></svg>

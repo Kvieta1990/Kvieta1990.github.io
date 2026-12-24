@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cut angle against the easy lines of the crystal</title><style>*{box-sizing:border-box}body{margin:0;padding:10px;font:15px/1.45 Helvetica,Arial,sans-serif;color:#222;background:#fff}button{font:inherit;padding:5px 12px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222;cursor:pointer}button[aria-pressed=true]{border-color:#534AB7;color:#534AB7;background:#EEEDFE}.r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}svg{display:block;width:100%}svg text{font:14px Helvetica,Arial,sans-serif;fill:#222}.m{min-height:44px;margin:8px 0}.k{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:14px}
+#cv{height:290px}label{display:flex;align-items:center;gap:12px}input{flex:1}</style></head><body>
+<svg id="cv" viewBox="0 0 380 300" role="img" aria-label="Strip seen from above, with the easy lines of the crystal and the line chosen by L"></svg>
+<label>Cut angle β <input id="ca" type="range" min="0" max="180" step="5" value="30"><span id="cn" style="min-width:42px"></span></label>
+<div class="r">Edge effect <button data-k="1">Weak</button><button data-k="6">Medium</button><button data-k="30">Very strong</button></div>
+<p class="m" id="ct" aria-live="polite"></p>
+<div class="k"><span><b style="color:#5DCAA5">■</b> film strip, seen from above</span><span><b style="color:#777">━</b> cut edges</span><span><b style="color:#534AB7">┅</b> easy lines of the crystal (0°, 60°, 120°)</span><span><b style="color:#993C1D">↔</b> line chosen by L (either end is possible)</span></div>
+<script>
+(function(){
+var D=Math.PI/180,K=30,$=function(i){return document.getElementById(i)},ca=$('ca'),bs=[].slice.call(document.querySelectorAll('[data-k]'));
+function sol(b){var e=[],m=1e9,i,r=[];for(i=0;i<1800;i++){var p=i/10;e[i]=-Math.cos(6*p*D)-K*Math.cos(2*(p-b)*D);if(e[i]<m)m=e[i];}
+for(i=0;i<1800;i++)if(e[i]<m+1e-9&&!r.some(function(q){var d=Math.abs(q-i/10);return Math.min(d,180-d)<2;}))r.push(i/10);return r;}
+function draw(){var b=+ca.value,s=sol(b),o='',cx=190,cy=150;
+o+='<g transform="rotate('+(-b)+' 190 150)"><rect x="80" y="112" width="220" height="76" fill="#A6DFC9"/><path d="M80 112H300M80 188H300" stroke="#777" stroke-width="5"/></g>';
+[0,60,120].forEach(function(t){var x=122*Math.cos(t*D),y=122*Math.sin(t*D);o+='<line x1="'+(cx-x)+'" y1="'+(cy+y)+'" x2="'+(cx+x)+'" y2="'+(cy-y)+'" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="4 5"/><text x="'+(cx+x*1.17)+'" y="'+(cy-y*1.13+5)+'" text-anchor="middle">'+t+'°</text>';});
+s.slice(0,2).forEach(function(t,n){var f=s.length>1?(n?58:-58):0;o+='<g transform="translate('+(cx+f*Math.cos(b*D))+' '+(cy-f*Math.sin(b*D))+') rotate('+(-t)+')" stroke="#993C1D" stroke-width="4" fill="none"><path d="M-30 0H30M21 -9L30 0L21 9M-21 -9L-30 0L-21 9"/></g>';});
+$('cv').innerHTML=o;$('cn').textContent=b+'°';
+var g=Math.max.apply(null,s.map(function(t){var d=Math.abs(t-b)%180;return Math.min(d,180-d);})),h=s.map(function(t){return Math.round(t)+'°';}).join(' or '),x=s.map(function(t){return Math.abs(Math.cos(3*t*D));})[0].toFixed(2);
+$('ct').textContent=(b%60===0?'The crystal and the edge agree. L lies along the strip, at φ = '+(b%180)+'°.':g<0.5?'The edge wins. L lies along the strip, at φ = '+b+'°.':g<6?'The edge wins. L nearly follows the strip, at φ ≈ '+h+'.':'The crystal and the edge disagree. L settles at φ ≈ '+h+', away from the strip direction.')+' Size of the XMCD signal: '+x+'.';}
+ca.addEventListener('input',draw);
+function pick(k){K=k;bs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k);});draw();}
+bs.forEach(function(b){b.onclick=function(){pick(+b.dataset.k);};});pick(30);
+})();
+</script></body></html>

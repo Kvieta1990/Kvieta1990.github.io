@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutting and field cooling a MnTe film in 3D</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:12px;font:15px/1.5 Helvetica,Arial,sans-serif;color:#222;background:#fff}.r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}button{font:inherit;padding:6px 12px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222;cursor:pointer}button[aria-pressed=true]{border-color:#534AB7;color:#534AB7;background:#EEEDFE}#pad{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border:1px solid #ddd;border-radius:10px;margin-bottom:8px}svg{display:block;width:100%;height:340px;pointer-events:none}#cp{min-height:46px;margin:4px 0}.k{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}</style></head><body>
+<div class="r" id="bt"><button>Plain film</button><button>Cut strip</button><button>Field up</button><button>Field down</button></div>
+<div id="pad" tabindex="0" role="group" aria-label="3D film. Drag or use the arrow keys to rotate."><svg id="sv" viewBox="0 0 380 340" aria-hidden="true"></svg></div>
+<div class="r"><button id="zi">Zoom in</button><button id="zo">Zoom out</button><button id="tv">Top view</button><button id="sd">Side view</button><button id="rs">Reset</button></div>
+<p id="cp" aria-live="polite"></p>
+<div class="k"><span><b style="color:#1D9E75">■</b> MnTe film</span><span><b style="color:#878787">■</b> substrate</span><span><b style="color:#D85A30">➜</b> L (orange, flat in the film)</span><span><b style="color:#222">➜</b> tiny moment M<sub>z</sub> (black, exaggerated)</span><span><b style="color:#7F77DD">➜</b> applied field (purple; from the top: dot = up, cross = down)</span></div>
+<script>
+(function(){
+var D=Math.PI/180,st=0,A=-28,E=35,S=42,$=function(i){return document.getElementById(i)},sv=$('sv'),pad=$('pad'),bs=[].slice.call(document.querySelectorAll('#bt button'));
+var txt=['The film is a thin flat layer. L lies in its plane and can point six ways.','The film is removed on both sides. L lies along the strip, with two ways left.','The film is cooled in a field pointing up. The tiny moment follows the field, and L points one way along the strip.','The film is cooled in a field pointing down. The tiny moment is reversed, and so is L.'];
+function P(x,y,z){var a=A*D,u=x*Math.cos(a)-y*Math.sin(a),v=x*Math.sin(a)+y*Math.cos(a);return [190+S*u,190+S*(v*Math.sin(E*D)-z*Math.cos(E*D))];}
+function poly(p,f,s){return '<polygon points="'+p.map(function(q){return P(q[0],q[1],q[2]).map(function(n){return n.toFixed(1)}).join(',')}).join(' ')+'" fill="'+f+'" stroke="'+(s||f)+'" stroke-width="0.7" stroke-linejoin="round"/>';}
+function box(X,Y,z0,z1,c){var a=A*D,o='';[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(n){if(n[0]*Math.sin(a)+n[1]*Math.cos(a)>0.001){var p,q;if(n[0]){p=[n[0]*X,-Y];q=[n[0]*X,Y];}else{p=[-X,n[1]*Y];q=[X,n[1]*Y];}
+o+=poly([[p[0],p[1],z0],[q[0],q[1],z0],[q[0],q[1],z1],[p[0],p[1],z1]],n[0]?c[2]:c[1]);}});return o+poly([[-X,-Y,z1],[X,-Y,z1],[X,Y,z1],[-X,Y,z1]],c[0],c[2]);}
+function arr(x,y,t,r0,r1,z){var c=Math.cos(t),s=Math.sin(t),h=0.42;return poly([[r0,-0.07],[r1-h,-0.07],[r1-h,-0.23],[r1,0],[r1-h,0.23],[r1-h,0.07],[r0,0.07]].map(function(q){return [x+q[0]*c-q[1]*s,y+q[0]*s+q[1]*c,z];}),'#D85A30','#712B13');}
+function ver(x,y,z0,z1,up,c,w,mark){var a=P(x,y,z0),b=P(x,y,z1);
+if(Math.cos(E*D)<0.25){if(!mark)return '';return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="8" fill="#EEEDFE" stroke="'+c+'" stroke-width="2"/>'+(up?'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="2.5" fill="'+c+'"/>':'<path d="M'+(b[0]-5)+' '+(b[1]-5)+'l10 10m0 -10l-10 10" fill="none" stroke="'+c+'" stroke-width="2"/>');}
+var t=up?b:a,f=up?a:b,d=up?1:-1,h=Math.min(w*3.6,Math.abs(a[1]-b[1])*0.6),k=w*2;
+return '<line x1="'+f[0]+'" y1="'+f[1]+'" x2="'+t[0]+'" y2="'+(t[1]+d*h*0.8)+'" stroke="'+c+'" stroke-width="'+w+'"/><polygon points="'+t[0]+','+t[1]+' '+(t[0]-k)+','+(t[1]+d*h)+' '+(t[0]+k)+','+(t[1]+d*h)+'" fill="'+c+'"/>';}
+function draw(){var z=0.35,o=box(3,2.1,-0.6,0,['#D9D9D9','#BDBDBD','#999999'])+box(3,st?0.8:2.1,0,z,['#A6DFC9','#5DCAA5','#1D9E75']),i;
+if(st===0)for(i=0;i<6;i++)o+=arr(0,0,i*Math.PI/3,0.25,1.6,z+0.03);
+if(st===1)o+=arr(0,0,0,0.3,2.3,z+0.03)+arr(0,0,Math.PI,0.3,2.3,z+0.03);
+if(st>1){var u=st===2;[-2,0,2].forEach(function(x){o+=arr(x,0,u?0:Math.PI,-0.75,0.75,z+0.03);});[-1,1].forEach(function(x){o+=ver(x,0,z+0.05,z+0.65,u,'#222',2.2,false);});[-2,0,2].forEach(function(x){o+=ver(x,0,1.6,2.8,u,'#7F77DD',3,true);});}
+sv.innerHTML=o;}
+function view(a,e){A=a;E=Math.max(3,Math.min(90,e));draw();}
+function zoom(f){S=Math.max(28,Math.min(80,S*f));draw();}
+function pick(i){st=i;bs.forEach(function(q,j){q.setAttribute('aria-pressed',j===i);});$('cp').textContent=txt[i];draw();}
+bs.forEach(function(b,i){b.onclick=function(){pick(i);};});
+var last=null;
+pad.addEventListener('pointerdown',function(e){if(last)return;last={id:e.pointerId,x:e.clientX,y:e.clientY};pad.setPointerCapture(e.pointerId);pad.style.cursor='grabbing';});
+pad.addEventListener('pointermove',function(e){if(!last||e.pointerId!==last.id)return;var dx=e.clientX-last.x,dy=e.clientY-last.y;last.x=e.clientX;last.y=e.clientY;view(A-dx*0.5,E+dy*0.4);});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){pad.addEventListener(n,function(e){if(last&&e.pointerId===last.id){last=null;pad.style.cursor='grab';}});});
+pad.addEventListener('keydown',function(e){var k={ArrowLeft:[6,0],ArrowRight:[-6,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(k){e.preventDefault();view(A+k[0],E+k[1]);}});
+$('zi').onclick=function(){zoom(1.2)};$('zo').onclick=function(){zoom(1/1.2)};$('tv').onclick=function(){view(0,90)};$('sd').onclick=function(){view(0,3)};$('rs').onclick=function(){S=42;view(-28,35)};
+pick(0);
+})();
+</script></body></html>

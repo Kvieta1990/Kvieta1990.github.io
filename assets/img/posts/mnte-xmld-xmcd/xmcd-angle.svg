@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 540" width="700" height="540" role="img" font-family="Helvetica, Arial, sans-serif"><title>XMCD against the direction of L</title><desc>XMCD sign alternates between the six easy directions and vanishes halfway</desc><rect width="700" height="540" fill="white"/><line x1="143.0" y1="226.0" x2="337.0" y2="114.0" stroke="#999999" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="240.0" y1="282.0" x2="240.0" y2="58.0" stroke="#999999" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="337.0" y1="226.0" x2="143.0" y2="114.0" stroke="#999999" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="256.0" y1="170.0" x2="335.0" y2="170.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="348.0,170.0 333.0,178.2 333.0,161.8" fill="#D85A30"/>
+<text x="390" y="175" font-size="15" text-anchor="middle" fill="#222222">0°</text>
+<line x1="248.0" y1="156.1" x2="287.5" y2="87.7" stroke="#378ADD" stroke-width="4.5"/>
+<polygon points="294.0,76.5 293.6,93.6 279.4,85.3" fill="#378ADD"/>
+<text x="309" y="61" font-size="15" text-anchor="middle" fill="#222222">60°</text>
+<line x1="232.0" y1="156.1" x2="192.5" y2="87.7" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="186.0,76.5 200.6,85.3 186.4,93.6" fill="#D85A30"/>
+<text x="171" y="61" font-size="15" text-anchor="middle" fill="#222222">120°</text>
+<line x1="224.0" y1="170.0" x2="145.0" y2="170.0" stroke="#378ADD" stroke-width="4.5"/>
+<polygon points="132.0,170.0 147.0,161.8 147.0,178.2" fill="#378ADD"/>
+<text x="90" y="175" font-size="15" text-anchor="middle" fill="#222222">180°</text>
+<line x1="232.0" y1="183.9" x2="192.5" y2="252.3" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="186.0,263.5 186.4,246.4 200.6,254.7" fill="#D85A30"/>
+<text x="171" y="289" font-size="15" text-anchor="middle" fill="#222222">240°</text>
+<line x1="248.0" y1="183.9" x2="287.5" y2="252.3" stroke="#378ADD" stroke-width="4.5"/>
+<polygon points="294.0,263.5 279.4,254.7 293.6,246.4" fill="#378ADD"/>
+<text x="309" y="289" font-size="15" text-anchor="middle" fill="#222222">300°</text>
+<circle cx="240.0" cy="170.0" r="4" fill="#555555"/>
+<line x1="440.0" y1="95.0" x2="471.0" y2="95.0" stroke="#D85A30" stroke-width="4.5"/>
+<polygon points="482.0,95.0 469.0,102.2 469.0,87.8" fill="#D85A30"/>
+<text x="494" y="100" font-size="14" text-anchor="start" fill="#222222">easy direction, XMCD > 0</text>
+<line x1="440.0" y1="130.0" x2="471.0" y2="130.0" stroke="#378ADD" stroke-width="4.5"/>
+<polygon points="482.0,130.0 469.0,137.2 469.0,122.8" fill="#378ADD"/>
+<text x="494" y="135" font-size="14" text-anchor="start" fill="#222222">easy direction, XMCD &lt; 0</text>
+<line x1="440.0" y1="165.0" x2="482.0" y2="165.0" stroke="#999999" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="494" y="170" font-size="14" text-anchor="start" fill="#222222">XMCD = 0 (hard directions)</text>
+<text x="440" y="215" font-size="14" text-anchor="start" fill="#222222">Angles are measured from one</text>
+<text x="440" y="234" font-size="14" text-anchor="start" fill="#222222">easy line of the crystal.</text>
+<line x1="90.0" y1="420.0" x2="610.0" y2="420.0" stroke="#999999" stroke-width="1.5"/>
+<path d="M90.0 368.0 L94.3 368.6 L98.7 370.5 L103.0 373.7 L107.3 377.9 L111.7 383.2 L116.0 389.4 L120.3 396.4 L124.7 403.9 L129.0 411.9 L133.3 420.0 L137.7 428.1 L142.0 436.1 L146.3 443.6 L150.7 450.6 L155.0 456.8 L159.3 462.1 L163.7 466.3 L168.0 469.5 L172.3 471.4 L176.7 472.0 L181.0 471.4 L185.3 469.5 L189.7 466.3 L194.0 462.1 L198.3 456.8 L202.7 450.6 L207.0 443.6 L211.3 436.1 L215.7 428.1 L220.0 420.0 L224.3 411.9 L228.7 403.9 L233.0 396.4 L237.3 389.4 L241.7 383.2 L246.0 377.9 L250.3 373.7 L254.7 370.5 L259.0 368.6 L263.3 368.0 L267.7 368.6 L272.0 370.5 L276.3 373.7 L280.7 377.9 L285.0 383.2 L289.3 389.4 L293.7 396.4 L298.0 403.9 L302.3 411.9 L306.7 420.0 L311.0 428.1 L315.3 436.1 L319.7 443.6 L324.0 450.6 L328.3 456.8 L332.7 462.1 L337.0 466.3 L341.3 469.5 L345.7 471.4 L350.0 472.0 L354.3 471.4 L358.7 469.5 L363.0 466.3 L367.3 462.1 L371.7 456.8 L376.0 450.6 L380.3 443.6 L384.7 436.1 L389.0 428.1 L393.3 420.0 L397.7 411.9 L402.0 403.9 L406.3 396.4 L410.7 389.4 L415.0 383.2 L419.3 377.9 L423.7 373.7 L428.0 370.5 L432.3 368.6 L436.7 368.0 L441.0 368.6 L445.3 370.5 L449.7 373.7 L454.0 377.9 L458.3 383.2 L462.7 389.4 L467.0 396.4 L471.3 403.9 L475.7 411.9 L480.0 420.0 L484.3 428.1 L488.7 436.1 L493.0 443.6 L497.3 450.6 L501.7 456.8 L506.0 462.1 L510.3 466.3 L514.7 469.5 L519.0 471.4 L523.3 472.0 L527.7 471.4 L532.0 469.5 L536.3 466.3 L540.7 462.1 L545.0 456.8 L549.3 450.6 L553.7 443.6 L558.0 436.1 L562.3 428.1 L566.7 420.0 L571.0 411.9 L575.3 403.9 L579.7 396.4 L584.0 389.4 L588.3 383.2 L592.7 377.9 L597.0 373.7 L601.3 370.5 L605.7 368.6 L610.0 368.0" fill="none" stroke="#555555" stroke-width="2.5"/>
+<circle cx="90.0" cy="368.0" r="6" fill="#D85A30"/>
+<circle cx="176.7" cy="472.0" r="6" fill="#378ADD"/>
+<circle cx="263.3" cy="368.0" r="6" fill="#D85A30"/>
+<circle cx="350.0" cy="472.0" r="6" fill="#378ADD"/>
+<circle cx="436.7" cy="368.0" r="6" fill="#D85A30"/>
+<circle cx="523.3" cy="472.0" r="6" fill="#378ADD"/>
+<circle cx="133.3" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<circle cx="220.0" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<circle cx="306.7" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<circle cx="393.3" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<circle cx="480.0" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<circle cx="566.7" cy="420" r="5" fill="white" stroke="#555555" stroke-width="1.5"/>
+<text x="90" y="494" font-size="14" text-anchor="middle" fill="#222222">0°</text>
+<text x="177" y="494" font-size="14" text-anchor="middle" fill="#222222">60°</text>
+<text x="263" y="494" font-size="14" text-anchor="middle" fill="#222222">120°</text>
+<text x="350" y="494" font-size="14" text-anchor="middle" fill="#222222">180°</text>
+<text x="437" y="494" font-size="14" text-anchor="middle" fill="#222222">240°</text>
+<text x="523" y="494" font-size="14" text-anchor="middle" fill="#222222">300°</text>
+<text x="610" y="494" font-size="14" text-anchor="middle" fill="#222222">360°</text>
+<text x="80" y="372" font-size="14" text-anchor="end" fill="#222222">+1</text>
+<text x="80" y="425" font-size="14" text-anchor="end" fill="#222222">0</text>
+<text x="80" y="477" font-size="14" text-anchor="end" fill="#222222">−1</text>
+<text x="350" y="340" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">XMCD signal, cos 3φ</text>
+<text x="350" y="522" font-size="14" text-anchor="middle" fill="#222222">direction φ of L</text></svg>

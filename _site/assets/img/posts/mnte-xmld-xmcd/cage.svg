@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430" width="700" height="430" role="img" font-family="Helvetica, Arial, sans-serif"><title>Why XMCD cancels or adds</title><desc>One flip gives cancellation, two flips give addition</desc><rect width="700" height="430" fill="white"/><text x="60" y="40" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">Ordinary antiferromagnet: only the spin flips</text>
+<polygon points="150.0,62.0 202.0,152.0 98.0,152.0" fill="#ECECEC" stroke="#999999" stroke-width="1"/>
+<line x1="127.0" y1="122.0" x2="162.0" y2="122.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="173.0,122.0 160.0,129.2 160.0,114.8" fill="#D85A30"/>
+<circle cx="150.0" cy="122.0" r="5.5" fill="#555555"/>
+<text x="150" y="176" font-size="15" text-anchor="middle" fill="#222222">atom A: +1</text>
+<polygon points="330.0,62.0 382.0,152.0 278.0,152.0" fill="#ECECEC" stroke="#999999" stroke-width="1"/>
+<line x1="353.0" y1="122.0" x2="318.0" y2="122.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="307.0,122.0 320.0,114.8 320.0,129.2" fill="#378ADD"/>
+<circle cx="330.0" cy="122.0" r="5.5" fill="#555555"/>
+<text x="330" y="176" font-size="15" text-anchor="middle" fill="#222222">atom B: −1</text>
+<text x="530" y="114" font-size="18" text-anchor="middle" fill="#222222" font-weight="bold">Total: 0</text>
+<text x="60" y="210" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">Altermagnet: the spin flips and the cage is turned</text>
+<polygon points="150.0,232.0 202.0,322.0 98.0,322.0" fill="#ECECEC" stroke="#999999" stroke-width="1"/>
+<line x1="127.0" y1="292.0" x2="162.0" y2="292.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="173.0,292.0 160.0,299.1 160.0,284.9" fill="#D85A30"/>
+<circle cx="150.0" cy="292.0" r="5.5" fill="#555555"/>
+<text x="150" y="346" font-size="15" text-anchor="middle" fill="#222222">atom A: +1</text>
+<polygon points="330.0,322.0 382.0,232.0 278.0,232.0" fill="#ECECEC" stroke="#999999" stroke-width="1"/>
+<line x1="353.0" y1="262.0" x2="318.0" y2="262.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="307.0,262.0 320.0,254.8 320.0,269.1" fill="#378ADD"/>
+<circle cx="330.0" cy="262.0" r="5.5" fill="#555555"/>
+<text x="330" y="346" font-size="15" text-anchor="middle" fill="#222222">atom B: +1</text>
+<text x="530" y="284" font-size="18" text-anchor="middle" fill="#222222" font-weight="bold">Total: +2</text>
+<circle cx="75.0" cy="385.0" r="5.5" fill="#555555"/>
+<text x="90" y="390" font-size="14" text-anchor="start" fill="#222222">Mn atom</text>
+<polygon points="205.0,372.0 219.0,396.0 191.0,396.0" fill="#ECECEC" stroke="#999999" stroke-width="1"/>
+<text x="230" y="390" font-size="14" text-anchor="start" fill="#222222">cage of Te atoms (schematic)</text>
+<line x1="450.0" y1="380.0" x2="479.0" y2="380.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="490.0,380.0 477.0,387.1 477.0,372.9" fill="#D85A30"/>
+<line x1="490.0" y1="398.0" x2="461.0" y2="398.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="450.0,398.0 463.0,390.9 463.0,405.1" fill="#378ADD"/>
+<text x="502" y="394" font-size="14" text-anchor="start" fill="#222222">opposite spins</text></svg>
