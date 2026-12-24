@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 372" width="700" height="372" role="img" font-family="Helvetica, Arial, sans-serif"><title>Writing the bit</title><desc>A charge current in the heavy metal injects spins into Mn3Sn and turns the octupole</desc><rect width="700" height="372" fill="white"/><text x="180" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">Pulse one way</text>
+<rect x="30" y="50" width="300" height="90" rx="5" fill="#DDF3EA" stroke="#1D9E75"/>
+<rect x="30" y="140" width="300" height="90" rx="5" fill="#EEEEEE" stroke="#999999"/>
+<text x="44" y="74" font-size="15" text-anchor="start" fill="#222222" font-weight="bold">Mn₃Sn</text>
+<text x="44" y="164" font-size="15" text-anchor="start" fill="#222222" font-weight="bold">Heavy metal</text>
+<line x1="110.0" y1="210.0" x2="249.0" y2="210.0" stroke="#555555" stroke-width="3.5"/>
+<polygon points="260.0,210.0 247.0,217.2 247.0,202.8" fill="#555555"/>
+<line x1="180.0" y1="168.0" x2="180.0" y2="135.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="180.0,126.0 186.1,137.0 173.9,137.0" fill="#D85A30"/>
+<circle cx="180" cy="180" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="180" cy="180" r="3" fill="#D85A30"/>
+<line x1="220.0" y1="168.0" x2="220.0" y2="135.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="220.0,126.0 226.1,137.0 213.9,137.0" fill="#D85A30"/>
+<circle cx="220" cy="180" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="220" cy="180" r="3" fill="#D85A30"/>
+<line x1="260.0" y1="168.0" x2="260.0" y2="135.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="260.0,126.0 266.1,137.0 253.9,137.0" fill="#D85A30"/>
+<circle cx="260" cy="180" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="260" cy="180" r="3" fill="#D85A30"/>
+<line x1="300.0" y1="124.0" x2="300.0" y2="81.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="300.0,66.0 309.4,83.0 290.6,83.0" fill="#6A60CF"/>
+<text x="180" y="254" font-size="15" text-anchor="middle" fill="#222222">state 0 is written</text>
+<text x="520" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">Pulse the other way</text>
+<rect x="370" y="50" width="300" height="90" rx="5" fill="#DDF3EA" stroke="#1D9E75"/>
+<rect x="370" y="140" width="300" height="90" rx="5" fill="#EEEEEE" stroke="#999999"/>
+<text x="384" y="74" font-size="15" text-anchor="start" fill="#222222" font-weight="bold">Mn₃Sn</text>
+<text x="384" y="164" font-size="15" text-anchor="start" fill="#222222" font-weight="bold">Heavy metal</text>
+<line x1="600.0" y1="210.0" x2="461.0" y2="210.0" stroke="#555555" stroke-width="3.5"/>
+<polygon points="450.0,210.0 463.0,202.8 463.0,217.2" fill="#555555"/>
+<line x1="520.0" y1="168.0" x2="520.0" y2="135.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="520.0,126.0 526.0,137.0 514.0,137.0" fill="#378ADD"/>
+<circle cx="520" cy="180" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M515 175l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="560.0" y1="168.0" x2="560.0" y2="135.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="560.0,126.0 566.0,137.0 554.0,137.0" fill="#378ADD"/>
+<circle cx="560" cy="180" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M555 175l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="600.0" y1="168.0" x2="600.0" y2="135.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="600.0,126.0 606.0,137.0 594.0,137.0" fill="#378ADD"/>
+<circle cx="600" cy="180" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M595 175l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="640.0" y1="66.0" x2="640.0" y2="109.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="640.0,124.0 630.6,107.0 649.4,107.0" fill="#6A60CF"/>
+<text x="520" y="254" font-size="15" text-anchor="middle" fill="#222222">state 1 is written</text>
+<line x1="40.0" y1="290.0" x2="74.0" y2="290.0" stroke="#555555" stroke-width="3.5"/>
+<polygon points="85.0,290.0 72.0,297.1 72.0,282.9" fill="#555555"/>
+<text x="96" y="295" font-size="14" text-anchor="start" fill="#222222">charge current</text>
+<line x1="270.0" y1="302.0" x2="270.0" y2="285.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="270.0,277.0 275.5,287.0 264.5,287.0" fill="#D85A30"/>
+<line x1="286.0" y1="302.0" x2="286.0" y2="285.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="286.0,277.0 291.5,287.0 280.5,287.0" fill="#378ADD"/>
+<text x="300" y="295" font-size="14" text-anchor="start" fill="#222222">spins flowing into Mn₃Sn</text>
+<line x1="520.0" y1="302.0" x2="520.0" y2="287.0" stroke="#6A60CF" stroke-width="5"/>
+<polygon points="520.0,275.0 527.7,289.0 512.3,289.0" fill="#6A60CF"/>
+<text x="534" y="295" font-size="14" text-anchor="start" fill="#222222">octupole g after pulse</text>
+<circle cx="50" cy="335" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="50" cy="335" r="3" fill="#D85A30"/>
+<text x="66" y="340" font-size="14" text-anchor="start" fill="#222222">spin out of the page</text>
+<circle cx="280" cy="335" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M275 330l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<text x="296" y="340" font-size="14" text-anchor="start" fill="#222222">spin into the page</text></svg>

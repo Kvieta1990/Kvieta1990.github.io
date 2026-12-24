@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" role="img" font-family="Helvetica, Arial, sans-serif"><title>Dipole, quadrupole and octupole on a line</title><desc>Three spin patterns that are revealed by weighting the spin with position zero, one and two times</desc><rect width="700" height="520" fill="white"/><text x="40" y="40" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">A. Both atoms the same (dipole)</text>
+<line x1="130.0" y1="95.0" x2="570.0" y2="95.0" stroke="#999999" stroke-width="1.5"/>
+<text x="180" y="147" font-size="14" text-anchor="middle" fill="#222222">x = −1</text>
+<text x="350" y="147" font-size="14" text-anchor="middle" fill="#222222">x = 0</text>
+<text x="520" y="147" font-size="14" text-anchor="middle" fill="#222222">x = +1</text>
+<line x1="180.0" y1="122.0" x2="180.0" y2="79.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="180.0,68.0 187.2,81.0 172.8,81.0" fill="#D85A30"/>
+<circle cx="180.0" cy="95.0" r="5.5" fill="#555555"/>
+<line x1="520.0" y1="122.0" x2="520.0" y2="79.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="520.0,68.0 527.1,81.0 512.9,81.0" fill="#D85A30"/>
+<circle cx="520.0" cy="95.0" r="5.5" fill="#555555"/>
+<text x="40" y="190" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">B. Left and right differ (quadrupole)</text>
+<line x1="130.0" y1="245.0" x2="570.0" y2="245.0" stroke="#999999" stroke-width="1.5"/>
+<text x="180" y="297" font-size="14" text-anchor="middle" fill="#222222">x = −1</text>
+<text x="350" y="297" font-size="14" text-anchor="middle" fill="#222222">x = 0</text>
+<text x="520" y="297" font-size="14" text-anchor="middle" fill="#222222">x = +1</text>
+<line x1="180.0" y1="218.0" x2="180.0" y2="261.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="180.0,272.0 172.8,259.0 187.2,259.0" fill="#378ADD"/>
+<circle cx="180.0" cy="245.0" r="5.5" fill="#555555"/>
+<line x1="520.0" y1="272.0" x2="520.0" y2="229.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="520.0,218.0 527.1,231.0 512.9,231.0" fill="#D85A30"/>
+<circle cx="520.0" cy="245.0" r="5.5" fill="#555555"/>
+<text x="40" y="340" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">C. Ends and middle differ (octupole)</text>
+<line x1="130.0" y1="395.0" x2="570.0" y2="395.0" stroke="#999999" stroke-width="1.5"/>
+<text x="180" y="447" font-size="14" text-anchor="middle" fill="#222222">x = −1</text>
+<text x="350" y="447" font-size="14" text-anchor="middle" fill="#222222">x = 0</text>
+<text x="520" y="447" font-size="14" text-anchor="middle" fill="#222222">x = +1</text>
+<line x1="180.0" y1="422.0" x2="180.0" y2="379.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="180.0,368.0 187.2,381.0 172.8,381.0" fill="#D85A30"/>
+<circle cx="180.0" cy="395.0" r="5.5" fill="#555555"/>
+<line x1="335.0" y1="368.0" x2="335.0" y2="411.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="335.0,422.0 327.9,409.0 342.1,409.0" fill="#378ADD"/>
+<circle cx="335.0" cy="395.0" r="5.5" fill="#555555"/>
+<line x1="365.0" y1="368.0" x2="365.0" y2="411.0" stroke="#378ADD" stroke-width="4"/>
+<polygon points="365.0,422.0 357.9,409.0 372.1,409.0" fill="#378ADD"/>
+<circle cx="365.0" cy="395.0" r="5.5" fill="#555555"/>
+<line x1="520.0" y1="422.0" x2="520.0" y2="379.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="520.0,368.0 527.1,381.0 512.9,381.0" fill="#D85A30"/>
+<circle cx="520.0" cy="395.0" r="5.5" fill="#555555"/>
+<line x1="190.0" y1="503.0" x2="190.0" y2="485.0" stroke="#D85A30" stroke-width="3.5"/>
+<polygon points="190.0,476.0 196.1,487.0 183.9,487.0" fill="#D85A30"/>
+<text x="204" y="495" font-size="14" text-anchor="start" fill="#222222">spin up, m = +1</text>
+<line x1="380.0" y1="476.0" x2="380.0" y2="494.0" stroke="#378ADD" stroke-width="3.5"/>
+<polygon points="380.0,503.0 373.9,492.0 386.1,492.0" fill="#378ADD"/>
+<text x="394" y="495" font-size="14" text-anchor="start" fill="#222222">spin down, m = −1</text></svg>

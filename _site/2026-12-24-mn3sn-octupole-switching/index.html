@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="The noncollinear antiferromagnet Mn\(_3\)Sn often shows up next to altermagnets in the discussion of magnetic memory, usually through a sentence like the following, Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd, gives a sign-switchable anomalous Hall effect, and has been switched electrically. The sentence is short but quite...">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole">
+  <meta property="og:description" content="The noncollinear antiferromagnet Mn\(_3\)Sn often shows up next to altermagnets in the discussion of magnetic memory, usually through a sentence like the following, Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd, gives a sign-switchable anomalous Hall effect, and has been switched electrically. The sentence is short but quite...">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-24T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-24-mn3sn-octupole-switching/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-24-mn3sn-octupole-switching/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole">
+  <meta property="twitter:description" content="The noncollinear antiferromagnet Mn\(_3\)Sn often shows up next to altermagnets in the discussion of magnetic memory, usually through a sentence like the following, Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd, gives a sign-switchable anomalous Hall effect, and has been switched electrically. The sentence is short but quite...">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  
+                    <a class="dropdown-item" href="/info.html">Info Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="post-heading">
+						<h1>Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole</h1>
+          
+
+          
+					<span class="post-meta">Posted on December 24, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 col-lg-9 col-12 post-col-with-toc ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>The noncollinear antiferromagnet Mn\(_3\)Sn often shows up next to altermagnets in the discussion of magnetic memory, usually through a sentence like the following,</p>
+
+<blockquote>
+  <p>Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd, gives a sign-switchable anomalous Hall effect, and has been switched electrically.</p>
+</blockquote>
+
+<p>The sentence is short but quite a few things are packed in there. What are the two states being switched? What does it mean to switch them <em>electrically</em>? And what is a cluster octupole? This note unpacks them one by one. The writing comes first, i.e., how a current pulse flips the magnetic order with the help of the spin Hall effect in a heavy metal. Then comes the octupole, the quantity that tells which state has been written.</p>
+
+<h2 id="1-the-bit-two-copies-of-the-same-spin-pattern">1. The bit: two copies of the same spin pattern</h2>
+
+<p>The Mn atoms in Mn\(_3\)Sn sit on kagome layers, i.e., layers built from corner-sharing triangles. Below the ordering temperature, the three spins on each triangle lie (almost) in the layer and point 120° away from each other. Now reverse every spin. The outcome is again a perfectly good 120° pattern, with exactly the same energy. These are the two states in Fig. 1.</p>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/two-states.svg" alt="The two states of Mn3Sn" />
+<em>Figure 1. The two states, looking down on one Mn triangle. Every spin in state 1 is opposite to the corresponding spin in state 0. The purple arrow is the cluster octupole \(\mathbf g\), to be introduced in Section 3. Which state gives the positive Hall voltage is only a choice of label here.</em></p>
+
+<p>Since the energies are the same, either state stays in place once it is written. One state can stand for 0 and the other for 1, and this is the <strong>bit</strong>. The two states are connected by time reversal \(T\), which flips all spins. Any quantity that changes sign under \(T\) can therefore tell them apart, and the anomalous Hall voltage is one such quantity. That is the readout. Indeed, Mn\(_3\)Sn shows a large anomalous Hall effect at room temperature despite its vanishingly small net magnetization <a href="#ref-1">[1]</a>.</p>
+
+<h2 id="2-writing-a-current-pulse-and-the-spin-hall-effect">2. Writing: a current pulse and the spin Hall effect</h2>
+
+<p>A magnetic field can flip Mn\(_3\)Sn from one state to the other. “Switched electrically” means that a <strong>current pulse</strong> does the job instead of the field sweep. The typical device is a bilayer, with a thin film of Mn\(_3\)Sn in contact with a heavy metal such as Pt or W <a href="#ref-2">[2]</a>, <a href="#ref-3">[3]</a>. The writing takes three steps.</p>
+
+<h3 id="21-the-heavy-metal-turns-a-charge-current-into-a-spin-current">2.1 The heavy metal turns a charge current into a spin current</h3>
+
+<p>An ordinary charge current carries no net spin, as it has as many spin-up as spin-down electrons. In a heavy metal, the spin–orbit coupling is strong, and it deflects electrons with opposite spins to opposite sides. This is the <strong>spin Hall effect</strong> <a href="#ref-4">[4]</a>. Opposite spins then arrive at the two faces of the film, as shown in Fig. 2.</p>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/spin-hall.svg" alt="Spin Hall effect in a heavy metal" />
+<em>Figure 2. Spin Hall effect, looking at the heavy metal film from the side. The charge current flows along \(x\) (gray arrow). The two spin species are deflected along \(+z\) and \(-z\) (curved lines). A circle with a dot is a spin pointing out of the page and a circle with a cross is a spin pointing into the page, i.e., both are along the \(y\) axis.</em></p>
+
+<p>Three directions are involved and they are perpendicular to each other: the charge current (\(x\)), the flow of the spins (\(z\)), and the direction in which the spins point (\(y\)). The size of the spin current is</p>
+
+\[j_s = \frac{\hbar}{2e}\,\theta_{\rm SH}\,j_c\]
+
+<p>where \(j_c\) is the charge current density, \(j_s\) is the spin current density, and \(\theta_{\rm SH}\) is the <strong>spin Hall angle</strong>, a number telling how efficiently the metal does the conversion. Its sign tells which spin goes to which face. It is positive for Pt, negative for W, and nearly zero for Cu.</p>
+
+<h3 id="22-the-spin-current-exerts-a-torque-on-the-mn-spins">2.2 The spin current exerts a torque on the Mn spins</h3>
+
+<p>The spins arriving at the top face enter Mn\(_3\)Sn. An incoming spin \(\boldsymbol\sigma\) that is not aligned with the local Mn spin \(\mathbf m_i\) hands over its angular momentum, and this acts as a torque,</p>
+
+\[\boldsymbol\tau_i \propto \mathbf m_i\times(\boldsymbol\sigma\times\mathbf m_i),\qquad i=1,2,3\]
+
+<p>with \(i\) labelling the three Mn atoms of the triangle. This is called the <strong>spin–orbit torque</strong>, since the spin current was made by the spin–orbit coupling in the first place. All three spins feel it at the same time, so they turn together, and the whole pattern goes from one state to the other.</p>
+
+<h3 id="23-the-direction-of-the-pulse-decides-what-is-written">2.3 The direction of the pulse decides what is written</h3>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/write.svg" alt="Writing the two states" />
+<em>Figure 3. The bilayer from the side. Reversing the charge current (gray arrow) reverses the spins that enter Mn\(_3\)Sn (circles, with the small arrows showing their flow), and the opposite state is written. The purple arrow is the octupole after the pulse. The small bias field along the current, discussed below, is not drawn.</em></p>
+
+<p>Reversing \(j_c\) reverses \(\boldsymbol\sigma\), and with it the torque. So a pulse in one direction writes state 0 and a pulse in the other direction writes state 1. A small current, too weak to disturb the order, is then used to read the Hall voltage.</p>
+
+<p>How do we know that it is really the spin Hall effect doing the work? A neat test was included in the first demonstration <a href="#ref-2">[2]</a>, simply by changing the metal:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Metal</th>
+      <th>Spin Hall angle</th>
+      <th>Observation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pt</td>
+      <td>positive</td>
+      <td>switches</td>
+    </tr>
+    <tr>
+      <td>W</td>
+      <td>negative</td>
+      <td>switches with the <strong>opposite</strong> polarity</td>
+    </tr>
+    <tr>
+      <td>Cu</td>
+      <td>nearly zero</td>
+      <td>no switching</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The switching follows the sign of the spin Hall angle, just as the picture above suggests.</p>
+
+<p><strong>The bias field.</strong> In most of these bilayer devices, a magnetic field along the current direction is also applied. The current alone does not always decide between up and down, and the field breaks the tie. Reversing the field at fixed current also reverses the outcome <a href="#ref-5">[5]</a>. So “switched electrically” does not automatically mean “field-free”. The field only assists here, and it is the current pulse that triggers the switching.</p>
+
+<h2 id="3-the-cluster-octupole-one-arrow-for-the-whole-pattern">3. The cluster octupole: one arrow for the whole pattern</h2>
+
+<p>We now have two states and a way to write them. It would be handy to have one single arrow telling which state we are in, just like the magnetization does for a ferromagnet. This arrow is the <strong>cluster octupole</strong> \(\mathbf g\). The name sounds scary, so let’s build it up slowly.</p>
+
+<h3 id="31-why-not-simply-use-the-magnetization">3.1 Why not simply use the magnetization?</h3>
+
+<p>The first thing to try is to add up the spins. But the three spins are 120° apart and they cancel,</p>
+
+\[\mathbf m_1+\mathbf m_2+\mathbf m_3\approx 0\]
+
+<p>This holds for state 0 and for state 1. So the sum cannot tell the two apart. (It is “approximately” zero because the real spins deviate slightly from 120°, which leaves about 0.002 \(\mu_B\) per Mn <a href="#ref-5">[5]</a>.) The spins alone are not enough, and we need to use one more piece of information, namely <strong>where each atom sits</strong>.</p>
+
+<h3 id="32-what-octupole-means-add-and-weigh-by-position">3.2 What “octupole” means: add, and weigh by position</h3>
+
+<p>The idea can be seen with a few atoms on a line. Take \(m=+1\) for spin up, \(m=-1\) for spin down, and \(x\) for the position of the atom.</p>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/multipole-ladder.svg" alt="Multipole ladder on a line" />
+<em>Figure 4. Three spin patterns on a line. The gray dots are atoms, orange arrows are spins up and blue arrows are spins down. In pattern C, the two atoms in the middle are both taken to be at \(x=0\) and are drawn side by side only to make them visible.</em></p>
+
+<p>For each of the patterns, we can add up the spins in three ways, by multiplying with the position zero, one or two times:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pattern</th>
+      <th>\(\sum m\)</th>
+      <th>\(\sum m\,x\)</th>
+      <th>\(\sum m\,x^2\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>\(1+1=2\)</td>
+      <td>\(-1+1=0\)</td>
+      <td>not needed</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>\(-1+1=0\)</td>
+      <td>\(1+1=2\)</td>
+      <td>not needed</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>\(1-1-1+1=0\)</td>
+      <td>\(-1+0+0+1=0\)</td>
+      <td>\(1+0+0+1=2\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Pattern A</strong> is an ordinary magnet. Adding the spins is already enough, and this sum is the <strong>dipole</strong>.</li>
+  <li><strong>Pattern B</strong> has zero total spin. But the <em>left and right</em> atoms are different, and multiplying by the position once reveals that. This is the <strong>quadrupole</strong>.</li>
+  <li><strong>Pattern C</strong> gives zero for both of the sums above. The difference here is between the <em>ends and the middle</em>, and it takes the position twice to see it. This is the <strong>octupole</strong>.</li>
+</ul>
+
+<p>So an octupole is not a new kind of magnetism. It is just the first sum on the ladder that does not vanish for such a pattern. As for the names, di-, quadru- and octu-pole refer to the 2, 4 and 8 poles that one would need to put together to build the simplest object of each kind.</p>
+
+<h3 id="33-the-six-mn-atoms-of-the-cluster">3.3 The six Mn atoms of the cluster</h3>
+
+<p>Mn\(_3\)Sn is like pattern C. To see this, we need the full <strong>cluster</strong>, which is made of six Mn atoms, i.e., two triangles in neighboring kagome layers. This is where the word “cluster” comes from: the multipole belongs to a group of atoms, not to a single one <a href="#ref-6">[6]</a>.</p>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/six-atoms.svg" alt="The six-atom cluster" />
+<em>Figure 5. The six-atom cluster seen from above. The two triangles belong to neighboring layers. Each atom has a partner on the opposite side of the center, and the two partners carry the same spin, e.g., the top and bottom atoms both point up.</em></p>
+
+<p>The key fact is: <strong>an atom at \(+\mathbf r\) and its partner at \(-\mathbf r\) have the same spin \(\mathbf m\)</strong>. With this, we can climb the ladder again.</p>
+
+<p><strong>Spin only (dipole).</strong> The three spins in each triangle cancel, so the sum is almost zero.</p>
+
+<p><strong>Spin × position (quadrupole).</strong> The two partners cancel because of the minus sign in the position,</p>
+
+\[\mathbf m\,(+\mathbf r)+\mathbf m\,(-\mathbf r)=0\]
+
+<p>One triangle alone would not give zero here. It is the second triangle that cancels the contribution of the first.</p>
+
+<p><strong>Spin × position × position (octupole).</strong> Using the position twice removes the minus sign, since \((-1)\times(-1)=+1\), and the partners add up,</p>
+
+\[\mathbf m\,(+\mathbf r)(+\mathbf r)+\mathbf m\,(-\mathbf r)(-\mathbf r)=2\,\mathbf m\,\mathbf r\,\mathbf r\]
+
+<p>Summing over the three pairs still leaves something finite. This is the first sum that notices the order in Mn\(_3\)Sn, apart from the tiny leftover magnetization.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>What is added up</th>
+      <th>In Mn\(_3\)Sn</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dipole</td>
+      <td>spin</td>
+      <td>almost zero</td>
+    </tr>
+    <tr>
+      <td>Quadrupole</td>
+      <td>spin × position</td>
+      <td>zero, the two triangles cancel</td>
+    </tr>
+    <tr>
+      <td><strong>Octupole</strong></td>
+      <td>spin × position × position</td>
+      <td><strong>not zero</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="34-turning-it-into-an-arrow-the-mirror-recipe">3.4 Turning it into an arrow: the mirror recipe</h3>
+
+<p>There is an easy way to get the arrow \(\mathbf g\) from the spins. For each atom, draw the line from the center of the triangle to the atom, and mirror the spin in this line. Then add the mirrored spins.</p>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/mirror-recipe.svg" alt="Building the octupole arrow by mirroring the spins" />
+<em>Figure 6. The recipe applied to state 0. Orange arrows are the original spins, purple arrows are the mirrored ones, and dashed lines run through the center and the atom (gray dot). For the top atom, the spin already lies along the line, so nothing changes, and the two arrows are drawn side by side only for visibility.</em></p>
+
+<p>The original spins form a closed loop and add up to zero. The mirrored spins all point in the same direction, so they add up to a long arrow. In formula,</p>
+
+\[\mathbf g\;\propto\;\sum_{i}\Big[\,2\,(\mathbf m_i\cdot\hat{\mathbf r}_i)\,\hat{\mathbf r}_i-\mathbf m_i\Big]\]
+
+<p>where \(\hat{\mathbf r}_i\) is the unit vector from the center to atom \(i\). The bracket is nothing but “mirror \(\mathbf m_i\) in the line along \(\hat{\mathbf r}_i\)”. The second triangle gives exactly the same arrow, so drawing one triangle is enough. Also, the position appears twice and the spin appears once, matching the “spin × position × position” rung of the ladder. We should mention that this is a simplified form. The rigorous definition uses the octupole tensor, whose relevant components transform in the same way as an arrow <a href="#ref-6">[6]</a>.</p>
+
+<h2 id="4-how-the-written-bit-shows-up-in-mathbf-g">4. How the written bit shows up in \(\mathbf g\)</h2>
+
+<p>Now we can put the two parts together. The formula for \(\mathbf g\) contains each spin once. So reversing all the spins reverses the arrow,</p>
+
+\[\mathbf m_i\to-\mathbf m_i\quad\Rightarrow\quad \mathbf g\to-\mathbf g\quad\Rightarrow\quad \sigma_{xy}\to-\sigma_{xy}\]
+
+<p>This is what “\(T\)-odd” means in the sentence at the very beginning. State 0 is \(\mathbf g\) up, state 1 is \(\mathbf g\) down, and the sign of the Hall conductivity \(\sigma_{xy}\) follows. In this sense, <strong>the bit is the octupole</strong>.</p>
+
+<p>The octupole is more than a convenient label. It has the same symmetry as a magnetization, and the anomalous Hall effect of Mn\(_3\)Sn can be described by the octupole in the same manner as that of iron by its magnetization <a href="#ref-6">[6]</a>. So \(\mathbf g\) plays the role that \(\mathbf M\) plays in a ferromagnet, and that the Néel vector \(\mathbf L\) plays in an altermagnet like MnTe:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Material</th>
+      <th>Arrow describing the order</th>
+      <th>Net magnetization</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ferromagnet</td>
+      <td>magnetization \(\mathbf M\)</td>
+      <td>large</td>
+    </tr>
+    <tr>
+      <td>Altermagnet (e.g., MnTe)</td>
+      <td>Néel vector \(\mathbf L\)</td>
+      <td>almost zero</td>
+    </tr>
+    <tr>
+      <td>Mn\(_3\)Sn</td>
+      <td>cluster octupole \(\mathbf g\)</td>
+      <td>almost zero</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For the symmetry relations between the Hall vector, the Néel vector and the magnetization, see <a href="https://iris2020.net/2026-12-23-hall-vector-symmetry/">this earlier post</a>.</p>
+
+<p><strong>Two states or six?</strong> In a bulk crystal, \(\mathbf g\) has six easy directions in the kagome plane <a href="#ref-5">[5]</a>, not two. The clean up/down bit needs some help. In Ref. <a href="#ref-3">[3]</a>, a tensile strain from the epitaxial growth singles out one line, perpendicular to the film, and exactly two states are left.</p>
+
+<h2 id="5-is-it-only-the-torque-the-role-of-heat">5. Is it only the torque? The role of heat</h2>
+
+<p>The picture in Section 2, in which the torque rotates the ordered spins from one state to the other, is not always the full story. A pulse strong enough for writing also heats up the film. Time-resolved Hall measurements on Mn\(_3\)Sn/Pt show a two-step process <a href="#ref-5">[5]</a>:</p>
+
+<ol>
+  <li>The pulse heats the film towards its ordering temperature (about 390 K in those films) within tens of nanoseconds. The order disappears and so does the Hall signal. The old bit is erased.</li>
+  <li>The film cools at the end of the pulse while there is still some current flowing. The order comes back in the presence of the spin–orbit torque, which selects the new state.</li>
+</ol>
+
+<p><img src="/assets/img/posts/mn3sn-octupole/heat-assisted.svg" alt="Heat-assisted switching" />
+<em>Figure 7. Heat-assisted writing. The question marks mean that the spin directions are not fixed, i.e., there is no magnetic order. In step 3 the order returns while the spin current is still acting, and the opposite state is locked in.</em></p>
+
+<p>A closely related mechanism is the “seeded” spin–orbit torque <a href="#ref-7">[7]</a>. The spin current only acts close to the interface, so it is hard to see how it could turn a thick film. With heating, it only has to set the state in a thin region next to the heavy metal. This region then acts as the seed for the rest of the film during cooling.</p>
+
+<p>Say, we have a piece of wax with a stamp on it. Softening the wax erases the old stamp, and a gentle push during cooling is enough to leave a new one. The spin current is the gentle push.</p>
+
+<h2 id="6-what-has-been-demonstrated">6. What has been demonstrated</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Work</th>
+      <th>Film and spin source</th>
+      <th>Field</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tsai <em>et al.</em>, 2020 <a href="#ref-2">[2]</a></td>
+      <td>polycrystalline Mn\(_3\)Sn on Pt, W or Cu</td>
+      <td>bias field along the current</td>
+      <td>first electrical switching, at \(10^{10}\)–\(10^{11}\) A/m\(^2\); about 30% of the full Hall signal</td>
+    </tr>
+    <tr>
+      <td>Higo <em>et al.</em>, 2022 <a href="#ref-3">[3]</a></td>
+      <td>30 nm strained epitaxial film on W</td>
+      <td>0.1 T, zero-field switching also reported</td>
+      <td>100% switching of the perpendicular octupole, below 15 MA/cm\(^2\)</td>
+    </tr>
+    <tr>
+      <td>Deng <em>et al.</em>, 2023 <a href="#ref-8">[8]</a></td>
+      <td>Mn\(_3\)Sn without a heavy metal</td>
+      <td>none</td>
+      <td>switching at about \(5\times10^{6}\) A/cm\(^2\), attributed to torques generated inside Mn\(_3\)Sn itself</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For comparing the numbers, 1 MA/cm\(^2\) is \(10^{10}\) A/m\(^2\). The last row shows that the heavy metal is the common route but not the only one.</p>
+
+<h2 id="7-what-to-remember">7. What to remember</h2>
+
+<ul>
+  <li>The bit in Mn\(_3\)Sn is a 120° spin pattern and its fully reversed copy.</li>
+  <li>To write it, a current pulse in a heavy metal is converted into a spin current by the spin Hall effect. The spin current exerts a torque on the Mn spins, and the direction of the pulse selects the state.</li>
+  <li>The spins cancel, so the magnetization cannot label the state. Multiplying by the position once still gives zero because the two triangles cancel. Multiplying twice gives a finite result, and this is the cluster octupole.</li>
+  <li>The octupole can be drawn as an arrow \(\mathbf g\): mirror each spin in the line from the center to its atom, and add.</li>
+  <li>Reversing all spins reverses \(\mathbf g\) and the Hall voltage, which is how the written bit is read.</li>
+  <li>In practice, heating by the pulse and a small bias field often take part in the switching.</li>
+</ul>
+
+<p>So the sentence at the beginning can now be written in a longer but clearer way:</p>
+
+<blockquote>
+  <p>Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd and gives a sign-switchable anomalous Hall effect. The octupole has been reversed by current pulses through the spin–orbit torque, often assisted by Joule heating and a small bias field.</p>
+</blockquote>
+
+<h2 id="references">References</h2>
+
+<p><a id="ref-1"></a>[1] S. Nakatsuji, N. Kiyohara, and T. Higo, <a href="https://doi.org/10.1038/nature15723">Large anomalous Hall effect in a non-collinear antiferromagnet at room temperature</a>, Nature <strong>527</strong>, 212 (2015).</p>
+
+<p><a id="ref-2"></a>[2] H. Tsai, T. Higo, K. Kondou, T. Nomoto, A. Sakai, A. Kobayashi, T. Nakano, K. Yakushiji, R. Arita, S. Miwa, Y. Otani, and S. Nakatsuji, <a href="https://doi.org/10.1038/s41586-020-2211-2">Electrical manipulation of a topological antiferromagnetic state</a>, Nature <strong>580</strong>, 608 (2020).</p>
+
+<p><a id="ref-3"></a>[3] T. Higo, K. Kondou, T. Nomoto, M. Shiga, S. Sakamoto, X. Chen, D. Nishio-Hamane, R. Arita, Y. Otani, S. Miwa, and S. Nakatsuji, <a href="https://doi.org/10.1038/s41586-022-04864-1">Perpendicular full switching of chiral antiferromagnetic order by current</a>, Nature <strong>607</strong>, 474 (2022).</p>
+
+<p><a id="ref-4"></a>[4] J. Sinova, S. O. Valenzuela, J. Wunderlich, C. H. Back, and T. Jungwirth, <a href="https://doi.org/10.1103/RevModPhys.87.1213">Spin Hall effects</a>, Rev. Mod. Phys. <strong>87</strong>, 1213 (2015).</p>
+
+<p><a id="ref-5"></a>[5] G. K. Krishnaswamy, G. Sala, B. Jacot, C.-H. Lambert, R. Schlitz, M. D. Rossell, P. Noël, and P. Gambardella, <a href="https://doi.org/10.1103/PhysRevApplied.18.024064">Time-dependent multistate switching of topological antiferromagnetic order in Mn\(_3\)Sn</a>, Phys. Rev. Appl. <strong>18</strong>, 024064 (2022).</p>
+
+<p><a id="ref-6"></a>[6] M.-T. Suzuki, T. Koretsune, M. Ochi, and R. Arita, <a href="https://doi.org/10.1103/PhysRevB.95.094406">Cluster multipole theory for anomalous Hall effect in antiferromagnets</a>, Phys. Rev. B <strong>95</strong>, 094406 (2017).</p>
+
+<p><a id="ref-7"></a>[7] B. Pal, B. K. Hazra, B. Göbel, <em>et al.</em>, <a href="https://doi.org/10.1126/sciadv.abo5930">Setting of the magnetic structure of chiral kagome antiferromagnets by a seeded spin-orbit torque</a>, Sci. Adv. <strong>8</strong>, eabo5930 (2022).</p>
+
+<p><a id="ref-8"></a>[8] Y. Deng, X. Liu, Y. Chen, <em>et al.</em>, <a href="https://doi.org/10.1093/nsr/nwac154">All-electrical switching of a topological non-collinear antiferromagnet at room temperature</a>, Natl. Sci. Rev. <strong>10</strong>, nwac154 (2023).</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#antiferromagnet">antiferromagnet</a>
+          
+            <a href="/tags#spintronics">spintronics</a>
+          
+            <a href="/tags#learning notes">learning notes</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Writing+a+bit+into+Mn3Sn+--+current+pulses%2C+the+spin+Hall+effect+and+the+cluster+octupole&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-mn3sn-octupole-switching%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-mn3sn-octupole-switching%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-mn3sn-octupole-switching%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-23-hall-vector-symmetry/" data-toggle="tooltip" data-placement="top" title="Symmetry behind the anomalous Hall effect: Hall vector, Néel vector and magnetization">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block order-first toc-col">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/margin-bg.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

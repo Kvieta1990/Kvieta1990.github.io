@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img" font-family="Helvetica, Arial, sans-serif"><title>Two-step, heat-assisted switching</title><desc>Order is lost while hot and returns with the opposite octupole on cooling</desc><rect width="700" height="330" fill="white"/><text x="120" y="28" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">1. Before</text>
+<polygon points="120.0,70.0 59.4,175.0 180.6,175.0" fill="none" stroke="#999999" stroke-width="1.5"/>
+<line x1="120.0" y1="94.0" x2="120.0" y2="57.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="120.0,46.0 127.2,59.0 112.8,59.0" fill="#D85A30"/>
+<circle cx="120.0" cy="70.0" r="5.5" fill="#555555"/>
+<line x1="38.6" y1="163.0" x2="70.6" y2="181.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="80.2,187.0 65.3,186.7 72.5,174.3" fill="#D85A30"/>
+<circle cx="59.4" cy="175.0" r="5.5" fill="#555555"/>
+<line x1="201.4" y1="163.0" x2="169.4" y2="181.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="159.8,187.0 167.5,174.3 174.7,186.7" fill="#D85A30"/>
+<circle cx="180.6" cy="175.0" r="5.5" fill="#555555"/>
+<line x1="120.0" y1="168.0" x2="120.0" y2="135.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="120.0,120.0 129.3,137.0 110.7,137.0" fill="#6A60CF"/>
+<text x="120" y="232" font-size="15" text-anchor="middle" fill="#222222">cold, g up</text>
+<text x="350" y="28" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">2. During the pulse</text>
+<polygon points="350.0,70.0 289.4,175.0 410.6,175.0" fill="none" stroke="#999999" stroke-width="1.5"/>
+<circle cx="350.0" cy="70.0" r="5.5" fill="#555555"/>
+<text x="350.0" y="56.0" font-size="22" text-anchor="middle" fill="#D85A30" font-weight="bold">?</text>
+<circle cx="289.4" cy="175.0" r="5.5" fill="#555555"/>
+<text x="289.3782217350893" y="161.0" font-size="22" text-anchor="middle" fill="#D85A30" font-weight="bold">?</text>
+<circle cx="410.6" cy="175.0" r="5.5" fill="#555555"/>
+<text x="410.6217782649107" y="161.00000000000003" font-size="22" text-anchor="middle" fill="#D85A30" font-weight="bold">?</text>
+<text x="350" y="232" font-size="15" text-anchor="middle" fill="#222222">hot, no order</text>
+<text x="580" y="28" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">3. Cooling, current still on</text>
+<polygon points="580.0,70.0 519.4,175.0 640.6,175.0" fill="none" stroke="#999999" stroke-width="1.5"/>
+<line x1="580.0" y1="46.0" x2="580.0" y2="83.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="580.0,94.0 572.9,81.0 587.1,81.0" fill="#D85A30"/>
+<circle cx="580.0" cy="70.0" r="5.5" fill="#555555"/>
+<line x1="540.2" y1="187.0" x2="508.1" y2="168.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="498.6,163.0 513.4,163.3 506.3,175.7" fill="#D85A30"/>
+<circle cx="519.4" cy="175.0" r="5.5" fill="#555555"/>
+<line x1="619.8" y1="187.0" x2="651.9" y2="168.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="661.4,163.0 653.7,175.7 646.6,163.3" fill="#D85A30"/>
+<circle cx="640.6" cy="175.0" r="5.5" fill="#555555"/>
+<line x1="580.0" y1="117.0" x2="580.0" y2="150.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="580.0,165.0 570.6,148.0 589.4,148.0" fill="#6A60CF"/>
+<text x="580" y="232" font-size="15" text-anchor="middle" fill="#222222">g down is locked in</text>
+<line x1="212.0" y1="140.0" x2="249.0" y2="140.0" stroke="#555555" stroke-width="2.5"/>
+<polygon points="258.0,140.0 247.0,146.1 247.0,133.9" fill="#555555"/>
+<line x1="442.0" y1="140.0" x2="479.0" y2="140.0" stroke="#555555" stroke-width="2.5"/>
+<polygon points="488.0,140.0 477.0,146.1 477.0,133.9" fill="#555555"/>
+<line x1="60.0" y1="285.0" x2="94.0" y2="285.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="105.0,285.0 92.0,292.1 92.0,277.9" fill="#D85A30"/>
+<text x="116" y="290" font-size="14" text-anchor="start" fill="#222222">spin</text>
+<text x="208" y="293" font-size="22" text-anchor="middle" fill="#D85A30" font-weight="bold">?</text>
+<text x="224" y="290" font-size="14" text-anchor="start" fill="#222222">spin direction not fixed</text>
+<line x1="440.0" y1="285.0" x2="471.0" y2="285.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="485.0,285.0 469.0,293.8 469.0,276.2" fill="#6A60CF"/>
+<text x="496" y="290" font-size="14" text-anchor="start" fill="#222222">octupole g</text></svg>

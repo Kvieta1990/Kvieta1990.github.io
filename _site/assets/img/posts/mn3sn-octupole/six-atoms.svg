@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440" role="img" font-family="Helvetica, Arial, sans-serif"><title>Six-atom cluster</title><desc>Atoms on opposite sides of the center carry the same spin</desc><rect width="700" height="440" fill="white"/><polygon points="350.0,60.0 254.7,225.0 445.3,225.0" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<polygon points="350.0,280.0 445.3,115.0 254.7,115.0" fill="none" stroke="#BA7517" stroke-width="2" stroke-dasharray="8 5"/>
+<line x1="350.0" y1="94.0" x2="350.0" y2="246.0" stroke="#555555" stroke-width="1.5" stroke-dasharray="2 5"/>
+<circle cx="350.0" cy="170.0" r="4" fill="#999999"/>
+<text x="362" y="175" font-size="13" text-anchor="start" fill="#222222">center</text>
+<line x1="350.0" y1="86.0" x2="350.0" y2="45.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="350.0,34.0 357.1,47.0 342.9,47.0" fill="#D85A30"/>
+<circle cx="350.0" cy="60.0" r="5.5" fill="#555555"/>
+<line x1="232.2" y1="212.0" x2="267.7" y2="232.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="277.3,238.0 262.4,237.7 269.6,225.3" fill="#D85A30"/>
+<circle cx="254.7" cy="225.0" r="5.5" fill="#555555"/>
+<line x1="467.8" y1="212.0" x2="432.3" y2="232.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="422.7,238.0 430.4,225.3 437.6,237.7" fill="#D85A30"/>
+<circle cx="445.3" cy="225.0" r="5.5" fill="#555555"/>
+<line x1="350.0" y1="306.0" x2="350.0" y2="265.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="350.0,254.0 357.1,267.0 342.9,267.0" fill="#D85A30"/>
+<circle cx="350.0" cy="280.0" r="5.5" fill="#555555"/>
+<line x1="422.7" y1="102.0" x2="458.3" y2="122.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="467.8,128.0 452.9,127.7 460.1,115.3" fill="#D85A30"/>
+<circle cx="445.3" cy="115.0" r="5.5" fill="#555555"/>
+<line x1="277.3" y1="102.0" x2="241.7" y2="122.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="232.2,128.0 239.9,115.3 247.1,127.7" fill="#D85A30"/>
+<circle cx="254.7" cy="115.0" r="5.5" fill="#555555"/>
+<text x="370" y="52" font-size="15" text-anchor="start" fill="#222222">atom at +<tspan font-weight="bold">r</tspan></text>
+<text x="370" y="300" font-size="15" text-anchor="start" fill="#222222">its partner at −<tspan font-weight="bold">r</tspan></text>
+<line x1="110.0" y1="350.0" x2="150.0" y2="350.0" stroke="#1D9E75" stroke-width="2.5"/>
+<text x="162" y="355" font-size="14" text-anchor="start" fill="#222222">triangle in one kagome layer</text>
+<line x1="380.0" y1="350.0" x2="420.0" y2="350.0" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="432" y="355" font-size="14" text-anchor="start" fill="#222222">triangle in the next layer</text>
+<circle cx="130.0" cy="382.0" r="5.5" fill="#555555"/>
+<text x="162" y="387" font-size="14" text-anchor="start" fill="#222222">Mn atom</text>
+<line x1="380.0" y1="382.0" x2="409.0" y2="382.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="420.0,382.0 407.0,389.1 407.0,374.9" fill="#D85A30"/>
+<text x="432" y="387" font-size="14" text-anchor="start" fill="#222222">spin of the atom</text>
+<line x1="110.0" y1="414.0" x2="150.0" y2="414.0" stroke="#555555" stroke-width="1.5" stroke-dasharray="2 5"/>
+<text x="162" y="419" font-size="14" text-anchor="start" fill="#222222">line joining one pair of partners through the center</text></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img" font-family="Helvetica, Arial, sans-serif"><title>Spin Hall effect in a heavy metal</title><desc>Side view of the film. Electrons with opposite spins are deflected to opposite faces</desc><rect width="700" height="330" fill="white"/><text x="350" y="28" font-size="17" text-anchor="middle" fill="#222222" font-weight="bold">Heavy metal, seen from the side</text>
+<rect x="140" y="60" width="430" height="170" rx="5" fill="#EEEEEE" stroke="#999999"/>
+<line x1="160.0" y1="145.0" x2="299.0" y2="145.0" stroke="#555555" stroke-width="3.5"/>
+<polygon points="310.0,145.0 297.0,152.2 297.0,137.8" fill="#555555"/>
+<text x="230" y="133" font-size="14" text-anchor="middle" fill="#222222">charge current</text>
+<path d="M322 145 Q350 143 350 102" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="350.0" y1="108.0" x2="350.0" y2="99.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="350.0,90.0 356.1,101.0 343.9,101.0" fill="#D85A30"/>
+<circle cx="350" cy="76" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="350" cy="76" r="3" fill="#D85A30"/>
+<path d="M322 145 Q350 147 350 188" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="350.0" y1="182.0" x2="350.0" y2="191.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="350.0,200.0 343.9,189.0 356.1,189.0" fill="#378ADD"/>
+<circle cx="350" cy="214" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M345 209l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M402 145 Q430 143 430 102" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="430.0" y1="108.0" x2="430.0" y2="99.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="430.0,90.0 436.1,101.0 423.9,101.0" fill="#D85A30"/>
+<circle cx="430" cy="76" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="430" cy="76" r="3" fill="#D85A30"/>
+<path d="M402 145 Q430 147 430 188" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="430.0" y1="182.0" x2="430.0" y2="191.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="430.0,200.0 423.9,189.0 436.1,189.0" fill="#378ADD"/>
+<circle cx="430" cy="214" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M425 209l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<path d="M482 145 Q510 143 510 102" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+<line x1="510.0" y1="108.0" x2="510.0" y2="99.0" stroke="#D85A30" stroke-width="2.5"/>
+<polygon points="510.0,90.0 516.0,101.0 503.9,101.0" fill="#D85A30"/>
+<circle cx="510" cy="76" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="510" cy="76" r="3" fill="#D85A30"/>
+<path d="M482 145 Q510 147 510 188" fill="none" stroke="#378ADD" stroke-width="2.5"/>
+<line x1="510.0" y1="182.0" x2="510.0" y2="191.0" stroke="#378ADD" stroke-width="2.5"/>
+<polygon points="510.0,200.0 503.9,189.0 516.0,189.0" fill="#378ADD"/>
+<circle cx="510" cy="214" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M505 209l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<text x="585" y="81" font-size="14" text-anchor="start" fill="#222222">top face</text>
+<text x="585" y="219" font-size="14" text-anchor="start" fill="#222222">bottom face</text>
+<line x1="60.0" y1="200.0" x2="60.0" y2="158.0" stroke="#555555" stroke-width="2"/>
+<polygon points="60.0,150.0 65.5,160.0 54.5,160.0" fill="#555555"/>
+<line x1="60.0" y1="200.0" x2="102.0" y2="200.0" stroke="#555555" stroke-width="2"/>
+<polygon points="110.0,200.0 100.0,205.5 100.0,194.5" fill="#555555"/>
+<circle cx="60" cy="200" r="9" fill="white" stroke="#555555" stroke-width="2.5"/><circle cx="60" cy="200" r="3" fill="#555555"/>
+<text x="60" y="142" font-size="15" text-anchor="middle" fill="#222222" font-style="italic">z</text>
+<text x="120" y="205" font-size="15" text-anchor="middle" fill="#222222" font-style="italic">x</text>
+<text x="42" y="215" font-size="15" text-anchor="middle" fill="#222222" font-style="italic">y</text>
+<circle cx="150" cy="275" r="9" fill="white" stroke="#D85A30" stroke-width="2.5"/><circle cx="150" cy="275" r="3" fill="#D85A30"/>
+<text x="168" y="280" font-size="14" text-anchor="start" fill="#222222">spin pointing out of the page</text>
+<circle cx="410" cy="275" r="9" fill="white" stroke="#378ADD" stroke-width="2.5"/><path d="M405 270l10 10m0 -10l-10 10" stroke="#378ADD" stroke-width="2.5"/>
+<text x="428" y="280" font-size="14" text-anchor="start" fill="#222222">spin pointing into the page</text>
+<text x="350" y="312" font-size="14" text-anchor="middle" fill="#222222">Curved lines: paths of the two spin species</text></svg>

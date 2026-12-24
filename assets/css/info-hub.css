@@ -41,6 +41,12 @@
 #info-hub .ih-section-icon { display: inline-flex; width: 20px; height: 20px; color: #0085A1; }
 #info-hub .ih-section-icon svg { width: 20px; height: 20px; }
 #info-hub .ih-count { margin-left: auto; color: #808080; font-size: .85rem; font-weight: 400; }
+#info-hub .ih-top { display: inline-flex; align-items: center; justify-content: center;
+  flex: none; width: 30px; height: 30px; color: #808080; background: #fff;
+  border: 1px solid #c9c9c9; border-radius: 6px; text-decoration: none;
+  transition: color .15s, border-color .15s; }
+#info-hub .ih-top:hover, #info-hub .ih-top:focus-visible { color: #0085A1; border-color: #0085A1; }
+#info-hub .ih-top svg { width: 16px; height: 16px; }
 #info-hub .ih-section-desc { margin: 0 0 1rem; color: #808080; font-size: .95rem; }
 
 /* Page cards */

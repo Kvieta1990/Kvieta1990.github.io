@@ -53,6 +53,14 @@ def icon_svg(name):
     )
 
 
+# Up arrow for the "back to top" button beside each section title.
+TOP_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+    'aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
+)
+
+
 def plural(n, word):
     return f"{n} {word}" + ("" if n == 1 else "s")
 
@@ -160,6 +168,7 @@ def render(cfg):
       <span class="ih-section-icon">{icon_svg(cat.get("icon", DEFAULT_ICON))}</span>
       {esc(cat['name'])}
       <span class="ih-count">({len(cat['pages'])})</span>
+      <a class="ih-top" href="#top" title="Back to top" aria-label="Back to top">{TOP_ICON}</a>
     </h2>{cat_desc_html}
     <div class="ih-grid">
 {cards_html}
@@ -190,6 +199,16 @@ css:
 
 <script>
 (function () {{
+  // Back-to-top buttons: scroll smoothly and leave the URL alone.
+  // Without JS, the plain #top link still jumps to the top.
+  document.querySelectorAll('#info-hub .ih-top').forEach(function (btn) {{
+    btn.addEventListener('click', function (e) {{
+      e.preventDefault();
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({{ top: 0, behavior: calm ? 'auto' : 'smooth' }});
+    }});
+  }});
+
   var dd = document.querySelector('#info-hub .ih-dropdown');
   if (!dd) return;
   // Close the dropdown after picking a category or clicking elsewhere.

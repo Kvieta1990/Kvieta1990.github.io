@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" role="img" font-family="Helvetica, Arial, sans-serif"><title>The two states of Mn3Sn</title><desc>Every spin in state 0 is reversed in state 1; the octupole g reverses with them</desc><rect width="700" height="390" fill="white"/><text x="180" y="30" font-size="18" text-anchor="middle" fill="#222222" font-weight="bold">State 0</text>
+<polygon points="180.0,77.0 103.8,209.0 256.2,209.0" fill="none" stroke="#999999" stroke-width="1.5"/>
+<line x1="180.0" y1="105.0" x2="180.0" y2="60.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="180.0,49.0 187.2,62.0 172.8,62.0" fill="#D85A30"/>
+<circle cx="180.0" cy="77.0" r="5.5" fill="#555555"/>
+<line x1="79.5" y1="195.0" x2="118.5" y2="217.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="128.0,223.0 113.2,222.7 120.4,210.3" fill="#D85A30"/>
+<circle cx="103.8" cy="209.0" r="5.5" fill="#555555"/>
+<line x1="280.5" y1="195.0" x2="241.5" y2="217.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="232.0,223.0 239.6,210.3 246.8,222.7" fill="#D85A30"/>
+<circle cx="256.2" cy="209.0" r="5.5" fill="#555555"/>
+<line x1="180.0" y1="200.0" x2="180.0" y2="158.0" stroke="#6A60CF" stroke-width="7"/>
+<polygon points="180.0,140.0 191.0,160.0 169.0,160.0" fill="#6A60CF"/>
+<text x="180" y="268" font-size="16" text-anchor="middle" fill="#6A60CF"><tspan font-weight="bold">g</tspan> up</text>
+<text x="180" y="292" font-size="16" text-anchor="middle" fill="#222222">Hall voltage +</text>
+<text x="520" y="30" font-size="18" text-anchor="middle" fill="#222222" font-weight="bold">State 1</text>
+<polygon points="520.0,77.0 443.8,209.0 596.2,209.0" fill="none" stroke="#999999" stroke-width="1.5"/>
+<line x1="520.0" y1="49.0" x2="520.0" y2="94.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="520.0,105.0 512.9,92.0 527.1,92.0" fill="#D85A30"/>
+<circle cx="520.0" cy="77.0" r="5.5" fill="#555555"/>
+<line x1="468.0" y1="223.0" x2="429.1" y2="200.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="419.5,195.0 434.4,195.3 427.2,207.7" fill="#D85A30"/>
+<circle cx="443.8" cy="209.0" r="5.5" fill="#555555"/>
+<line x1="572.0" y1="223.0" x2="610.9" y2="200.5" stroke="#D85A30" stroke-width="4"/>
+<polygon points="620.5,195.0 612.8,207.7 605.6,195.3" fill="#D85A30"/>
+<circle cx="596.2" cy="209.0" r="5.5" fill="#555555"/>
+<line x1="520.0" y1="136.0" x2="520.0" y2="178.0" stroke="#6A60CF" stroke-width="7"/>
+<polygon points="520.0,196.0 509.0,176.0 531.0,176.0" fill="#6A60CF"/>
+<text x="520" y="268" font-size="16" text-anchor="middle" fill="#6A60CF"><tspan font-weight="bold">g</tspan> down</text>
+<text x="520" y="292" font-size="16" text-anchor="middle" fill="#222222">Hall voltage −</text>
+<text x="350" y="140" font-size="14" text-anchor="middle" fill="#222222">current pulse</text>
+<line x1="310.0" y1="160.0" x2="383.0" y2="160.0" stroke="#555555" stroke-width="2"/>
+<polygon points="392.0,160.0 381.0,166.1 381.0,153.9" fill="#555555"/>
+<line x1="390.0" y1="160.0" x2="317.0" y2="160.0" stroke="#555555" stroke-width="2"/>
+<polygon points="308.0,160.0 319.0,153.9 319.0,166.1" fill="#555555"/>
+<circle cx="75.0" cy="345.0" r="5.5" fill="#555555"/>
+<text x="90" y="350" font-size="14" text-anchor="start" fill="#222222">Mn atom</text>
+<line x1="200.0" y1="345.0" x2="234.0" y2="345.0" stroke="#D85A30" stroke-width="4"/>
+<polygon points="245.0,345.0 232.0,352.1 232.0,337.9" fill="#D85A30"/>
+<text x="256" y="350" font-size="14" text-anchor="start" fill="#222222">spin of that atom</text>
+<line x1="420.0" y1="345.0" x2="451.0" y2="345.0" stroke="#6A60CF" stroke-width="6"/>
+<polygon points="465.0,345.0 449.0,353.8 449.0,336.2" fill="#6A60CF"/>
+<text x="476" y="350" font-size="14" text-anchor="start" fill="#222222">octupole g of the whole pattern</text></svg>
