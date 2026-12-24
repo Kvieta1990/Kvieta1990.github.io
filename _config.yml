@@ -25,7 +25,6 @@ author: Yuanpeng Zhang
 navbar-links:
   🔍Search: "search"
   # About: "about"
-  ✍️Posts: "all_posts"
   ✍️Posts:
     - All posts: "all_posts"
     - Archive: "archive"
@@ -34,22 +33,22 @@ navbar-links:
     - Research: "/nav_pages/research"
     - Publications: "/nav_pages/publications"
     - Learning Notes: "/nav_pages/lnotes"
-  🔗More Links:
+  🌐Links:
+    - Blog Repo: "https://github.com/Kvieta1990/Kvieta1990.github.io"
+    - GitHub Profile: "https://github.com/Kvieta1990"
     - Google Scholar: "https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en"
+    - Info Hub: "info.html"
+    - More Notes: "https://github.com/Kvieta1990/Iris"
+    - My Dashboard: "https://dh.iris-home.net"
+    - My HomeArr: "https://ha.iris-2020.us"
     - ORCID: "https://orcid.org/0000-0003-4224-3361"
     - RMCProfile: "https://rmcprofile.ornl.gov/"
-    - My Dashboard: "https://dh.iris-home.net"
-    - Info Hub: "info.html"
-    - My HomeArr: "https://ha.iris-2020.us"
-    - GitHub Profile: "https://github.com/Kvieta1990"
-    - Blog Repo: "https://github.com/Kvieta1990/Kvieta1990.github.io"
-    - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
-    - More Notes: "https://github.com/Kvieta1990/Iris"
-    - CIF Viewer: "cif.html"
+  🛠️Tools:
     - Board: "https://wbo.iris-home.net"
+    - CIF Viewer: "cif.html"
+    - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
     - Plane Hunt Game: "plane_hunt.html"
-    - Info Hub: "info.html"
-  📱Contact: "contact"
+  📍Contact: "contact"
 
 # --- Logo --- #
 

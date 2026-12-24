@@ -5,6 +5,9 @@
  * flow field, link to near neighbours with hairline bonds (a plexus), and now
  * and then one node sends out a faint expanding ring, like a scattering event.
  *
+ * Beneath the dots, at the bottom of each margin, is the pair distribution
+ * function g(r) of the dots in that margin.
+ *
  * Rules that keep it from pulling attention off the content:
  *   - It draws only in the space outside the main content column and fades
  *     out toward that column. When the margins are too narrow it stops.
@@ -56,6 +59,15 @@
   // bent back, so dots form a triangulated web rather than chains.
   var ANGLE_COS = Math.cos(120 * Math.PI / 180);  // -0.5
   var ANGLE_K = 600;            // strength of the bending penalty
+
+  // Pair distribution function.
+  var GR_MAX = 240;             // px; largest r shown
+  var GR_BIN = 4;               // px; histogram bin
+  var GR_TAU = 150;             // frames (~5 s) in the running average
+  var GR_HEIGHT = 130;          // px; height of the plot area
+  var GR_WARMUP = 90;           // unseen steps that settle the dots at start
+
+  var gr = {};                  // per side: "L" / "R"
   var running = false, lastT = 0, rafId = 0, t = 0;
 
   // Find the horizontal span of the main content column.
@@ -120,6 +132,140 @@
     });
     nodes = next;
     rings = [];
+
+    // Restart a side's g(r) only if its strip changed size.
+    var oldGr = gr, fresh = false;
+    gr = {};
+    zones.forEach(function (z) {
+      var key = z.x0 + "," + z.x1 + "," + H;
+      if (oldGr[z.side] && oldGr[z.side].key === key) {
+        gr[z.side] = oldGr[z.side];
+      } else {
+        gr[z.side] = { key: key, g: new Float64Array(Math.ceil(GR_MAX / GR_BIN)), n: 0, top: 0 };
+        fresh = true;
+      }
+    });
+    if (fresh) {
+      // Let the random start relax out of sight so g(r) opens on a real curve.
+      for (var w = 0; w < GR_WARMUP; w++) {
+        step(1 / 30);
+        if (w > GR_WARMUP / 3) sampleGr();
+      }
+      rings = [];
+    }
+  }
+
+  // ---- Pair distribution function ---------------------------------------
+
+  // Add the current dot positions to each margin's running-average g(r).
+  //   g(r) = pairs found in [r, r+dr] / pairs expected for random dots
+  // Expected: N(N-1)/2 * 2*pi*r*dr / area * f(r). The strip wraps top<->bottom
+  // but has hard sides, so only a fraction f(r) of each ring lies inside it
+  // (averaged over the strip). With this, uncorrelated dots give g(r) = 1.
+  function sampleGr() {
+    var period = H + 20, half = period / 2;
+    zones.forEach(function (z) {
+      var acc = gr[z.side], bins = acc.g.length, width = z.x1 - z.x0;
+      var hist = new Float64Array(bins);
+      var ns = nodes.filter(function (n) { return n.zone === z; });
+      var N = ns.length, i, j;
+      for (i = 0; i < N; i++) {
+        for (j = i + 1; j < N; j++) {
+          var dx = ns[i].x - ns[j].x, dy = Math.abs(ns[i].y - ns[j].y);
+          if (dy > half) dy = period - dy;
+          var b = Math.floor(Math.sqrt(dx * dx + dy * dy) / GR_BIN);
+          if (b < bins) hist[b]++;
+        }
+      }
+      acc.n = Math.min(acc.n + 1, GR_TAU);
+      for (i = 0; i < bins; i++) {
+        var r = (i + 0.5) * GR_BIN;
+        var th = r > width ? Math.acos(width / r) : 0;
+        var f = 1 - (2 / Math.PI) * (th + (r / width) * (1 - Math.sin(th)));
+        var want = N * (N - 1) / 2 * 2 * Math.PI * r * GR_BIN / (width * period) * f;
+        acc.g[i] += ((want > 0 ? hist[i] / want : 0) - acc.g[i]) / acc.n;
+      }
+    });
+  }
+
+  function drawGr(z) {
+    var acc = gr[z.side], g = acc.g, bins = g.length, i;
+    var rMax = Math.min(GR_MAX, (H + 20) / 2);
+    // Axis box: a little room at the window edge and next to the text column.
+    var xa = z.x0 + (z.side === "L" ? 24 : 34), xb = z.x1 - (z.side === "L" ? 34 : 24);
+    var yb = H - 30, ht = Math.min(GR_HEIGHT, H * 0.22), ya = yb - ht;
+    if (xb - xa < 30) return;
+
+    // 1-2-1 smoothing, for display only; more of it in a narrow strip, where
+    // there are few dots to average over.
+    var c = Array.from(g), peak = 0;
+    for (var pass = xb - xa < 140 ? 6 : 2; pass > 0; pass--) {
+      c = c.map(function (v, k, a) {
+        return (a[Math.max(0, k - 1)] + 2 * v + a[Math.min(bins - 1, k + 1)]) / 4;
+      });
+    }
+    for (i = 0; i < bins; i++) if (c[i] > peak) peak = c[i];
+    // Ease the vertical scale so the axis doesn't jump about.
+    var goal = Math.max(2, peak * 1.12);
+    acc.top = acc.top ? acc.top + (goal - acc.top) * 0.05 : goal;
+
+    function X(r) { return xa + (xb - xa) * r / rMax; }
+    function Y(v) { return yb - ht * Math.min(v / acc.top, 1); }
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    // Curve and the soft fill below it.
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(0));
+    for (i = 0; i < bins; i++) {
+      var r = (i + 0.5) * GR_BIN;
+      if (r > rMax) break;
+      ctx.lineTo(X(r), Y(c[i]));
+    }
+    ctx.strokeStyle = "rgba(0,110,190,0.6)";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.lineTo(X(Math.min(rMax, (i - 0.5) * GR_BIN)), yb);
+    ctx.closePath();
+    var fill = ctx.createLinearGradient(0, ya, 0, yb);
+    fill.addColorStop(0, "rgba(0,138,255,0.16)");
+    fill.addColorStop(1, "rgba(0,138,255,0.03)");
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    // Axes, and the g = 1 line of a structureless arrangement.
+    ctx.strokeStyle = "rgba(90,105,120,0.4)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(xa, ya); ctx.lineTo(xa, yb); ctx.lineTo(xb, yb);
+    ctx.stroke();
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(xa, Y(1)); ctx.lineTo(xb, Y(1));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "rgba(80,92,105,0.75)";
+    ctx.font = "10px 'Open Sans', Helvetica, Arial, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "right";
+    ctx.fillText("1", xa - 5, Y(1));
+    ctx.fillText("0", xa - 5, yb);
+    ctx.textBaseline = "top";
+    ctx.textAlign = "center";
+    var tick = xb - xa < 140 ? 100 : 50;
+    for (var v = tick; v <= rMax; v += tick) {
+      ctx.fillRect(X(v) - 0.5, yb, 1, 3);
+      if (X(v) < xb - 34) ctx.fillText(String(v), X(v), yb + 5);
+    }
+    ctx.textAlign = "right";
+    ctx.font = "italic 11px 'Open Sans', Helvetica, Arial, sans-serif";
+    ctx.fillText("r (px)", xb, yb + 4);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("g(r)", xa - 4, ya - 4);
+    ctx.restore();
   }
 
   // Smooth, slowly changing flow field built from a few sine waves.
@@ -307,6 +453,9 @@
     zones.forEach(function (z) { ctx.rect(z.x0, 0, z.x1 - z.x0, H); });
     ctx.clip();
 
+    // Lowest layer: g(r); everything else goes on top.
+    zones.forEach(drawGr);
+
     // Faint glow at the outer edges of the window.
     zones.forEach(function (z) {
       var outer = z.side === "L" ? z.x0 : z.x1;
@@ -376,6 +525,7 @@
     var dt = Math.min((now - lastT) / 1000, 0.1);
     lastT = now;
     step(dt);
+    sampleGr();
     draw();
   }
 
