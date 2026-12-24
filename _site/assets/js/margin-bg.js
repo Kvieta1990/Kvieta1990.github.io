@@ -20,7 +20,7 @@
 
   var MIN_MARGIN = 90;          // px; below this a margin is left blank
   var FADE = 110;               // px; fade width next to the content column
-  var DENSITY = 1 / 9000;       // nodes per px² of margin area
+  var DENSITY = 1 / 7500;       // nodes per px² of margin area
   var LINK_DIST = 115;          // px; max length of a bond
   var FRAME_MS = 1000 / 30;     // frame cap
   var PALETTE = [
@@ -120,7 +120,7 @@
     var next = [];
     zones.forEach(function (z) {
       var want = Math.round((z.x1 - z.x0) * H * DENSITY);
-      want = Math.max(8, Math.min(want, 140));
+      want = Math.max(10, Math.min(want, 168));
       var have = nodes.filter(function (n) { return n.zone.side === z.side; });
       for (var i = 0; i < want; i++) {
         var n = have[i] || makeNode(z);
