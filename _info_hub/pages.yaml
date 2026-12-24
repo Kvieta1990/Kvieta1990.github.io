@@ -40,3 +40,15 @@ categories:
       - title: "Player Leaders"
         url: "https://info.iris-home.net/players"
         description: "Goals, assists, cards and more."
+
+  - id: news
+    name: "News"
+    icon: "news"
+    description: "Live headline wires."
+    pages:
+      - title: "Tech Wire"
+        url: "https://info.iris-home.net/tech"
+        description: "Reuters technology headlines from the past week, newest first."
+      - title: "World Wire"
+        url: "https://info.iris-home.net/world"
+        description: "Reuters world headlines from the past two days, from every region."
