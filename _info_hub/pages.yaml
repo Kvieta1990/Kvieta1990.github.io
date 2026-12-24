@@ -85,3 +85,6 @@ categories:
       - title: "Space Now"
         url: "https://info.iris-home.net/space-now"
         description: "Live ISS position and sighting times, next launches, and the aurora outlook."
+      - title: "Santa's Flight"
+        url: "https://info.iris-home.net/santa"
+        description: "Santa's flight from the North Pole to your city, arriving in the early morning of December 25th."
