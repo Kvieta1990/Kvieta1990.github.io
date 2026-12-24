@@ -52,3 +52,18 @@ categories:
       - title: "World Wire"
         url: "https://info.iris-home.net/world"
         description: "Reuters world headlines from the past two days, from every region."
+
+  - id: weather
+    name: "Weather"
+    icon: "weather"
+    description: "Live forecasts, extremes and alerts."
+    pages:
+      - title: "City Weather"
+        url: "https://info.iris-home.net/weather"
+        description: "Now, the next 24 hours and the next 10 days, for any city."
+      - title: "World Weather"
+        url: "https://info.iris-home.net/weather-world"
+        description: "The hottest, coldest, windiest and wettest places among major cities right now."
+      - title: "Weather Alerts"
+        url: "https://info.iris-home.net/weather-alerts"
+        description: "Watches, warnings and advisories in force on land in the United States."
