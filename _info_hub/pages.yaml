@@ -67,3 +67,21 @@ categories:
       - title: "Weather Alerts"
         url: "https://info.iris-home.net/weather-alerts"
         description: "Watches, warnings and advisories in force on land in the United States."
+
+  - id: space
+    name: "Space"
+    icon: "star"
+    description: "The Moon, planets and what's overhead right now."
+    pages:
+      - title: "The Moon"
+        url: "https://info.iris-home.net/moon"
+        description: "Current phase, its orbit in 3D, the lunar calendar and what's coming up."
+      - title: "Solar System"
+        url: "https://info.iris-home.net/solar-system"
+        description: "The planets today, light-travel time from the Sun, and you on another planet."
+      - title: "Night Sky"
+        url: "https://info.iris-home.net/night-sky"
+        description: "What's up tonight: planets, the Moon and meteor showers."
+      - title: "Space Now"
+        url: "https://info.iris-home.net/space-now"
+        description: "Live ISS position and sighting times, next launches, and the aurora outlook."
