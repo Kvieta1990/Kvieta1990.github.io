@@ -1,0 +1,31 @@
+# Configuration for the Info Hub page of the Jekyll site (/info.html).
+# After editing this file, regenerate the page from the repo root with:
+#   python _info_hub/generate_info.py            # writes info.html
+#   python _info_hub/generate_info.py --check    # validate only
+# (needs pyyaml: `pip install pyyaml`)
+#
+# Add new categories by appending to the `categories` list.
+# Add new pages by appending to a category's `pages` list.
+# URLs starting with http(s):// open in a new tab; others are treated as
+# paths on this Jekyll site (e.g. "cif.html").
+
+site:
+  title: "Information Hub"
+  tagline: "Information pages hosted on info.iris-home.net"
+
+categories:
+  - id: sports                      # unique id, used for the anchor link (#sports)
+    name: "Sports"                  # shown as the section heading
+    icon: "soccer"                  # built-in icons: soccer, news, weather, finance, docs, tools, star, home
+    description: "Live standings and fixtures."
+    pages:
+      - title: "Soccer Leagues Table"
+        url: "https://info.iris-home.net/table"
+        description: "Current standings in the major soccer leagues."
+      - title: "Soccer Results & Recaps"
+        url: "https://info.iris-home.net/results"
+        description: "Results and recaps of most recent soccer matches."
+      - title: "Upcoming Soccer Matches"
+        url: "https://info.iris-home.net/fixtures"
+        description: "Fixtures for upcoming matches across the major leagues."
+      
