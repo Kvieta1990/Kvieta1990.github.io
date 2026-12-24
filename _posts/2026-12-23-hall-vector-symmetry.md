@@ -126,10 +126,6 @@ $$
 
 because the rotational part of a product is the product of the rotational parts. For magnetic groups the prime goes along: $$\{R\,\vert\,\mathbf t\}'\to R'$$. Here, $$\mathcal P$$ is the **magnetic point group**.
 
-:::info
-Regarding the discussion about the Hall vector and magnetization, as mentioned earlier, `they are both the macroscopic properties of materials regardless of the lattice points`. Therefore, the translation opeartion won't make any difference for either the Hall vector or magnetization. This is why we can focus on the magnetic point group here.
-:::
-
 For a uniform, averaged quantity a rigid shift of the crystal changes nothing, so only $$R$$ acts on the conductivity tensor, $$\sigma=R\,\sigma\,R^{\mathsf T}$$, whether $$R$$ came with a fractional translation or not (Fig. 5). RuO$$_2$$ is itself nonsymmorphic, $$P4_2/mnm$$: its two Ru sublattices are related by $$\{4\,\vert\,\tfrac12\tfrac12\tfrac12\}$$, a fourfold rotation with a half translation, and only the fourfold rotation enters the Hall question.
 
 ![Nonsymmorphic operations reduce to their rotational parts](/assets/img/posts/hall-vector-symmetry/nonsymmorphic-to-point-group.svg)
