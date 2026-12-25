@@ -34,6 +34,17 @@
       </item>
     
       <item>
+        <title>Reading a bit from an altermagnet</title>
+        <description>
+          Bulk and surface Hall readout, other spintronic responses, and why domain walls matter - 
+          An altermagnet has two sets of magnetic atoms with opposite moments, so its net magnetization is (nearly) zero, just like a conventional antiferromagnet (AFM). The difference is in how the two sets are connected. In a conventional AFM, a translation or an inversion takes one sublattice to the other. In...
+        </description>
+        <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:8000/2026-12-24-altermagnet_memory/</link>
+        <guid isPermaLink="true">http://localhost:8000/2026-12-24-altermagnet_memory/</guid>
+      </item>
+    
+      <item>
         <title>Symmetry behind the anomalous Hall effect: Hall vector, Néel vector and magnetization</title>
         <description>
           
@@ -218,17 +229,6 @@
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:8000/2026-09-24-berry_ahe/</link>
         <guid isPermaLink="true">http://localhost:8000/2026-09-24-berry_ahe/</guid>
-      </item>
-    
-      <item>
-        <title>Bloch&apos;s Theorem and Band Structure</title>
-        <description>
-          
-          In solid states physics, a very fundamental building block for explaining and understanding all sorts of phenomena is the band structure. What is it? In quantum mechanics, we know that the energy levels of atoms are not continuous – they come in discrete levels. Usually when we draw atomic energy...
-        </description>
-        <pubDate>Mon, 21 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-21-bloch_band/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-21-bloch_band/</guid>
       </item>
     
   </channel>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Reading a bit from an altermagnet</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Bulk and surface Hall readout, other spintronic responses, and why domain walls matter">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Reading a bit from an altermagnet">
+  <meta property="og:description" content="Bulk and surface Hall readout, other spintronic responses, and why domain walls matter">
+
+  
+  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-24T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:8000/2026-12-24-altermagnet_memory/">
+  <link rel="canonical" href="http://localhost:8000/2026-12-24-altermagnet_memory/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Reading a bit from an altermagnet">
+  <meta property="twitter:description" content="Bulk and surface Hall readout, other spintronic responses, and why domain walls matter">
+
+  
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  
+                    <a class="dropdown-item" href="/info.html">Info Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="post-heading">
+						<h1>Reading a bit from an altermagnet</h1>
+          
+            
+              <h2 class="post-subheading">Bulk and surface Hall readout, other spintronic responses, and why domain walls matter</h2>
+            
+          
+
+          
+					<span class="post-meta">Posted on December 24, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 col-lg-9 col-12 post-col-with-toc ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>An altermagnet has two sets of magnetic atoms with opposite moments, so its net magnetization is (nearly) zero, just like a conventional antiferromagnet (AFM). The difference is in how the two sets are connected. In a conventional AFM, a translation or an inversion takes one sublattice to the other. In an altermagnet, only a rotation (proper or improper) does the job [1]. This small change in symmetry has a big practical consequence: the magnetic state can be read electrically through the Hall effect, which makes altermagnets attractive for magnetic memory [2]. This post follows that idea, from what is being read, to which Hall response does the reading, and finally to what happens when the sample is not one perfect uniform domain.</p>
+
+<h2 id="the-bit-and-how-to-read-it">The bit and how to read it</h2>
+
+<p>The order of a two-sublattice magnet is described by the Néel vector, \(\mathbf{L} = \mathbf{M}_A - \mathbf{M}_B\), where \(\mathbf{M}_A\) and \(\mathbf{M}_B\) are the magnetizations of the two sublattices. Flipping every moment takes \(\mathbf{L}\) to \(-\mathbf{L}\). The two states have the same energy, so they can serve as the <code class="language-plaintext highlighter-rouge">0</code> and <code class="language-plaintext highlighter-rouge">1</code> of a bit.</p>
+
+<p>To tell them apart, a signal that changes sign with \(\mathbf{L}\) is needed. Since time reversal \(\mathcal{T}\) flips all the moments, any quantity that is odd under \(\mathcal{T}\) will do, and the anomalous Hall effect (AHE) is one of them. The AHE is a transverse voltage that appears without the need for an external magnetic field. In a conventional AFM, the \(-\mathbf{L}\) state is nothing but the \(+\mathbf{L}\) state shifted or inverted. Neither operation changes the Hall conductivity, so the two states must give the same Hall signal. But time reversal says the two signals must be opposite. The only number equal to its own negative is zero, so there is nothing to read. In an altermagnet this argument no longer applies, and the Hall signal is allowed to survive.</p>
+
+<p>Here comes a common confusion. The phrase “topological readout” is often used for this type of memory, and it can point to two different mechanisms: one from the bulk and one from the surface. The table below puts them side by side.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Bulk anomalous Hall readout</th>
+      <th>Topological surface Hall readout</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Physical origin</td>
+      <td>Berry curvature of the occupied bulk bands</td>
+      <td>Bulk–boundary response of a three-dimensional (3D) magnetic topological insulator</td>
+    </tr>
+    <tr>
+      <td>Needs a 3D topological insulator?</td>
+      <td>No</td>
+      <td>Yes, or a suitable 3D axion-insulating phase</td>
+    </tr>
+    <tr>
+      <td>Needs a bulk gap?</td>
+      <td>No</td>
+      <td>Generally yes, for a protected half-quantized value</td>
+    </tr>
+    <tr>
+      <td>Quantized?</td>
+      <td>Typically not, in a metallic altermagnet</td>
+      <td>Can be half-quantized for each insulating surface</td>
+    </tr>
+    <tr>
+      <td>What \(\mathbf{L}\) changes</td>
+      <td>The bulk Berry curvature, and so the AHE</td>
+      <td>The magnetic mass of the surface state, and so its Hall response</td>
+    </tr>
+    <tr>
+      <td>What is measured</td>
+      <td>The transverse Hall voltage</td>
+      <td>A surface-sensitive Hall response or a related device signal</td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center"><a href="/assets/img/posts/am_bulk_vs_surface_hall.png"><img src="/assets/img/posts/am_bulk_vs_surface_hall.png" width="800" /></a></p>
+
+<h2 id="the-bulk-route">The bulk route</h2>
+
+<p>For most metallic altermagnets, the bulk AHE is the more straightforward choice. The Hall conductivity is a sum of the Berry curvature over all the occupied states,</p>
+
+\[\sigma_{xy}(\mathbf{L}) = -\frac{e^2}{\hbar} \sum_{n} \int_{\rm BZ} \frac{d^3 k}{(2\pi)^3}\, f_{n\mathbf{k}}\, \Omega_{n,z}(\mathbf{k}; \mathbf{L})\]
+
+<p>where \(n\) labels the bands, \(f_{n\mathbf{k}}\) is the occupation, and the integral runs over the Brillouin zone (BZ).</p>
+
+<p>:::info
+<strong>Berry curvature in one line.</strong> The Berry curvature \(\Omega_{n,z}\) acts like a magnetic field living in momentum space. It pushes a moving electron sideways, even when there is no real magnetic field around. Adding up this sideways push over all the occupied electrons gives the intrinsic AHE.
+:::</p>
+
+<p>Now flip the Néel vector. The \(-\mathbf{L}\) state is the time-reversed copy of the \(+\mathbf{L}\) state. Time reversal sends \(\mathbf{k}\) to \(-\mathbf{k}\), takes band \(n\) to its time-reversed partner \(\bar{n}\) at the same energy, and flips the sign of the Berry curvature,</p>
+
+\[\Omega_{n,z}(\mathbf{k}; -\mathbf{L}) = -\Omega_{\bar{n},z}(-\mathbf{k}; \mathbf{L})\]
+
+<p>The energies match, so the occupations match as well. The sum covers all bands and all momenta, so relabeling \(\bar{n}\) as \(n\) and \(-\mathbf{k}\) as \(\mathbf{k}\) changes nothing, and only the minus sign is left,</p>
+
+\[\sigma_{xy}^{\rm bulk}(-\mathbf{L}) = -\sigma_{xy}^{\rm bulk}(\mathbf{L})\]
+
+<p>Say, the \(+\mathbf{L}_0\) state gives a positive Hall voltage. Then with the same current through the same device, the \(-\mathbf{L}_0\) state gives a negative one, as shown below. Reading the bit is just reading the sign.</p>
+
+<p align="center"><a href="/assets/img/posts/am_memory_states.png"><img src="/assets/img/posts/am_memory_states.png" width="800" /></a></p>
+
+<p>Two conditions need to be met. First, the magnetic symmetry has to allow a nonzero Hall conductivity for the chosen direction of \(\mathbf{L}\). Being an altermagnet is not enough, since the same crystal can have the AHE allowed for one direction of \(\mathbf{L}\) and forbidden for another. Second, the two states have to be stable and switchable. Nothing else is on the list. In particular, a simple two-state device needs neither a nontrivial bulk topological invariant nor a half-quantized Hall response.</p>
+
+<h2 id="the-surface-route">The surface route</h2>
+
+<p>If the bulk route is that simple, why is the surface readout still emphasized? Because there the size of the response is constrained by the topology of the 3D bulk. For an axion insulator, an insulating surface can have</p>
+
+\[\sigma_{xy}^{\rm surface} = \left(n + \frac{1}{2}\right) \frac{e^2}{h}\]
+
+<p>with \(n\) being an integer. The sign is set by the magnetic configuration at the surface.</p>
+
+<p>:::info
+<strong>Axion insulator.</strong> The axion angle \(\theta\) describes how the electric and magnetic responses of a 3D insulator are tied together. Certain symmetries, such as inversion, only allow \(\theta = 0\) or \(\theta = \pi\). An insulator with \(\theta = \pi\) but without the usual time-reversal symmetry is called an axion insulator, and the “1/2” above is the fingerprint of \(\theta = \pi\) on its surface. Flipping \(\mathbf{L}\) leaves the bulk value unchanged, since \(-\pi\) and \(\pi\) are the same angle, but it flips the surface magnetization and with it the sign of the surface Hall response.
+:::</p>
+
+<p>:::info
+<strong>Axion insulator.</strong> An axion insulator is a magnetic insulator with \(\theta = \pi\), where time-reversal symmetry \(T\) is broken but another symmetry, such as inversion, still pins \(\theta\). The pinning comes from the magnetoelectric term,</p>
+
+\[\mathcal{L}_\theta = \frac{\theta}{2\pi}\frac{e^2}{h}\,\mathbf{E}\cdot\mathbf{B}\]
+
+<p>Any symmetry that flips the sign of \(\mathbf{E}\cdot\mathbf{B}\) forces \(\theta \to -\theta\). Since \(\theta\) is only defined modulo \(2\pi\), only \(0\) and \(\pi\) are allowed. Without such a symmetry, \(\theta\) can take any value.</p>
+
+<p>The difference from an ordinary topological insulator shows up at the surface. There, \(T\) keeps the surface metallic. In an axion insulator, magnetism can gap the surfaces, leaving half-quantized Hall responses of \(+e^2/2h\) and \(-e^2/2h\) on the top and bottom, which cancel in total.</p>
+
+<p align="center"><a href="/assets/img/posts/axion_insulator_surface.png"><img src="/assets/img/posts/axion_insulator_surface.png" width="800" /></a></p>
+
+<p>Usage varies in the literature: some authors call any \(\theta = \pi\) insulator an axion insulator, while others reserve the name for the state with all surfaces gapped and zero total Hall conductance.
+:::</p>
+
+<p>This differs from the bulk AHE in two ways. The half-integer part is fixed by topology, whereas the Berry curvature integral of a metal can take any value. Also, the signal can be tied to the surface even when the bulk does not conduct at all.</p>
+
+<p>The price is a longer list of requirements: suitable bulk topology, insulating surfaces, control of the Fermi level, and a way to separate the surface transport from competing channels. The last one is easy to underestimate. A transport measurement on a film adds up the top surface, the bottom surface and everything in between. With both surfaces gapped, the two halves either add to \(e^2/h\) or cancel to zero, depending on whether the top and bottom magnetizations are parallel or antiparallel, so the bare half does not simply show up in the measured Hall conductance of the whole film.</p>
+
+<p>So for a memory, half-quantization is not inherently necessary, nor is it automatically better. A strong, reproducible and switchable bulk Hall voltage may well be easier to use.</p>
+
+<h2 id="what-experiments-show">What experiments show</h2>
+
+<p>Several experiments cover different pieces of the puzzle: getting a Hall signal at all, controlling its sign, writing the bit, and controlling the domains.</p>
+
+<p><strong>Hall signal without net magnetization.</strong> Epitaxial thin films of Mn\(_5\)Si\(_3\), a \(d\)-wave altermagnet candidate, show a spontaneous AHE at zero field while the net moment is vanishingly small [3]. This is the detection part of the story, not yet a full device.</p>
+
+<p><strong>Direction and sign.</strong> In hematite (\(\alpha\)-Fe\(_2\)O\(_3\), lightly doped with Ti so that it conducts), the AHE depends strongly on the crystal orientation and changes sign for specific alignments of the Néel vector. X-ray magnetic circular dichroism (XMCD) imaging in the same study shows neighboring domains with opposite \(\mathbf{L}\) [4].</p>
+
+<p><strong>Write and read together.</strong> The closest to a working altermagnetic memory is probably the PtTe\(_2\)/CrSb bilayer [5]. In bulk CrSb with \(\mathbf{L}\) perpendicular to the film, symmetry cancels the Hall response. Placing the Dirac semimetal PtTe\(_2\) on top lowers the symmetry at the interface, so the cancellation is removed and an AHE appears through the proximity effect. The same PtTe\(_2\) layer also does the writing: a current through it generates a spin–orbit torque that switches the Néel vector in CrSb.</p>
+
+<p><strong>Domain control.</strong> In MnTe, imaging with polarized X-rays resolved vortices and domain walls at the 100 nm scale as well as single-domain states of about 10 μm, and these configurations could be set by patterning the film or by thermal cycling in a magnetic field [6]. For a memory this matters, since a bit is only reliable when its domain state is under control.</p>
+
+<p><strong>The topological version.</strong> Even-layered MnBi\(_2\)Te\(_4\) shows the layer Hall effect [7]. Electrons in the top and bottom layers deflect in opposite directions, so the total AHE is zero without an electric field. Applying an electric field singles out one layer and a large AHE appears. This is a topological and layer-selective way of reading a compensated magnet. It should be noted that MnBi\(_2\)Te\(_4\) here is a conventional AFM in the symmetry sense, not an altermagnet. The two layers are related by inversion combined with time reversal, and that is exactly why the electric field is needed to bring out the signal.</p>
+
+<h2 id="beyond-the-hall-voltage">Beyond the Hall voltage</h2>
+
+<p>The Hall voltage is not the only useful response. The spin splitting in altermagnets does not come from relativistic effects, so heavy elements are not required and it can be large in compounds made of lighter and earth-abundant elements such as Fe and Mn [1]. A large spin splitting brings a family of spin-dependent responses, including spin-polarized conductivity, spin-transfer torque, and giant and tunneling magnetoresistance [1, 2].</p>
+
+<p><strong>Spin-splitter torque.</strong> Take a \(d\)-wave altermagnet with two elliptical Fermi surfaces, one for each spin, rotated by 90° from each other. Electrons move faster across the short side of the ellipse, so spin-up electrons conduct better along \(x\) and spin-down electrons conduct better along \(y\),</p>
+
+\[\sigma_{\uparrow} = \begin{pmatrix} \sigma_0 + \delta &amp; 0 \\ 0 &amp; \sigma_0 - \delta \end{pmatrix}, \qquad
+\sigma_{\downarrow} = \begin{pmatrix} \sigma_0 - \delta &amp; 0 \\ 0 &amp; \sigma_0 + \delta \end{pmatrix}\]
+
+<p>For an electric field \(E\) at an angle \(\varphi\) from the \(x\) axis, the spin current \(\mathbf{J}_{\uparrow} - \mathbf{J}_{\downarrow}\) has one part along the field and one part transverse to it,</p>
+
+\[J_{\parallel}^{s} = 2\delta E \cos 2\varphi, \qquad J_{\perp}^{s} = -2\delta E \sin 2\varphi\]
+
+<p>With the field along a node, i.e., \(\varphi = 45^{\circ}\), the two spins contribute equally along the field, so the charge current is not spin polarized. Sideways, the two spins move in opposite directions. The charge cancels and the spin adds up, giving a pure spin current transverse to the bias. When this spin current flows into a neighboring magnetic layer, it exerts a torque on the magnetic order there, which is the spin-splitter torque (SST).</p>
+
+<p align="center"><a href="/assets/img/posts/am_spin_splitter.png"><img src="/assets/img/posts/am_spin_splitter.png" width="800" /></a></p>
+
+<p>:::info
+<strong>Why only \(d\)-wave?</strong> Altermagnets are classified by how the spin splitting changes sign around a circle in momentum space: \(d\)-, \(g\)- and \(i\)-wave, each in a planar and a bulk version, giving six types in total. Only the two \(d\)-wave types give a spin-polarized conductivity, and the reason is in the symmetry of each spin on its own.</p>
+
+<p><strong>Conductivity along a direction.</strong> Say, an electric field \(E\) is applied at an angle \(\varphi\) from the \(x\) axis, and the current is measured along the same direction. The angle enters twice: once when the field is split into \(E_x = E\cos\varphi\) and \(E_y = E\sin\varphi\), and once when the current is projected back onto the field direction. With \(x\) and \(y\) being the symmetry axes of the crystal, each spin has</p>
+
+\[\sigma(\varphi) = \sigma_{xx}\cos^2\varphi + \sigma_{yy}\sin^2\varphi = \frac{\sigma_{xx}+\sigma_{yy}}{2} + \frac{\sigma_{xx}-\sigma_{yy}}{2}\cos 2\varphi\]
+
+<p>The first term is the average over all directions. The second one describes how the conductivity varies around it, since \(\cos 2\varphi\) is \(+1\) along \(x\), \(0\) on the diagonal and \(-1\) along \(y\). The factor of 2 is there because \(+x\) and \(-x\) conduct equally well, so the pattern repeats every 180°. Anything finer, such as \(\cos 4\varphi\), would need the angle to enter four times, which the ordinary (linear) conductivity does not offer.</p>
+
+<p><strong>The \(d\)-wave case.</strong> The Fermi surface of each spin is an ellipse. The velocity of an electron is the slope of the energy in momentum space, \(\mathbf{v} = \nabla_{\mathbf{k}}E/\hbar\). Along the short axis of the ellipse, the energy climbs to the Fermi energy \(E_F\) over a shorter distance, so the slope is steeper and the electrons move faster.</p>
+
+<p align="center"><a href="/assets/img/posts/am_ellipse_velocity.png"><img src="/assets/img/posts/am_ellipse_velocity.png" width="800" /></a></p>
+
+<p>The spin-up ellipse is short along \(k_x\), so spin-up electrons conduct better along \(x\), i.e., \(\sigma_{xx} &gt; \sigma_{yy}\). For spin-down it is the other way around. Taking \(\sigma_{xx} = 3\) and \(\sigma_{yy} = 1\) for spin-up as an example (in arbitrary units),</p>
+
+\[\sigma_{\uparrow}(\varphi) = 2 + \cos 2\varphi, \qquad \sigma_{\downarrow}(\varphi) = 2 - \cos 2\varphi\]
+
+<p align="center"><a href="/assets/img/posts/am_cos2phi.png"><img src="/assets/img/posts/am_cos2phi.png" width="800" /></a></p>
+
+<p>The sum of the two is 4 in every direction, so the charge conductivity shows nothing special. The difference, \(2\cos 2\varphi\), is the spin-polarized part.</p>
+
+<p><strong>The \(g\)-wave case.</strong> The Fermi surface of each spin now has four equal petals, and the two spins are related by a 45° rotation. The spins are still clearly split, but the conductivity of each one is a plain circle, as compared below. In the lower panels, the distance from the center is the conductivity in that direction.</p>
+
+<p align="center"><a href="/assets/img/posts/am_d_vs_g_wave.png"><img src="/assets/img/posts/am_d_vs_g_wave.png" width="800" /></a></p>
+
+<p><strong>What a 90° rotation does to one spin.</strong> This is where the two cases part ways. In the \(d\)-wave case, the rotation turns spin-up into spin-down,</p>
+
+\[\sigma_{\uparrow}(\varphi + 90^{\circ}) = 2 + \cos(2\varphi + 180^{\circ}) = 2 - \cos 2\varphi = \sigma_{\downarrow}(\varphi)\]
+
+<p>The picture with both spins looks the same after the rotation, but each spin on its own does not, so \(\sigma_{xx}\) and \(\sigma_{yy}\) of one spin are free to differ. In the \(g\)-wave case, the rotation brings spin-up back to spin-up itself. Conducting along \(x\) then has to be exactly as easy as along \(y\) for that spin, which means \(\sigma_{xx} = \sigma_{yy}\) and the \(\cos 2\varphi\) term is gone. The same holds for spin-down, with a circle of the same size, and therefore</p>
+
+\[\sigma_{\uparrow}(\varphi) - \sigma_{\downarrow}(\varphi) = 0\]
+
+<p align="center"><a href="/assets/img/posts/am_rotate_90.png"><img src="/assets/img/posts/am_rotate_90.png" width="800" /></a></p>
+
+<p>The \(i\)-wave case works in the same way, with six petals and a 60° rotation. Therefore, only the two \(d\)-wave types give the spin-polarized conductivity and the giant magnetoresistance that relies on it. The AHE and the tunneling magnetoresistance are not limited in this way and can in principle arise in all six types [1], with the AHE still subject to the direction of \(\mathbf{L}\).
+:::</p>
+
+<p><strong>Giant and tunneling magnetoresistance (GMR and TMR).</strong> Stack two altermagnetic layers with a spacer in between. When the two Néel vectors are parallel, the spin-resolved Fermi surfaces on the two sides match and the resistance is low. When they are antiparallel, the Fermi surfaces are mismatched and the resistance is high. With a metallic spacer this is GMR. With an insulating barrier the stack becomes a magnetic tunnel junction, where the change of resistance ranges from a few to several hundred percent [1].</p>
+
+<p>This is an advantage over conventional AFM memories, which mostly rely on the anisotropic magnetoresistance (AMR). There, electrical writing and reading require the AMR tensor to respond to an electrical current [1]. Moreover, the AMR is even in \(\mathbf{L}\). It can tell \(\mathbf{L}\) from a 90°-rotated \(\mathbf{L}\), but not from \(-\mathbf{L}\).</p>
+
+<p><strong>Spin-polarized surface states.</strong> Topology can come in here as well. CrSb hosts Weyl points formed by bands of the same spin. The surface states that connect them, called Fermi arcs, are therefore both chiral and spin polarized [8], which provides another possible channel for spin transport.</p>
+
+<h2 id="symmetry-is-the-critical-ingredient">Symmetry is the critical ingredient</h2>
+
+<p>Looking back, one condition keeps showing up. To control the AHE, it must first be allowed by symmetry, either in the bulk or at the surface. Both are fine for applications, and the surface case is of special interest because its quantization is protected by the bulk topology. The PtTe\(_2\)/CrSb example already shows that “allowed” does not have to be a statement about the perfect bulk crystal. A local change of symmetry, there at an interface, can switch on a response that the bulk forbids. The same thing can happen inside the material.</p>
+
+<p><strong>Local symmetry.</strong> The symmetry obtained from Bragg diffraction is that of the average structure. The local environment can be lower in symmetry, and electrons respond to it. Nearly stoichiometric Mn\(_3\)Sn, a noncollinear antiferromagnet rather than an altermagnet, is a good example [9]. Its average crystal and magnetic structures forbid the \(\sigma_{yx}\) component, and yet a finite one with a large hysteresis is measured. Total scattering together with magnetic pair distribution function analysis finds correlated orthorhombic distortions and noncoplanar Mn moments, and first-principles calculations show that this coupled lattice–spin distortion turns on the forbidden component. The word “correlated” is important. Distortions pointing in random directions would tend to average out, whereas distortions that stay aligned over a certain correlation length can leave a net effect on the electrons.</p>
+
+<p><strong>Domains.</strong> On a larger scale, a real sample splits into regions of \(+\mathbf{L}\) and \(-\mathbf{L}\), with volume fractions \(f_{+}\) and \(f_{-}\). If each domain has an allowed Hall conductivity of \(\pm\sigma_0\), the simple average is</p>
+
+\[\bar{\sigma}_{H} \approx \left(f_{+} - f_{-}\right) \sigma_0\]
+
+<p>An equal mixture gives no signal, even though every single domain has a finite one. This is why the domain control in MnTe [6] and the domain imaging in hematite [4] are more than nice pictures.</p>
+
+<p><strong>Domain walls.</strong> The average above ignores the boundaries between the domains, and these can have a Hall response of their own. A theoretical study by Sorn and Mokrousov makes this point with a minimal model on the rutile lattice [10]. They start with a “pure” altermagnet, in which \(\mathbf{L}\) points along the high-symmetry \(z\) axis and the AHE is forbidden inside every domain. Two mirror-type symmetries are responsible: one only allows a Hall vector along \(x\), the other only allows it along \(z\), and nothing but zero can satisfy both.</p>
+
+<p>:::info
+<strong>Hall vector.</strong> The three independent antisymmetric components of the Hall conductivity can be collected into one vector, \(\boldsymbol{\sigma}_{H} = (\sigma_{yz}, \sigma_{zx}, \sigma_{xy})\). It behaves like a magnetization under symmetry operations, which makes it easy to check what is allowed.
+:::</p>
+
+<hr />
+
+<p>Here below is shown the rutile structure and the comparison with another structure of TiO\(_2\).
+<div id="raoct"> <style> #raoct{font-size:18px;line-height:1.4;margin:12px 0;color:inherit} #raoct .ra-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px} #raoct .ra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px} #raoct .ra-title{margin:0;font-size:19px;font-weight:bold;text-align:center} #raoct .ra-sub{margin:0;font-size:17px;text-align:center} #raoct canvas{display:block;width:100%;height:400px;touch-action:pan-y;cursor:grab} #raoct button{font:inherit;font-size:17px;padding:7px 14px;border:1px solid #878787;border-radius:8px;background:transparent;color:inherit;cursor:pointer} #raoct button[aria-pressed="true"]{background:#185FA5;border-color:#185FA5;color:#ffffff} #raoct .ra-legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:17px;margin:10px 0 14px} #raoct .ra-key{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-1px} #raoct .ra-dot{border-radius:50%} #raoct .ra-line{width:22px;height:5px;vertical-align:4px} #raoct .ra-slide{display:flex;align-items:center;gap:10px;flex:1;min-width:230px} #raoct .ra-slide input{flex:1;min-width:0} #raoct .ra-m{font-family:"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;font-size:1.08em} #raoct sub{font-size:.7em;line-height:0} </style> <div class="ra-row"> <button type="button" data-ra-mode="near" aria-pressed="true">Edge-sharing neighbors</button> <button type="button" data-ra-mode="block" aria-pressed="false">Larger block</button> <button type="button" data-ra-mode="atoms" aria-pressed="false">Atoms and bonds</button> </div> <div class="ra-grid"> <div><p class="ra-title">Rutile <span class="ra-m">TiO<sub>2</sub></span></p><p class="ra-sub">2 shared edges, straight chain along <i class="ra-m">c</i></p><canvas id="ra-cr" role="img" aria-label="Rutile: the central octahedron shares 2 opposite edges, forming a straight chain along c"></canvas></div> <div><p class="ra-title">Anatase <span class="ra-m">TiO<sub>2</sub></span></p><p class="ra-sub">4 shared edges, zigzag</p><canvas id="ra-ca" role="img" aria-label="Anatase: the central octahedron shares 4 edges, two with neighbors above and two with neighbors below"></canvas></div> </div> <div class="ra-legend"> <span><span class="ra-key" style="background:#7F77DD"></span> Central octahedron</span> <span><span class="ra-key" style="background:#1D9E75"></span> Other octahedra</span> <span><span class="ra-key ra-line" style="background:#EF9F27"></span> Edges shared by the central one</span> <span><span class="ra-key ra-dot" style="background:#878787"></span> Ti</span> <span><span class="ra-key ra-dot" style="background:#D85A30"></span> O</span> </div> <div class="ra-row"> <span class="ra-slide"><label for="ra-yaw">Rotate</label><input id="ra-yaw" type="range" min="-180" max="180" step="1" value="28"></span> <span class="ra-slide"><label for="ra-pit">Tilt</label><input id="ra-pit" type="range" min="-90" max="90" step="1" value="16"></span> </div> <script> (function(){ const el=id=>document.getElementById(id); const u=0.305,z=0.208; const R={a:4.594,c:2.959,nz:3,ti:[[0,0,0],[.5,.5,.5]],o:[[u,u,0],[-u,-u,0],[.5+u,.5-u,.5],[.5-u,.5+u,.5]],ctr:[.5,.5,1.5]}; const A={a:3.785,c:9.514,nz:1,ti:[[0,0,0],[.5,.5,.5],[0,.5,.25],[.5,0,.75]],o:[],ctr:[.5,.5,.5]}; A.ti.forEach(t=>A.o.push([t[0],t[1],t[2]+z],[t[0],t[1],t[2]-z])); const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]); const key=p=>p.map(v=>Math.round(v*50)).join(); function build(S){ const cart=p=>[(p[0]-S.ctr[0])*S.a,(p[1]-S.ctr[1])*S.a,(p[2]-S.ctr[2])*S.c]; const gen=(L,pad)=>{ const r=[],e=1e-6; for(let i=-2;i<4;i++)for(let j=-2;j<4;j++)for(let k=-2;k<S.nz+2;k++)L.forEach(b=>{ const f=[b[0]+i,b[1]+j,b[2]+k]; if(pad||(f[0]>-e&&f[0]<1+e&&f[1]>-e&&f[1]<1+e&&f[2]>-e&&f[2]<S.nz+e))r.push(cart(f)); }); return r; }; const T=gen(S.ti,false),O=gen(S.o,true); S.oct=T.map(t=>({t:t,o:O.filter(q=>dist(t,q)<2.1),mid:Math.hypot(t[0],t[1],t[2])<.01})); const ck=new Set(S.oct.find(x=>x.mid).o.map(key)); S.shared=[]; S.oct.forEach(x=>{ const s=x.o.filter(q=>ck.has(key(q))); x.near=x.mid||s.length===2; if(!x.mid&&s.length===2)S.shared.push(s); }); S.box=[]; const C=(i,j,k)=>cart([i,j,k]),zb=S.nz===3?1:0; [[0,0],[0,1],[1,0],[1,1]].forEach(m=>{ const i=m[0],j=m[1]; S.box.push([C(i,j,zb),C(i,j,zb+1)],[C(i,0,zb+j),C(i,1,zb+j)],[C(0,i,zb+j),C(1,i,zb+j)]); }); } build(R);build(A); let mode='near'; function draw(id,S){ const cv=el(id); if(!cv||!cv.clientWidth)return; const W=cv.clientWidth,H=cv.clientHeight,d=window.devicePixelRatio||1; cv.width=W*d;cv.height=H*d; const g=cv.getContext('2d');g.scale(d,d); const ya=el('ra-yaw').value*Math.PI/180,pa=el('ra-pit').value*Math.PI/180; const sc=Math.min(H/15.6,W/11.5)*(mode==='near'?1.25:1); const rot=p=>{ const x=p[0]*Math.cos(ya)-p[1]*Math.sin(ya),y=p[0]*Math.sin(ya)+p[1]*Math.cos(ya); return [x,p[2]*Math.cos(pa)+y*Math.sin(pa),-y*Math.cos(pa)+p[2]*Math.sin(pa)]; }; const pr=p=>{const r=rot(p);return [W/2+r[0]*sc,H/2-r[1]*sc,r[2]];}; const txt=getComputedStyle(cv).color; const line=(p,q,c,w,al)=>{ g.globalAlpha=al;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round'; g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.globalAlpha=1; }; const items=[],seen=new Set(); if(mode!=='near')S.box.forEach(e=>{const p=pr(e[0]),q=pr(e[1]);items.push([(p[2]+q[2])/2,()=>line(p,q,txt,1.3,.8)]);}); const dot=(p,r,c)=>{const q=pr(p);items.push([q[2]+.3,()=>{g.fillStyle=c;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill();}]);}; S.oct.forEach(x=>{ if(mode==='near'&&!x.near)return; const col=x.mid?'#7F77DD':'#1D9E75'; if(mode==='atoms'){ x.o.forEach(q=>{const p1=pr(x.t),p2=pr(q);items.push([(p1[2]+p2[2])/2,()=>line(p1,p2,x.mid?'#7F77DD':'#878787',3,.8)]);}); }else{ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){ const f=[x.o[i],x.o[j],x.o[k]]; if(dist(f[0],f[1])>3.3||dist(f[1],f[2])>3.3||dist(f[0],f[2])>3.3)continue; const P=f.map(pr); items.push([(P[0][2]+P[1][2]+P[2][2])/3,()=>{ g.beginPath(); P.forEach((p,n)=>n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fillStyle=col;g.globalAlpha=x.mid?.5:.32;g.fill(); g.strokeStyle=col;g.globalAlpha=.9;g.lineWidth=1;g.stroke();g.globalAlpha=1; }]); } } dot(x.t,mode==='atoms'?8:5,x.mid?'#534AB7':'#878787'); x.o.forEach(q=>{const k=key(q);if(!seen.has(k)){seen.add(k);dot(q,mode==='atoms'?6:4,'#D85A30');}}); }); items.sort((p,q)=>p[0]-q[0]).forEach(i=>i[1]()); S.shared.forEach(e=>line(pr(e[0]),pr(e[1]),'#EF9F27',5,1)); const ox=36,oy=H-36; g.font='italic 21px "Times New Roman",serif';g.fillStyle=txt;g.textAlign='center';g.textBaseline='middle'; [['a',[1,0,0]],['b',[0,1,0]],['c',[0,0,1]]].forEach(m=>{ const r=rot(m[1]),L=Math.hypot(r[0],r[1]); if(L<.2)return; line([ox,oy],[ox+r[0]*17,oy-r[1]*17],txt,1.8,1); g.fillText(m[0],ox+r[0]*17+r[0]/L*10,oy-r[1]*17-r[1]/L*10); }); } function all(){draw('ra-cr',R);draw('ra-ca',A);} document.addEventListener('input',e=>{if(e.target.id==='ra-yaw'||e.target.id==='ra-pit')all();}); document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ra-mode]'); if(!b)return; mode=b.getAttribute('data-ra-mode'); document.querySelectorAll('[data-ra-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); all(); }); let s=null; document.addEventListener('pointerdown',e=>{ if(e.target.id!=='ra-cr'&&e.target.id!=='ra-ca')return; s=[e.clientX,e.clientY,+el('ra-yaw').value,+el('ra-pit').value]; e.target.setPointerCapture(e.pointerId); }); document.addEventListener('pointermove',e=>{ if(!s)return; const y=s[2]+(e.clientX-s[0])*.6; el('ra-yaw').value=((y+180)%360+360)%360-180; el('ra-pit').value=Math.max(-90,Math.min(90,s[3]+(e.clientY-s[1])*.5)); all(); }); ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{s=null;})); window.addEventListener('resize',all); window.addEventListener('load',all); all(); })(); </script> </div></p>
+
+<hr />
+
+<p>Going from a \(+z\) domain to a \(-z\) domain along \(x\), \(\mathbf{L}\) has to turn around. In a Bloch-type wall it rotates within the \(yz\) plane, so right in the middle it points along \(y\). This \(L_y\) component exists only inside the wall. It breaks the mirror that insisted on the \(z\) direction, and only the other constraint is left. A Hall vector along \(x\), i.e., \(\sigma_{yz}\), is now allowed. The wall conducts sideways while the domains on both sides do not.</p>
+
+<p align="center"><a href="/assets/img/posts/am_domain_wall_hall.png"><img src="/assets/img/posts/am_domain_wall_hall.png" width="800" /></a></p>
+
+<p>There is a catch. \(\mathbf{L}\) can turn through \(+y\) or through \(-y\) at the same energy cost, and the two choices give opposite signs of \(\sigma_{yz}\). With \(\rho_{+}\) and \(\rho_{-}\) being the number of walls of each kind per unit length, and \(s_w\) the contribution of a single wall, the total goes like</p>
+
+\[\bar{\sigma}_{yz} \approx \left(\rho_{+} - \rho_{-}\right) s_w\]
+
+<p>For a random arrangement the walls cancel one another. A magnetic field along \(x\) favors one sign of \(L_y\) and can bring the signal back. This is the domain story once again, only now it is the walls that need to be aligned.</p>
+
+<p>A practical message follows. Seeing an AHE in an altermagnet does not by itself tell where it comes from. It could be the domains, the domain walls, or a local distortion that the average structure does not show. Transport data are best read together with imaging [10], and with a probe of the local structure when correlated distortions are suspected.</p>
+
+<p>So the complete answer to “is the AHE allowed?” involves several length scales: the average symmetry of the crystal, the local symmetry and how far it stays correlated, the size and population of the domains, and the density and the turning sense of the walls between them. The first is well understood by now. How the others work together to give the macroscopic Hall signal is still far from a complete picture.</p>
+
+<h2 id="references">References</h2>
+
+<p>[1] C.-C. Wei, E. Lawrence, A. Tran, H. Ji, “Crystal Chemistry and Design Principles of Altermagnets,” <em>ACS Organic &amp; Inorganic Au</em> <strong>4</strong>, 604–619 (2024). <a href="https://doi.org/10.1021/acsorginorgau.4c00064">https://doi.org/10.1021/acsorginorgau.4c00064</a></p>
+
+<p>[2] T. Jungwirth, J. Sinova, P. Wadley, D. Kriegner, H. Reichlova, F. Krizek, H. Ohno, L. Šmejkal, “Altermagnetic spintronics,” <em>Nature Physics</em> <strong>22</strong>, 1012–1021 (2026). <a href="https://doi.org/10.1038/s41567-026-03337-w">https://doi.org/10.1038/s41567-026-03337-w</a></p>
+
+<p>[3] H. Reichlova, R. Lopes Seeger, R. González-Hernández, et al., “Observation of a spontaneous anomalous Hall response in the Mn\(_5\)Si\(_3\) d-wave altermagnet candidate,” <em>Nature Communications</em> <strong>15</strong>, 4961 (2024). <a href="https://doi.org/10.1038/s41467-024-48493-w">https://doi.org/10.1038/s41467-024-48493-w</a></p>
+
+<p>[4] E. Galindez-Ruales, R. Gonzalez-Hernandez, C. Schmitt, et al., “Revealing the Altermagnetism in Hematite via XMCD Imaging and Anomalous Hall Electrical Transport,” <em>Advanced Materials</em> <strong>37</strong> (41) (2025). <a href="https://doi.org/10.1002/adma.202505019">https://doi.org/10.1002/adma.202505019</a></p>
+
+<p>[5] Z. Li, W. He, H. Bai, et al., “Electrical manipulation and detection of perpendicular altermagnetic order via a proximitized Dirac semimetal,” <em>Nature Materials</em> (2026). <a href="https://doi.org/10.1038/s41563-026-02721-4">https://doi.org/10.1038/s41563-026-02721-4</a></p>
+
+<p>[6] O. J. Amin, A. Dal Din, E. Golias, et al., “Nanoscale imaging and control of altermagnetism in MnTe,” <em>Nature</em> <strong>636</strong>, 348–353 (2024). <a href="https://doi.org/10.1038/s41586-024-08234-x">https://doi.org/10.1038/s41586-024-08234-x</a></p>
+
+<p>[7] A. Gao, Y.-F. Liu, C. Hu, et al., “Layer Hall effect in a 2D topological axion antiferromagnet,” <em>Nature</em> <strong>595</strong>, 521–525 (2021). <a href="https://doi.org/10.1038/s41586-021-03679-w">https://doi.org/10.1038/s41586-021-03679-w</a></p>
+
+<p>[8] C. Li, M. Hu, Z. Li, et al., “Topological Weyl altermagnetism in CrSb,” <em>Communications Physics</em> <strong>8</strong>, 311 (2025). <a href="https://doi.org/10.1038/s42005-025-02232-9">https://doi.org/10.1038/s42005-025-02232-9</a></p>
+
+<p>[9] T.-H. Yang, S. H. Lee, H. Tan, Y. Zhang, et al., “Anomalous Hall Response Induced by Correlated Disorder in the Breathing Kagome Lattice Mn\(_3\)Sn,” arXiv:2609.09699 (2026). <a href="https://arxiv.org/abs/2609.09699">https://arxiv.org/abs/2609.09699</a></p>
+
+<p>[10] S. Sorn, Y. Mokrousov, “Activation of anomalous Hall effect and orbital magnetization by domain walls in altermagnets,” <em>Physical Review B</em> <strong>112</strong>, 245115 (2025). <a href="https://doi.org/10.1103/vzmh-mxlz">https://doi.org/10.1103/vzmh-mxlz</a></p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#physics">physics</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Reading+a+bit+from+an+altermagnet&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-altermagnet_memory%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-altermagnet_memory%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A8000%2F2026-12-24-altermagnet_memory%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-23-hall-vector-symmetry/" data-toggle="tooltip" data-placement="top" title="Symmetry behind the anomalous Hall effect: Hall vector, Néel vector and magnetization">&larr; Previous Post</a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/2026-12-24-mn3sn-octupole-switching/" data-toggle="tooltip" data-placement="top" title="Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole">Next Post &rarr;</a>
+        </li>
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block order-first toc-col">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/margin-bg.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

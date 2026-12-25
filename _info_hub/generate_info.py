@@ -186,7 +186,6 @@ layout: page
 title: {yaml_str(title)}
 {subtitle_line}permalink: /info.html
 comments: false
-margin-bg: false
 css:
   - "/assets/css/info-hub.css"
 ---
