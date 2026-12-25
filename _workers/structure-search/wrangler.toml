@@ -1,0 +1,19 @@
+name = "structure-search"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# MP_API_KEY is a secret. Never write it in this file.
+[vars]
+ALLOWED_ORIGINS = "https://iris2020.net,https://www.iris2020.net,http://localhost:4000,http://127.0.0.1:4000"
+
+# Requests per visitor (IP address) per minute.
+[[ratelimits]]
+name = "SEARCH_LIMIT"
+namespace_id = "2001"
+simple = { limit = 40, period = 60 }
+
+[[ratelimits]]
+name = "DOWNLOAD_LIMIT"
+namespace_id = "2002"
+simple = { limit = 300, period = 60 }

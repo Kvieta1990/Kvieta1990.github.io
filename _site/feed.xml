@@ -7,8 +7,8 @@
     
     <description>Yuanpeng&apos;s Blog RSS Feed</description>
     
-    <link>http://localhost:8000/</link>
-    <atom:link href="http://localhost:8000/feed.xml" rel="self" type="application/rss+xml" />
+    <link>http://localhost:4000/</link>
+    <atom:link href="http://localhost:4000/feed.xml" rel="self" type="application/rss+xml" />
     
     
       <item>
@@ -18,8 +18,8 @@
           An altermagnet has two sublattices with opposite spins, \(\mathbf M_1\) and \(\mathbf M_2\), so there is (almost) no net magnetization. The order is described by the Néel vector \(\mathbf L=\mathbf M_1-\mathbf M_2\) instead. Then how do we see the magnetic domains in such a material, and how do we tell...
         </description>
         <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-24-mnte-xmld-xmcd-domains/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-24-mnte-xmld-xmcd-domains/</guid>
+        <link>http://localhost:4000/2026-12-24-mnte-xmld-xmcd-domains/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-24-mnte-xmld-xmcd-domains/</guid>
       </item>
     
       <item>
@@ -29,8 +29,8 @@
           The noncollinear antiferromagnet Mn\(_3\)Sn often shows up next to altermagnets in the discussion of magnetic memory, usually through a sentence like the following, Mn\(_3\)Sn is the noncollinear analog: its cluster-octupole order is \(T\)-odd, gives a sign-switchable anomalous Hall effect, and has been switched electrically. The sentence is short but quite...
         </description>
         <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-24-mn3sn-octupole-switching/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-24-mn3sn-octupole-switching/</guid>
+        <link>http://localhost:4000/2026-12-24-mn3sn-octupole-switching/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-24-mn3sn-octupole-switching/</guid>
       </item>
     
       <item>
@@ -40,8 +40,8 @@
           An altermagnet has two sets of magnetic atoms with opposite moments, so its net magnetization is (nearly) zero, just like a conventional antiferromagnet (AFM). The difference is in how the two sets are connected. In a conventional AFM, a translation or an inversion takes one sublattice to the other. In...
         </description>
         <pubDate>Thu, 24 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-24-altermagnet_memory/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-24-altermagnet_memory/</guid>
+        <link>http://localhost:4000/2026-12-24-altermagnet_memory/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-24-altermagnet_memory/</guid>
       </item>
     
       <item>
@@ -51,8 +51,8 @@
           An antiferromagnet stores information in the direction of its Néel vector, and altermagnets have made the electrical readout of that direction a practical question [1]. The readout of choice is the anomalous Hall effect (AHE), which in some compensated magnets is as large as in Fe-based systems [2], while in...
         </description>
         <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-23-hall-vector-symmetry/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-23-hall-vector-symmetry/</guid>
+        <link>http://localhost:4000/2026-12-23-hall-vector-symmetry/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-23-hall-vector-symmetry/</guid>
       </item>
     
       <item>
@@ -62,8 +62,8 @@
           Altermagnets combine compensated collinear magnetic order with a spin splitting of the bands that depends on momentum, is even in \(\mathbf k\) and alternates in sign under a crystal rotation [1]. Bands of opposite spin therefore cross along whole lines and planes of the Brillouin zone, and bands of the...
         </description>
         <pubDate>Tue, 22 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-22-altermagnet-topology/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-22-altermagnet-topology/</guid>
+        <link>http://localhost:4000/2026-12-22-altermagnet-topology/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-22-altermagnet-topology/</guid>
       </item>
     
       <item>
@@ -73,8 +73,8 @@
           These notes collect a series of questions that came up while working through the Hall responses of topological insulators and altermagnets. The two-band model \(H=\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\) is the thread that connects all of them. It explains why the Bloch sphere keeps appearing whenever a topological invariant is computed, why...
         </description>
         <pubDate>Mon, 21 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-21-chern-altermagnet/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-21-chern-altermagnet/</guid>
+        <link>http://localhost:4000/2026-12-21-chern-altermagnet/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-21-chern-altermagnet/</guid>
       </item>
     
       <item>
@@ -84,8 +84,8 @@
           This article examines a recent publication [1] reporting a demonstrated memory device (memristor) for neuromorphic computing. The device combines an altermagnet, MnTe, with a piezoelectric crystal, PMN-PT. The operating principle is straightforward: a voltage squeezes the crystal, the squeeze changes the magnetic state, and the magnetic state’s resistance changes. A...
         </description>
         <pubDate>Sat, 19 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-19-mnte-am-nc/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-19-mnte-am-nc/</guid>
+        <link>http://localhost:4000/2026-12-19-mnte-am-nc/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-19-mnte-am-nc/</guid>
       </item>
     
       <item>
@@ -95,8 +95,8 @@
           A previous post described a MnTe/PMN-PT memory element in which strain shifts the Néel temperature and changes the resistance. That device works, but nothing in its mechanism needs an altermagnet: any magnet with a strain-sensitive ordering temperature near room temperature would do. The property that sets altermagnets apart, the momentum-dependent...
         </description>
         <pubDate>Sat, 19 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-19-altermagnetic-tunnel-junction/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-19-altermagnetic-tunnel-junction/</guid>
+        <link>http://localhost:4000/2026-12-19-altermagnetic-tunnel-junction/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-19-altermagnetic-tunnel-junction/</guid>
       </item>
     
       <item>
@@ -106,8 +106,8 @@
           A quantum spin Hall (QSH) insulator is a 2D time-reversal-invariant topological insulator. The QSH effect is its characteristic transport phenomenon. In the simplest picture, an electric field drives opposite spins in opposite transverse directions. The resulting Hall current carries spin but no net charge. A Chern insulator is also topological....
         </description>
         <pubDate>Fri, 18 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-18-ti_ash_ci/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-18-ti_ash_ci/</guid>
+        <link>http://localhost:4000/2026-12-18-ti_ash_ci/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-18-ti_ash_ci/</guid>
       </item>
     
       <item>
@@ -117,8 +117,8 @@
           Say we cool a powder sample down to 2 K, apply a field of 100 Oe and measure the magnetization as we warm it up. We then repeat the experiment with just one change. This time we apply the 100 Oe field before cooling the sample. At 40 K on...
         </description>
         <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-17-mag_measr/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-17-mag_measr/</guid>
+        <link>http://localhost:4000/2026-12-17-mag_measr/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-17-mag_measr/</guid>
       </item>
     
       <item>
@@ -128,8 +128,8 @@
           The anomalous Hall effect (AHE) is a natural property to optimize for when searching for topological magnets, e.g., in a Bayesian optimization (BO) loop that tunes the synthesis conditions (precursors, growth temperatures, annealing, quenching rates) towards a large anomalous Hall/Nernst response. Two practical questions immediately come up – can the...
         </description>
         <pubDate>Thu, 17 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-17-ahe_measr/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-17-ahe_measr/</guid>
+        <link>http://localhost:4000/2026-12-17-ahe_measr/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-17-ahe_measr/</guid>
       </item>
     
       <item>
@@ -139,8 +139,8 @@
           Consider an antiferromagnetic (AFM) material with the magnetic moments on the two sublattices exactly cancelling out each other. If we go ahead and measure the magnetization as a function of the applied magnetic field, we may very well get a straight line passing through the origin, with a finite slope....
         </description>
         <pubDate>Tue, 15 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-15-mag_fm_afm/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-15-mag_fm_afm/</guid>
+        <link>http://localhost:4000/2026-12-15-mag_fm_afm/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-15-mag_fm_afm/</guid>
       </item>
     
       <item>
@@ -150,8 +150,8 @@
           In this post, I am going to put down some notes about the spin splitting of electronic bands. In the literature about altermagnets, two terms keep showing up – relativistic spin splitting and non-relativistic spin splitting. The big selling point of altermagnets is that they host the non-relativistic one, so...
         </description>
         <pubDate>Fri, 11 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-11-spin_splitting/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-11-spin_splitting/</guid>
+        <link>http://localhost:4000/2026-12-11-spin_splitting/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-11-spin_splitting/</guid>
       </item>
     
       <item>
@@ -161,8 +161,8 @@
           In the earlier post about Bloch’s theorem (see here), electrons in a crystal are labeled with a wave vector \(k\), and it is often said that the crystal momentum \(\hbar k\) is conserved – but only up to a reciprocal lattice vector \(G\). For free electrons, the statement that the...
         </description>
         <pubDate>Sat, 05 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-05-crystal_momentum/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-05-crystal_momentum/</guid>
+        <link>http://localhost:4000/2026-12-05-crystal_momentum/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-05-crystal_momentum/</guid>
       </item>
     
       <item>
@@ -172,8 +172,8 @@
           In this post, I am going to put down the methodology for going from density functional theory (DFT) calculations to tight-binding (TB) models, and further to calculations of electronic and topological properties. Apart from introducing the general workflow, I will focus on explaining how the tight-binding Hamiltonian is constructed, why...
         </description>
         <pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-02-dft_to_tb/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-02-dft_to_tb/</guid>
+        <link>http://localhost:4000/2026-12-02-dft_to_tb/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-02-dft_to_tb/</guid>
       </item>
     
       <item>
@@ -183,8 +183,8 @@
           In this post, I am going to put down my notes on how a magnetic field reorganizes the electronic states of a metal into Landau tubes, and why this makes quantities such as the resistivity, the magnetization and the magnetic torque oscillate periodically in $1/B$. The notes started from reading...
         </description>
         <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-12-01-quantum_oscillations/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-12-01-quantum_oscillations/</guid>
+        <link>http://localhost:4000/2026-12-01-quantum_oscillations/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-01-quantum_oscillations/</guid>
       </item>
     
       <item>
@@ -194,8 +194,8 @@
           In this post, I am going to put down the learning notes for the lecture notes by Prof. David Tong [1]. Direction setup See the figure on Wikipedia page here for all directions involved in the discussion. The classical Hall effect A particle of charge $-e$ in $\mathbf{B}=B\hat{z}$ moves in...
         </description>
         <pubDate>Sat, 26 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-26-notes_qhe/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-26-notes_qhe/</guid>
+        <link>http://localhost:4000/2026-09-26-notes_qhe/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-09-26-notes_qhe/</guid>
       </item>
     
       <item>
@@ -205,8 +205,8 @@
           In reciprocal space, some certain combinations of \(hkl\) indices are not observable for certain types of structures. When the missing pattern of \(hkl\) is systematic, we call it systematic absence. For example, for body centered Bravais lattices (oI, tI and cI), only those \((hkl)\) reflections that satisfy the condition \(h...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-systematic_absences/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-systematic_absences/</guid>
+        <link>http://localhost:4000/2026-09-24-systematic_absences/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-09-24-systematic_absences/</guid>
       </item>
     
       <item>
@@ -216,8 +216,8 @@
           In this post, I am going to put down the derivation of the Fermi-Dirac distribution and talk about the chemical potential and the Fermi level. Lagrange multiplier To prepare for the derivation, we need to first take a look at the mathematical method for finding optima given constraints, using the...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-fermi_dirac/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-fermi_dirac/</guid>
+        <link>http://localhost:4000/2026-09-24-fermi_dirac/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-09-24-fermi_dirac/</guid>
       </item>
     
       <item>
@@ -227,8 +227,8 @@
           Recall the Bloch’s theorem Some basic results of the Bloch’s theorem is reproduced here. For more detailed discussion, refer to my earlier post here. The Bloch function, \[\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} u_{n\mathbf{k}}(\mathbf{r})\] where $u_{n\mathbf{k}}(\mathbf{r})$ is periodic with the lattice periodicity. Substituting into the full Schrödinger equation $H\psi_{n\mathbf{k}} = E_{n\mathbf{k}}\psi_{n\mathbf{k}}$ gives an...
         </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:8000/2026-09-24-berry_ahe/</link>
-        <guid isPermaLink="true">http://localhost:8000/2026-09-24-berry_ahe/</guid>
+        <link>http://localhost:4000/2026-09-24-berry_ahe/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-09-24-berry_ahe/</guid>
       </item>
     
   </channel>

@@ -52,6 +52,17 @@ js:
     <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
     <input type="range" id="bond-thickness" min=".024" max=".404" step=".005" value=".134">
    </div>
+   <label class="check"><input type="checkbox" id="polyhedra">Show polyhedra</label>
+   <div id="polyhedra-controls" hidden>
+    <label class="block-row">Polyhedron corners<select id="polyhedra-corners"></select></label>
+    <p class="footnote">Centers (click to show or hide)</p>
+    <div class="element-list" id="polyhedra-centers"></div>
+    <div class="range">
+     <div class="range-heading"><label for="polyhedra-opacity">Polyhedron opacity</label><output id="polyhedra-opacity-value" for="polyhedra-opacity">55%</output></div>
+     <input type="range" id="polyhedra-opacity" min="10" max="100" step="5" value="55">
+    </div>
+    <p class="footnote">Corners are the neighbors within the inferred bond distance.</p>
+   </div>
    <label class="block-row">Atom display
     <select id="atom-display"><option value="normal">Normal</option><option value="ellipsoid">ADP ellipsoids</option></select>
    </label>

@@ -1,0 +1,40 @@
+name: Deploy structure search proxy
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '_workers/structure-search/**'
+      - '.github/workflows/deploy-structure-search.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _workers/structure-search
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      MP_API_KEY: ${{ secrets.MP_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deploy
+        run: |
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID MP_API_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::warning::Skipped: add the repository secret $name first (see _workers/structure-search/README.md)."
+              exit 0
+            fi
+          done
+          secrets="$RUNNER_TEMP/secrets.json"
+          trap 'rm -f "$secrets"' EXIT
+          (umask 077; jq -n '{MP_API_KEY: env.MP_API_KEY}' > "$secrets")
+          npx --yes wrangler@4.177.0 deploy --secrets-file "$secrets"

@@ -32,7 +32,7 @@
 
   
 
-  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:8000/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
 
   
 
@@ -102,13 +102,13 @@
   <meta property="og:description" content="View crystal structures in 3D, measure distances and angles, and compute g(r)">
 
   
-  <meta property="og:image" content="http://localhost:8000/assets/img/mountain.png">
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
   
 
   
   <meta property="og:type" content="website">
-  <meta property="og:url" content="http://localhost:8000/cif.html">
-  <link rel="canonical" href="http://localhost:8000/cif.html">
+  <meta property="og:url" content="http://localhost:4000/cif.html">
+  <link rel="canonical" href="http://localhost:4000/cif.html">
   
 
   
@@ -121,7 +121,7 @@
   <meta property="twitter:description" content="View crystal structures in 3D, measure distances and angles, and compute g(r)">
 
   
-  <meta name="twitter:image" content="http://localhost:8000/assets/img/mountain.png">
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
   
 
   
@@ -177,7 +177,7 @@
   
 
 
-  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:8000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
 
@@ -225,6 +225,7 @@
                     <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
 								  
                     <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+                    <a class="dropdown-item" href="/structures.html">Structure Search</a>
             </div>
           </li>
         
@@ -257,7 +258,7 @@
 
 <script>
 function myFunction() {
-		return '<a href="http://localhost:8000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
 }
 let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
 let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
@@ -353,6 +354,17 @@ if (chromeAgent) {
    <div class="range">
     <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
     <input type="range" id="bond-thickness" min=".024" max=".404" step=".005" value=".134">
+   </div>
+   <label class="check"><input type="checkbox" id="polyhedra">Show polyhedra</label>
+   <div id="polyhedra-controls" hidden>
+    <label class="block-row">Polyhedron corners<select id="polyhedra-corners"></select></label>
+    <p class="footnote">Centers (click to show or hide)</p>
+    <div class="element-list" id="polyhedra-centers"></div>
+    <div class="range">
+     <div class="range-heading"><label for="polyhedra-opacity">Polyhedron opacity</label><output id="polyhedra-opacity-value" for="polyhedra-opacity">55%</output></div>
+     <input type="range" id="polyhedra-opacity" min="10" max="100" step="5" value="55">
+    </div>
+    <p class="footnote">Corners are the neighbors within the inferred bond distance.</p>
    </div>
    <label class="block-row">Atom display
     <select id="atom-display"><option value="normal">Normal</option><option value="ellipsoid">ADP ellipsoids</option></select>

@@ -1,0 +1,137 @@
+---
+layout: page
+title: Structure Search
+subtitle: Search the Materials Project and COD for crystal structures and download CIF files
+full-width: true
+permalink: /structures.html
+comments: false
+margin-bg: false
+# Address of the proxy in _workers/structure-search (see the README there).
+# It is public; the Materials Project key itself must never be written here.
+structure-proxy: ""
+css:
+  - "/assets/css/cif-viewer.css"
+  - "/assets/css/structure-search.css"
+js:
+  - "/assets/js/structure-search/fflate.min.js"
+  - "/assets/js/structure-search/spacegroups.js"
+  - "/assets/js/structure-search/crystal.js"
+  - "/assets/js/structure-search/app.js"
+---
+
+<div id="cif-app" class="structure-search" data-proxy="{{ page.structure-proxy | escape }}">
+<div class="slab">
+<header>
+ <div class="brand"><h1>Structure Search</h1></div>
+ <div class="head-buttons"><a class="button" href="{{ '/cif.html' | relative_url }}">CIF viewer</a></div>
+</header>
+<main>
+ <aside aria-label="Search options">
+  <form id="search-form" novalidate>
+   <label class="field" for="composition">Composition</label>
+   <input id="composition" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TiO2" aria-describedby="composition-help composition-error">
+   <p id="composition-error" class="field-error" role="alert" hidden></p>
+   <p id="composition-help" class="footnote">For example <code>Ti O2</code>, <code>Mn3Sn</code> or <code>Co3 S2 Sn2</code>. Use <code>Co-Sn-S</code> for every compound of exactly these elements.</p>
+
+   <section class="section"><h2>Symmetry</h2>
+    <label class="field" for="space-group">Space group</label>
+    <div class="combo">
+     <input id="space-group" type="text" role="combobox" aria-expanded="false" aria-controls="space-group-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Symbol or number" aria-describedby="space-group-error">
+     <button type="button" id="space-group-clear" aria-label="Clear space group" hidden>×</button>
+     <button type="button" id="space-group-toggle" tabindex="-1" aria-label="Show space groups">▾</button>
+     <ul id="space-group-list" role="listbox" aria-label="Space groups" hidden></ul>
+    </div>
+    <p id="space-group-error" class="field-error" role="alert" hidden></p>
+    <label class="block-row">Crystal family<select id="family" data-kind="family"></select></label>
+    <label class="block-row">Crystal system<select id="system" data-kind="system"></select></label>
+    <label class="block-row">Lattice system<select id="lattice" data-kind="lattice"></select></label>
+    <p class="footnote"><span id="group-count">230 space groups</span> match. <a href="{{ '/2026-09-17-crystallography_r1/' | relative_url }}">How do these three differ?</a></p>
+   </section>
+
+   <section class="section"><h2>Databases</h2>
+    <label class="check"><input type="checkbox" id="use-mp" checked>Materials Project <small>calculated</small></label>
+    <label class="check"><input type="checkbox" id="use-cod" checked>COD <small>mostly experimental</small></label>
+   </section>
+   <div class="form-buttons">
+    <button class="button primary" id="search" type="submit">Search</button>
+    <button class="button" id="clear" type="reset">Clear</button>
+   </div>
+  </form>
+ </aside>
+ <div class="workspace">
+  <ul id="source-status" class="source-status" aria-live="polite"></ul>
+  <div id="results" hidden>
+   <div class="tools">
+    <div class="toolset" aria-label="Selection">
+     <button class="button" type="button" id="select-all">Select all</button>
+     <button class="button" type="button" id="select-none">Deselect all</button>
+     <button class="button" type="button" id="select-invert">Invert</button>
+    </div>
+    <div class="counts"><span><b id="selected-count">0</b> of <b id="result-count">0</b> selected</span></div>
+    <div class="toolset">
+     <button class="button" type="button" id="cancel-zip" hidden>Cancel</button>
+     <button class="button primary" type="button" id="download-zip" disabled>Download selected (ZIP)</button>
+    </div>
+   </div>
+   <p id="download-status" class="download-status" role="status"></p>
+   <div class="table-wrap" tabindex="0" role="region" aria-label="Structures found">
+    <table>
+     <thead><tr>
+      <th class="pick"><input type="checkbox" id="pick-all" aria-label="Select all structures"></th>
+      <th>File</th>
+      <th data-sort="source"><button type="button">Source</button></th>
+      <th data-sort="formula"><button type="button">Formula</button></th>
+      <th data-sort="group"><button type="button">Space group, system</button></th>
+      <th data-sort="a"><button type="button">Cell (Å, °)</button></th>
+      <th data-sort="volume"><button type="button">Volume (Å³)</button></th>
+      <th>Details</th>
+     </tr></thead>
+     <tbody id="rows"></tbody>
+    </table>
+   </div>
+   <button class="button more" type="button" id="more" hidden></button>
+   <p class="footnote">Shift-click a checkbox to select a range. Click a column heading to sort. Materials Project cells are converted to the conventional setting.</p>
+  </div>
+  <div id="empty" class="empty"><p>Enter a composition to find crystal structures.</p></div>
+  <p class="footnote credits">Data: <a href="https://materialsproject.org/">Materials Project</a> (CC BY 4.0; entries marked BY-NC are for non-commercial use) and the <a href="https://www.crystallography.net/cod/">Crystallography Open Database</a> (public domain). Please cite them when you use their structures.</p>
+ </div>
+</main>
+</div>
+</div>
+
+<script>
+// The title banner is hidden on this page, so push the app below the fixed navbar.
+(function () {
+  var page = document.querySelector('[role="main"]');
+  var nav = document.querySelector(".navbar-custom");
+  if (!page || !nav) return;
+  function pad() { page.style.paddingTop = nav.offsetHeight + 12 + "px"; }
+  pad();
+  window.addEventListener("load", pad);
+  window.addEventListener("resize", pad);
+})();
+</script>
+
+<script>
+// Wide screens: the navbar is a left sidebar here (see cif-viewer.css) and its
+// dropdowns fly out to the right. Lift a flyout that would run off the bottom.
+(function () {
+  var nav = document.querySelector(".navbar-custom");
+  if (!nav) return;
+  nav.addEventListener("click", function (e) {
+    var li = e.target.closest && e.target.closest(".nav-item.dropdown");
+    if (!li) return;
+    setTimeout(function () {
+      var menu = li.querySelector(".dropdown-menu");
+      if (!menu) return;
+      menu.style.top = "";
+      if (!window.matchMedia("(min-width: 1200px)").matches || !li.classList.contains("show")) return;
+      var over = menu.getBoundingClientRect().bottom - (window.innerHeight - 8);
+      if (over > 0) {
+        var maxUp = li.getBoundingClientRect().top - 8;   // keep the menu's top on screen
+        menu.style.top = (-1 - Math.min(over, maxUp)) + "px";
+      }
+    }, 0);
+  });
+})();
+</script>

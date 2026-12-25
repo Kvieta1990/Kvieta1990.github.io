@@ -48,6 +48,7 @@ navbar-links:
     - CIF Viewer: "cif.html"
     - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
     - Plane Hunt Game: "plane_hunt.html"
+    - Structure Search: "structures.html"
   📍Contact: "contact"
 
 # --- Logo --- #
