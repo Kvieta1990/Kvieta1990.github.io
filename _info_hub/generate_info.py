@@ -155,7 +155,7 @@ def render(cfg):
         cards = []
         for page in cat["pages"]:
             url = page["url"]
-            target = ' target="_blank" rel="noopener"' if is_external(url) else ""
+            target = ' target="_blank" rel="noopener"' if is_external(url) or page.get("new_tab") else ""
             desc = page.get("description", "")
             desc_html = f'\n          <p class="ih-card-desc">{esc(desc)}</p>' if desc else ""
             cards.append(

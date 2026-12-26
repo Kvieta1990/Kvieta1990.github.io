@@ -7,7 +7,8 @@
 # Add new categories by appending to the `categories` list.
 # Add new pages by appending to a category's `pages` list.
 # URLs starting with http(s):// open in a new tab; others are treated as
-# paths on this Jekyll site (e.g. "cif.html").
+# paths on this Jekyll site (e.g. "cif.html") and open in the same tab,
+# unless the page has `new_tab: true`.
 
 site:
   title: "Information Hub"
@@ -118,4 +119,5 @@ categories:
         description: "Find the four hidden planes in as few shots as possible."
       - title: "Warm Maze"
         url: "maze.html"
+        new_tab: true
         description: "A cosy 3D life sim in a warm underground maze. No monsters, no danger, no losing."
