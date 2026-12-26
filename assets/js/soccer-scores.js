@@ -8,18 +8,21 @@
  * keep the 4 most recent. They are laid out 2 | avatar | 2, newest first:
  *     [1]          [3]
  *     [2]  (icon)  [4]
- * Results are cached in localStorage so the ~25 requests run at most once per
+ * On the outer side of each result sits the next scheduled match (any
+ * competition) of the followed club that played in it.
+ * Results are cached in localStorage so the ~35 requests run at most once per
  * CACHE_MS (or LIVE_CACHE_MS while a match is being played).
  *
  * The block is mirrored around the page centre. If either column would touch
- * the site title or the nav links (narrow windows), both columns are hidden,
- * so the layout never becomes lopsided.
+ * the site title or the nav links (narrow windows), the next matches are
+ * dropped on both sides, and if that is not enough both columns are hidden, so
+ * the layout never becomes lopsided.
  */
 (function () {
   "use strict";
 
   var API = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
-  var CACHE_KEY = "soccer-scores-v1";
+  var CACHE_KEY = "soccer-scores-v2";
   var CACHE_MS = 20 * 60 * 1000;
   var LIVE_CACHE_MS = 2 * 60 * 1000;
   var SHOW = 4;
@@ -43,12 +46,14 @@
       if (!c || !c.games) return null;
       var live = c.games.some(function (g) { return g.live; });
       if (Date.now() - c.t > (live ? LIVE_CACHE_MS : CACHE_MS)) return null;
-      return c.games;
+      return { games: c.games, next: c.next || {} };
     } catch (e) { return null; }
   }
 
-  function writeCache(games) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), games: games })); } catch (e) {}
+  function writeCache(data) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), games: data.games, next: data.next }));
+    } catch (e) {}
   }
 
   function side(comp) {
@@ -64,17 +69,19 @@
     };
   }
 
-  function parseEvent(ev) {
+  // Finished and live matches, or with `upcoming` only those not yet started.
+  function parseEvent(ev, upcoming) {
     var c = ev.competitions && ev.competitions[0];
     if (!c || !c.status || !c.status.type) return null;
     var state = c.status.type.state;           // "pre" | "in" | "post"
-    if (state === "pre") return null;
+    if ((state === "pre") !== !!upcoming) return null;
     if (state === "post" && !c.status.type.completed) return null;  // postponed etc.
     var home = null, away = null;
     (c.competitors || []).forEach(function (x) {
       if (x.homeAway === "home") home = side(x); else away = side(x);
     });
-    if (!home || !away || home.score === "" || away.score === "") return null;
+    if (!home || !away) return null;
+    if (!upcoming && (home.score === "" || away.score === "")) return null;
     var link = "";
     (ev.links || []).some(function (l) {
       if (l.href && l.href.indexOf("https://www.espn.com/") === 0) { link = l.href; return true; }
@@ -83,6 +90,7 @@
     return {
       id: String(ev.id),
       date: ev.date,
+      timeTBD: ev.timeValid === false,
       comp: (ev.league && (ev.league.shortName || ev.league.name)) || "",
       live: state === "in",
       detail: c.status.type.shortDetail || "",
@@ -99,7 +107,20 @@
     });
   }
 
-  function load() {
+  // Next scheduled match of every followed club: { clubId: game }.
+  function loadNext() {
+    var next = {};
+    return Promise.all(CLUBS.map(function (club) {
+      return fetchJSON(API + "all/teams/" + club.id + "/schedule?fixture=true").then(function (d) {
+        var games = (d.events || []).map(function (ev) { return parseEvent(ev, true); })
+          .filter(function (g) { return g && (g.timeTBD || new Date(g.date) > Date.now() - 60 * 60 * 1000); });
+        games.sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+        if (games.length) next[club.id] = games[0];
+      }).catch(function () {});
+    })).then(function () { return next; });
+  }
+
+  function loadResults() {
     var reqs = [];
     CLUBS.forEach(function (club) {
       club.leagues.forEach(function (lg) {
@@ -118,6 +139,12 @@
       var games = Object.keys(byId).map(function (k) { return byId[k]; });
       games.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
       return games.slice(0, SHOW);
+    });
+  }
+
+  function load() {
+    return Promise.all([loadResults(), loadNext()]).then(function (r) {
+      return { games: r[0], next: r[1] };
     });
   }
 
@@ -172,14 +199,58 @@
     return a;
   }
 
+  // The followed club a result belongs to. When two of them met, prefer the one
+  // that no other shown result covers.
+  function clubOf(g, games) {
+    var ids = [g.home.id, g.away.id].filter(function (id) { return FOLLOWED[id]; });
+    var alone = ids.filter(function (id) {
+      return !games.some(function (o) { return o !== g && (o.home.id === id || o.away.id === id); });
+    });
+    return alone[0] || ids[0];
+  }
+
+  // "Today 3:00 PM" / "Sun 3:00 PM" within the coming week, "Jan 9" after that.
+  function kickoff(g) {
+    var d = new Date(g.date), now = new Date();
+    var days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) -
+                           new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (days > 6) return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    var day = days <= 0 ? "Today" : d.toLocaleDateString(undefined, { weekday: "short" });
+    return day + " " + (g.timeTBD ? "TBD" : d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
+  }
+
+  function nextCard(g) {
+    var a = el(g.link ? "a" : "span", "ss-card ss-next");
+    if (g.link) { a.href = g.link; a.target = "_blank"; a.rel = "noopener"; }
+    var when = new Date(g.date).toLocaleString(undefined, g.timeTBD
+      ? { weekday: "short", month: "short", day: "numeric" }
+      : { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    var tip = "Next: " + g.home.name + " vs " + g.away.name + "\n" +
+              [g.comp, when + (g.timeTBD ? " (time TBD)" : "")].filter(Boolean).join(" \u00b7 ");
+    a.title = tip;
+    a.setAttribute("aria-label", tip.replace("\n", ", "));
+    a.appendChild(crest(g.home));
+    a.appendChild(el("span", "ss-when", kickoff(g)));
+    a.appendChild(crest(g.away));
+    return a;
+  }
+
   var root, left, right, nav;
 
-  function render(games) {
+  function render(data) {
+    var games = data.games;
     left.textContent = "";
     right.textContent = "";
     var n = games.length - (games.length % 2);   // keep the two sides balanced
     var half = n / 2;
-    for (var i = 0; i < n; i++) (i < half ? left : right).appendChild(card(games[i]));
+    var shown = games.slice(0, n);
+    shown.forEach(function (g, i) {
+      var row = el("div", "ss-row");             // the stylesheet mirrors the left side
+      row.appendChild(card(g));
+      var next = data.next[clubOf(g, shown)];
+      if (next && next.id !== g.id) row.appendChild(nextCard(next));
+      (i < half ? left : right).appendChild(row);
+    });
     root.classList.toggle("ss-empty", n === 0);
     fit();
   }
@@ -214,11 +285,14 @@
       visibleRect(".navbar-toggler"),
       linksRect()
     ].filter(Boolean);
-    var cols = [left.getBoundingClientRect(), right.getBoundingClientRect()];
-    var clash = cols.some(function (c) {
-      return c.width > 0 && blockers.some(function (b) { return overlaps(c, b, 12); });
-    });
-    root.classList.toggle("ss-hidden", clash);
+    function clash() {
+      return [left.getBoundingClientRect(), right.getBoundingClientRect()].some(function (c) {
+        return c.width > 0 && blockers.some(function (b) { return overlaps(c, b, 12); });
+      });
+    }
+    root.classList.remove("ss-no-next");
+    if (clash()) root.classList.add("ss-no-next");
+    root.classList.toggle("ss-hidden", clash());
   }
 
   var fitQueued = false;
@@ -247,9 +321,9 @@
 
     var cached = readCache();
     if (cached) { render(cached); return; }
-    load().then(function (games) {
-      if (games.length) writeCache(games);
-      render(games);
+    load().then(function (data) {
+      if (data.games.length) writeCache(data);
+      render(data);
     }).catch(function () { root.classList.add("ss-empty"); });
   }
 

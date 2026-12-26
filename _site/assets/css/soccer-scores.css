@@ -1,4 +1,5 @@
-/* Latest soccer results in the navbar, mirrored around the centred avatar.
+/* Latest soccer results in the navbar, mirrored around the centred avatar,
+   with each club's next match on the outer side of its result.
    See assets/js/soccer-scores.js. */
 
 .soccer-scores {
@@ -34,6 +35,9 @@
 }
 .soccer-scores .ss-left  { right: calc(50% + var(--ss-gap)); align-items: flex-end; }
 .soccer-scores .ss-right { left:  calc(50% + var(--ss-gap)); align-items: flex-start; }
+
+.soccer-scores .ss-row { display: flex; align-items: center; gap: 0.3rem; }
+.soccer-scores .ss-left .ss-row { flex-direction: row-reverse; }
 
 .soccer-scores .ss-card {
   pointer-events: auto;
@@ -73,6 +77,15 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+/* Upcoming match: lighter than a result. */
+.soccer-scores .ss-next {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  font-weight: 600;
+}
+.soccer-scores .ss-when { min-width: 4.8rem; text-align: center; font-size: 0.6875rem; }
+.soccer-scores.ss-no-next .ss-next { display: none; }
 
 /* Result from the followed club's point of view: a thin underline. */
 .soccer-scores .ss-card::after {
