@@ -47,6 +47,17 @@ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}
 `;
 
+/* packed snow, inside a hole or on a cut block: faint layers on the walls, bluer the deeper it lies */
+const GLSL_SNOW = `
+vec3 snowCol(vec3 p,vec3 n,float dp){float side=1.-smoothstep(.35,.8,abs(n.y)),ly=p.y+vn(p.xz*.45)*.24;
+ float st=fb(vec2(ly*4.6,3.7))*.62+fb(vec2(ly*15.,p.x*.35+p.z*.3))*.38,g=vn3(p*17.)*.6+vn3(p*43.)*.4;
+ vec3 c=mix(vec3(.80,.87,.95),vec3(.60,.75,.91),smoothstep(.2,4.6,dp)*.7);return c*mix(1.,.80+.36*st,side*.85)*(.92+.15*g);}
+/* daylight that comes through the snow: pale near the top, bluer further down. face is how squarely you look at the spot, so shapes still read in the shade */
+vec3 snowGlow(vec3 ind,vec3 al,float ao,float dp,float face,float up,float amb){float s=1.-ao;ind*=ao;ind=mix(ind,vec3(dot(ind,vec3(.3,.5,.2))),.45*s);
+ return ind+al*mix(vec3(.42,.495,.585),vec3(.26,.345,.46),smoothstep(.4,4.4,dp))*amb*s*(.42+.75*smoothstep(0.,.42,ao))*(.5+.5*face)*(.9+.14*up);}
+vec3 snowBump(vec3 p,vec3 n,float k){float a=vn3(p*7.),b=vn3(p*7.+vec3(19.,3.,7.)),c=vn3(p*7.+vec3(5.,31.,11.));return normalize(n+(vec3(a,b,c)-.5)*(.24+k*.4));}
+`;
+
 /* Uniforms every shader can read; the game loop updates them once per frame. */
 const U = {
   time: { value: 0 }, lm: { value: null }, lmRect: { value: new THREE.Vector4(0, 0, 1, 1) },
@@ -132,12 +143,19 @@ function halo(color, size, alpha = .5) {
   s.scale.setScalar(size); return s;
 }
 
+/* words that float in the world: names over gates, signs and waystones */
+function labelSprite(text, h = .3, bg = 'rgba(255,246,236,.95)', fg = '#3b2233') {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), f = '600 46px Figtree, system-ui, sans-serif'; g.font = f; const w = Math.ceil(g.measureText(text).width) + 52; c.width = w; c.height = 78; g.font = f; g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(2, 2, w - 4, 74, 26) : g.rect(2, 2, w - 4, 74); g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, 41);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, fog: false })); s.scale.set(h * w / 78, h, 1); return s;
+}
+
 /* Rounded box: edges catch the light, which is what makes simple furniture read as real */
 const boxCache = new Map();
 function roundBox(w, h, d, r) {
   r = Math.min(r, w * .49, h * .49, d * .49);
   const k = [w, h, d, r].map(v => v.toFixed(3)).join();
   if (boxCache.has(k)) return boxCache.get(k);
+  if (!r) { const q = new THREE.BoxGeometry(w, h, d); boxCache.set(k, q); return q; }
   const g = new THREE.BoxGeometry(1, 1, 1, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal;
   const mp = (v, s) => { const a = Math.abs(v), q = a > .4 ? s / 2 : s / 2 - r; return Math.sign(v) * q; };
   const v = V3(), c = V3();
@@ -156,7 +174,7 @@ class Build {
   glow(on = true) { this.lit = on; return this; }
   add(geo, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, fn) {
     const t = this.lit ? this.g : this.s, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz));
-    const m = new THREE.Matrix4().compose(V3(x, y, z), q, V3(sx, sy, sz)).premultiply(this.m), nm = new THREE.Matrix3().getNormalMatrix(m);
+    const m = new THREE.Matrix4().compose(V3(x, y, z), q, V3(sx, sy, sz)).premultiply(this.m); if (this.pre) m.premultiply(this.pre); const nm = new THREE.Matrix3().getNormalMatrix(m);
     const P = geo.attributes.position, N = geo.attributes.normal, I = geo.index, v = V3(), c = lin(color), c2 = new THREE.Color();
     const j = 1 + (this.r() - .5) * 2 * this.jit, cnt = I ? I.count : P.count;
     for (let i = 0; i < cnt; i++) {
@@ -169,12 +187,13 @@ class Build {
     return this;
   }
   at(x, y, z, ry = 0, s = 1) { this.m.compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V3(s, s, s)); return this; }
-  box(w, h, d, c, x, y, z, rx, ry, rz, r = Math.min(w, h, d) * .16) { return this.add(roundBox(w, h, d, r), c, x, y, z, rx, ry, rz); }
-  cyl(rt, rb, h, c, x, y, z, rx, ry, rz, seg = 14) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), c, x, y, z, rx, ry, rz); }
-  sph(r, c, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0, d = r < .03 ? 6 : r < .062 ? 8 : 14) { return this.add(new THREE.SphereGeometry(r, d, Math.max(6, d * .7 | 0)), c, x, y, z, rx, ry, rz, sx, sy, sz); }
-  cone(r, h, c, x, y, z, rx, ry, rz, seg = 14) { return this.add(new THREE.ConeGeometry(r, h, seg), c, x, y, z, rx, ry, rz); }
-  tor(r, t, c, x, y, z, rx, ry, rz, arc = TAU, seg = 20) { return this.add(new THREE.TorusGeometry(r, t, 8, seg, arc), c, x, y, z, rx, ry, rz); }
-  lathe(pts, c, x, y, z, seg = 20) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg), c, x, y, z); }
+  /* low: plain shapes for things seen from far away */
+  box(w, h, d, c, x, y, z, rx, ry, rz, r = Math.min(w, h, d) * .16) { return this.add(this.low ? roundBox(w, h, d, 0) : roundBox(w, h, d, r), c, x, y, z, rx, ry, rz); }
+  cyl(rt, rb, h, c, x, y, z, rx, ry, rz, seg = 14) { return this.add(new THREE.CylinderGeometry(rt, rb, h, this.low ? Math.min(seg, 6) : seg), c, x, y, z, rx, ry, rz); }
+  sph(r, c, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0, d = r < .03 ? 6 : r < .062 ? 8 : 14) { if (this.low) d = 6; return this.add(new THREE.SphereGeometry(r, d, this.low ? 4 : Math.max(6, d * .7 | 0)), c, x, y, z, rx, ry, rz, sx, sy, sz); }
+  cone(r, h, c, x, y, z, rx, ry, rz, seg = 14) { return this.add(new THREE.ConeGeometry(r, h, this.low ? Math.min(seg, 7) : seg), c, x, y, z, rx, ry, rz); }
+  tor(r, t, c, x, y, z, rx, ry, rz, arc = TAU, seg = 20) { return this.add(new THREE.TorusGeometry(r, t, this.low ? 4 : 8, this.low ? Math.min(seg, 10) : seg, arc), c, x, y, z, rx, ry, rz); }
+  lathe(pts, c, x, y, z, seg = 20) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), this.low ? Math.min(seg, 8) : seg), c, x, y, z); }
   rock(r, c, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0) {
     const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position, o = this.r() * 90, n = makeNoise(7);
     for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = 1 + n(X / r * 1.1 + o, Y / r * 1.1 + Z / r + o) * .32; p.setXYZ(i, X * k, Y * k, Z * k); }
@@ -220,7 +239,8 @@ function tileNoise(seed, period) {
     const a = (i, j) => g[((j % period + period) % period) * period + (i % period + period) % period];
     return lerp(lerp(a(X, Y), a(X + 1, Y), fx), lerp(a(X, Y + 1), a(X + 1, Y + 1), fx), fy); };
 }
-function makeStone() {
+function makeStone(o = {}) {
+  const [sr, sg, sb] = o.base || [226, 192, 162], [mr, mg, mb] = o.mortar || [158, 126, 106], [gr, gg, gb] = o.moss || [140, 160, 88], fk = o.base ? 1 : .92;
   const n1 = tileNoise(3, 8), n2 = tileNoise(5, 32), n3 = tileNoise(9, 96), R = rng(41);
   const fine = (u, v) => n1(u, v) * .4 + n2(u, v) * .35 + n3(u, v) * .25;
   /* walls: uneven courses of soft, rounded stone */
@@ -236,9 +256,9 @@ function makeStone() {
     const e = clamp(1 - hyp(Math.max(0, c - ex), Math.max(0, c - ey)) / c, 0, 1), f = fine(u, v), t = row.t[k];
     const s = smooth(.02, .7, e), h = s * (1.3 + t[0] * .5) + f * .55, sh = (.72 + t[1] * .3) * (.8 + f * .38);
     const moss = smooth(.58, .75, n1(v, u) * .7 + n2(u, v) * .3) * (1 - s * .55);
-    let r = 226 * sh, g = (192 + t[2] * 14) * sh, b = (162 + t[2] * 26) * sh;
-    r = lerp(158, r, s); g = lerp(126, g, s); b = lerp(106, b, s);
-    return [h, lerp(r, 140, moss * .6), lerp(g, 160, moss * .6), lerp(b, 88, moss * .6)];
+    let r = sr * sh, g = (sg + t[2] * 14) * sh, b = (sb + t[2] * 26) * sh;
+    r = lerp(mr, r, s); g = lerp(mg, g, s); b = lerp(mb, b, s);
+    return [h, lerp(r, gr, moss * .6), lerp(g, gg, moss * .6), lerp(b, gb, moss * .6)];
   });
   /* floor: rounded flagstones */
   const pts = []; const G = 6; for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) pts.push([(i + .18 + R() * .64) / G, (j + .18 + R() * .64) / G, R(), R()]);
@@ -246,10 +266,10 @@ function makeStone() {
     let a = 9, b = 9, id = 0; const gi = Math.floor(u * G), gj = Math.floor(v * G), wu = u + (n2(u, v) - .5) * .008, wv = v + (n2(v, u) - .5) * .008;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = ((gj + j + G) % G) * G + (gi + i + G) % G, p = pts[q]; const dx = wu - p[0] - Math.floor((gi + i) / G), dy = wv - p[1] - Math.floor((gj + j) / G), d = hyp(dx, dy); if (d < a) { b = a; a = d; id = q; } else if (d < b) b = d; }
     const e = smooth(.004, .03, b - a), f = fine(u, v), p = pts[id], sh = (.7 + p[2] * .28) * (.82 + f * .34), moss = smooth(.56, .72, n1(u, v)) * (1 - e * .8);
-    let r = lerp(132, 208 * sh, e), g = lerp(108, (180 + p[3] * 12) * sh, e), bb = lerp(90, (158 + p[3] * 20) * sh, e);
-    return [e * 1.5 + f * .4, lerp(r, 104, moss * .7), lerp(g, 124, moss * .7), lerp(bb, 62, moss * .7)];
+    let r = lerp(mr * .835, sr * fk * sh, e), g = lerp(mg * .857, (sg * fk + 3 + p[3] * 12) * sh, e), bb = lerp(mb * .85, (sb * fk + 9 + p[3] * 20) * sh, e);
+    return [e * 1.5 + f * .4, lerp(r, gr * .743, moss * .7), lerp(g, gg * .775, moss * .7), lerp(bb, gb * .705, moss * .7)];
   });
-  const ceil = stoneTexture(256, (u, v) => { const f = fine(u, v), k = n1(u, v), s = .62 + f * .5; return [f * 1.2 + k * 2, 204 * s, 172 * s, 150 * s]; });
+  const ceil = stoneTexture(256, (u, v) => { const f = fine(u, v), k = n1(u, v), s = .62 + f * .5; return [f * 1.2 + k * 2, sr * .9 * s, sg * .9 * s, sb * .925 * s]; });
   return { wall, floor, ceil };
 }
 
@@ -264,7 +284,7 @@ function emitter(o) {
     vertexShader: `attribute vec4 rnd;uniform float uT,uS,uL,uW,uWrap,uTw,uG,uH;uniform vec3 uSp,uV,uEye;varying float vA;
     void main(){float t=fract(uT/uL*(.7+.6*rnd.y)+rnd.x);vec3 p=position*uSp+uV*t*uL*(.6+.8*rnd.z);
      p+=uW*vec3(sin(uT*(.6+rnd.y)+rnd.x*40.),sin(uT*(.5+rnd.z)+rnd.y*40.)*.6,cos(uT*(.7+rnd.w)+rnd.z*40.));
-     vec4 w;if(uWrap>.5){w=vec4(p,1.);w.xz+=uEye.xz;vec3 s=uSp*2.;w.xz=uEye.xz+mod(position.xz*uSp.xz+p.xz*.0+uV.xz*uT+uW*vec2(sin(uT*.4+rnd.x*40.),cos(uT*.5+rnd.y*40.))-uEye.xz+uSp.xz,s.xz)-uSp.xz;w.y=uEye.y+position.y*uSp.y+uW*sin(uT*.6+rnd.z*40.);}else w=modelMatrix*vec4(p,1.);
+     vec4 w;if(uWrap>.5){w=vec4(p,1.);w.xz+=uEye.xz;vec3 s=uSp*2.;w.xz=uEye.xz+mod(position.xz*uSp.xz+p.xz*.0+uV.xz*uT+uW*vec2(sin(uT*.4+rnd.x*40.),cos(uT*.5+rnd.y*40.))-uEye.xz+uSp.xz,s.xz)-uSp.xz;w.y=uEye.y+mod(position.y*uSp.y+uV.y*uT*(.7+.6*rnd.y)+uSp.y,2.*uSp.y)-uSp.y+uW*sin(uT*.6+rnd.z*40.);}else w=modelMatrix*vec4(p,1.);
      vA=uWrap>.5?1.:smoothstep(0.,.15,t)*smoothstep(1.,.5,t);if(uTw>.5)vA*=.15+.85*pow(.5+.5*sin(uT*(1.4+rnd.y*1.8)+rnd.x*60.),3.);
      vec4 mv=viewMatrix*w;gl_PointSize=clamp(uS*(1.+uG*t)*(.6+.8*rnd.w)*uH/max(.3,-mv.z),1.,220.);gl_Position=projectionMatrix*mv;}`,
     fragmentShader: `uniform sampler2D uTex;uniform vec3 uC;uniform float uA;varying float vA;void main(){float a=texture2D(uTex,gl_PointCoord).a*uA*vA;if(a<.004)discard;gl_FragColor=vec4(uC,a);

@@ -1,6 +1,6 @@
 /* Everything you can hold, eat, build or befriend. */
 const RES = {
-  wood: { n: 'Wood', y: 2 }, stone: { n: 'Stone', y: 2 }, fibre: { n: 'Reeds', y: 2 }, clay: { n: 'Clay', y: 2 }, flower: { n: 'Flowers', y: 2 }, crystal: { n: 'Crystal', y: 1 }, glowcap: { n: 'Glowcaps', y: 2 },
+  wood: { n: 'Wood', y: 3 }, stone: { n: 'Stone', y: 3 }, fibre: { n: 'Reeds', y: 3 }, clay: { n: 'Clay', y: 3 }, flower: { n: 'Flowers', y: 3 }, crystal: { n: 'Crystal', y: 2 }, glowcap: { n: 'Glowcaps', y: 2 },
   berry: { n: 'Berries', y: 3, eat: 9 }, apple: { n: 'Apples', y: 3, eat: 12 }, mushroom: { n: 'Mushrooms', y: 2 }, herb: { n: 'Herbs', y: 2 }, carrot: { n: 'Carrots', y: 2, eat: 9 }, potato: { n: 'Potatoes', y: 2 }, wheat: { n: 'Wheat', y: 2 }, egg: { n: 'Eggs', y: 2 }, honey: { n: 'Honey', y: 1, eat: 8 }, fish: { n: 'Fish', y: 1 }
 };
 const PICK_VERB = { wood: 'Gather fallen wood', stone: 'Gather stones', fibre: 'Cut reeds', clay: 'Dig clay', flower: 'Pick flowers', crystal: 'Take a crystal', glowcap: 'Pick glowcaps', berry: 'Pick berries', apple: 'Pick apples', mushroom: 'Pick mushrooms', herb: 'Pick herbs', carrot: 'Pull carrots', potato: 'Dig potatoes', wheat: 'Cut wheat', egg: 'Take two eggs', honey: 'Take some honey' };
@@ -96,7 +96,7 @@ function cropMesh(kind, g, under) {
 }
 
 /* ---- animals: simple bodies with swinging legs ---- */
-function makeAnimal(kind, under) {
+function makeAnimal(kind, under, skin) {
   const g = new THREE.Group(), part = (fn, x = 0, y = 0, z = 0) => { const b = new Build(kind.length * 3); fn(b); const m = b.mesh(under); m.position.set(x, y, z); return m; };
   const A = { g, legs: [], t: Math.random() * 9, kind, sit: 0, wag: 0, look: 0, hop: 0, sleep: 0 };
   if (kind === 'fox') {
@@ -107,26 +107,41 @@ function makeAnimal(kind, under) {
     for (const [x, z] of [[-.075, .2], [.075, .2], [-.08, -.2], [.08, -.2]]) A.legs.push(part(b => { b.cyl(.043, .032, .2, O, 0, -.08, 0, 0, 0, 0, 9).cyl(.032, .028, .16, D, 0, -.22, 0, 0, 0, 0, 9).sph(.037, D, 0, -.29, .015, 1, .6, 1.3); }, x, .31, z));
     A.stride = .62; A.legH = .3;
   } else if (kind === 'deer') {
-    const O = '#c98f5e', C = '#f6e4cc', D = '#6f4e40';
-    A.body = part(b => { b.sph(.25, O, 0, 1.02, .3, .88, 1, 1.15).sph(.25, O, 0, 1.02, -.32, .9, 1, 1.15).sph(.24, O, 0, 1.03, 0, .85, .95, 1.8).sph(.2, C, 0, .92, 0, .8, .85, 2).cyl(.1, .15, .55, O, 0, 1.32, .52, .62, 0, 0).sph(.09, C, 0, 1.04, -.6, 1, 1.3, .8); for (let i = 0; i < 16; i++) b.sph(.026, C, (i % 2 ? 1 : -1) * .19, 1.08 + (i % 3) * .05, -.45 + i * .055, .5, 1, 1, 0, 0, 0, 6); });
+    const [O, C, D] = skin || ['#c98f5e', '#f6e4cc', '#6f4e40'];
+    A.body = part(b => { b.sph(.25, O, 0, 1.02, .3, .88, 1, 1.15).sph(.25, O, 0, 1.02, -.32, .9, 1, 1.15).sph(.24, O, 0, 1.03, 0, .85, .95, 1.8).sph(.2, C, 0, .92, 0, .8, .85, 2).sph(.09, C, 0, 1.04, -.6, 1, 1.3, .8); for (let i = 0; i < 16; i++) b.sph(.026, C, (i % 2 ? 1 : -1) * .19, 1.08 + (i % 3) * .05, -.45 + i * .055, .5, 1, 1, 0, 0, 0, 6); });
+    A.neck = part(b => { b.sph(.15, O, 0, 0, 0).cyl(.095, .15, .56, O, 0, .28, 0).sph(.096, O, 0, .56, 0); }, 0, 1.1, .36); A.bend = [.62, 2.42, 1.42, 1.15]; /* the neck: its angle standing and grazing, how far it reaches, how far the nose drops */
     A.head = part(b => { b.sph(.12, O, 0, 0, 0, .9, .95, 1.1).sph(.075, O, 0, -.04, .13, .85, .8, 1.5).sph(.055, C, 0, -.065, .17, .9, .7, 1.3).sph(.028, '#2b2228', 0, -.02, .235).sph(.024, '#2b2228', -.095, .02, .05).sph(.024, '#2b2228', .095, .02, .05); for (const s of [-1, 1]) { b.sph(.06, O, s * .15, .08, -.04, 1.5, .6, .5, 0, 0, s * .5); b.cyl(.012, .018, .3, D, s * .08, .23, -.03, -.25, 0, s * -.35, 6).cyl(.009, .013, .2, D, s * .19, .4, -.05, .2, 0, s * -.5, 6).cyl(.009, .012, .17, D, s * .1, .4, -.13, -.6, 0, s * .1, 6); } }, 0, 1.6, .72);
     A.tail = part(b => { b.sph(.05, O, 0, 0, -.04, 1, 1.3, 1.3).sph(.04, C, 0, -.03, -.06, 1, 1.4, 1); }, 0, 1.12, -.62);
     for (const [x, z] of [[-.13, .36], [.13, .36], [-.14, -.4], [.14, -.4]]) A.legs.push(part(b => { b.cyl(.065, .035, .45, O, 0, -.2, 0, 0, 0, 0, 9).cyl(.033, .026, .42, O, 0, -.6, 0, 0, 0, 0, 8).cyl(.036, .04, .08, D, 0, -.84, .01, 0, 0, 0, 8); }, x, .88, z));
     A.stride = 1.5; A.legH = .88;
+  } else if (kind === 'sheep') {
+    const [O, D] = skin || ['#fbf3e6', '#5f4c48'];
+    A.body = part(b => { b.sph(.3, O, 0, .66, 0, .95, .92, 1.35); for (let i = 0; i < 44; i++) { const u = 1 - (i + .5) / 44 * 1.75, t = i * 2.4, s = Math.sqrt(Math.max(0, 1 - u * u)); b.sph(.105, i % 3 ? O : '#' + lin(O).multiplyScalar(.93).getHexString(), Math.cos(t) * s * .27, .67 + u * .26, Math.sin(t) * s * .4, 1, 1, 1, 0, 0, 0, 7); } });
+    A.neck = part(b => { b.sph(.12, O, 0, 0, 0).cyl(.085, .12, .19, O, 0, .1, 0).sph(.09, O, 0, .19, 0); }, 0, .72, .27); A.bend = [1.1, 2.3, 1.95, .95];
+    A.head = part(b => { b.sph(.12, D, 0, 0, .04, .86, 1, 1.35).sph(.05, D, 0, -.05, .16, 1, .8, 1).sph(.022, '#fff', -.082, .035, .12).sph(.022, '#fff', .082, .035, .12).sph(.013, '#1c161a', -.094, .037, .137).sph(.013, '#1c161a', .094, .037, .137); for (let i = 0; i < 9; i++) b.sph(.06, O, Math.cos(i * 2.4) * .06, .1 + (i % 3) * .02, -.02 + Math.sin(i * 2.4) * .06, 1, 1, 1, 0, 0, 0, 7); for (const s of [-1, 1]) b.sph(.05, D, s * .145, .045, -.01, 1.5, .55, .7, 0, 0, s * -.35); }, 0, .82, .46);
+    A.tail = part(b => b.sph(.07, O, 0, 0, -.03, 1, 1.2, 1), 0, .7, -.42); for (const [x, z] of [[-.13, .22], [.13, .22], [-.13, -.24], [.13, -.24]]) A.legs.push(part(b => b.cyl(.036, .032, .42, D, 0, -.21, 0, 0, 0, 0, 8), x, .43, z)); A.stride = .95; A.legH = .43;
+  } else if (kind === 'tortoise') {
+    const [O, C] = skin || ['#7f8f5a', '#b5b878'], K = '#9aa06a';
+    A.body = part(b => { b.add(new THREE.SphereGeometry(.3, 18, 9, 0, TAU, 0, QT), O, 0, .13, 0, 0, 0, 0, .95, .82, 1.15).cyl(.29, .27, .06, C, 0, .13, 0, 0, 0, 0, 18); for (let i = 0; i < 13; i++) { const t = i ? i * TAU / 6 + (i > 6 ? .5 : 0) : 0, f = !i ? 0 : i < 7 ? .62 : 1.1, x = Math.sin(f) * Math.cos(t), z = Math.sin(f) * Math.sin(t); b.sph(.085, C, x * .275, .13 + Math.cos(f) * .24, z * .335, 1, .45, 1, z * .9, 0, -x * .9, 8); } });
+    A.head = part(b => { b.sph(.075, K, 0, 0, .06, .9, .85, 1.2).cyl(.045, .055, .16, K, 0, -.03, -.04, 1.2, 0, 0, 9).sph(.014, '#1c161a', -.052, .022, .09).sph(.014, '#1c161a', .052, .022, .09); }, 0, .2, .36);
+    A.tail = part(b => b.cone(.03, .1, K, 0, 0, -.03, -1.7, 0, 0, 7), 0, .1, -.33); for (const [x, z] of [[-.2, .2], [.2, .2], [-.2, -.2], [.2, -.2]]) A.legs.push(part(b => b.cyl(.055, .06, .14, K, 0, -.06, 0, 0, 0, 0, 9), x, .13, z)); A.stride = .34; A.legH = .13;
   } else {
-    const O = kind === 'rabbit' ? '#cbb09a' : '#cbb09a', C = '#fff4e8';
+    const [O, C] = skin || ['#cbb09a', '#fff4e8'];
     A.body = part(b => { b.sph(.12, O, 0, .15, -.05, .95, 1, 1.25).sph(.09, O, 0, .16, .09, .9, 1, 1).sph(.05, C, 0, .15, -.21).sph(.07, C, 0, .1, .06, .9, .8, 1.4); });
     A.head = part(b => { b.sph(.072, O, 0, 0, 0, .95, .95, 1.1).sph(.03, C, 0, -.02, .062).sph(.011, '#e58f9a', 0, -.008, .09).sph(.012, '#2b2228', -.05, .015, .04).sph(.012, '#2b2228', .05, .015, .04); for (const s of [-1, 1]) b.sph(.03, O, s * .032, .12, -.025, .6, 2.6, .5, -.2, 0, s * -.12).sph(.02, '#f3c4c4', s * .032, .12, -.013, .5, 2.6, .4, -.2, 0, s * -.12); }, 0, .25, .14);
     for (const [x, z] of [[-.05, .11], [.05, .11], [-.075, -.08], [.075, -.08]]) A.legs.push(part(b => b.sph(.032, O, 0, -.05, .015, .9, .8, 1.6), x, .08, z)); A.stride = .5; A.legH = .08;
   }
-  g.add(A.body, A.head, ...A.legs); if (A.tail) g.add(A.tail);
-  const hy = A.head.position.y, hz = A.head.position.z, ty = A.tail ? A.tail.position.y : 0, bl = new THREE.Mesh(M.blobGeo, M.blob); bl.scale.set(kind === 'deer' ? 1 : .55, 1, kind === 'deer' ? 1.7 : .95); bl.position.y = .02; if (under || kind !== 'deer') g.add(bl);
+  g.add(A.body, A.head, ...A.legs); if (A.tail) g.add(A.tail); if (A.neck) g.add(A.neck);
+  const nk = A.neck && { y: A.neck.position.y, z: A.neck.position.z, l: hyp(A.head.position.y - A.neck.position.y, A.head.position.z - A.neck.position.z) }, hy = A.head.position.y, hz = A.head.position.z, ty = A.tail ? A.tail.position.y : 0, bl = new THREE.Mesh(M.blobGeo, M.blob); bl.scale.set(...{ deer: [1, 1, 1.7], sheep: [.9, 1, 1.35], tortoise: [.8, 1, .95] }[kind] || [.55, 1, .95]); bl.position.y = .02; if (under || kind !== 'deer') g.add(bl);
   A.pose = (dt, speed) => {
     A.t += dt; A.ph = (A.ph || 0) + speed * dt / A.stride * TAU; const run = clamp(speed / 1.5, 0, 1), s = A.sit, z = A.sleep;
     if (kind === 'rabbit') { const h = Math.abs(Math.sin(A.ph * .5)) * .16 * run; A.body.position.y = h; A.head.position.y = hy + h - A.look * .13; A.legs.forEach((l, i) => { l.position.y = A.legH + h; l.rotation.x = (i < 2 ? -1 : 1) * Math.cos(A.ph * .5) * .9 * run; }); A.head.rotation.x = A.look * .5; return; }
-    A.legs.forEach((l, i) => { l.rotation.x = Math.sin(A.ph + (i === 0 || i === 3 ? 0 : Math.PI)) * .62 * run * (1 - s); if (kind === 'fox' && i > 1) { l.rotation.x -= s * 1.35; l.position.y = A.legH - s * .2; l.position.z = -.2 + s * .1; } else if (kind === 'fox') { l.position.z = .2 - s * .09; l.position.y = A.legH + s * .06; l.scale.y = 1 + s * .2; } });
+    A.legs.forEach((l, i) => { l.rotation.x = Math.sin(A.ph + (i === 0 || i === 3 ? 0 : Math.PI)) * (kind === 'tortoise' ? .5 : .62) * (kind === 'tortoise' ? clamp(speed / .3, 0, 1) : run) * (1 - s); if (kind === 'fox' && i > 1) { l.rotation.x -= s * 1.35; l.position.y = A.legH - s * .2; l.position.z = -.2 + s * .1; } else if (kind === 'fox') { l.position.z = .2 - s * .09; l.position.y = A.legH + s * .06; l.scale.y = 1 + s * .2; } });
     const bob = Math.abs(Math.sin(A.ph)) * .025 * run; A.body.position.y = bob - z * .16; A.body.rotation.x = -s * .5; if (s) { A.body.position.y -= s * .055 - z * .02; A.body.position.z = -s * .03; }
-    A.head.position.y = hy + bob - A.look * (kind === 'deer' ? .95 : 0) + s * .075 - z * .34; A.head.position.z = hz + A.look * (kind === 'deer' ? .3 : 0) - s * .17 + z * .17; A.head.rotation.x = A.look * .9 + Math.sin(A.t * .7) * .04 + z * .3; A.head.rotation.z = Math.sin(A.t * .43) * .06 * (1 - run) + (A.tilt || 0); A.head.rotation.y = A.turn || 0;
+    A.head.position.y = hy + bob + s * .075 - z * .34; A.head.position.z = hz - s * .17 + z * .17; let nod = A.look * .9;
+    /* the neck swings down from the shoulders and carries the head with it */
+    if (nk) { const k = smooth(0, 1, A.look), [a0, a1, far, nose] = A.bend, a = lerp(a0, a1, k), r = lerp(1, far, k); nod = nose * k; A.neck.position.y = nk.y + bob; A.neck.rotation.x = a; A.neck.scale.y = r; A.head.position.y = nk.y + bob + Math.cos(a) * nk.l * r; A.head.position.z = nk.z + Math.sin(a) * nk.l * r; }
+    A.head.rotation.x = nod + Math.sin(A.t * .7) * .04 + z * .3; A.head.rotation.z = Math.sin(A.t * .43) * .06 * (1 - run) + (A.tilt || 0); A.head.rotation.y = A.turn || 0;
     if (A.tail) { A.tail.position.y = ty - s * .2 + bob - z * .1; A.tail.rotation.x = .25 - s * .2; A.tail.rotation.y = Math.sin(A.t * (3 + A.wag * 9)) * (.16 + A.wag * .5) + z * 1.1; }
     if (z > .02) A.legs.forEach((l, i) => { l.rotation.x = -1.45 * z; l.position.y = lerp(l.position.y, .07, z); l.scale.y = 1; }); 
   };
@@ -135,6 +150,9 @@ function makeAnimal(kind, under) {
 }
 /* tools you hold */
 const HELD = {
+  shovel: b => { b.cyl(.017, .017, .74, W1, 0, -.02, 0).box(.15, .035, .035, W2, 0, -.4, 0, 0, 0, 0, .012).cyl(.026, .026, .1, '#8b949c', 0, .33, 0).box(.25, .32, .022, '#e8743c', 0, .52, .02, .1, 0, 0, .01).box(.022, .3, .06, '#c95f2c', -.12, .52, .045, .1).box(.022, .3, .06, '#c95f2c', .12, .52, .045, .1).box(.25, .05, .06, '#c95f2c', 0, .37, .035, .1); },
+  snowsaw: b => { b.box(.04, .17, .034, '#d9593a', 0, -.13, 0, 0, 0, 0, .014).box(.05, .03, .04, '#8b949c', 0, -.035, 0).box(.06, .52, .008, '#dfe7ea', .006, .23, 0, 0, 0, 0, .003); for (let i = 0; i < 12; i++) b.cone(.014, .024, '#c3ced6', -.032, .01 + i * .04, 0, 0, 0, Math.PI / 2, 4); },
+  snowcube: b => { b.box(.34, .2, .2, '#e9f2fd', 0, 0, 0, 0, 0, 0, .02); },
   axe: b => { b.cyl(.018, .022, .62, W1, 0, 0, 0).box(.2, .13, .035, '#aab4bc', .09, .25, 0, 0, 0, 0, .012).box(.05, .16, .03, '#dfe7ea', .2, .25, 0, 0, 0, 0, .012).box(.07, .1, .05, '#8b949c', 0, .25, 0); },
   pick: b => { b.cyl(.018, .022, .62, W1, 0, 0, 0).tor(.24, .022, '#aab4bc', 0, .07, 0, 0, 0, .75, 1.65, 14); },
   bucket: b => { b.at(0, -.25, 0, .4, .8); SMALL.water(b); b.at(0, 0, 0); },

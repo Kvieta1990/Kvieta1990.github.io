@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Warm Maze</title>
-<meta name="claude:search" content="A cosy first-person 3D game about living in a warm underground maze beneath a hidden mountain valley. You climb a long stair to gather wood, food and clean water, then cook over your own hearth, furnish the halls, garden, fish and follow a friendly fox. No monsters, no danger, no losing. A gentle life sim and exploration game, like a horror maze with all the horror taken out.">
+<meta name="claude:search" content="A cosy first-person 3D game about living in a warm underground maze beneath a hidden valley, with six worlds to travel between. You climb a long stair to gather wood, food and clean water, build houses above ground and below, cook over your own hearth, garden, fish, ride boats and balloons and follow a friendly fox. No monsters, no danger, no losing. A gentle life sim and exploration game, like a horror maze with all the horror taken out.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -28,38 +28,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <canvas id="view" aria-label="The game world"></canvas>
 
 <style>
-#title{position:fixed;inset:0;display:grid;align-content:space-between;justify-items:start;padding:clamp(18px,5vh,56px) clamp(18px,5vw,72px);overflow:auto;background:linear-gradient(90deg,rgba(59,34,51,.5),rgba(59,34,51,0) 62%)}
-#title h1{font-size:clamp(46px,8vw,92px);text-shadow:0 3px 0 rgba(59,34,51,.45),0 10px 34px rgba(59,34,51,.4)}
+#title{position:fixed;inset:0;display:grid;align-content:space-between;justify-items:start;padding:clamp(14px,4vh,56px) clamp(18px,5vw,72px);overflow:auto;background:linear-gradient(90deg,rgba(59,34,51,.5),rgba(59,34,51,0) 62%)}
+#title h1{font-size:clamp(44px,min(8vw,11vh),92px);text-shadow:0 3px 0 rgba(59,34,51,.45),0 10px 34px rgba(59,34,51,.4)}
 #title header p{margin:12px 0 0;max-width:30em;font-size:clamp(16px,1.6vw,19px);text-shadow:0 1px 8px rgba(59,34,51,.75)}
-#card{background:var(--plum);border-radius:24px;padding:20px;width:min(430px,100%);margin-top:22px}
-#card label{display:block;font-weight:600;margin-bottom:12px}
+#card{background:var(--plum);border-radius:24px;padding:18px 20px 20px;width:min(480px,100%);margin-top:22px}
+#view{transition:opacity .25s}.moving #view{opacity:0}.moving #start{opacity:.6;pointer-events:none}
+#picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#picker button{display:grid;gap:1px;padding:0 0 8px;border-radius:14px;overflow:hidden;background:var(--plum2);text-align:center;line-height:1.2}
+#picker button:hover{background:var(--plum3)}#picker button[aria-pressed=true]{background:var(--sun);color:var(--plum)}
+#picker img{width:100%;height:auto;aspect-ratio:320/136;object-fit:cover;display:block;margin-bottom:5px}
+#picker b{font-size:14px;padding:0 5px}#picker small{font-size:13px;opacity:.85}
+#card #worldSay{margin:11px 0 13px}
+#card label{display:block;font-weight:600;margin-bottom:12px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 #card input{display:block;width:100%;margin-top:5px;background:var(--plum2);border:0;border-radius:12px;padding:11px 14px;font-size:16px;-webkit-user-select:text;user-select:text}
 #card input::placeholder{color:var(--soft)}
 #card .go{width:100%}#card .go+.go{margin-top:10px}
 #card p{margin:0 0 14px;color:var(--soft)}
-#load{margin:0;font-weight:600}#bLoad{margin-top:10px}#card #loadNote{margin:12px 0 0}
+#load{margin:0;font-weight:600}#bLoad{margin-top:10px}#card #loadNote{margin:12px 0 0;color:var(--snow)}
 </style>
 <main id="title">
   <header>
     <h1>The Warm Maze</h1>
-    <p>A home under the mountain, a valley nobody else can find, and a fox who knows the way. Nothing here will ever chase you.</p>
+    <p>A home under the mountain, six worlds to wander and build in, and a fox who knows the way. Nothing here will ever chase you.</p>
   </header>
   <section id="card">
     <p id="load" role="status">Opening the door</p>
     <div id="start" hidden>
+      <div id="picker" role="group" aria-label="Pick a world"></div>
+      <p id="worldSay"></p>
       <div id="back" hidden>
         <p id="backNote"></p>
         <button class="go" id="bBack" type="button">Go home</button>
-        <button class="go thin" id="bNew" type="button">Start a new world</button>
+        <button class="go thin" id="bNew" type="button">Start this world over</button>
       </div>
       <div id="names">
-        <p id="newNote" hidden>A new world takes the place of the one you have.</p>
-        <label>Name your valley<input id="iName" maxlength="28" placeholder="My valley" autocomplete="off"></label>
-        <label>Name your fox<input id="iFox" maxlength="18" placeholder="Ember" autocomplete="off"></label>
+        <p id="newNote" hidden>This takes the place of the save you have in this world. The other worlds stay as they are.</p>
+        <div id="pair"><label>Name your world<input id="iName" maxlength="28" placeholder="My valley" autocomplete="off"></label>
+        <label>Name your fox<input id="iFox" maxlength="18" placeholder="Ember" autocomplete="off"></label></div>
         <button class="go" id="bGo" type="button">Come in</button>
       </div>
       <button class="go thin" id="bLoad" type="button">Load a saved file</button>
       <p id="loadNote" role="status" hidden></p>
+      <button class="go" id="loadGo" type="button" hidden></button>
     </div>
   </section>
 </main>
@@ -72,7 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #spot h2{font-size:clamp(21px,2.6vw,29px)}
 #when{font-weight:600}
 #goalbox{display:inline-block;margin-top:8px;background:var(--plum);border-radius:14px;padding:8px 13px;text-shadow:none;font-size:15px;line-height:1.3}
-#nav{position:absolute;right:14px;top:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:min(620px,60vw)}
+#nav{position:absolute;right:14px;top:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:min(790px,64vw)}
 #nav button{background:var(--plum);border-radius:13px;padding:7px 12px;min-height:40px;font-weight:600;font-size:15px}
 #nav button:hover,#nav button[aria-pressed=true]{background:var(--berry)}
 kbd{font:700 13px/1 Figtree,system-ui,sans-serif;display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:7px;background:var(--snow);color:var(--plum);box-shadow:0 2px 0 rgba(255,246,236,.45)}
@@ -100,35 +110,48 @@ kbd{font:700 13px/1 Figtree,system-ui,sans-serif;display:inline-grid;place-items
 #foundbox small{font-size:17px;font-weight:600}#found{font:400 clamp(38px,7vw,70px)/1.05 Caprasimo,Georgia,serif}
 @keyframes found{0%{opacity:0;transform:translateY(14px)}14%,72%{opacity:1;transform:none}100%{opacity:0}}
 #hint{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);background:var(--sun);color:var(--plum);font-weight:700;border-radius:13px;padding:8px 14px;font-size:15px}
-#stick,#lampB{display:none}
+#bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;background:var(--plum);border-radius:15px;padding:5px;opacity:.82}#bar.on{opacity:1}
+#bar button{position:relative;width:44px;height:44px;border-radius:11px;background:var(--plum2);display:grid;place-items:center}#bar button:hover{background:var(--plum3)}#bar .sel{background:var(--sun)!important}
+#bar img{width:38px;height:38px}#bar kbd{position:absolute;right:2px;bottom:2px;min-width:15px;height:15px;padding:0 3px;font-size:10px;border-radius:5px;box-shadow:none}
+#bar em{position:absolute;left:3px;top:1px;font:700 12px/1.3 Figtree,system-ui,sans-serif;color:var(--snow);text-shadow:0 1px 2px var(--plum),0 0 3px var(--plum)}#bar .sel em{color:var(--plum);text-shadow:none}.digging #snowB{background:var(--berry)}
+#bar .size{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:112px;padding:0 6px 0 8px;color:var(--snow)}#bar .size b{font-size:14px;line-height:1.1;font-variant-numeric:tabular-nums}#bar .size input{width:100%;height:18px;margin:0;accent-color:var(--sun);cursor:pointer}
+@media(max-width:1000px){#bar:not(.on){display:none}#bar{bottom:auto;top:112px;left:14px;transform:none;flex-wrap:wrap;width:158px}}
+#stick,#lampB,#hopB,#upB,#downB{display:none}
 .touch #stick{display:grid;place-items:center;position:absolute;left:22px;bottom:134px;width:116px;height:116px;border-radius:50%;background:rgba(59,34,51,.5);border:3px solid rgba(255,246,236,.55);pointer-events:auto;touch-action:none}
 .touch #stick i{width:50px;height:50px;border-radius:50%;background:var(--snow)}
 .touch #lampB{display:block;position:absolute;right:14px;bottom:84px;background:var(--plum);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:600}
-.touch #nav kbd,.touch #dot{display:none}
-.touch #act{bottom:140px;left:auto;right:14px;transform:none;width:min(250px,52vw);flex-direction:column;align-items:flex-end}
-.paneled #act,.paneled #dot,.paneled #hint,.paneled #stick,.paneled #lampB{visibility:hidden}
+.touch #hopB{display:block;position:absolute;right:112px;bottom:84px;background:var(--plum);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:600}
+.touch.flying #upB,.touch.flying #downB{display:block;position:absolute;left:152px;bottom:196px;background:var(--snow);color:var(--plum);border-radius:14px;min-height:48px;min-width:76px;padding:8px 14px;font-weight:700;touch-action:none}.touch.flying #downB{bottom:140px}.flying #hopB{display:none!important}
+.touch #nav kbd,.touch #dot,.touch #bar kbd{display:none}
+.touch #act{bottom:140px;left:auto;right:14px;transform:none;width:min(300px,52vw);justify-content:flex-end}
+.touch #bar{top:auto;bottom:14px;left:50%;transform:translateX(-50%);flex-wrap:nowrap;width:auto;max-width:calc(100vw - 370px);overflow-x:auto;pointer-events:auto}
+@media(max-width:720px){.touch #bar{bottom:262px;max-width:calc(100vw - 28px)}}
+@media(max-width:720px) and (min-height:561px){.touch.digging #bar{flex-direction:column;left:8px;transform:none;gap:2px;max-width:none;overflow:visible}.touch.digging #bar button{width:40px;height:38px}.touch.digging #bar img{width:34px;height:34px}.touch.digging #bar .size{position:absolute;left:calc(100% + 6px);top:0;width:52px;height:206px;padding:8px 0;border-radius:15px;background:var(--plum);justify-content:flex-start}.touch.digging #bar .away{left:calc(100% + 64px)}.touch.digging #bar .size input{width:148px;height:36px;margin-top:62px;transform:rotate(-90deg)}.touch.digging #bar .size b{text-align:center}}
+@media(min-width:721px),(max-height:560px){.touch.digging #bar{overflow:visible;gap:2px;max-width:none;bottom:14px;left:calc(50% + 26px)}.touch.digging #bar button{width:40px;height:40px}.touch.digging #bar .size{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);flex-direction:row;gap:10px;width:220px;height:40px;padding:0 14px;border-radius:14px;background:var(--plum)}.touch.digging #bar .away{bottom:calc(100% + 50px)}.touch.digging #bar .size b{white-space:nowrap;flex:none;min-width:90px}.touch.digging #bar .size input{height:36px;flex:1;min-width:0;width:auto}}
+.paneled #act,.paneled #dot,.paneled #hint,.paneled #stick,.paneled #lampB,.paneled #hopB,.paneled #bar,.paneled #upB,.paneled #downB{visibility:hidden}
 @media(max-width:520px){#nav{max-width:46vw}}
 @media(max-width:760px){#nav kbd{display:none}#nav button{padding:6px 10px;font-size:14px}#goalbox{font-size:14px}}
 </style>
 <div id="hud">
   <div id="spot"><h2 id="where">Home Hall</h2><div id="when">Day 1, morning</div><div id="goalbox"><span id="goal"></span></div></div>
   <nav id="nav" aria-label="Game panels">
-    <button type="button" data-p="bag">Bag<kbd>I</kbd></button><button type="button" data-p="build">Build<kbd>B</kbd></button><button type="button" data-p="map">Map<kbd>M</kbd></button><button type="button" data-p="fox">Fox<kbd>G</kbd></button><button type="button" id="callB">Call fox<kbd>H</kbd></button><button type="button" data-p="journal">Journal<kbd>J</kbd></button><button type="button" data-p="menu">Menu</button>
+    <button type="button" data-p="bag">Bag<kbd>I</kbd></button><button type="button" data-p="build">Build<kbd>B</kbd></button><button type="button" data-p="map">Map<kbd>M</kbd></button><button type="button" data-p="fox">Fox<kbd>G</kbd></button><button type="button" id="callB">Call fox<kbd>H</kbd></button><button type="button" data-p="journal">Journal<kbd>J</kbd></button><button type="button" data-p="worlds">Worlds<kbd>T</kbd></button><button type="button" id="snowB" hidden>Snow tools<kbd>V</kbd></button><button type="button" data-p="menu">Menu</button>
   </nav>
   <div id="sip"></div><div id="dot"></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="foundbox"><small>You found the</small><div id="found"></div></div>
   <div id="act"></div>
+  <div id="bar" role="toolbar" aria-label="Building pieces" hidden></div>
   <div id="needs"><span>Fed</span><i><b id="g-food" style="background:var(--leaf)"></b></i><span>Watered</span><i><b id="g-drink" style="background:var(--sky)"></b></i><span>Warm</span><i><b id="g-warm" style="background:var(--fire)"></b></i><span>Rested</span><i><b id="g-rest" style="background:var(--dream)"></b></i></div>
-  <div id="carry">Bag <span id="bagN">0 of 40</span><br>Water <span id="bucN">0 of 8</span></div>
-  <div id="stick"><i></i></div><button id="lampB" type="button">Lantern</button>
+  <div id="carry">Bag <span id="bagN">0 of 99</span><br>Water <span id="bucN">0 of 12</span></div>
+  <div id="stick"><i></i></div><button id="lampB" type="button">Lantern</button><button id="hopB" type="button">Hop</button><button id="upB" type="button">Up</button><button id="downB" type="button">Down</button>
   <button id="hint" type="button" hidden>Click to look around</button>
   <span id="world" hidden></span><span id="saved" hidden>Saved in this browser.</span>
 </div>
 
 <style>
 #panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 24px));max-height:min(780px,calc(100% - 24px));overflow:auto;overscroll-behavior:contain;background:var(--plum);border-radius:26px;padding:0 22px 22px;box-shadow:0 24px 70px rgba(40,18,34,.55)}
-#panel[data-p=map]{width:min(640px,calc(100vw - 24px))}#panel[data-p=page],#panel[data-p=menu]{width:min(560px,calc(100vw - 24px))}
+#panel[data-p=map]{width:min(640px,calc(100vw - 24px))}#panel[data-p=page],#panel[data-p=menu],#panel[data-p=name]{width:min(560px,calc(100vw - 24px))}
 #panel>header{position:sticky;top:0;z-index:2;background:var(--plum);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 12px}
 #ptitle{font-size:32px}
 #pclose{background:var(--plum3);border-radius:13px;min-height:44px;padding:8px 16px;font-weight:700}
@@ -144,7 +167,10 @@ kbd{font:700 13px/1 Figtree,system-ui,sans-serif;display:inline-grid;place-items
 .list{display:grid;gap:8px}.meal{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;background:var(--plum2);border-radius:17px;padding:8px 14px 8px 8px}.meal img{width:64px;height:64px}.meal .cost{justify-content:flex-start}.meal .cost img{width:28px;height:28px}
 .cooking{display:grid;justify-items:center;text-align:center;padding:12px 0}.cooking>img{width:168px;height:168px}.cooking h3{margin:6px 0!important}.cooking p{margin:0 0 14px;color:var(--soft)}
 .bar{width:min(320px,80%);height:14px;border-radius:14px;background:var(--plum3);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:14px}
-.row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.tabs{justify-content:flex-start;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.tabs{justify-content:flex-start;margin-bottom:12px}.slim{gap:6px}.slim .go{padding:6px 12px;min-height:38px;font-size:15px;border-radius:12px}
+.cost .free{color:var(--leaf);font-size:14px}.set input[type=text]{background:var(--plum2);border:0;border-radius:12px;padding:12px 14px;font-size:18px;-webkit-user-select:text;user-select:text}.set input::placeholder{color:var(--soft)}
+#fileNote.warn{background:var(--snow);color:var(--plum);border-radius:13px;padding:11px 14px;font-weight:600}
+.worlds{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.worlds .tile{padding:0 0 13px;overflow:hidden}.worlds .tile img{width:100%;height:auto;aspect-ratio:320/190;object-fit:cover;margin-bottom:8px}.worlds b{font:400 19px/1.1 Caprasimo,Georgia,serif}.worlds small{padding:3px 14px 0}.worlds .state{margin-top:7px;font-weight:700;font-size:14px;color:var(--sun)}.worlds .here{box-shadow:inset 0 0 0 3px var(--sun)}
 .map{width:min(100%,calc(100vh - 215px));min-width:min(100%,300px);margin:auto;border-radius:18px;display:block}
 .goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:7px}
 .goals li{background:var(--plum2);border-radius:13px;padding:10px 14px 10px 42px;position:relative;line-height:1.3}.goals li::before{content:"";position:absolute;left:14px;top:11px;width:17px;height:17px;border-radius:50%;border:2.5px solid var(--plum3)}
@@ -153,7 +179,9 @@ blockquote{margin:0 0 20px;padding:30px 28px;background:var(--snow);color:var(--
 .set{display:grid;gap:10px}.set label{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600}.set input[type=range]{width:55%;accent-color:var(--berry);min-height:44px}.set select{background:var(--plum2);border:0;border-radius:12px;padding:10px 12px;min-height:44px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:0}.keys div{display:flex;align-items:center;gap:9px}.keys kbd+kbd{margin-left:-4px}
 #hello{position:fixed;left:50%;bottom:16vh;transform:translateX(-50%);width:min(460px,calc(100vw - 28px));background:var(--plum);border-radius:24px;padding:22px;text-align:center;box-shadow:0 20px 60px rgba(40,18,34,.5)}#hello p{margin:0 0 16px;font-size:18px}
-#night{position:fixed;inset:0;background:#2b1a30;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.1s}#night.on{opacity:1}#night h2{font-size:clamp(52px,10vw,96px)}#night p{font-size:19px;color:var(--soft);margin:10px 0 0}
+#night{position:fixed;inset:0;background:#2b1a30;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.1s}#night.on{opacity:1}#night.now{transition:none}
+.paneled #hello{display:none}
+#blink{position:fixed;inset:0;background:#e8f8ff;opacity:0;pointer-events:none;transition:opacity .35s}#blink.on{opacity:1}#night h2{font-size:clamp(52px,10vw,96px)}#night p{font-size:19px;color:var(--soft);margin:10px 0 0}
 </style>
 <section id="panel" role="dialog" aria-labelledby="ptitle" hidden>
   <header><h2 id="ptitle"></h2><button id="pclose" type="button">Close</button></header>
@@ -161,7 +189,7 @@ blockquote{margin:0 0 20px;padding:30px 28px;background:var(--snow);color:var(--
 </section>
 <div id="hello" role="dialog" aria-label="Welcome" hidden><p></p><div class="row"><button class="go" id="helloGo" type="button">Follow the fox</button><button class="go thin" id="helloNo" type="button">Look around first</button></div></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
-<div id="night"><h2>Day 2</h2><p></p></div>
+<div id="blink"></div><div id="night"><h2>Day 2</h2><p></p></div>
 <template id="menuT">
   <div class="set">
     <div class="row tabs"><button class="go thin" id="sSound" type="button"></button><button class="go thin" id="sMusic" type="button"></button><button class="go thin" id="mSave" type="button">Save to a file</button><button class="go thin" id="mLoad" type="button">Load a saved file</button></div>
@@ -171,16 +199,21 @@ blockquote{margin:0 0 20px;padding:30px 28px;background:var(--snow);color:var(--
     <label>Picture detail<select id="sDetail"><option value="auto">Adjusts by itself</option><option value="high">High</option><option value="low">Low, for older computers</option></select></label>
   </div>
   <h3>Controls</h3>
-  <div class="keys"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</div><div><kbd>Shift</kbd> Run</div><div><kbd>Space</kbd> Hop</div><div><kbd>E</kbd> or click: do it</div><div><kbd>F</kbd> The other thing</div><div><kbd>X</kbd> Move furniture</div><div><kbd>L</kbd> Your lantern</div><div><kbd>G</kbd> Ask the fox the way</div><div><kbd>H</kbd> Call the fox to you</div></div>
+  <div class="keys"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</div><div><kbd>Shift</kbd> Run</div><div><kbd>Space</kbd> Hop, or rise in a balloon</div><div><kbd>E</kbd> or click: do it</div><div><kbd>F</kbd> The other thing</div><div><kbd>X</kbd> Move furniture</div><div><kbd>R</kbd> Turn a piece</div><div><kbd>C</kbd> Change its colour</div><div><kbd>1</kbd><kbd>9</kbd> Your last pieces</div><div><kbd>0</kbd> Take things down</div><div><kbd>Z</kbd> Undo building</div><div><kbd>V</kbd> Snow tools, in Frostpine Reach</div><div><kbd>L</kbd> Your lantern</div><div><kbd>G</kbd> Ask the fox the way</div><div><kbd>H</kbd> Call the fox to you</div><div><kbd>T</kbd> See all the worlds</div></div>
   <p class="soft" id="saveNote"></p>
-  <div class="row tabs"><button class="go thin" id="mOther" type="button" hidden>Open the world saved in my account</button><button class="go thin" id="mNew" type="button">Start a new world</button><claude-share></claude-share></div>
+  <div class="row tabs"><button class="go thin" id="mOther" type="button" hidden>Open the world saved in my account</button><button class="go thin" id="mWorlds" type="button">Go to another world</button><button class="go thin" id="mNew" type="button">Start this world over</button><claude-share></claude-share></div>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script src="js/util.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/landmarks.js"></script>
 <script src="js/land.js"></script>
 <script src="js/maze.js"></script>
 <script src="js/models.js"></script>
+<script src="js/things.js"></script>
+<script src="js/build.js"></script>
+<script src="js/snow.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
 <script>
