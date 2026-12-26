@@ -11,12 +11,12 @@
 
 site:
   title: "Information Hub"
-  tagline: "Information pages hosted on info.iris-home.net"
+  tagline: "Live information pages, tools and games in one place"
 
 categories:
   - id: sports                      # unique id, used for the anchor link (#sports)
     name: "Sports"                  # shown as the section heading
-    icon: "soccer"                  # built-in icons: soccer, news, weather, finance, docs, tools, star, home
+    icon: "soccer"                  # built-in icons: soccer, news, weather, finance, docs, tools, games, star, home
     description: "Live standings and fixtures."
     pages:
       - title: "Soccer Leagues Table"
@@ -88,3 +88,34 @@ categories:
       - title: "Santa's Flight"
         url: "https://info.iris-home.net/santa"
         description: "Santa's flight from the North Pole to your city, arriving in the early morning of December 25th."
+
+  # Keep Tools and Games in step with the same sections of navbar-links in _config.yml.
+  - id: tools
+    name: "Tools"
+    icon: "tools"
+    description: "Handy tools to use in the browser."
+    pages:
+      - title: "Board"
+        url: "https://wbo.iris-home.net"
+        description: "A shared online whiteboard."
+      - title: "CIF Viewer"
+        url: "cif.html"
+        description: "View crystal structures in 3D, measure distances and angles, and compute g(r)."
+      - title: "Jupyter Binder"
+        url: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
+        description: "Run the Jupyter notes live on Binder."
+      - title: "Structure Search"
+        url: "structures.html"
+        description: "Search the Materials Project and COD for crystal structures and download CIF files."
+
+  - id: games
+    name: "Games"
+    icon: "games"
+    description: "Small games to play in the browser."
+    pages:
+      - title: "Plane Hunt Game"
+        url: "plane_hunt.html"
+        description: "Find the four hidden planes in as few shots as possible."
+      - title: "Warm Maze"
+        url: "maze.html"
+        description: "A cosy 3D life sim in a warm underground maze. No monsters, no danger, no losing."

@@ -26,7 +26,7 @@
   <meta name="author" content="Yuanpeng Zhang">
   
 
-  <meta name="description" content="Information pages hosted on info.iris-home.net">
+  <meta name="description" content="Live information pages, tools and games in one place">
 
   
 
@@ -99,7 +99,7 @@
   
   <meta property="og:site_name" content="Yuanpeng's Blog">
   <meta property="og:title" content="Information Hub">
-  <meta property="og:description" content="Information pages hosted on info.iris-home.net">
+  <meta property="og:description" content="Live information pages, tools and games in one place">
 
   
   <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
@@ -118,7 +118,7 @@
   <meta name="twitter:creator" content="@">
 
   <meta property="twitter:title" content="Information Hub">
-  <meta property="twitter:description" content="Information pages hosted on info.iris-home.net">
+  <meta property="twitter:description" content="Live information pages, tools and games in one place">
 
   
   <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
@@ -224,8 +224,15 @@
 								  
                     <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
 								  
-                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
                     <a class="dropdown-item" href="/structures.html">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a>
+                    <a class="dropdown-item" href="/maze.html">Warm Maze</a>
             </div>
           </li>
         
@@ -295,7 +302,7 @@ if (chromeAgent) {
           
             
               <hr class="small">
-              <span class="page-subheading">Information pages hosted on info.iris-home.net</span>
+              <span class="page-subheading">Live information pages, tools and games in one place</span>
             
           
 
@@ -319,7 +326,7 @@ if (chromeAgent) {
       
 <div id="info-hub">
   <div class="ih-toolbar">
-    <p class="ih-summary">17 pages in 4 categorys</p>
+    <p class="ih-summary">23 pages in 6 categories</p>
     <details class="ih-dropdown">
       <summary class="ih-dropbtn">Jump to category <span aria-hidden="true">&#9662;</span></summary>
       <div class="ih-dropmenu">
@@ -327,6 +334,8 @@ if (chromeAgent) {
         <a href="#news"><span class="ih-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span>News<span class="ih-drop-count">(2)</span></a>
         <a href="#weather"><span class="ih-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17a4 4 0 1 1 .6-7.97A5.5 5.5 0 0 1 18.3 10 3.5 3.5 0 0 1 17.5 17z"/></svg></span>Weather<span class="ih-drop-count">(3)</span></a>
         <a href="#space"><span class="ih-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span>Space<span class="ih-drop-count">(5)</span></a>
+        <a href="#tools"><span class="ih-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 17.9V21h3.1l5.7-5.7a4.5 4.5 0 0 0 5.9-6l-3 3-2.1-2.1z"/></svg></span>Tools<span class="ih-drop-count">(4)</span></a>
+        <a href="#games"><span class="ih-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.8a2.6 2.6 0 0 1-4.5-2.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3M15 12h.01M17.5 10h.01"/></svg></span>Games<span class="ih-drop-count">(2)</span></a>
       </div>
     </details>
   </div>
@@ -459,6 +468,60 @@ if (chromeAgent) {
         <a class="ih-card" href="https://info.iris-home.net/santa" target="_blank" rel="noopener">
           <span class="ih-card-title">Santa&#x27;s Flight</span>
           <p class="ih-card-desc">Santa&#x27;s flight from the North Pole to your city, arriving in the early morning of December 25th.</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+  </section>
+
+  <section class="ih-category" id="tools">
+    <h2 class="ih-section-head">
+      <span class="ih-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 17.9V21h3.1l5.7-5.7a4.5 4.5 0 0 0 5.9-6l-3 3-2.1-2.1z"/></svg></span>
+      Tools
+      <span class="ih-count">(4)</span>
+      <a class="ih-top" href="#top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </h2>
+    <p class="ih-section-desc">Handy tools to use in the browser.</p>
+    <div class="ih-grid">
+        <a class="ih-card" href="https://wbo.iris-home.net" target="_blank" rel="noopener">
+          <span class="ih-card-title">Board</span>
+          <p class="ih-card-desc">A shared online whiteboard.</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="ih-card" href="cif.html">
+          <span class="ih-card-title">CIF Viewer</span>
+          <p class="ih-card-desc">View crystal structures in 3D, measure distances and angles, and compute g(r).</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="ih-card" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master" target="_blank" rel="noopener">
+          <span class="ih-card-title">Jupyter Binder</span>
+          <p class="ih-card-desc">Run the Jupyter notes live on Binder.</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="ih-card" href="structures.html">
+          <span class="ih-card-title">Structure Search</span>
+          <p class="ih-card-desc">Search the Materials Project and COD for crystal structures and download CIF files.</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+  </section>
+
+  <section class="ih-category" id="games">
+    <h2 class="ih-section-head">
+      <span class="ih-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.8a2.6 2.6 0 0 1-4.5-2.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3M15 12h.01M17.5 10h.01"/></svg></span>
+      Games
+      <span class="ih-count">(2)</span>
+      <a class="ih-top" href="#top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </h2>
+    <p class="ih-section-desc">Small games to play in the browser.</p>
+    <div class="ih-grid">
+        <a class="ih-card" href="plane_hunt.html">
+          <span class="ih-card-title">Plane Hunt Game</span>
+          <p class="ih-card-desc">Find the four hidden planes in as few shots as possible.</p>
+          <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="ih-card" href="maze.html">
+          <span class="ih-card-title">Warm Maze</span>
+          <p class="ih-card-desc">A cosy 3D life sim in a warm underground maze. No monsters, no danger, no losing.</p>
           <span class="ih-card-arrow" aria-hidden="true">&rarr;</span>
         </a>
     </div>

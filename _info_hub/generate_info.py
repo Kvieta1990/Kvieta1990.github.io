@@ -29,6 +29,7 @@ ICONS = {
     "finance": '<path d="M3 20h18"/><path d="M5 20v-7M10 20V9M15 20v-11M20 20V5"/>',
     "docs": '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 12h8M9 16h8M9 8h3"/>',
     "tools": '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 17.9V21h3.1l5.7-5.7a4.5 4.5 0 0 0 5.9-6l-3 3-2.1-2.1z"/>',
+    "games": '<path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.8a2.6 2.6 0 0 1-4.5-2.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3M15 12h.01M17.5 10h.01"/>',
     "star": '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/>',
     "home": '<path d="M3 11l9-8 9 8"/><path d="M6 9.5V21h12V9.5"/>',
 }
@@ -62,7 +63,11 @@ TOP_ICON = (
 
 
 def plural(n, word):
-    return f"{n} {word}" + ("" if n == 1 else "s")
+    if n == 1:
+        return f"{n} {word}"
+    if word.endswith("y"):
+        return f"{n} {word[:-1]}ies"
+    return f"{n} {word}s"
 
 
 def is_external(url):
