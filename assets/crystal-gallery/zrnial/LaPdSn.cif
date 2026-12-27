@@ -1,0 +1,43 @@
+# zrnial | LaPdSn | JVASP-97323
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97323.xml
+data_LaPdSn_JVASP-97323
+_chemical_formula_sum 'La Pd Sn'
+_cell_formula_units_Z 3
+_cell_length_a 7.731280766
+_cell_length_b 7.731280766
+_cell_length_c 4.212202277
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_space_group_name_H-M_alt 'P -6 2 m'
+_space_group_name_Hall 'P -6 -2'
+_space_group_IT_number 189
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x+y,-x,-z'
+'-y,x-y,z'
+'x,y,-z'
+'-x+y,-x,z'
+'-y,x-y,-z'
+'y,x,z'
+'-x,-x+y,-z'
+'x-y,-y,z'
+'y,x,-z'
+'-x,-x+y,z'
+'x-y,-y,-z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+La1 La 3 0 0.586464902 0 1
+Sn2 Sn 3 0.751009378 0.751009378 0.5 1
+Pd3 Pd 2 0.666666667 0.333333333 0.5 1
+Pd4 Pd 1 0 0 0 1

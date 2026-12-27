@@ -1,0 +1,73 @@
+name: "Aluminum diboride"
+group: "Hexagonal · P6/mmm (No. 191)"
+description: "Flat honeycomb sheets alternate with triangular metal layers along c."
+characteristics:
+  Coordination: "In AlB₂, each B has three in-plane B neighbors at 120°. Each Al lies between two aligned rings of six B atoms."
+  In the viewer: "Look down c to see Al at the projected centers of the boron hexagons. Look along a to separate the Al and B planes."
+introduction:
+  title: "Aluminium diboride"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Aluminium_diboride"
+representative: AlB2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "AlB2"
+    cif: AlB2.cif
+    lengths: [3.0089, 3.0089, 3.2976]
+    source: JVASP-19907
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19907.xml
+    gap: 0.000
+  - formula: "MgB2"
+    cif: MgB2.cif
+    lengths: [3.0735, 3.0735, 3.5146]
+    source: JVASP-19821
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19821.xml
+    gap: 0.000
+  - formula: "TiB2"
+    cif: TiB2.cif
+    lengths: [3.0314, 3.0314, 3.2430]
+    source: JVASP-20096
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20096.xml
+    gap: 0.000
+  - formula: "ZrB2"
+    cif: ZrB2.cif
+    lengths: [3.1729, 3.1729, 3.5654]
+    source: JVASP-19723
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19723.xml
+    gap: 0.000
+  - formula: "HfB2"
+    cif: HfB2.cif
+    lengths: [3.1396, 3.1396, 3.5036]
+    source: JVASP-20272
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20272.xml
+    gap: 0.000
+  - formula: "VB2"
+    cif: VB2.cif
+    lengths: [2.9965, 2.9965, 3.0503]
+    source: JVASP-19730
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19730.xml
+    gap: 0.000
+  - formula: "NbB2"
+    cif: NbB2.cif
+    lengths: [3.1127, 3.1127, 3.3804]
+    source: JVASP-14726
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14726.xml
+    gap: 0.000
+  - formula: "TaB2"
+    cif: TaB2.cif
+    lengths: [3.0960, 3.0960, 3.3570]
+    source: JVASP-20082
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20082.xml
+    gap: 0.000
+  - formula: "CrB2"
+    cif: CrB2.cif
+    lengths: [2.9607, 2.9607, 3.0412]
+    source: JVASP-14680
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14680.xml
+    gap: 0.000
+  - formula: "YB2"
+    cif: YB2.cif
+    lengths: [3.2946, 3.2946, 3.8694]
+    source: JVASP-7807
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7807.xml
+    gap: 0.000

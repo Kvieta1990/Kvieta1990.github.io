@@ -1,0 +1,73 @@
+name: "Laves phase C15 (MgCu₂)"
+group: "Cubic · Fd-3m (No. 227)"
+description: "The larger atoms form a cubic diamond network. The smaller atoms form a network of corner-sharing tetrahedra."
+characteristics:
+  Coordination: "In MgCu₂, each Mg has four Mg and twelve Cu neighbors. Each Cu has six Mg and six Cu neighbors."
+  In the viewer: "Hide Mg to isolate the Cu tetrahedra. Each Cu is the common vertex of two tetrahedra."
+introduction:
+  title: "Cubic and hexagonal Laves phases"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Laves_phase#Structure_Basis_and_Stacking"
+representative: MgCu2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "MgCu2"
+    cif: MgCu2.cif
+    lengths: [7.0373, 7.0373, 7.0373]
+    source: JVASP-19605
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19605.xml
+    gap: 0.000
+  - formula: "CaAl2"
+    cif: CaAl2.cif
+    lengths: [8.0181, 8.0181, 8.0181]
+    source: JVASP-14538
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14538.xml
+    gap: 0.000
+  - formula: "YFe2"
+    cif: YFe2.cif
+    lengths: [7.2221, 7.2221, 7.2221]
+    source: JVASP-19763
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19763.xml
+    gap: 0.000
+  - formula: "ZrFe2"
+    cif: ZrFe2.cif
+    lengths: [6.9988, 6.9988, 6.9988]
+    source: JVASP-19943
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19943.xml
+    gap: 0.000
+  - formula: "CeFe2"
+    cif: CeFe2.cif
+    lengths: [7.1769, 7.1769, 7.1769]
+    source: JVASP-14860
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14860.xml
+    gap: 0.000
+  - formula: "TbFe2"
+    cif: TbFe2.cif
+    lengths: [7.2241, 7.2241, 7.2241]
+    source: JVASP-14799
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14799.xml
+    gap: 0.000
+  - formula: "DyFe2"
+    cif: DyFe2.cif
+    lengths: [7.1981, 7.1981, 7.1981]
+    source: JVASP-19963
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19963.xml
+    gap: 0.000
+  - formula: "ErFe2"
+    cif: ErFe2.cif
+    lengths: [7.1523, 7.1523, 7.1523]
+    source: JVASP-14734
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14734.xml
+    gap: 0.000
+  - formula: "YCo2"
+    cif: YCo2.cif
+    lengths: [7.1372, 7.1372, 7.1372]
+    source: JVASP-19659
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19659.xml
+    gap: 0.000
+  - formula: "LaNi2"
+    cif: LaNi2.cif
+    lengths: [7.3851, 7.3851, 7.3851]
+    source: JVASP-86382
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86382.xml
+    gap: 0.000

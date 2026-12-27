@@ -1,0 +1,73 @@
+name: "Hexagonal close-packed (HCP, A3)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Close-packed triangular planes alternate in an AB sequence along c."
+characteristics:
+  Coordination: "In ideal close packing each atom has six neighbors in its own layer, three above and three below."
+  Cell shape: "The ideal c/a ratio is √(8/3), about 1.633. A different ratio changes the spacing between layers relative to the distances within them."
+introduction:
+  title: "Hexagonal close packing"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Hexagonal_crystal_family#Hexagonal_close_packed"
+representative: Mg.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Mg"
+    cif: Mg.cif
+    lengths: [3.1788, 3.1788, 5.1709]
+    source: JVASP-14840
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14840.xml
+    gap: 0.000
+  - formula: "Ti"
+    cif: Ti.cif
+    lengths: [2.9206, 2.9206, 4.6254]
+    source: JVASP-14732
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14732.xml
+    gap: 0.000
+  - formula: "Zn"
+    cif: Zn.cif
+    lengths: [2.6292, 2.6292, 5.2075]
+    source: JVASP-14820
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14820.xml
+    gap: 0.000
+  - formula: "Co"
+    cif: Co.cif
+    lengths: [2.4879, 2.4879, 4.0217]
+    source: JVASP-858
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-858.xml
+    gap: 0.000
+  - formula: "Zr"
+    cif: Zr.cif
+    lengths: [3.2196, 3.2196, 5.1805]
+    source: JVASP-14612
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14612.xml
+    gap: 0.000
+  - formula: "Ru"
+    cif: Ru.cif
+    lengths: [2.7251, 2.7251, 4.2973]
+    source: JVASP-14664
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14664.xml
+    gap: 0.000
+  - formula: "Os"
+    cif: Os.cif
+    lengths: [2.7682, 2.7682, 4.3679]
+    source: JVASP-14744
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14744.xml
+    gap: 0.000
+  - formula: "Sc"
+    cif: Sc.cif
+    lengths: [3.2914, 3.2914, 5.1017]
+    source: JVASP-14810
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14810.xml
+    gap: 0.000
+  - formula: "Y"
+    cif: Y.cif
+    lengths: [3.6243, 3.6243, 5.6435]
+    source: JVASP-1050
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1050.xml
+    gap: 0.000
+  - formula: "Hf"
+    cif: Hf.cif
+    lengths: [3.1801, 3.1801, 5.0334]
+    source: JVASP-14590
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14590.xml
+    gap: 0.000

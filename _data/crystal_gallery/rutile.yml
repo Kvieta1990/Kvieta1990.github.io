@@ -1,0 +1,73 @@
+name: "Rutile"
+group: "Tetragonal · P42/mnm (No. 136)"
+description: "Edge-sharing octahedra form chains along c. Adjacent chains connect through shared corners."
+characteristics:
+  Coordination: "In TiO₂, each Ti has six O neighbors in a slightly distorted octahedron. Each O links three Ti atoms."
+  In the viewer: "Set the c repeat to 3 and look along a. Two oxygen atoms make up each edge shared by consecutive TiO₆ octahedra."
+introduction:
+  title: "Rutile"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Rutile#Crystal_structure"
+representative: TiO2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "TiO2"
+    cif: TiO2.cif
+    lengths: [4.6321, 4.6321, 2.9718]
+    source: JVASP-5
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-5.xml
+    gap: 1.769
+  - formula: "SnO2"
+    cif: SnO2.cif
+    lengths: [4.8077, 4.8077, 3.2456]
+    source: JVASP-1228
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1228.xml
+    gap: 0.895
+  - formula: "RuO2"
+    cif: RuO2.cif
+    lengths: [4.5115, 4.5115, 3.1271]
+    source: JVASP-19852
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19852.xml
+    gap: 0.000
+  - formula: "IrO2"
+    cif: IrO2.cif
+    lengths: [4.5299, 4.5299, 3.1984]
+    source: JVASP-15030
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15030.xml
+    gap: 0.000
+  - formula: "CrO2"
+    cif: CrO2.cif
+    lengths: [4.4356, 4.4356, 2.9191]
+    source: JVASP-17468
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17468.xml
+    gap: 0.000
+  - formula: "MnO2"
+    cif: MnO2.cif
+    lengths: [4.4407, 4.4407, 2.8761]
+    source: JVASP-93457
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-93457.xml
+    gap: 0.000
+  - formula: "GeO2"
+    cif: GeO2.cif
+    lengths: [4.4669, 4.4669, 2.9181]
+    source: JVASP-8065
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8065.xml
+    gap: 1.366
+  - formula: "MgF2"
+    cif: MgF2.cif
+    lengths: [4.6521, 4.6521, 3.0724]
+    source: JVASP-20134
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20134.xml
+    gap: 7.315
+  - formula: "FeF2"
+    cif: FeF2.cif
+    lengths: [4.8898, 4.8898, 3.0671]
+    source: JVASP-25687
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-25687.xml
+    gap: 0.000
+  - formula: "CoF2"
+    cif: CoF2.cif
+    lengths: [4.6640, 4.6640, 3.2020]
+    source: JVASP-25892
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-25892.xml
+    gap: 0.000

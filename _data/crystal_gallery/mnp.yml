@@ -1,0 +1,73 @@
+name: "Manganese phosphide (B31)"
+group: "Orthorhombic · Pnma (No. 62)"
+description: "An orthorhombic distortion of the nickel arsenide structure turns straight rows of metal atoms into zigzags."
+characteristics:
+  Coordination: "In MnP, each Mn has six P neighbors at several distances. Each P sits inside a distorted trigonal prism of Mn atoms."
+  Site symmetry: "Both elements lie on mirror planes. Inspect the fractional coordinates to find layers at y = ¼ and y = ¾ in the Pnma cell."
+introduction:
+  title: "MnP (B31)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/36ZK/"
+representative: MnP.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "MnP"
+    cif: MnP.cif
+    lengths: [5.2204, 3.1910, 5.8506]
+    source: JVASP-15002
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15002.xml
+    gap: 0.000
+  - formula: "FeP"
+    cif: FeP.cif
+    lengths: [5.1553, 3.1027, 5.7561]
+    source: JVASP-7631
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7631.xml
+    gap: 0.000
+  - formula: "CoP"
+    cif: CoP.cif
+    lengths: [5.0913, 3.2935, 5.5808]
+    source: JVASP-18186
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18186.xml
+    gap: 0.000
+  - formula: "CrP"
+    cif: CrP.cif
+    lengths: [5.3653, 3.0950, 5.9491]
+    source: JVASP-17944
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17944.xml
+    gap: 0.000
+  - formula: "CrAs"
+    cif: CrAs.cif
+    lengths: [5.6711, 3.6037, 6.2824]
+    source: JVASP-8440
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8440.xml
+    gap: 0.000
+  - formula: "FeAs"
+    cif: FeAs.cif
+    lengths: [5.3291, 3.4097, 5.9700]
+    source: JVASP-14711
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14711.xml
+    gap: 0.000
+  - formula: "CoAs"
+    cif: CoAs.cif
+    lengths: [5.3081, 3.4945, 5.8793]
+    source: JVASP-14797
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14797.xml
+    gap: 0.000
+  - formula: "MnAs"
+    cif: MnAs.cif
+    lengths: [5.5770, 3.4396, 6.0309]
+    source: JVASP-18184
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18184.xml
+    gap: 0.000
+  - formula: "RuP"
+    cif: RuP.cif
+    lengths: [5.5821, 3.2049, 6.1932]
+    source: JVASP-16798
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16798.xml
+    gap: 0.000
+  - formula: "RuAs"
+    cif: RuAs.cif
+    lengths: [5.6965, 3.5077, 6.3052]
+    source: JVASP-17305
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17305.xml
+    gap: 0.000

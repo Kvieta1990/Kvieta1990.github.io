@@ -1,0 +1,73 @@
+name: "ZrBeSi"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Two elements alternate around flat honeycomb rings, with a third element between the sheets."
+characteristics:
+  Site order: "In ZrBeSi, each Be has three in-plane Si neighbors and each Si has three Be neighbors. Zr lies between the hexagonal rings."
+  Stacking: "The Be and Si positions exchange roles in the next honeycomb layer. The chemical pattern repeats after two sheets along c."
+introduction:
+  title: "Coloring in the ZrBeSi-type structure"
+  source: "Zeitschrift für Naturforschung B"
+  url: "https://www.degruyterbrill.com/document/doi/10.1515/znb-2019-0010/html"
+representative: ZrBeSi.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZrBeSi"
+    cif: ZrBeSi.cif
+    lengths: [3.7452, 3.7452, 7.2848]
+    source: JVASP-15926
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15926.xml
+    gap: 0.000
+  - formula: "HfBeSi"
+    cif: HfBeSi.cif
+    lengths: [3.7131, 3.7131, 7.1532]
+    source: JVASP-16775
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16775.xml
+    gap: 0.000
+  - formula: "CaCuP"
+    cif: CaCuP.cif
+    lengths: [4.0510, 4.0510, 7.8392]
+    source: JVASP-16052
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16052.xml
+    gap: 0.000
+  - formula: "CaCuAs"
+    cif: CaCuAs.cif
+    lengths: [4.2002, 4.2002, 7.8849]
+    source: JVASP-15321
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15321.xml
+    gap: 0.127
+  - formula: "CaCuSb"
+    cif: CaCuSb.cif
+    lengths: [4.4714, 4.4714, 8.1295]
+    source: JVASP-15653
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15653.xml
+    gap: 0.000
+  - formula: "SrAgAs"
+    cif: SrAgAs.cif
+    lengths: [4.5592, 4.5592, 8.3408]
+    source: JVASP-15705
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15705.xml
+    gap: 0.000
+  - formula: "BaAgAs"
+    cif: BaAgAs.cif
+    lengths: [4.6543, 4.6543, 8.9893]
+    source: JVASP-15789
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15789.xml
+    gap: 0.000
+  - formula: "BaAgSb"
+    cif: BaAgSb.cif
+    lengths: [4.8900, 4.8900, 9.2504]
+    source: JVASP-108680
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-108680.xml
+    gap: 0.046
+  - formula: "SrAgBi"
+    cif: SrAgBi.cif
+    lengths: [4.9291, 4.9291, 8.6315]
+    source: JVASP-18802
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18802.xml
+    gap: 0.000
+  - formula: "KZnAs"
+    cif: KZnAs.cif
+    lengths: [4.2647, 4.2647, 10.1401]
+    source: JVASP-86991
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86991.xml
+    gap: 0.318

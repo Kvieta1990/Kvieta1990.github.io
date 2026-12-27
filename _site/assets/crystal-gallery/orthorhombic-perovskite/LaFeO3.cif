@@ -1,0 +1,39 @@
+# orthorhombic-perovskite | LaFeO3 | JVASP-154888
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-154888.xml
+data_LaFeO3_JVASP-154888
+_chemical_formula_sum 'La Fe O3'
+_cell_formula_units_Z 4
+_cell_length_a 5.451573427
+_cell_length_b 7.719277461
+_cell_length_c 5.499830633
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P n m a'
+_space_group_name_Hall '-P 2ac 2n'
+_space_group_IT_number 62
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x+1/2,-y,z+1/2'
+'x+1/2,-y+1/2,-z+1/2'
+'-x,y+1/2,-z'
+'-x,-y,-z'
+'x+1/2,y,-z+1/2'
+'-x+1/2,y+1/2,z+1/2'
+'x,-y+1/2,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+La1 La 4 0.518391248 0.25 0.503570952 1
+Fe2 Fe 4 0.5 0.5 0 1
+O3 O 8 0.270443777 0.46909256 0.729671611 1
+O4 O 4 0.503824037 0.75 0.941307365 1

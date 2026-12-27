@@ -1,0 +1,41 @@
+# pyroxene | CaMnSi2O6 | JVASP-98475
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98475.xml
+data_CaMnSi2O6_JVASP-98475
+_chemical_formula_sum 'Ca Mn Si2 O6'
+_cell_formula_units_Z 4
+_cell_length_a 9.983142087
+_cell_length_b 9.102974103
+_cell_length_c 5.291337417
+_cell_angle_alpha 90
+_cell_angle_beta 104.522660886
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Ca1 Ca 4 0.5 0.802589434 0.75 1
+Mn2 Mn 4 0.5 0.595700339 0.25 1
+Si3 Si 8 0.287312415 0.092941591 0.734103924 1
+O4 O 8 0.119960823 0.906497636 0.152402551 1
+O5 O 8 0.650531394 0.977018784 0.509601934 1
+O6 O 8 0.636789393 0.245411103 0.668562064 1

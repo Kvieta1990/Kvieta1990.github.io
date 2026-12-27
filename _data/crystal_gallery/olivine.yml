@@ -1,0 +1,73 @@
+name: "Olivine"
+group: "Orthorhombic · Pnma (No. 62)"
+description: "Isolated tetrahedra link two distinct sets of metal-centered octahedra."
+characteristics:
+  Coordination: "In Mg₂SiO₄, both Mg sites have six oxygen neighbors. One Mg site lies on an inversion center and the other on a mirror plane."
+  Connectivity: "Each SiO₄ tetrahedron has four separate oxygen corners. No oxygen bridges two Si atoms, so there are no silicate chains."
+introduction:
+  title: "Olivine"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Olivine#Crystal_structure"
+representative: Mg2SiO4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Mg2SiO4"
+    cif: Mg2SiO4.cif
+    lengths: [10.2430, 6.0105, 4.7944]
+    source: JVASP-89182
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-89182.xml
+    gap: 5.063
+  - formula: "Fe2SiO4"
+    cif: Fe2SiO4.cif
+    lengths: [10.3010, 6.0079, 4.9278]
+    source: JVASP-89265
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-89265.xml
+    gap: 0.000
+  - formula: "Co2SiO4"
+    cif: Co2SiO4.cif
+    lengths: [10.1556, 5.9151, 4.8681]
+    source: JVASP-55829
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55829.xml
+    gap: 0.005
+  - formula: "Mg2GeO4"
+    cif: Mg2GeO4.cif
+    lengths: [10.3553, 6.0644, 4.9633]
+    source: JVASP-88857
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88857.xml
+    gap: 3.582
+  - formula: "Mn2GeO4"
+    cif: Mn2GeO4.cif
+    lengths: [10.7096, 6.3154, 5.0968]
+    source: JVASP-97607
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97607.xml
+    gap: 0.004
+  - formula: "LiMnPO4"
+    cif: LiMnPO4.cif
+    lengths: [10.4442, 6.1093, 4.7436]
+    source: JVASP-91261
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91261.xml
+    gap: 2.034
+  - formula: "LiNiPO4"
+    cif: LiNiPO4.cif
+    lengths: [10.0364, 5.8570, 4.6831]
+    source: JVASP-144235
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-144235.xml
+    gap: 0.857
+  - formula: "LiCoPO4"
+    cif: LiCoPO4.cif
+    lengths: [10.1872, 5.8993, 4.7023]
+    source: JVASP-55326
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55326.xml
+    gap: 0.000
+  - formula: "LiMgPO4"
+    cif: LiMgPO4.cif
+    lengths: [10.1695, 5.9136, 4.7052]
+    source: JVASP-22434
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22434.xml
+    gap: 5.890
+  - formula: "LiMnAsO4"
+    cif: LiMnAsO4.cif
+    lengths: [10.7477, 6.1668, 4.9560]
+    source: JVASP-55805
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55805.xml
+    gap: 0.666

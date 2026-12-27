@@ -1,0 +1,73 @@
+name: "CaAl₂Si₂"
+group: "Trigonal · P-3m1 (No. 164)"
+description: "Corrugated double layers of six-membered rings alternate with triangular cation sheets."
+characteristics:
+  Coordination: "In CaAl₂Si₂, four Si atoms surround each Al in a distorted tetrahedron. Six Si atoms form an octahedron around each Ca between the layers."
+  In the viewer: "Look along c to see the hexagonal rings, then along a to see how the Al–Si layers buckle."
+introduction:
+  title: "Calcium aluminium silicide"
+  source: "Aalto University"
+  url: "https://wiki.aalto.fi/spaces/SSC/pages/416451380/CaAl2Si2"
+representative: CaAl2Si2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaAl2Si2"
+    cif: CaAl2Si2.cif
+    lengths: [4.1702, 4.1702, 7.0833]
+    source: JVASP-14906
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14906.xml
+    gap: 0.000
+  - formula: "SrAl2Si2"
+    cif: SrAl2Si2.cif
+    lengths: [4.2215, 4.2215, 7.4309]
+    source: JVASP-15700
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15700.xml
+    gap: 0.000
+  - formula: "CaZn2Sb2"
+    cif: CaZn2Sb2.cif
+    lengths: [4.4868, 4.4868, 7.4291]
+    source: JVASP-15806
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15806.xml
+    gap: 0.000
+  - formula: "SrZn2Sb2"
+    cif: SrZn2Sb2.cif
+    lengths: [4.5535, 4.5535, 7.7015]
+    source: JVASP-15807
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15807.xml
+    gap: 0.000
+  - formula: "YbZn2Sb2"
+    cif: YbZn2Sb2.cif
+    lengths: [4.4754, 4.4754, 7.3638]
+    source: JVASP-92632
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-92632.xml
+    gap: 0.000
+  - formula: "CaMn2Sb2"
+    cif: CaMn2Sb2.cif
+    lengths: [4.3079, 4.3079, 7.6523]
+    source: JVASP-15326
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15326.xml
+    gap: 0.000
+  - formula: "CaMn2As2"
+    cif: CaMn2As2.cif
+    lengths: [3.9755, 3.9755, 6.9771]
+    source: JVASP-15586
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15586.xml
+    gap: 0.000
+  - formula: "CaZn2As2"
+    cif: CaZn2As2.cif
+    lengths: [4.1851, 4.1851, 6.9985]
+    source: JVASP-3009
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3009.xml
+    gap: 0.405
+  - formula: "CaCd2As2"
+    cif: CaCd2As2.cif
+    lengths: [4.4310, 4.4310, 7.1880]
+    source: JVASP-2520
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2520.xml
+    gap: 0.271
+  - formula: "SrCd2As2"
+    cif: SrCd2As2.cif
+    lengths: [4.5044, 4.5044, 7.4359]
+    source: JVASP-8142
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8142.xml
+    gap: 0.182

@@ -1,0 +1,73 @@
+name: "Molybdenite (2H)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Two sheets of edge-sharing trigonal prisms repeat along c in the 2H structure."
+characteristics:
+  Coordination: "In MoS₂, two aligned triangles of sulfur atoms enclose each Mo. In the 1T structure the triangles rotate relative to one another to form an octahedron."
+  Stacking: "Each S–Mo–S sheet has a metal plane between two sulfur planes. The larger gaps between sheets separate the weakly coupled layers."
+introduction:
+  title: "Crystalline phases of MoS₂"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Molybdenum_disulfide#Crystalline_phases"
+representative: MoS2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "MoS2"
+    cif: MoS2.cif
+    lengths: [3.1916, 3.1916, 12.4789]
+    source: JVASP-54
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-54.xml
+    gap: 0.922
+  - formula: "WS2"
+    cif: WS2.cif
+    lengths: [3.1943, 3.1943, 12.5361]
+    source: JVASP-72
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-72.xml
+    gap: 0.718
+  - formula: "MoSe2"
+    cif: MoSe2.cif
+    lengths: [3.3288, 3.3288, 13.1699]
+    source: JVASP-57
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57.xml
+    gap: 0.906
+  - formula: "WSe2"
+    cif: WSe2.cif
+    lengths: [3.3287, 3.3287, 13.2317]
+    source: JVASP-75
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-75.xml
+    gap: 1.046
+  - formula: "MoTe2"
+    cif: MoTe2.cif
+    lengths: [3.5693, 3.5693, 14.2509]
+    source: JVASP-60
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-60.xml
+    gap: 0.765
+  - formula: "WTe2"
+    cif: WTe2.cif
+    lengths: [3.5718, 3.5718, 14.2875]
+    source: JVASP-28387
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-28387.xml
+    gap: 0.892
+  - formula: "NbSe2"
+    cif: NbSe2.cif
+    lengths: [3.4877, 3.4877, 13.0234]
+    source: JVASP-93735
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-93735.xml
+    gap: 0.000
+  - formula: "TaSe2"
+    cif: TaSe2.cif
+    lengths: [3.4725, 3.4725, 13.0913]
+    source: JVASP-28386
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-28386.xml
+    gap: 0.000
+  - formula: "VS2"
+    cif: VS2.cif
+    lengths: [3.1810, 3.1810, 11.9614]
+    source: JVASP-28357
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-28357.xml
+    gap: 0.000
+  - formula: "TiS2"
+    cif: TiS2.cif
+    lengths: [3.3518, 3.3518, 12.0124]
+    source: JVASP-93778
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-93778.xml
+    gap: 0.000

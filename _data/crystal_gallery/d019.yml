@@ -1,0 +1,73 @@
+name: "Ni₃Sn (D0₁₉)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Chemical ordering doubles the basal repeat of a hexagonal close-packed lattice."
+characteristics:
+  Coordination: "In Ni₃Sn, twelve Ni atoms surround each Sn. The Ni coordination shell contains eight Ni and four Sn atoms."
+  In the viewer: "Look along a to see the two close-packed layers at heights ¼ and ¾ of the cell. Each layer contains three Ni sites for every Sn site."
+introduction:
+  title: "Ni₃Sn (D0₁₉)"
+  source: "AFLOW"
+  url: "https://www.aflow.org/prototype-encyclopedia/LJF8/"
+representative: Ni3Sn.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Ni3Sn"
+    cif: Ni3Sn.cif
+    lengths: [5.3181, 5.3181, 4.2581]
+    source: JVASP-17601
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17601.xml
+    gap: 0.000
+  - formula: "Ti3Al"
+    cif: Ti3Al.cif
+    lengths: [5.7310, 5.7310, 4.6564]
+    source: JVASP-20462
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20462.xml
+    gap: 0.000
+  - formula: "Ti3Ga"
+    cif: Ti3Ga.cif
+    lengths: [5.6623, 5.6623, 4.6447]
+    source: JVASP-18711
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18711.xml
+    gap: 0.000
+  - formula: "Mn3Sn"
+    cif: Mn3Sn.cif
+    lengths: [5.4509, 5.4509, 4.2925]
+    source: JVASP-18209
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18209.xml
+    gap: 0.000
+  - formula: "Mn3Ge"
+    cif: Mn3Ge.cif
+    lengths: [5.1528, 5.1528, 4.1598]
+    source: JVASP-90659
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-90659.xml
+    gap: 0.000
+  - formula: "Mg3Cd"
+    cif: Mg3Cd.cif
+    lengths: [6.2849, 6.2849, 5.0616]
+    source: JVASP-18648
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18648.xml
+    gap: 0.000
+  - formula: "Mg3In"
+    cif: Mg3In.cif
+    lengths: [6.3150, 6.3150, 5.2330]
+    source: JVASP-91653
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91653.xml
+    gap: 0.000
+  - formula: "Co3Mo"
+    cif: Co3Mo.cif
+    lengths: [5.0990, 5.0990, 4.0747]
+    source: JVASP-20094
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20094.xml
+    gap: 0.000
+  - formula: "Fe3Sn"
+    cif: Fe3Sn.cif
+    lengths: [5.4616, 5.4616, 4.2900]
+    source: JVASP-17863
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17863.xml
+    gap: 0.000
+  - formula: "UPt3"
+    cif: UPt3.cif
+    lengths: [5.7741, 5.7741, 5.0122]
+    source: JVASP-18784
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18784.xml
+    gap: 0.000

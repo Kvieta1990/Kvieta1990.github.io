@@ -1,0 +1,74 @@
+name: "Pyrochlore"
+group: "Cubic · Fd-3m (No. 227)"
+description: "Two interpenetrating networks of corner-sharing tetrahedra distinguish the A and B cation sites in A₂B₂O₇."
+characteristics:
+  Coordination: "In La₂Zr₂O₇, each La has eight oxygen neighbors. Each Zr has six, forming a ZrO₆ octahedron."
+  Oxygen order: "One in eight anion sites of the parent fluorite arrangement is vacant. The remaining oxygens occupy two distinct sites."
+  In the viewer: "Enable Show polyhedra and select Tetrahedra by vertices. In La₂Zr₂O₇, toggle La and Zr to compare the two networks of corner-sharing metal tetrahedra."
+introduction:
+  title: "Pyrochlore"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Pyrochlore#Crystal_structure"
+representative: La2Zr2O7.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "La2Zr2O7"
+    cif: La2Zr2O7.cif
+    lengths: [10.8487, 10.8487, 10.8487]
+    source: JVASP-88447
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88447.xml
+    gap: 4.030
+  - formula: "Y2Ti2O7"
+    cif: Y2Ti2O7.cif
+    lengths: [10.1487, 10.1487, 10.1487]
+    source: JVASP-49573
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-49573.xml
+    gap: 2.757
+  - formula: "Dy2Ti2O7"
+    cif: Dy2Ti2O7.cif
+    lengths: [10.1450, 10.1450, 10.1450]
+    source: JVASP-59253
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59253.xml
+    gap: 2.747
+  - formula: "Ho2Ti2O7"
+    cif: Ho2Ti2O7.cif
+    lengths: [10.1180, 10.1180, 10.1180]
+    source: JVASP-59250
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59250.xml
+    gap: 2.740
+  - formula: "Yb2Ti2O7"
+    cif: Yb2Ti2O7.cif
+    lengths: [10.1415, 10.1415, 10.1415]
+    source: JVASP-59770
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59770.xml
+    gap: 0.000
+  - formula: "Tb2Ti2O7"
+    cif: Tb2Ti2O7.cif
+    lengths: [10.1739, 10.1739, 10.1739]
+    source: JVASP-21234
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21234.xml
+    gap: 2.754
+  - formula: "Pr2Ir2O7"
+    cif: Pr2Ir2O7.cif
+    lengths: [10.5039, 10.5039, 10.5039]
+    source: JVASP-91468
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91468.xml
+    gap: 0.000
+  - formula: "Bi2Ru2O7"
+    cif: Bi2Ru2O7.cif
+    lengths: [10.3678, 10.3678, 10.3678]
+    source: JVASP-96989
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-96989.xml
+    gap: 0.000
+  - formula: "Y2V2O7"
+    cif: Y2V2O7.cif
+    lengths: [10.0526, 10.0526, 10.0526]
+    source: JVASP-51692
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-51692.xml
+    gap: 0.000
+  - formula: "Y2Mn2O7"
+    cif: Y2Mn2O7.cif
+    lengths: [9.9541, 9.9541, 9.9541]
+    source: JVASP-55309
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55309.xml
+    gap: 1.113

@@ -1,0 +1,73 @@
+name: "Cesium chloride (B2)"
+group: "Cubic · Pm-3m (No. 221)"
+description: "The two species occupy the corners and center of a cube, giving both sites eightfold coordination."
+characteristics:
+  Lattice: "Each species forms a simple cubic array. Translating by half a body diagonal exchanges the species, so the ordered cell is primitive cubic."
+  In the viewer: "In NiAl, measure from the central Al to a corner Ni. The distance is √3/2 times the cell edge."
+introduction:
+  title: "Caesium chloride structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Caesium_chloride_structure"
+representative: NiAl.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "NiAl"
+    cif: NiAl.cif
+    lengths: [2.8949, 2.8949, 2.8949]
+    source: JVASP-11956
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11956.xml
+    gap: 0.000
+  - formula: "FeAl"
+    cif: FeAl.cif
+    lengths: [2.8747, 2.8747, 2.8747]
+    source: JVASP-15000
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15000.xml
+    gap: 0.000
+  - formula: "CoAl"
+    cif: CoAl.cif
+    lengths: [2.8537, 2.8537, 2.8537]
+    source: JVASP-14639
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14639.xml
+    gap: 0.000
+  - formula: "CuZn"
+    cif: CuZn.cif
+    lengths: [2.9625, 2.9625, 2.9625]
+    source: JVASP-19930
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19930.xml
+    gap: 0.000
+  - formula: "NiTi"
+    cif: NiTi.cif
+    lengths: [3.0017, 3.0017, 3.0017]
+    source: JVASP-14790
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14790.xml
+    gap: 0.000
+  - formula: "AuZn"
+    cif: AuZn.cif
+    lengths: [3.1881, 3.1881, 3.1881]
+    source: JVASP-19808
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19808.xml
+    gap: 0.000
+  - formula: "AgMg"
+    cif: AgMg.cif
+    lengths: [3.3087, 3.3087, 3.3087]
+    source: JVASP-15021
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15021.xml
+    gap: 0.000
+  - formula: "YAg"
+    cif: YAg.cif
+    lengths: [3.6189, 3.6189, 3.6189]
+    source: JVASP-14567
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14567.xml
+    gap: 0.000
+  - formula: "YZn"
+    cif: YZn.cif
+    lengths: [3.5636, 3.5636, 3.5636]
+    source: JVASP-1396
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1396.xml
+    gap: 0.000
+  - formula: "YMg"
+    cif: YMg.cif
+    lengths: [3.7783, 3.7783, 3.7783]
+    source: JVASP-18912
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18912.xml
+    gap: 0.000

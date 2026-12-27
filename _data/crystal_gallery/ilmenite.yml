@@ -1,0 +1,73 @@
+name: "Ilmenite"
+group: "Trigonal · R-3 (No. 148)"
+description: "Two different cation species occupy alternating octahedral layers in a corundum-related framework."
+characteristics:
+  Coordination: "In FeTiO₃, oxygen surrounds both Fe and Ti in distorted octahedra. FeO₆ and TiO₆ octahedra pair across a shared face."
+  In the viewer: "Look along a to see the Fe-rich and Ti-rich layers alternate along the hexagonal c axis."
+introduction:
+  title: "Ilmenite"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Ilmenite#Structure_and_properties"
+representative: FeTiO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeTiO3"
+    cif: FeTiO3.cif
+    lengths: [5.0753, 5.0753, 14.0161]
+    source: JVASP-12248
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12248.xml
+    gap: 0.000
+  - formula: "MgTiO3"
+    cif: MgTiO3.cif
+    lengths: [5.0873, 5.0873, 13.9634]
+    source: JVASP-9438
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9438.xml
+    gap: 3.515
+  - formula: "MnTiO3"
+    cif: MnTiO3.cif
+    lengths: [5.1544, 5.1544, 14.1594]
+    source: JVASP-11764
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11764.xml
+    gap: 0.904
+  - formula: "CoTiO3"
+    cif: CoTiO3.cif
+    lengths: [4.9933, 4.9933, 13.4378]
+    source: JVASP-23231
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23231.xml
+    gap: 0.000
+  - formula: "NiTiO3"
+    cif: NiTiO3.cif
+    lengths: [5.0594, 5.0594, 13.7256]
+    source: JVASP-11476
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11476.xml
+    gap: 0.781
+  - formula: "ZnTiO3"
+    cif: ZnTiO3.cif
+    lengths: [5.1196, 5.1196, 13.9925]
+    source: JVASP-11167
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11167.xml
+    gap: 3.046
+  - formula: "MnSnO3"
+    cif: MnSnO3.cif
+    lengths: [5.4233, 5.4233, 14.4750]
+    source: JVASP-12645
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12645.xml
+    gap: 0.000
+  - formula: "MgSnO3"
+    cif: MgSnO3.cif
+    lengths: [5.3170, 5.3170, 14.1923]
+    source: JVASP-100133
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-100133.xml
+    gap: 2.793
+  - formula: "MnGeO3"
+    cif: MnGeO3.cif
+    lengths: [5.0893, 5.0893, 14.3552]
+    source: JVASP-12650
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12650.xml
+    gap: 0.771
+  - formula: "MnCoO3"
+    cif: MnCoO3.cif
+    lengths: [4.7616, 4.7616, 13.4326]
+    source: JVASP-12606
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12606.xml
+    gap: 0.000

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Crystal Gallery</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Explore crystal structure types, compare materials and download CIF files">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/cif-viewer.css">
+    
+      <link rel="stylesheet" href="/assets/css/crystal-gallery.css">
+    
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Crystal Gallery">
+  <meta property="og:description" content="Explore crystal structure types, compare materials and download CIF files">
+
+  
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:4000/crystal-gallery.html">
+  <link rel="canonical" href="http://localhost:4000/crystal-gallery.html">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Crystal Gallery">
+  <meta property="twitter:description" content="Explore crystal structure types, compare materials and download CIF files">
+
+  
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  
+                    <a class="dropdown-item" href="/info.html">Explore Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif.html">CIF Viewer</a>
+                    <a class="dropdown-item" href="/crystal-gallery.html">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/structures.html">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/plane_hunt.html">Plane Hunt Game</a><a target="_blank" class="dropdown-item" href="/maze.html">Warm Maze</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results and next matches">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="page-heading">
+						<h1>Crystal Gallery</h1>
+          
+            
+              <hr class="small">
+              <span class="page-subheading">Explore crystal structure types, compare materials and download CIF files</span>
+            
+          
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+<div class=" container-fluid " role="main">
+  <div class="row">
+    <div class=" col ">
+      
+
+      <div id="cif-app" class="crystal-gallery">
+<div class="slab">
+<header>
+ <div class="brand">
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 11 6.4v13L16 29 5 22.4v-13L16 3Zm0 13 11-6.6m-11 6.6L5 9.4m11 6.6v13" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+  <h1>Crystal Gallery</h1><span id="gallery-count"></span>
+ </div>
+ 
+ <form id="gallery-search" role="search">
+  <input type="search" list="gallery-options" aria-label="Find a formula or structure type" placeholder="Find a formula or structure…" autocomplete="off" spellcheck="false" disabled>
+  <datalist id="gallery-options"></datalist>
+ </form>
+ 
+ <div class="head-buttons">
+  <button class="button" id="example" type="button" disabled>Example</button>
+  
+ </div>
+</header>
+<div id="gallery-picker" data-root="/assets/crystal-gallery/" data-default="perovskite">
+  <div class="gallery-field">
+    <label for="gallery-type">Structure type</label>
+    <div class="gallery-nav">
+      <button class="button" type="button" id="gallery-prev" aria-label="Previous structure type" disabled>‹</button>
+      <select id="gallery-type" disabled><option>Loading structures…</option></select>
+      <button class="button" type="button" id="gallery-next" aria-label="Next structure type" disabled>›</button>
+    </div>
+  </div>
+  <div class="gallery-field">
+    <label for="gallery-material">Material</label>
+    <select id="gallery-material" disabled></select>
+  </div>
+  <div class="gallery-summary">
+    <strong id="gallery-group"></strong>
+    <a href="#gallery-features" id="gallery-details" hidden>Structural characteristics ↓</a>
+    <a href="#gallery-table" id="gallery-jump" hidden>Typical materials ↓</a>
+  </div>
+  <div id="gallery-status" role="status" hidden></div>
+</div>
+
+<main>
+ <aside aria-label="Structure controls">
+  <p id="file-name" class="file"></p><h2 id="structure-name" class="structure">Crystal structure</h2><p id="space-group" class="group"></p>
+  <label id="block-row" class="block-row" hidden>CIF data block<select id="blocks"></select></label>
+  <section class="section"><h2>Unit cell</h2>
+   <dl class="metrics"><div><dt>a</dt><dd id="a">—</dd></div><div><dt>b</dt><dd id="b">—</dd></div><div><dt>c</dt><dd id="c">—</dd></div><div><dt>α</dt><dd id="alpha">—</dd></div><div><dt>β</dt><dd id="beta">—</dd></div><div><dt>γ</dt><dd id="gamma">—</dd></div></dl>
+  </section>
+  <section class="section"><h2>Density</h2>
+  <dl class="density"><div><dt>Cell volume</dt><dd id="volume">—</dd></div><div><dt>Number density</dt><dd id="number-density">—</dd></div><div><dt>Mass density</dt><dd id="mass-density">—</dd></div></dl>
+ </section>
+ <section class="section">
+  <div class="elements-heading">
+   <h2>Elements</h2>
+   <button class="button" type="button" id="reset-element-colors" title="Restore default colors for the elements in this structure" disabled>Reset colors</button>
+  </div>
+  <div class="element-list" id="elements"></div>
+  <p class="footnote">Click a swatch to change its color or a symbol to show or hide that element.</p>
+  <p class="footnote">Click a site to see its fractional coordinates and occupancies.</p>
+ </section>
+ <section class="section" id="bond-controls">
+  <div class="bond-heading">
+   <label class="check"><input type="checkbox" id="bonds" checked>Show bonds</label>
+   <span id="bond-count" role="status"></span>
+  </div>
+  <details id="bond-pairs">
+   <summary>Bond pairs</summary>
+   <form id="bond-form">
+    <div class="bond-fields">
+     <label>Atom 1<select id="bond-first" required></select></label>
+     <label>Atom 2<select id="bond-second" required></select></label>
+     <label>Min (Å)<input id="bond-min" type="number" min="0" step="any" required></label>
+     <label>Max (Å)<input id="bond-max" type="number" min="0" step="any" required></label>
+    </div>
+    <div class="bond-actions">
+     <button class="button primary" id="bond-save" type="submit">Update pair</button>
+     <button class="button" id="bond-reset" type="button">Reset</button>
+    </div>
+   </form>
+   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset restores automatic ranges for all pairs.</p>
+  </details>
+  <div class="range">
+   <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
+   <input type="range" id="bond-thickness" min=".024" max=".404" step=".005" value=".134">
+  </div>
+ </section>
+ <section class="section">
+  <label class="check"><input type="checkbox" id="polyhedra">Show polyhedra</label>
+  <div id="polyhedra-controls" hidden>
+   <label class="block-row">Draw polyhedra
+    <select id="polyhedra-mode">
+     <option value="coordination">Around central atoms</option>
+     <option value="tetrahedra">Tetrahedra by vertices</option>
+    </select>
+   </label>
+   <div id="polyhedra-coordination">
+    <label class="block-row">Polyhedron corners<select id="polyhedra-corners"></select></label>
+    <p class="footnote">Corners are neighbors within the inferred bond distance.</p>
+    <p class="footnote">Centers (click to show or hide)</p>
+   </div>
+   <div id="polyhedra-vertices" hidden>
+    <p class="footnote">Join four nearby atoms of the same element. The center can be empty.</p>
+    <label class="block-row">Maximum edge length (Å)
+     <input id="tetrahedron-edge" type="number" min="0.4" max="10" step="any" placeholder="Auto" aria-describedby="tetrahedron-help">
+    </label>
+    <p class="footnote" id="tetrahedron-help">Leave blank for the nearest same-element distance plus 10%, up to 6 Å.</p>
+    <label class="check"><input id="tetrahedron-only" type="checkbox" checked>Show only vertex atoms</label>
+    <label class="check"><input id="tetrahedron-boundary" type="checkbox">Include boundary tetrahedra</label>
+    <p class="footnote">Vertex elements (tetrahedra per cell)</p>
+   </div>
+   <div class="element-list" id="polyhedra-centers"></div>
+   <p class="footnote" id="tetrahedron-status" role="status" hidden></p>
+   <div class="range">
+    <div class="range-heading"><label for="polyhedra-opacity">Face opacity</label><output id="polyhedra-opacity-value" for="polyhedra-opacity">55%</output></div>
+    <input type="range" id="polyhedra-opacity" min="0" max="100" step="5" value="55">
+    <p class="footnote">Set to 0% for edges only.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section">
+  <label class="check"><input type="checkbox" id="lattice-planes" aria-controls="plane-controls">Show lattice planes</label>
+  <div id="plane-controls" hidden>
+   <form id="plane-form" aria-label="Miller indices">
+    <label>h<input id="plane-h" type="number" step="1" required></label>
+    <label>k<input id="plane-k" type="number" step="1" required></label>
+    <label>l<input id="plane-l" type="number" step="1" required></label>
+    <button type="submit" class="button primary">Apply</button>
+   </form>
+   <p class="footnote" id="plane-message" role="status"></p>
+   <div id="plane-list"></div>
+   <p class="footnote">Apply each set of Miller indices to add a plane. Choose Plane to measure the angle between two planes.</p>
+  </div>
+ </section>
+ <section class="section"><h2>Background</h2>
+  <label class="color-row">Color <input id="background" type="color" value="#ffffff"></label>
+  <label class="check"><input id="transparent" type="checkbox">Transparent</label>
+ </section>
+ <section class="section"><h2>Supercell repeats</h2>
+   <div class="repeats"><label>a <input id="ra" type="number" min="1" max="8" value="1"></label><label>b <input id="rb" type="number" min="1" max="8" value="1"></label><label>c <input id="rc" type="number" min="1" max="8" value="1"></label></div>
+   <label class="check"><input type="checkbox" id="expand" checked>Expand symmetry</label>
+   <label class="check"><input type="checkbox" id="cell" checked>Show cell frame</label>
+   <div class="range">
+    <div class="range-heading"><label for="frame-thickness">Frame thickness</label><output id="frame-thickness-value" for="frame-thickness">0.025 Å</output></div>
+    <input type="range" id="frame-thickness" min=".005" max=".400" step=".005" value=".025">
+   </div>
+   <label class="check"><input type="checkbox" id="boundary" checked>Show boundary sites</label>
+   <label class="block-row">Atom display
+    <select id="atom-display"><option value="normal">Normal</option><option value="ellipsoid">ADP ellipsoids</option></select>
+   </label>
+   <div id="ellipsoid-controls" hidden>
+    <div class="range">
+     <div class="range-heading"><label for="ellipsoid-probability">Ellipsoid probability</label><output id="ellipsoid-probability-value" for="ellipsoid-probability">50%</output></div>
+     <input type="range" id="ellipsoid-probability" min="1" max="99" step="1" value="50">
+    </div>
+    <p class="footnote">Mixed sites combine available ADPs by occupancy.</p>
+   </div>
+   <label class="range">Normal sphere size <input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></label>
+  </section>
+ </aside>
+ <div class="workspace">
+  <div class="tools">
+   <div class="toolset" aria-label="Camera controls"><button class="button" id="reset" type="button">Reset view</button>
+   <button class="button axis" data-axis="0" type="button" title="Look along the a axis">a</button>
+   <button class="button axis" data-axis="1" type="button" title="Look along the b axis">b</button>
+   <button class="button axis" data-axis="2" type="button" title="Look along the c axis">c</button>
+   <select class="projection" id="projection" aria-label="View projection">
+    <option value="persp">Perspective</option>
+    <option value="ortho">Orthographic</option>
+   </select></div>
+   <div class="counts"><span><b id="base">—</b> sites/cell</span><span><b id="count">—</b> shown</span></div>
+   <div class="toolset"><button class="button" id="edit" type="button">Edit structure</button>
+   <button class="button" id="pair-open" type="button">Pair distances</button>
+   <button class="button" id="export-cif" type="button">Export CIF</button>
+   <button class="button" id="snapshot" type="button">Save PNG</button></div>
+  </div>
+  <div class="measure">
+    <fieldset aria-label="Viewer interaction mode">
+      <label><input type="radio" name="pick-mode" value="inspect" checked>Inspect</label>
+      <label><input type="radio" name="pick-mode" value="select">Select</label>
+      <label><input type="radio" name="pick-mode" value="edit-bonds">+/- bonds</label>
+      <label><input type="radio" name="pick-mode" value="distance">Distance</label>
+      <label><input type="radio" name="pick-mode" value="angle">Angle</label>
+      <label><input type="radio" name="pick-mode" value="dihedral">Dihedral</label>
+      <label title="Show at least two lattice planes to measure their angle"><input type="radio" name="pick-mode" value="plane" id="plane-mode" disabled>Plane</label>
+    </fieldset>
+    <output id="measure-result" aria-live="polite"></output>
+    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Reset</button>
+  </div>
+  <div class="viewport" id="viewport">
+   <div id="selection-box" hidden></div>
+   <div id="hover-tip" class="hover-tip" hidden></div>
+   <div id="selection" class="selection" hidden><button id="close-detail" type="button" aria-label="Clear selection">×</button><strong id="selected-label"></strong><p id="selected-mix"></p><p id="selected-coordinates">Fractional <span id="selected-frac"></span></p><p id="selected-plane" hidden></p></div>
+  </div>
+  <div class="under-view"><span>Crystal viewer</span><span id="message" role="status"></span><span id="viewer-gestures">Drag to rotate · Scroll to zoom · Middle-drag to pan</span></div>
+  <section id="gallery-features" tabindex="-1" aria-labelledby="gallery-feature-heading" hidden>
+  <h2 id="gallery-feature-heading">Structural characteristics</h2>
+  <p id="gallery-description"></p>
+  <dl id="gallery-characteristics"></dl>
+  <p id="gallery-introduction" hidden>
+    <strong>Introduction</strong>
+    <a target="_blank" rel="noopener noreferrer"></a>
+  </p>
+</section>
+<section id="gallery-table" tabindex="-1" aria-labelledby="gallery-heading" hidden>
+  <h2 id="gallery-heading"></h2>
+  <p id="gallery-note"></p>
+  <div class="gallery-scroll" tabindex="0" role="region" aria-label="Material data and CIF downloads">
+    <table>
+      <thead><tr>
+        <th scope="col">Material</th>
+        <th scope="col">Cell lengths (Å)<br>a × b × c</th>
+        <th scope="col">Band gap<br>(eV)</th>
+        <th scope="col">Source</th>
+        <th scope="col">Download</th>
+      </tr></thead>
+      <tbody id="gallery-rows"></tbody>
+    </table>
+  </div>
+  <p>Choose a formula to view that material. Each download contains the original gallery CIF. Use <b>Export CIF</b> above to save your edits.</p>
+</section>
+
+ </div>
+</main>
+</div>
+<dialog id="editor" class="editor">
+ <div class="editor-header"><h2>Edit structure</h2><button type="button" id="exit-edit" class="button">Done</button></div>
+ <div class="editor-panels">
+  <section class="editor-panel"><h3>Lattice parameters</h3>
+   <div class="editor-grid">
+    <label>a (Å)<input id="ea" type="number" step="any"></label>
+    <label>b (Å)<input id="eb" type="number" step="any"></label>
+    <label>c (Å)<input id="ec" type="number" step="any"></label>
+    <label>α (°)<input id="ealpha" type="number" step="any"></label>
+    <label>β (°)<input id="ebeta" type="number" step="any"></label>
+    <label>γ (°)<input id="egamma" type="number" step="any"></label>
+   </div>
+   <button class="button" id="apply-cell" type="button">Apply lattice</button>
+  </section>
+  <section class="editor-panel"><h3>Atom site</h3>
+   <label>Asymmetric-unit site<select id="atom-list"></select></label>
+   <div class="editor-grid">
+    <label>Fractional x<input id="ex" type="number" step="any"></label>
+    <label>Fractional y<input id="ey" type="number" step="any"></label>
+    <label>Fractional z<input id="ez" type="number" step="any"></label>
+   </div>
+   <div class="inline-edit">
+    <label>Occupancy<input type="number" id="site-occ" min="0" max="1" step="any"></label>
+    <label>Displacement model<select id="adp-type"><option value="Uiso">Isotropic U</option><option value="Uani">Anisotropic U</option></select></label>
+    <div id="iso-panel"><label>Uiso (Å²)<input type="number" id="ui" min="0" step="any" placeholder="Unspecified"></label></div>
+    <div id="aniso-panel" class="editor-grid" hidden>
+     <label>U11 (Å²)<input id="u11" type="number" step="any"></label>
+     <label>U22 (Å²)<input id="u22" type="number" step="any"></label>
+     <label>U33 (Å²)<input id="u33" type="number" step="any"></label>
+     <label>U12 (Å²)<input id="u12" type="number" step="any"></label>
+     <label>U13 (Å²)<input id="u13" type="number" step="any"></label>
+     <label>U23 (Å²)<input id="u23" type="number" step="any"></label>
+    </div>
+   </div>
+   <button class="button" id="apply-site" type="button">Apply site</button>
+  </section>
+ </div>
+ <div class="editor-footer"><span>Gray fields are determined by symmetry.</span><strong id="edit-status" role="status"></strong></div>
+</dialog>
+
+<dialog id="pair-dialog" class="editor" aria-labelledby="pair-title">
+ <div class="editor-header"><h2 id="pair-title">Radial distribution function g(r)</h2><button class="button" id="pair-close" type="button">Close</button></div>
+ <form class="pair-form" id="pair-form">
+  <label>Center element<select id="pair-center"></select></label>
+  <label>Neighbor element<select id="pair-neighbor"></select></label>
+  <label>Max distance (Å)<input id="pair-max" type="number" value="12" min="0.5" max="100" step="any" required></label>
+  <label>Gaussian σ (Å)<input id="pair-width" type="number" value="0.06" min="0.01" max="0.5" step="any" required></label>
+  <button class="button primary" type="submit">Calculate</button>
+ </form>
+ <div class="pair-chart" id="pair-chart" aria-label="Occupancy-weighted radial distribution function g(r)"></div>
+ <p class="pair-note"><span id="pair-status" role="status"></span></p>
+ <p class="pair-note">g(r) is the occupancy-weighted neighbor density in a spherical shell divided by the bulk number density of the selected neighbor species. The dashed line marks g(r) = 1.</p>
+</dialog>
+</div>
+
+
+<script>
+// The title banner is hidden on this page, so push the app below the fixed navbar.
+(function () {
+  var page = document.querySelector('[role="main"]');
+  var nav = document.querySelector(".navbar-custom");
+  if (!page || !nav) return;
+  function pad() { page.style.paddingTop = nav.offsetHeight + 12 + "px"; }
+  pad();
+  window.addEventListener("load", pad);
+  window.addEventListener("resize", pad);
+})();
+</script>
+
+<script>
+// Wide screens: the navbar is a left sidebar here (see cif-viewer.css) and its
+// dropdowns fly out to the right. Lift a flyout that would run off the bottom.
+(function () {
+  var nav = document.querySelector(".navbar-custom");
+  if (!nav) return;
+  nav.addEventListener("click", function (e) {
+    var li = e.target.closest && e.target.closest(".nav-item.dropdown");
+    if (!li) return;
+    setTimeout(function () {
+      var menu = li.querySelector(".dropdown-menu");
+      if (!menu) return;
+      menu.style.top = "";
+      if (!window.matchMedia("(min-width: 1200px)").matches || !li.classList.contains("show")) return;
+      var over = menu.getBoundingClientRect().bottom - (window.innerHeight - 8);
+      if (over > 0) {
+        var maxUp = li.getBoundingClientRect().top - 8;   // keep the menu's top on screen
+        menu.style.top = (-1 - Math.min(over, maxUp)) + "px";
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+
+      
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+  
+    <script src="/assets/js/cif-viewer/plotly.min.js"></script>
+  
+    <script src="/assets/js/cif-viewer/app.js"></script>
+  
+    <script src="/assets/js/crystal-gallery.js"></script>
+  
+
+
+
+</body>
+</html>

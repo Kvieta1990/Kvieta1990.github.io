@@ -1,0 +1,35 @@
+# wolframite | InTaO4 | JVASP-10474
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-10474.xml
+data_InTaO4_JVASP-10474
+_chemical_formula_sum 'In Ta O4'
+_cell_formula_units_Z 2
+_cell_length_a 4.87136281
+_cell_length_b 5.858054968
+_cell_length_c 5.215232586
+_cell_angle_alpha 90
+_cell_angle_beta 91.2284208
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 1 2/c 1'
+_space_group_name_Hall '-P 2yc'
+_space_group_IT_number 13
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Ta1 Ta 2 0.5 0.827411123 0.25 1
+In2 In 2 0 0.322914055 0.25 1
+O3 O 4 0.240965647 0.620119135 0.099260961 1
+O4 O 4 0.28548494 0.102538406 0.06369603 1

@@ -1,0 +1,39 @@
+# fergusonite | SmNbO4 | JVASP-11168
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11168.xml
+data_SmNbO4_JVASP-11168
+_chemical_formula_sum 'Sm Nb O4'
+_cell_formula_units_Z 4
+_cell_length_a 7.230102728
+_cell_length_b 11.261558614
+_cell_length_c 5.188757311
+_cell_angle_alpha 90
+_cell_angle_beta 131.386235564
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Sm1 Sm 4 0.5 0.371182563 0.75 1
+Nb2 Nb 4 0 0.394101841 0.75 1
+O3 O 8 0.755231151 0.468033572 0.30021261 1
+O4 O 8 0.156122757 0.290430542 0.65994516 1

@@ -1,0 +1,73 @@
+name: "Bixbyite"
+group: "Cubic · Ia-3 (No. 206)"
+description: "Ordered oxygen vacancies create two distinct kinds of six-coordinate metal sites in a cubic cell."
+characteristics:
+  Vacancy pattern: "One quarter of the anion sites of a fluorite-like parent lattice are empty. The positions of the two missing corners of each oxygen cube distinguish the metal sites."
+  Site count: "The conventional cell contains 8 metals on one site type, 24 on the other and 48 oxygen atoms."
+introduction:
+  title: "Bixbyite (Mn₂O₃)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/G3EF/"
+representative: Mn2O3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Mn2O3"
+    cif: Mn2O3.cif
+    lengths: [9.4672, 9.4672, 9.4672]
+    source: JVASP-91416
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91416.xml
+    gap: 0.000
+  - formula: "Y2O3"
+    cif: Y2O3.cif
+    lengths: [10.6446, 10.6446, 10.6446]
+    source: JVASP-20793
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20793.xml
+    gap: 4.307
+  - formula: "Sc2O3"
+    cif: Sc2O3.cif
+    lengths: [9.8811, 9.8811, 9.8811]
+    source: JVASP-20290
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20290.xml
+    gap: 3.846
+  - formula: "Lu2O3"
+    cif: Lu2O3.cif
+    lengths: [10.3264, 10.3264, 10.3264]
+    source: JVASP-20150
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20150.xml
+    gap: 4.224
+  - formula: "Yb2O3"
+    cif: Yb2O3.cif
+    lengths: [10.6184, 10.6184, 10.6184]
+    source: JVASP-88429
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88429.xml
+    gap: 0.000
+  - formula: "Er2O3"
+    cif: Er2O3.cif
+    lengths: [10.5095, 10.5095, 10.5095]
+    source: JVASP-20325
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20325.xml
+    gap: 4.138
+  - formula: "Ho2O3"
+    cif: Ho2O3.cif
+    lengths: [10.5819, 10.5819, 10.5819]
+    source: JVASP-20339
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20339.xml
+    gap: 4.094
+  - formula: "Tm2O3"
+    cif: Tm2O3.cif
+    lengths: [10.4392, 10.4392, 10.4392]
+    source: JVASP-20193
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20193.xml
+    gap: 4.194
+  - formula: "Sm2O3"
+    cif: Sm2O3.cif
+    lengths: [10.9668, 10.9668, 10.9668]
+    source: JVASP-20291
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20291.xml
+    gap: 3.876
+  - formula: "Tb2O3"
+    cif: Tb2O3.cif
+    lengths: [10.7139, 10.7139, 10.7139]
+    source: JVASP-20116
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20116.xml
+    gap: 4.030

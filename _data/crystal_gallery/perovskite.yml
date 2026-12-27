@@ -1,0 +1,74 @@
+name: "Perovskite (cubic)"
+group: "Cubic · Pm-3m (No. 221)"
+description: "In cubic ABO₃ perovskites, corner-sharing BO₆ octahedra form a continuous three-dimensional framework."
+characteristics:
+  Coordination: "Six oxygen atoms surround each B cation. The larger A cation sits in a cavity lined by 12 oxygen atoms."
+  Connectivity: "Each oxygen bridges two B sites. The B–O–B angle is 180° in the ideal cubic structure."
+  In the viewer: "For SrTiO₃, set the repeats to 2 × 2 × 2 and turn on polyhedra with Ti centers and O corners. Follow a row of TiO₆ octahedra to see the shared corners."
+introduction:
+  title: "Perovskite structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Perovskite_(structure)#Structure"
+representative: SrTiO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "SrTiO3"
+    cif: SrTiO3.cif
+    lengths: [3.9316, 3.9316, 3.9316]
+    source: JVASP-8082
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8082.xml
+    gap: 1.814
+  - formula: "BaTiO3"
+    cif: BaTiO3.cif
+    lengths: [4.0246, 4.0246, 4.0246]
+    source: JVASP-8029
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8029.xml
+    gap: 1.764
+  - formula: "BaZrO3"
+    cif: BaZrO3.cif
+    lengths: [4.2283, 4.2283, 4.2283]
+    source: JVASP-2292
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2292.xml
+    gap: 3.250
+  - formula: "KTaO3"
+    cif: KTaO3.cif
+    lengths: [4.0195, 4.0195, 4.0195]
+    source: JVASP-1127
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1127.xml
+    gap: 2.228
+  - formula: "SrVO3"
+    cif: SrVO3.cif
+    lengths: [3.8570, 3.8570, 3.8570]
+    source: JVASP-7848
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7848.xml
+    gap: 0.000
+  - formula: "SrMoO3"
+    cif: SrMoO3.cif
+    lengths: [3.9915, 3.9915, 3.9915]
+    source: JVASP-7851
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7851.xml
+    gap: 0.000
+  - formula: "BaSnO3"
+    cif: BaSnO3.cif
+    lengths: [4.1736, 4.1736, 4.1736]
+    source: JVASP-86325
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86325.xml
+    gap: 0.578
+  - formula: "SrFeO3"
+    cif: SrFeO3.cif
+    lengths: [3.8303, 3.8303, 3.8303]
+    source: JVASP-27048
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27048.xml
+    gap: 0.000
+  - formula: "SrRuO3"
+    cif: SrRuO3.cif
+    lengths: [3.9542, 3.9542, 3.9542]
+    source: JVASP-87209
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-87209.xml
+    gap: 0.000
+  - formula: "LaAlO3"
+    cif: LaAlO3.cif
+    lengths: [3.8054, 3.8054, 3.8054]
+    source: JVASP-86503
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86503.xml
+    gap: 3.496

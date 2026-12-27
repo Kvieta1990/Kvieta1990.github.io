@@ -1,0 +1,41 @@
+# pyroxene | CaZnSi2O6 | JVASP-27483
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27483.xml
+data_CaZnSi2O6_JVASP-27483
+_chemical_formula_sum 'Ca Zn Si2 O6'
+_cell_formula_units_Z 4
+_cell_length_a 9.901549499
+_cell_length_b 8.996230885
+_cell_length_c 5.294275657
+_cell_angle_alpha 90
+_cell_angle_beta 105.519042307
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Ca1 Ca 4 0.5 0.199908519 0.25 1
+Zn2 Zn 4 0.5 0.594268222 0.25 1
+Si3 Si 8 0.286647619 0.093340245 0.729319366 1
+O4 O 8 0.116673037 0.909858847 0.144480501 1
+O5 O 8 0.350457719 0.978766262 0.990774739 1
+O6 O 8 0.360851207 0.249682857 0.826503059 1

@@ -1,0 +1,73 @@
+name: "Aluminum trifluoride (rhombohedral)"
+group: "Trigonal · R-3c (No. 167)"
+description: "Tilted MF₆ octahedra share all six corners in a three-dimensional framework."
+characteristics:
+  Coordination: "In AlF₃, every Al has six F neighbors and each F bridges two Al atoms. The tilts bend the Al–F–Al links."
+  Compare with perovskite: "The network has the same corner connectivity as the octahedra in perovskite. The large cavities that would hold A cations are empty."
+introduction:
+  title: "Aluminium fluoride"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Aluminium_fluoride#Structure"
+representative: AlF3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "AlF3"
+    cif: AlF3.cif
+    lengths: [4.8809, 4.8809, 12.6301]
+    source: JVASP-20310
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20310.xml
+    gap: 8.240
+  - formula: "FeF3"
+    cif: FeF3.cif
+    lengths: [5.0076, 5.0076, 13.5912]
+    source: JVASP-25825
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-25825.xml
+    gap: 0.224
+  - formula: "TiF3"
+    cif: TiF3.cif
+    lengths: [5.2939, 5.2939, 13.7758]
+    source: JVASP-57274
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57274.xml
+    gap: 0.000
+  - formula: "CoF3"
+    cif: CoF3.cif
+    lengths: [4.8499, 4.8499, 13.0922]
+    source: JVASP-57093
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57093.xml
+    gap: 0.000
+  - formula: "CrF3"
+    cif: CrF3.cif
+    lengths: [4.8850, 4.8850, 13.3764]
+    source: JVASP-57591
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57591.xml
+    gap: 1.074
+  - formula: "MoF3"
+    cif: MoF3.cif
+    lengths: [5.1415, 5.1415, 14.9069]
+    source: JVASP-22595
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22595.xml
+    gap: 0.000
+  - formula: "RhF3"
+    cif: RhF3.cif
+    lengths: [4.8888, 4.8888, 13.6962]
+    source: JVASP-2163
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2163.xml
+    gap: 0.927
+  - formula: "RuF3"
+    cif: RuF3.cif
+    lengths: [4.9579, 4.9579, 13.8635]
+    source: JVASP-14889
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14889.xml
+    gap: 0.000
+  - formula: "GaF3"
+    cif: GaF3.cif
+    lengths: [4.9205, 4.9205, 13.3086]
+    source: JVASP-2097
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2097.xml
+    gap: 5.030
+  - formula: "InF3"
+    cif: InF3.cif
+    lengths: [5.2039, 5.2039, 14.8144]
+    source: JVASP-2502
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2502.xml
+    gap: 4.183

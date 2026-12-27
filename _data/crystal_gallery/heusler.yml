@@ -1,0 +1,73 @@
+name: "Full Heusler (L2₁)"
+group: "Cubic · Fm-3m (No. 225)"
+description: "In X₂YZ, X occupies both tetrahedral sublattices of a rock-salt arrangement of Y and Z."
+characteristics:
+  Coordination: "In Cu₂MnAl, each Cu has four Mn and four Al neighbors. The eight neighbors form a cube with alternating Mn and Al corners."
+  Site order: "The conventional cubic cell contains eight Cu, four Mn and four Al atoms. The two Cu sublattices are related by inversion."
+introduction:
+  title: "Heusler structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Heusler_structure"
+representative: Cu2MnAl.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Cu2MnAl"
+    cif: Cu2MnAl.cif
+    lengths: [5.9323, 5.9323, 5.9323]
+    source: JVASP-15235
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15235.xml
+    gap: 0.000
+  - formula: "Co2MnSi"
+    cif: Co2MnSi.cif
+    lengths: [5.6345, 5.6345, 5.6345]
+    source: JVASP-15397
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15397.xml
+    gap: 0.000
+  - formula: "Co2MnGe"
+    cif: Co2MnGe.cif
+    lengths: [5.7309, 5.7309, 5.7309]
+    source: JVASP-17527
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17527.xml
+    gap: 0.000
+  - formula: "Co2MnAl"
+    cif: Co2MnAl.cif
+    lengths: [5.6929, 5.6929, 5.6929]
+    source: JVASP-15246
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15246.xml
+    gap: 0.000
+  - formula: "Co2FeSi"
+    cif: Co2FeSi.cif
+    lengths: [5.6203, 5.6203, 5.6203]
+    source: JVASP-15575
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15575.xml
+    gap: 0.000
+  - formula: "Co2FeAl"
+    cif: Co2FeAl.cif
+    lengths: [5.6923, 5.6923, 5.6923]
+    source: JVASP-16360
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16360.xml
+    gap: 0.000
+  - formula: "Ni2MnGa"
+    cif: Ni2MnGa.cif
+    lengths: [5.7883, 5.7883, 5.7883]
+    source: JVASP-17637
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17637.xml
+    gap: 0.000
+  - formula: "Ni2MnSn"
+    cif: Ni2MnSn.cif
+    lengths: [6.0466, 6.0466, 6.0466]
+    source: JVASP-17710
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17710.xml
+    gap: 0.000
+  - formula: "Fe2VAl"
+    cif: Fe2VAl.cif
+    lengths: [5.7009, 5.7009, 5.7009]
+    source: JVASP-15637
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15637.xml
+    gap: 0.000
+  - formula: "Co2TiSn"
+    cif: Co2TiSn.cif
+    lengths: [6.0765, 6.0765, 6.0765]
+    source: JVASP-18102
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18102.xml
+    gap: 0.000

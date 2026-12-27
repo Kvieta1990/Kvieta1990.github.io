@@ -1,0 +1,73 @@
+name: "Zircon"
+group: "Tetragonal · I41/amd (No. 141)"
+description: "Tetrahedra and eight-coordinate polyhedra alternate in chains parallel to c."
+characteristics:
+  Coordination: "In ZrSiO₄, four short and four longer Zr–O contacts surround Zr. The SiO₄ tetrahedra are isolated from one another."
+  Connectivity: "Each SiO₄ tetrahedron shares opposite edges with ZrO₈ polyhedra along the chain. Look along a for a side view."
+introduction:
+  title: "Zircon"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Zircon#Properties"
+representative: ZrSiO4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZrSiO4"
+    cif: ZrSiO4.cif
+    lengths: [6.6555, 6.6555, 6.0502]
+    source: JVASP-9686
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9686.xml
+    gap: 4.701
+  - formula: "HfSiO4"
+    cif: HfSiO4.cif
+    lengths: [6.5948, 6.5948, 6.0226]
+    source: JVASP-21009
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21009.xml
+    gap: 5.447
+  - formula: "ThSiO4"
+    cif: ThSiO4.cif
+    lengths: [7.1729, 7.1729, 6.3851]
+    source: JVASP-9741
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9741.xml
+    gap: 5.293
+  - formula: "YVO4"
+    cif: YVO4.cif
+    lengths: [7.1652, 7.1652, 6.3339]
+    source: JVASP-11787
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11787.xml
+    gap: 2.776
+  - formula: "LuVO4"
+    cif: LuVO4.cif
+    lengths: [7.0198, 7.0198, 6.2447]
+    source: JVASP-11738
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11738.xml
+    gap: 2.747
+  - formula: "NdVO4"
+    cif: NdVO4.cif
+    lengths: [7.3915, 7.3915, 6.4856]
+    source: JVASP-11673
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11673.xml
+    gap: 2.821
+  - formula: "PrVO4"
+    cif: PrVO4.cif
+    lengths: [7.4389, 7.4389, 6.5235]
+    source: JVASP-11798
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11798.xml
+    gap: 2.830
+  - formula: "TbVO4"
+    cif: TbVO4.cif
+    lengths: [7.1928, 7.1928, 6.3449]
+    source: JVASP-11781
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11781.xml
+    gap: 2.786
+  - formula: "YPO4"
+    cif: YPO4.cif
+    lengths: [6.9133, 6.9133, 6.0743]
+    source: JVASP-21514
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21514.xml
+    gap: 6.012
+  - formula: "YAsO4"
+    cif: YAsO4.cif
+    lengths: [7.1028, 7.1028, 6.3762]
+    source: JVASP-10202
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-10202.xml
+    gap: 3.908

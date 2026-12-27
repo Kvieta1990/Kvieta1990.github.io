@@ -1,0 +1,73 @@
+name: "Antiperovskite"
+group: "Cubic · Pm-3m (No. 221)"
+description: "In an antiperovskite, six metal atoms surround a light element such as carbon or nitrogen."
+characteristics:
+  Site arrangement: "In Mn₃GaN, Ga occupies the cube corners, Mn the face centers and N the body center."
+  Connectivity: "Neighboring NMn₆ octahedra meet at Mn corners. Each Mn lies on a straight N–Mn–N link."
+introduction:
+  title: "Antiperovskites"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Perovskite_(structure)#Antiperovskites"
+representative: Mn3GaN.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Mn3GaN"
+    cif: Mn3GaN.cif
+    lengths: [3.7749, 3.7749, 3.7749]
+    source: JVASP-51043
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-51043.xml
+    gap: 0.000
+  - formula: "Mn3ZnN"
+    cif: Mn3ZnN.cif
+    lengths: [3.7863, 3.7863, 3.7863]
+    source: JVASP-17328
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17328.xml
+    gap: 0.000
+  - formula: "Mn3CuN"
+    cif: Mn3CuN.cif
+    lengths: [3.7825, 3.7825, 3.7825]
+    source: JVASP-98233
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98233.xml
+    gap: 0.000
+  - formula: "Mn3NiN"
+    cif: Mn3NiN.cif
+    lengths: [3.8063, 3.8063, 3.8063]
+    source: JVASP-17684
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17684.xml
+    gap: 0.000
+  - formula: "Mn3SnN"
+    cif: Mn3SnN.cif
+    lengths: [3.8731, 3.8731, 3.8731]
+    source: JVASP-92372
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-92372.xml
+    gap: 0.000
+  - formula: "Mn3AgN"
+    cif: Mn3AgN.cif
+    lengths: [3.9763, 3.9763, 3.9763]
+    source: JVASP-16295
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16295.xml
+    gap: 0.000
+  - formula: "MgCNi3"
+    cif: MgCNi3.cif
+    lengths: [3.8202, 3.8202, 3.8202]
+    source: JVASP-16316
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16316.xml
+    gap: 0.000
+  - formula: "Fe3PtN"
+    cif: Fe3PtN.cif
+    lengths: [3.8499, 3.8499, 3.8499]
+    source: JVASP-55136
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55136.xml
+    gap: 0.000
+  - formula: "La3AlC"
+    cif: La3AlC.cif
+    lengths: [5.1964, 5.1964, 5.1964]
+    source: JVASP-98182
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98182.xml
+    gap: 0.000
+  - formula: "La3AlN"
+    cif: La3AlN.cif
+    lengths: [5.0962, 5.0962, 5.0962]
+    source: JVASP-15399
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15399.xml
+    gap: 0.000

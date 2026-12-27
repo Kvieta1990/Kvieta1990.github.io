@@ -1,0 +1,73 @@
+name: "Wurtzite"
+group: "Hexagonal · P63mc (No. 186)"
+description: "Fourfold tetrahedral coordination combines with hexagonal AB stacking along c."
+characteristics:
+  Coordination: "In ZnO, both Zn and O have four neighbors of the other species. One bond points along c and the other three are inclined."
+  Polarity: "The tetrahedra have a common orientation along c. The two ends of this polar axis are crystallographically distinct."
+introduction:
+  title: "Wurtzite structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Hexagonal_crystal_family#Wurtzite_structure"
+representative: ZnO.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZnO"
+    cif: ZnO.cif
+    lengths: [3.2695, 3.2695, 5.2891]
+    source: JVASP-1195
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1195.xml
+    gap: 0.965
+  - formula: "ZnS"
+    cif: ZnS.cif
+    lengths: [3.8350, 3.8350, 6.3038]
+    source: JVASP-22618
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22618.xml
+    gap: 2.139
+  - formula: "GaN"
+    cif: GaN.cif
+    lengths: [3.2113, 3.2113, 5.2404]
+    source: JVASP-30
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-30.xml
+    gap: 1.943
+  - formula: "AlN"
+    cif: AlN.cif
+    lengths: [3.1300, 3.1300, 5.0213]
+    source: JVASP-39
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-39.xml
+    gap: 4.474
+  - formula: "InN"
+    cif: InN.cif
+    lengths: [3.5716, 3.5716, 5.7843]
+    source: JVASP-1180
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1180.xml
+    gap: 0.000
+  - formula: "CdS"
+    cif: CdS.cif
+    lengths: [4.1775, 4.1775, 6.8196]
+    source: JVASP-95
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-95.xml
+    gap: 1.056
+  - formula: "CdSe"
+    cif: CdSe.cif
+    lengths: [4.3578, 4.3578, 7.1362]
+    source: JVASP-7671
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7671.xml
+    gap: 0.499
+  - formula: "SiC"
+    cif: SiC.cif
+    lengths: [3.0972, 3.0972, 5.0863]
+    source: JVASP-8118
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8118.xml
+    gap: 2.618
+  - formula: "AgI"
+    cif: AgI.cif
+    lengths: [4.6272, 4.6272, 7.6161]
+    source: JVASP-8561
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8561.xml
+    gap: 1.284
+  - formula: "ZnSe"
+    cif: ZnSe.cif
+    lengths: [4.0336, 4.0336, 6.6380]
+    source: JVASP-8047
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8047.xml
+    gap: 1.255

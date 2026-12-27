@@ -1,0 +1,73 @@
+name: "A15 (Cr₃Si)"
+group: "Cubic · Pm-3n (No. 223)"
+description: "Three sets of straight atomic chains run along mutually perpendicular cube axes."
+characteristics:
+  Site arrangement: "In Cr₃Si, six Cr atoms per cell form the chains. Si occupies the corners and body center of the cube."
+  In the viewer: "Increase the repeats to 2 × 2 × 2 and hide Si. The Cr spacing along each chain is half the cubic cell edge."
+introduction:
+  title: "A15 phases"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/A15_phases"
+representative: Cr3Si.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Cr3Si"
+    cif: Cr3Si.cif
+    lengths: [4.5138, 4.5138, 4.5138]
+    source: JVASP-18952
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18952.xml
+    gap: 0.000
+  - formula: "Nb3Sn"
+    cif: Nb3Sn.cif
+    lengths: [5.3320, 5.3320, 5.3320]
+    source: JVASP-19668
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19668.xml
+    gap: 0.000
+  - formula: "Nb3Ge"
+    cif: Nb3Ge.cif
+    lengths: [5.1842, 5.1842, 5.1842]
+    source: JVASP-19684
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19684.xml
+    gap: 0.000
+  - formula: "Nb3Al"
+    cif: Nb3Al.cif
+    lengths: [5.2169, 5.2169, 5.2169]
+    source: JVASP-19834
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19834.xml
+    gap: 0.000
+  - formula: "V3Si"
+    cif: V3Si.cif
+    lengths: [4.7058, 4.7058, 4.7058]
+    source: JVASP-14960
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14960.xml
+    gap: 0.000
+  - formula: "V3Ge"
+    cif: V3Ge.cif
+    lengths: [4.7582, 4.7582, 4.7582]
+    source: JVASP-19630
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19630.xml
+    gap: 0.000
+  - formula: "V3Ga"
+    cif: V3Ga.cif
+    lengths: [4.7723, 4.7723, 4.7723]
+    source: JVASP-18246
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18246.xml
+    gap: 0.000
+  - formula: "Mo3Si"
+    cif: Mo3Si.cif
+    lengths: [4.9179, 4.9179, 4.9179]
+    source: JVASP-19652
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19652.xml
+    gap: 0.000
+  - formula: "Nb3Pt"
+    cif: Nb3Pt.cif
+    lengths: [5.2057, 5.2057, 5.2057]
+    source: JVASP-15003
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15003.xml
+    gap: 0.000
+  - formula: "Mo3Ir"
+    cif: Mo3Ir.cif
+    lengths: [4.9956, 4.9956, 4.9956]
+    source: JVASP-20086
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20086.xml
+    gap: 0.000

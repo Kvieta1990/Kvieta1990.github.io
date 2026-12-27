@@ -206,10 +206,10 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
-								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
-								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
 								  
-                    <a class="dropdown-item" href="/info.html">Explore Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+                    <a class="dropdown-item" href="/info.html">Explore Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
 								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
 								  
                     <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
@@ -222,7 +222,8 @@
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
 								  
-                    <a class="dropdown-item" href="/cif.html">CIF Viewer</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+                    <a class="dropdown-item" href="/cif.html">CIF Viewer</a>
+                    <a class="dropdown-item" href="/crystal-gallery.html">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
 								  
                     <a class="dropdown-item" href="/structures.html">Structure Search</a>
             </div>
@@ -330,10 +331,17 @@ if (chromeAgent) {
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 11 6.4v13L16 29 5 22.4v-13L16 3Zm0 13 11-6.6m-11 6.6L5 9.4m11 6.6v13" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
   <h1>CIF Crystal Viewer</h1>
  </div>
- <div class="head-buttons"><button class="button" id="example" type="button">Example</button><button class="button primary" id="open" type="button">
+ 
+ <div class="head-buttons">
+  <button class="button" id="example" type="button">Example</button>
+  
+  <button class="button primary" id="open" type="button">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Open CIF</button>
-  <input type="file" id="file" accept=".cif,.mmcif,text/plain" hidden></div>
+  <input type="file" id="file" accept=".cif,.mmcif,text/plain" hidden>
+  
+ </div>
 </header>
+
 <main>
  <aside aria-label="Structure controls">
   <p id="file-name" class="file"></p><h2 id="structure-name" class="structure">Crystal structure</h2><p id="space-group" class="group"></p>
@@ -343,6 +351,88 @@ if (chromeAgent) {
   </section>
   <section class="section"><h2>Density</h2>
   <dl class="density"><div><dt>Cell volume</dt><dd id="volume">—</dd></div><div><dt>Number density</dt><dd id="number-density">—</dd></div><div><dt>Mass density</dt><dd id="mass-density">—</dd></div></dl>
+ </section>
+ <section class="section">
+  <div class="elements-heading">
+   <h2>Elements</h2>
+   <button class="button" type="button" id="reset-element-colors" title="Restore default colors for the elements in this structure" disabled>Reset colors</button>
+  </div>
+  <div class="element-list" id="elements"></div>
+  <p class="footnote">Click a swatch to change its color or a symbol to show or hide that element.</p>
+  <p class="footnote">Click a site to see its fractional coordinates and occupancies.</p>
+ </section>
+ <section class="section" id="bond-controls">
+  <div class="bond-heading">
+   <label class="check"><input type="checkbox" id="bonds" checked>Show bonds</label>
+   <span id="bond-count" role="status"></span>
+  </div>
+  <details id="bond-pairs">
+   <summary>Bond pairs</summary>
+   <form id="bond-form">
+    <div class="bond-fields">
+     <label>Atom 1<select id="bond-first" required></select></label>
+     <label>Atom 2<select id="bond-second" required></select></label>
+     <label>Min (Å)<input id="bond-min" type="number" min="0" step="any" required></label>
+     <label>Max (Å)<input id="bond-max" type="number" min="0" step="any" required></label>
+    </div>
+    <div class="bond-actions">
+     <button class="button primary" id="bond-save" type="submit">Update pair</button>
+     <button class="button" id="bond-reset" type="button">Reset</button>
+    </div>
+   </form>
+   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset restores automatic ranges for all pairs.</p>
+  </details>
+  <div class="range">
+   <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
+   <input type="range" id="bond-thickness" min=".024" max=".404" step=".005" value=".134">
+  </div>
+ </section>
+ <section class="section">
+  <label class="check"><input type="checkbox" id="polyhedra">Show polyhedra</label>
+  <div id="polyhedra-controls" hidden>
+   <label class="block-row">Draw polyhedra
+    <select id="polyhedra-mode">
+     <option value="coordination">Around central atoms</option>
+     <option value="tetrahedra">Tetrahedra by vertices</option>
+    </select>
+   </label>
+   <div id="polyhedra-coordination">
+    <label class="block-row">Polyhedron corners<select id="polyhedra-corners"></select></label>
+    <p class="footnote">Corners are neighbors within the inferred bond distance.</p>
+    <p class="footnote">Centers (click to show or hide)</p>
+   </div>
+   <div id="polyhedra-vertices" hidden>
+    <p class="footnote">Join four nearby atoms of the same element. The center can be empty.</p>
+    <label class="block-row">Maximum edge length (Å)
+     <input id="tetrahedron-edge" type="number" min="0.4" max="10" step="any" placeholder="Auto" aria-describedby="tetrahedron-help">
+    </label>
+    <p class="footnote" id="tetrahedron-help">Leave blank for the nearest same-element distance plus 10%, up to 6 Å.</p>
+    <label class="check"><input id="tetrahedron-only" type="checkbox" checked>Show only vertex atoms</label>
+    <label class="check"><input id="tetrahedron-boundary" type="checkbox">Include boundary tetrahedra</label>
+    <p class="footnote">Vertex elements (tetrahedra per cell)</p>
+   </div>
+   <div class="element-list" id="polyhedra-centers"></div>
+   <p class="footnote" id="tetrahedron-status" role="status" hidden></p>
+   <div class="range">
+    <div class="range-heading"><label for="polyhedra-opacity">Face opacity</label><output id="polyhedra-opacity-value" for="polyhedra-opacity">55%</output></div>
+    <input type="range" id="polyhedra-opacity" min="0" max="100" step="5" value="55">
+    <p class="footnote">Set to 0% for edges only.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section">
+  <label class="check"><input type="checkbox" id="lattice-planes" aria-controls="plane-controls">Show lattice planes</label>
+  <div id="plane-controls" hidden>
+   <form id="plane-form" aria-label="Miller indices">
+    <label>h<input id="plane-h" type="number" step="1" required></label>
+    <label>k<input id="plane-k" type="number" step="1" required></label>
+    <label>l<input id="plane-l" type="number" step="1" required></label>
+    <button type="submit" class="button primary">Apply</button>
+   </form>
+   <p class="footnote" id="plane-message" role="status"></p>
+   <div id="plane-list"></div>
+   <p class="footnote">Apply each set of Miller indices to add a plane. Choose Plane to measure the angle between two planes.</p>
+  </div>
  </section>
  <section class="section"><h2>Background</h2>
   <label class="color-row">Color <input id="background" type="color" value="#ffffff"></label>
@@ -357,22 +447,6 @@ if (chromeAgent) {
     <input type="range" id="frame-thickness" min=".005" max=".400" step=".005" value=".025">
    </div>
    <label class="check"><input type="checkbox" id="boundary" checked>Show boundary sites</label>
-   <label class="check"><input type="checkbox" id="bonds" checked>Show inferred bonds</label>
-   <div class="range">
-    <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
-    <input type="range" id="bond-thickness" min=".024" max=".404" step=".005" value=".134">
-   </div>
-   <label class="check"><input type="checkbox" id="polyhedra">Show polyhedra</label>
-   <div id="polyhedra-controls" hidden>
-    <label class="block-row">Polyhedron corners<select id="polyhedra-corners"></select></label>
-    <p class="footnote">Centers (click to show or hide)</p>
-    <div class="element-list" id="polyhedra-centers"></div>
-    <div class="range">
-     <div class="range-heading"><label for="polyhedra-opacity">Polyhedron opacity</label><output id="polyhedra-opacity-value" for="polyhedra-opacity">55%</output></div>
-     <input type="range" id="polyhedra-opacity" min="10" max="100" step="5" value="55">
-    </div>
-    <p class="footnote">Corners are the neighbors within the inferred bond distance.</p>
-   </div>
    <label class="block-row">Atom display
     <select id="atom-display"><option value="normal">Normal</option><option value="ellipsoid">ADP ellipsoids</option></select>
    </label>
@@ -383,9 +457,8 @@ if (chromeAgent) {
     </div>
     <p class="footnote">Mixed sites combine available ADPs by occupancy.</p>
    </div>
-   <label class="range">Normal sphere size <input type="range" id="radius" min=".4" max="1.7" step=".05" value="1"></label>
+   <label class="range">Normal sphere size <input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></label>
   </section>
-  <section class="section"><h2>Elements</h2><div class="element-list" id="elements"></div><p class="footnote">Click a site to see its fractional coordinates and occupancies.</p></section>
  </aside>
  <div class="workspace">
   <div class="tools">
@@ -404,19 +477,25 @@ if (chromeAgent) {
    <button class="button" id="snapshot" type="button">Save PNG</button></div>
   </div>
   <div class="measure">
-    <fieldset aria-label="Atom selection mode">
-     <label><input type="radio" name="pick-mode" value="inspect" checked>Inspect</label>
-     <label><input type="radio" name="pick-mode" value="distance">Distance</label>
-     <label><input type="radio" name="pick-mode" value="angle">Angle</label>
+    <fieldset aria-label="Viewer interaction mode">
+      <label><input type="radio" name="pick-mode" value="inspect" checked>Inspect</label>
+      <label><input type="radio" name="pick-mode" value="select">Select</label>
+      <label><input type="radio" name="pick-mode" value="edit-bonds">+/- bonds</label>
+      <label><input type="radio" name="pick-mode" value="distance">Distance</label>
+      <label><input type="radio" name="pick-mode" value="angle">Angle</label>
+      <label><input type="radio" name="pick-mode" value="dihedral">Dihedral</label>
+      <label title="Show at least two lattice planes to measure their angle"><input type="radio" name="pick-mode" value="plane" id="plane-mode" disabled>Plane</label>
     </fieldset>
     <output id="measure-result" aria-live="polite"></output>
-    <button class="button" type="button" id="clear-measure">Clear</button>
+    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Reset</button>
   </div>
   <div class="viewport" id="viewport">
+   <div id="selection-box" hidden></div>
    <div id="hover-tip" class="hover-tip" hidden></div>
-   <div id="selection" class="selection" hidden><button id="close-detail" type="button" aria-label="Clear selection">×</button><strong id="selected-label"></strong><p id="selected-mix"></p><p>Fractional <span id="selected-frac"></span></p></div>
+   <div id="selection" class="selection" hidden><button id="close-detail" type="button" aria-label="Clear selection">×</button><strong id="selected-label"></strong><p id="selected-mix"></p><p id="selected-coordinates">Fractional <span id="selected-frac"></span></p><p id="selected-plane" hidden></p></div>
   </div>
-  <div class="under-view"><span>Crystal viewer</span><span id="message" role="status"></span><span>Drag to rotate · Scroll to zoom · Middle-drag to pan</span></div>
+  <div class="under-view"><span>Crystal viewer</span><span id="message" role="status"></span><span id="viewer-gestures">Drag to rotate · Scroll to zoom · Middle-drag to pan</span></div>
+  
  </div>
 </main>
 </div>
@@ -512,6 +591,7 @@ if (chromeAgent) {
   });
 })();
 </script>
+
 
 
       

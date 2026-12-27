@@ -1,0 +1,35 @@
+# wolframite | NiWO4 | JVASP-151835
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151835.xml
+data_NiWO4_JVASP-151835
+_chemical_formula_sum 'Ni W O4'
+_cell_formula_units_Z 2
+_cell_length_a 4.553046561
+_cell_length_b 5.660235193
+_cell_length_c 4.962576417
+_cell_angle_alpha 90
+_cell_angle_beta 90.024985115
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 1 2/c 1'
+_space_group_name_Hall '-P 2yc'
+_space_group_IT_number 13
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Ni1 Ni 2 0.5 0.347518151 0.25 1
+W2 W 2 0 0.82349333 0.25 1
+O3 O 4 0.224909843 0.889601813 0.572369208 1
+O4 O 4 0.262334229 0.619183651 0.09173224 1

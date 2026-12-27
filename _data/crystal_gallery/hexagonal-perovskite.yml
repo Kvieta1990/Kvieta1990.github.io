@@ -1,0 +1,73 @@
+name: "Hexagonal perovskite (2H)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Each octahedron shares two opposite faces with its neighbors, forming straight columns along c."
+characteristics:
+  Connectivity: "Three anions form each shared face. The columns remain separate, with large A cations between them."
+  In the viewer: "In BaNiO₃, increase the c repeat to 3 and look along a. Follow the row of Ni atoms through the centers of the NiO₆ octahedra."
+introduction:
+  title: "2H hexagonal BaNiO₃ (PDF, p. 2)"
+  source: "U.S. Department of Energy OSTI"
+  url: "https://www.osti.gov/pages/servlets/purl/2577263#page=2"
+representative: BaNiO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "BaNiO3"
+    cif: BaNiO3.cif
+    lengths: [5.6839, 5.6839, 4.8341]
+    source: JVASP-11820
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11820.xml
+    gap: 1.091
+  - formula: "BaMnO3"
+    cif: BaMnO3.cif
+    lengths: [5.7318, 5.7318, 4.8917]
+    source: JVASP-11794
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11794.xml
+    gap: 0.111
+  - formula: "BaCoO3"
+    cif: BaCoO3.cif
+    lengths: [5.6830, 5.6830, 4.7641]
+    source: JVASP-23186
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23186.xml
+    gap: 0.000
+  - formula: "BaTiS3"
+    cif: BaTiS3.cif
+    lengths: [6.7711, 6.7711, 5.7995]
+    source: JVASP-58353
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-58353.xml
+    gap: 0.000
+  - formula: "BaVS3"
+    cif: BaVS3.cif
+    lengths: [6.7232, 6.7232, 5.6592]
+    source: JVASP-57754
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57754.xml
+    gap: 0.000
+  - formula: "BaVSe3"
+    cif: BaVSe3.cif
+    lengths: [6.9972, 6.9972, 5.9494]
+    source: JVASP-89142
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-89142.xml
+    gap: 0.000
+  - formula: "CsNiF3"
+    cif: CsNiF3.cif
+    lengths: [6.1962, 6.1962, 5.2266]
+    source: JVASP-25614
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-25614.xml
+    gap: 0.000
+  - formula: "RbNiCl3"
+    cif: RbNiCl3.cif
+    lengths: [6.8975, 6.8975, 5.8686]
+    source: JVASP-12533
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12533.xml
+    gap: 0.788
+  - formula: "RbNiBr3"
+    cif: RbNiBr3.cif
+    lengths: [7.2752, 7.2752, 6.1806]
+    source: JVASP-12759
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12759.xml
+    gap: 0.505
+  - formula: "RbMnBr3"
+    cif: RbMnBr3.cif
+    lengths: [7.4304, 7.4304, 6.4050]
+    source: JVASP-13052
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13052.xml
+    gap: 0.878

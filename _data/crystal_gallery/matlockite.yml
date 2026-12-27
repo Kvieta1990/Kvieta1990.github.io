@@ -1,0 +1,73 @@
+name: "Matlockite (PbFCl)"
+group: "Tetragonal · P4/nmm (No. 129)"
+description: "A square anion net lies between two metal planes, with halide layers on the outside of each slab."
+characteristics:
+  Coordination: "In PbFCl, four Pb atoms form a tetrahedron around each F. The Pb sites have four close F neighbors and a more distant group of Cl neighbors."
+  In the viewer: "Look perpendicular to c and follow the Cl–Pb–F–Pb–Cl sequence across one slab."
+introduction:
+  title: "Matlockite layers in BiOCl"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Bismuth_oxychloride#Structure"
+representative: PbFCl.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "PbFCl"
+    cif: PbFCl.cif
+    lengths: [4.1188, 4.1188, 7.2450]
+    source: JVASP-3552
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3552.xml
+    gap: 3.816
+  - formula: "PbFBr"
+    cif: PbFBr.cif
+    lengths: [4.2004, 4.2004, 7.6146]
+    source: JVASP-3579
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3579.xml
+    gap: 2.945
+  - formula: "BiOCl"
+    cif: BiOCl.cif
+    lengths: [3.9274, 3.9274, 7.4028]
+    source: JVASP-3534
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3534.xml
+    gap: 2.870
+  - formula: "BiOBr"
+    cif: BiOBr.cif
+    lengths: [3.9580, 3.9580, 8.2197]
+    source: JVASP-3621
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3621.xml
+    gap: 2.293
+  - formula: "BiOI"
+    cif: BiOI.cif
+    lengths: [4.0300, 4.0300, 9.2871]
+    source: JVASP-3567
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3567.xml
+    gap: 1.576
+  - formula: "LaOCl"
+    cif: LaOCl.cif
+    lengths: [4.1141, 4.1141, 6.9238]
+    source: JVASP-149148
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-149148.xml
+    gap: 4.022
+  - formula: "LaOBr"
+    cif: LaOBr.cif
+    lengths: [4.1607, 4.1607, 7.4412]
+    source: JVASP-91318
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91318.xml
+    gap: 4.020
+  - formula: "NdOCl"
+    cif: NdOCl.cif
+    lengths: [4.0575, 4.0575, 6.7833]
+    source: JVASP-3603
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3603.xml
+    gap: 4.721
+  - formula: "SmOCl"
+    cif: SmOCl.cif
+    lengths: [3.9939, 3.9939, 6.7187]
+    source: JVASP-3861
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3861.xml
+    gap: 4.863
+  - formula: "YOCl"
+    cif: YOCl.cif
+    lengths: [3.9077, 3.9077, 6.6332]
+    source: JVASP-34892
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-34892.xml
+    gap: 5.089

@@ -1,0 +1,73 @@
+name: "Double perovskite (cubic)"
+group: "Cubic · Fm-3m (No. 225)"
+description: "Two kinds of corner-sharing octahedra alternate in a rock-salt pattern in cubic A₂BB′O₆."
+characteristics:
+  Cation order: "Each B site has six nearest B′ sites across oxygen bridges. This ordering doubles the repeat along each parent cubic axis."
+  In the viewer: "In Ba₂FeMoO₆, look along a cube axis and trace the alternating Fe–O–Mo links. Ba occupies the large cavities."
+introduction:
+  title: "Double perovskites"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Perovskite_(structure)#Double_perovskites"
+representative: Ba2FeMoO6.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Ba2FeMoO6"
+    cif: Ba2FeMoO6.cif
+    lengths: [7.9737, 7.9737, 7.9737]
+    source: JVASP-23190
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23190.xml
+    gap: 0.307
+  - formula: "Sr2FeMoO6"
+    cif: Sr2FeMoO6.cif
+    lengths: [7.7638, 7.7638, 7.7638]
+    source: JVASP-59579
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59579.xml
+    gap: 0.441
+  - formula: "Ba2MgWO6"
+    cif: Ba2MgWO6.cif
+    lengths: [8.1710, 8.1710, 8.1710]
+    source: JVASP-87169
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-87169.xml
+    gap: 2.822
+  - formula: "Ba2CaWO6"
+    cif: Ba2CaWO6.cif
+    lengths: [8.4625, 8.4625, 8.4625]
+    source: JVASP-11732
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11732.xml
+    gap: 0.569
+  - formula: "Ba2ZnWO6"
+    cif: Ba2ZnWO6.cif
+    lengths: [8.1968, 8.1968, 8.1968]
+    source: JVASP-151611
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151611.xml
+    gap: 0.456
+  - formula: "Ba2MgReO6"
+    cif: Ba2MgReO6.cif
+    lengths: [8.1486, 8.1486, 8.1486]
+    source: JVASP-23797
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23797.xml
+    gap: 1.932
+  - formula: "Ba2NaOsO6"
+    cif: Ba2NaOsO6.cif
+    lengths: [8.3439, 8.3439, 8.3439]
+    source: JVASP-23798
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23798.xml
+    gap: 1.104
+  - formula: "Ba2YIrO6"
+    cif: Ba2YIrO6.cif
+    lengths: [8.4127, 8.4127, 8.4127]
+    source: JVASP-151341
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151341.xml
+    gap: 0.000
+  - formula: "Ba2CaReO6"
+    cif: Ba2CaReO6.cif
+    lengths: [8.4355, 8.4355, 8.4355]
+    source: JVASP-86941
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86941.xml
+    gap: 0.000
+  - formula: "Ba2LiReO6"
+    cif: Ba2LiReO6.cif
+    lengths: [8.1831, 8.1831, 8.1831]
+    source: JVASP-86930
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86930.xml
+    gap: 1.878

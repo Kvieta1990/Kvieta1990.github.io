@@ -1,0 +1,73 @@
+name: "TiNiSi"
+group: "Orthorhombic · Pnma (No. 62)"
+description: "A puckered network of alternating Ni and Si atoms surrounds channels occupied by Ti in the prototype."
+characteristics:
+  Coordination: "In TiNiSi, each Ni has four close Si neighbors and each Si has four close Ni neighbors. Their distances split into two pairs."
+  Site symmetry: "All three species occupy separate mirror-plane sites. Inspect the y coordinates to find the two planes at ¼ and ¾ of the b repeat."
+introduction:
+  title: "The TiNiSi framework in a CaMgGe derivative"
+  source: "IUCr"
+  url: "https://journals.iucr.org/e/issues/2009/12/00/hb5206/index.html"
+representative: TiNiSi.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "TiNiSi"
+    cif: TiNiSi.cif
+    lengths: [6.1755, 3.6748, 7.0391]
+    source: JVASP-26997
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-26997.xml
+    gap: 0.000
+  - formula: "TiNiGe"
+    cif: TiNiGe.cif
+    lengths: [6.2611, 3.7495, 7.1675]
+    source: JVASP-95736
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-95736.xml
+    gap: 0.000
+  - formula: "ZrNiSi"
+    cif: ZrNiSi.cif
+    lengths: [6.4881, 3.8183, 7.2824]
+    source: JVASP-152578
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152578.xml
+    gap: 0.000
+  - formula: "ZrNiGe"
+    cif: ZrNiGe.cif
+    lengths: [6.5703, 3.8962, 7.3620]
+    source: JVASP-150977
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150977.xml
+    gap: 0.000
+  - formula: "HfNiSi"
+    cif: HfNiSi.cif
+    lengths: [6.4236, 3.7930, 7.2142]
+    source: JVASP-147456
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-147456.xml
+    gap: 0.000
+  - formula: "HfNiGe"
+    cif: HfNiGe.cif
+    lengths: [6.5101, 3.8661, 7.3049]
+    source: JVASP-152006
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152006.xml
+    gap: 0.000
+  - formula: "MnNiSi"
+    cif: MnNiSi.cif
+    lengths: [5.3720, 3.6646, 6.9092]
+    source: JVASP-23513
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23513.xml
+    gap: 0.000
+  - formula: "MnNiGe"
+    cif: MnNiGe.cif
+    lengths: [5.9803, 3.6569, 7.0804]
+    source: JVASP-151869
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151869.xml
+    gap: 0.000
+  - formula: "CoMnSi"
+    cif: CoMnSi.cif
+    lengths: [5.7302, 3.6494, 6.8691]
+    source: JVASP-59609
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59609.xml
+    gap: 0.000
+  - formula: "CeNiSn"
+    cif: CeNiSn.cif
+    lengths: [7.4290, 4.6004, 7.5020]
+    source: JVASP-152371
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152371.xml
+    gap: 0.000

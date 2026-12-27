@@ -1,0 +1,73 @@
+name: "Bismuth triiodide"
+group: "Trigonal · R-3 (No. 148)"
+description: "Within a halide sheet, the metals occupy two thirds of the octahedral sites in an ordered honeycomb pattern."
+characteristics:
+  Connectivity: "In BiI₃, each BiI₆ octahedron shares three edges with neighboring octahedra. Each iodine links two Bi sites."
+  In the viewer: "Look down c at a single sheet. The unoccupied octahedral sites sit at the centers of the Bi hexagons."
+introduction:
+  title: "Bismuth(III) iodide"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Bismuth(III)_iodide"
+representative: BiI3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "BiI3"
+    cif: BiI3.cif
+    lengths: [7.5923, 7.5923, 20.8454]
+    source: JVASP-3510
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3510.xml
+    gap: 2.365
+  - formula: "CrCl3"
+    cif: CrCl3.cif
+    lengths: [5.6980, 5.6980, 17.2275]
+    source: JVASP-22632
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22632.xml
+    gap: 0.000
+  - formula: "CrBr3"
+    cif: CrBr3.cif
+    lengths: [6.3470, 6.3470, 18.2510]
+    source: JVASP-4282
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-4282.xml
+    gap: 1.299
+  - formula: "FeCl3"
+    cif: FeCl3.cif
+    lengths: [5.7929, 5.7929, 16.8044]
+    source: JVASP-5227
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-5227.xml
+    gap: 0.000
+  - formula: "FeBr3"
+    cif: FeBr3.cif
+    lengths: [6.1739, 6.1739, 17.8221]
+    source: JVASP-12000
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12000.xml
+    gap: 0.000
+  - formula: "TiCl3"
+    cif: TiCl3.cif
+    lengths: [6.0033, 6.0033, 17.5032]
+    source: JVASP-18357
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18357.xml
+    gap: 0.000
+  - formula: "TiBr3"
+    cif: TiBr3.cif
+    lengths: [6.3273, 6.3273, 18.6233]
+    source: JVASP-29655
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-29655.xml
+    gap: 0.000
+  - formula: "VCl3"
+    cif: VCl3.cif
+    lengths: [6.0077, 6.0077, 17.2151]
+    source: JVASP-4276
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-4276.xml
+    gap: 0.000
+  - formula: "ScCl3"
+    cif: ScCl3.cif
+    lengths: [6.3588, 6.3588, 17.5438]
+    source: JVASP-3654
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3654.xml
+    gap: 3.535
+  - formula: "YI3"
+    cif: YI3.cif
+    lengths: [7.4956, 7.4956, 20.7720]
+    source: JVASP-12033
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12033.xml
+    gap: 2.676

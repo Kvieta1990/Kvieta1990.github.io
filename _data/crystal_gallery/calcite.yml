@@ -1,0 +1,73 @@
+name: "Calcite"
+group: "Trigonal · R-3c (No. 167)"
+description: "Flat carbonate or borate triangles reverse orientation in successive layers perpendicular to c."
+characteristics:
+  Coordination: "In CaCO₃, each carbon lies at the center of an O₃ triangle. Six oxygen atoms from neighboring carbonate groups surround each Ca."
+  In the viewer: "Look along c to see the triangles face on, then along a to see the alternating Ca and carbonate layers."
+introduction:
+  title: "Coordination in calcite and aragonite"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Calcium_carbonate#Structure"
+representative: CaCO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaCO3"
+    cif: CaCO3.cif
+    lengths: [5.0420, 5.0420, 16.8591]
+    source: JVASP-9573
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9573.xml
+    gap: 5.169
+  - formula: "MgCO3"
+    cif: MgCO3.cif
+    lengths: [4.6714, 4.6714, 14.9567]
+    source: JVASP-9711
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9711.xml
+    gap: 5.224
+  - formula: "MnCO3"
+    cif: MnCO3.cif
+    lengths: [4.8027, 4.8027, 15.4913]
+    source: JVASP-11674
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11674.xml
+    gap: 1.736
+  - formula: "FeCO3"
+    cif: FeCO3.cif
+    lengths: [4.7149, 4.7149, 15.0140]
+    source: JVASP-150740
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150740.xml
+    gap: 0.000
+  - formula: "CoCO3"
+    cif: CoCO3.cif
+    lengths: [4.6619, 4.6619, 14.7458]
+    source: JVASP-12609
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12609.xml
+    gap: 0.000
+  - formula: "NiCO3"
+    cif: NiCO3.cif
+    lengths: [4.6253, 4.6253, 14.6170]
+    source: JVASP-11792
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11792.xml
+    gap: 0.864
+  - formula: "ZnCO3"
+    cif: ZnCO3.cif
+    lengths: [4.7068, 4.7068, 14.9904]
+    source: JVASP-10573
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-10573.xml
+    gap: 3.870
+  - formula: "CdCO3"
+    cif: CdCO3.cif
+    lengths: [5.0069, 5.0069, 16.1985]
+    source: JVASP-9596
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9596.xml
+    gap: 2.986
+  - formula: "FeBO3"
+    cif: FeBO3.cif
+    lengths: [4.5040, 4.5040, 13.7346]
+    source: JVASP-11773
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11773.xml
+    gap: 0.000
+  - formula: "AlBO3"
+    cif: AlBO3.cif
+    lengths: [4.5016, 4.5016, 13.8285]
+    source: JVASP-58388
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-58388.xml
+    gap: 6.073

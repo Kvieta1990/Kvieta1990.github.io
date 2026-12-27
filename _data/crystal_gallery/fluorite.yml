@@ -1,0 +1,73 @@
+name: "Fluorite"
+group: "Cubic · Fm-3m (No. 225)"
+description: "Anions fill every tetrahedral hole in a face-centered cubic array of cations."
+characteristics:
+  Coordination: "In CaF₂, eight F ions form a cube around each Ca. Four Ca ions form a tetrahedron around each F."
+  In the viewer: "Look along a cubic axis. The F sites form a simple cubic grid with a spacing of half the cell edge."
+introduction:
+  title: "Fluorite structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Fluorite_structure"
+representative: CaF2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaF2"
+    cif: CaF2.cif
+    lengths: [5.4665, 5.4665, 5.4665]
+    source: JVASP-20800
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20800.xml
+    gap: 7.589
+  - formula: "SrF2"
+    cif: SrF2.cif
+    lengths: [5.8169, 5.8169, 5.8169]
+    source: JVASP-20351
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20351.xml
+    gap: 7.072
+  - formula: "BaF2"
+    cif: BaF2.cif
+    lengths: [6.2342, 6.2342, 6.2342]
+    source: JVASP-1136
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1136.xml
+    gap: 6.820
+  - formula: "CeO2"
+    cif: CeO2.cif
+    lengths: [5.4515, 5.4515, 5.4515]
+    source: JVASP-1133
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1133.xml
+    gap: 2.211
+  - formula: "UO2"
+    cif: UO2.cif
+    lengths: [5.4219, 5.4219, 5.4219]
+    source: JVASP-1222
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1222.xml
+    gap: 0.000
+  - formula: "ThO2"
+    cif: ThO2.cif
+    lengths: [5.6213, 5.6213, 5.6213]
+    source: JVASP-1169
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1169.xml
+    gap: 4.823
+  - formula: "ZrO2"
+    cif: ZrO2.cif
+    lengths: [5.1134, 5.1134, 5.1134]
+    source: JVASP-7809
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7809.xml
+    gap: 3.452
+  - formula: "HfO2"
+    cif: HfO2.cif
+    lengths: [5.0632, 5.0632, 5.0632]
+    source: JVASP-34249
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-34249.xml
+    gap: 4.037
+  - formula: "PbF2"
+    cif: PbF2.cif
+    lengths: [5.9470, 5.9470, 5.9470]
+    source: JVASP-1256
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1256.xml
+    gap: 4.582
+  - formula: "CdF2"
+    cif: CdF2.cif
+    lengths: [5.4429, 5.4429, 5.4429]
+    source: JVASP-1245
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1245.xml
+    gap: 3.063

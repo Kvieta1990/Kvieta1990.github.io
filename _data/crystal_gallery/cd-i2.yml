@@ -1,0 +1,73 @@
+name: "Cadmium iodide (1T)"
+group: "Trigonal · P-3m1 (No. 164)"
+description: "Edge-sharing octahedra form sheets with one anion–metal–anion sandwich per unit cell."
+characteristics:
+  Coordination: "In CdI₂, six I atoms surround Cd. Each I belongs to three CdI₆ octahedra within the same sheet."
+  Stacking: "Cd fills the octahedral gaps between alternate pairs of iodine planes. The 1T repeat places successive metal sheets directly above one another."
+introduction:
+  title: "Cadmium iodide layers"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cadmium_iodide#Crystal_structure"
+representative: CdI2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CdI2"
+    cif: CdI2.cif
+    lengths: [4.2880, 4.2880, 6.8711]
+    source: JVASP-22630
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22630.xml
+    gap: 2.263
+  - formula: "TiS2"
+    cif: TiS2.cif
+    lengths: [3.4132, 3.4132, 5.7226]
+    source: JVASP-317
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-317.xml
+    gap: 0.000
+  - formula: "TiSe2"
+    cif: TiSe2.cif
+    lengths: [3.5477, 3.5477, 6.0695]
+    source: JVASP-326
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-326.xml
+    gap: 0.000
+  - formula: "TiTe2"
+    cif: TiTe2.cif
+    lengths: [3.7944, 3.7944, 6.5934]
+    source: JVASP-335
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-335.xml
+    gap: 0.000
+  - formula: "ZrS2"
+    cif: ZrS2.cif
+    lengths: [3.6808, 3.6808, 5.8596]
+    source: JVASP-82
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-82.xml
+    gap: 0.911
+  - formula: "ZrSe2"
+    cif: ZrSe2.cif
+    lengths: [3.7956, 3.7956, 6.1922]
+    source: JVASP-365
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-365.xml
+    gap: 0.337
+  - formula: "HfTe2"
+    cif: HfTe2.cif
+    lengths: [3.9760, 3.9760, 6.7657]
+    source: JVASP-18887
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18887.xml
+    gap: 0.000
+  - formula: "SnS2"
+    cif: SnS2.cif
+    lengths: [3.7100, 3.7100, 5.9033]
+    source: JVASP-131
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-131.xml
+    gap: 1.224
+  - formula: "SnSe2"
+    cif: SnSe2.cif
+    lengths: [3.8872, 3.8872, 6.1419]
+    source: JVASP-122
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-122.xml
+    gap: 0.471
+  - formula: "PtS2"
+    cif: PtS2.cif
+    lengths: [3.5900, 3.5900, 5.1056]
+    source: JVASP-125
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-125.xml
+    gap: 0.721

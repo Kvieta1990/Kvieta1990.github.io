@@ -1,0 +1,41 @@
+# pyroxene | LiAlSi2O6 | JVASP-58326
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-58326.xml
+data_LiAlSi2O6_JVASP-58326
+_chemical_formula_sum 'Li Al Si2 O6'
+_cell_formula_units_Z 4
+_cell_length_a 9.591197225
+_cell_length_b 8.4358982
+_cell_length_c 5.267811764
+_cell_angle_alpha 90
+_cell_angle_beta 110.517262112
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Li1 Li 4 0.5 0.771476329 0.25 1
+Al2 Al 4 0.5 0.592405083 0.75 1
+Si3 Si 8 0.706271154 0.905965888 0.739945809 1
+O4 O 8 0.109043812 0.083563345 0.142571618 1
+O5 O 8 0.634897266 0.268190758 0.201009822 1
+O6 O 8 0.644245136 0.981306998 0.432047015 1

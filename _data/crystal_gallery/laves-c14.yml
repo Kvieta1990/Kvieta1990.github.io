@@ -1,0 +1,73 @@
+name: "Laves phase C14 (MgZn₂)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "The smaller atoms form alternating triangular and kagome layers in a hexagonal AB₂ structure."
+characteristics:
+  Coordination: "In MgZn₂, each Mg has 16 neighbors and each Zn has 12. Two distinct Zn sites form the two kinds of layers."
+  Compare with C15: "The Mg sites follow a hexagonal diamond arrangement. The related C15 phase has a cubic diamond arrangement of the larger atoms."
+introduction:
+  title: "Hexagonal and cubic Laves phases"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Laves_phase#Structure_Basis_and_Stacking"
+representative: MgZn2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "MgZn2"
+    cif: MgZn2.cif
+    lengths: [5.2112, 5.2112, 8.4862]
+    source: JVASP-20124
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20124.xml
+    gap: 0.000
+  - formula: "TiCr2"
+    cif: TiCr2.cif
+    lengths: [4.8683, 4.8683, 7.7864]
+    source: JVASP-57657
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57657.xml
+    gap: 0.000
+  - formula: "TiMn2"
+    cif: TiMn2.cif
+    lengths: [4.7212, 4.7212, 7.7999]
+    source: JVASP-20252
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20252.xml
+    gap: 0.000
+  - formula: "TiFe2"
+    cif: TiFe2.cif
+    lengths: [4.6967, 4.6967, 7.7129]
+    source: JVASP-20767
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20767.xml
+    gap: 0.000
+  - formula: "ZrCr2"
+    cif: ZrCr2.cif
+    lengths: [5.0816, 5.0816, 8.0701]
+    source: JVASP-57669
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57669.xml
+    gap: 0.000
+  - formula: "ZrMn2"
+    cif: ZrMn2.cif
+    lengths: [4.9101, 4.9101, 8.2015]
+    source: JVASP-86330
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86330.xml
+    gap: 0.000
+  - formula: "HfCr2"
+    cif: HfCr2.cif
+    lengths: [5.0254, 5.0254, 8.0599]
+    source: JVASP-56268
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-56268.xml
+    gap: 0.000
+  - formula: "HfMn2"
+    cif: HfMn2.cif
+    lengths: [4.8735, 4.8735, 8.1175]
+    source: JVASP-21693
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21693.xml
+    gap: 0.000
+  - formula: "NbFe2"
+    cif: NbFe2.cif
+    lengths: [4.7604, 4.7604, 7.7701]
+    source: JVASP-151153
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151153.xml
+    gap: 0.000
+  - formula: "TaFe2"
+    cif: TaFe2.cif
+    lengths: [4.7474, 4.7474, 7.8325]
+    source: JVASP-56996
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-56996.xml
+    gap: 0.000

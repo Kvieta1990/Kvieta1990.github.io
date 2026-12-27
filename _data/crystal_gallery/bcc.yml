@@ -1,0 +1,73 @@
+name: "Body-centered cubic (BCC, A2)"
+group: "Cubic · Im-3m (No. 229)"
+description: "Eight nearest neighbors form a cube around each atom."
+characteristics:
+  Neighbor shells: "In the conventional cell the center-to-corner distance is √3a/2. Six more neighbors lie one cell edge away along the axes."
+  Cell geometry: "The eight shared corners contribute one atom and the center contributes a second. Both positions are equivalent by translation."
+introduction:
+  title: "Body-centered cubic lattice"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Bravais_lattices"
+representative: Fe.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Fe"
+    cif: Fe.cif
+    lengths: [2.8253, 2.8253, 2.8253]
+    source: JVASP-14619
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14619.xml
+    gap: 0.000
+  - formula: "W"
+    cif: W.cif
+    lengths: [3.1850, 3.1850, 3.1850]
+    source: JVASP-14830
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14830.xml
+    gap: 0.000
+  - formula: "Mo"
+    cif: Mo.cif
+    lengths: [3.1625, 3.1625, 3.1625]
+    source: JVASP-14610
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14610.xml
+    gap: 0.000
+  - formula: "Cr"
+    cif: Cr.cif
+    lengths: [2.8403, 2.8403, 2.8403]
+    source: JVASP-14829
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14829.xml
+    gap: 0.000
+  - formula: "V"
+    cif: V.cif
+    lengths: [2.9885, 2.9885, 2.9885]
+    source: JVASP-14837
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14837.xml
+    gap: 0.000
+  - formula: "Nb"
+    cif: Nb.cif
+    lengths: [3.3191, 3.3191, 3.3191]
+    source: JVASP-14818
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14818.xml
+    gap: 0.000
+  - formula: "Ta"
+    cif: Ta.cif
+    lengths: [3.3117, 3.3117, 3.3117]
+    source: JVASP-14750
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14750.xml
+    gap: 0.000
+  - formula: "Li"
+    cif: Li.cif
+    lengths: [3.4052, 3.4052, 3.4052]
+    source: JVASP-14616
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14616.xml
+    gap: 0.000
+  - formula: "Na"
+    cif: Na.cif
+    lengths: [4.1758, 4.1758, 4.1758]
+    source: JVASP-14608
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14608.xml
+    gap: 0.000
+  - formula: "K"
+    cif: K.cif
+    lengths: [5.1928, 5.1928, 5.1928]
+    source: JVASP-14800
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14800.xml
+    gap: 0.000

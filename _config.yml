@@ -46,6 +46,7 @@ navbar-links:
   🛠️Tools:
     - Board: "https://wbo.iris-home.net"
     - CIF Viewer: "cif.html"
+    - Crystal Gallery: "crystal-gallery.html"
     - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
     - Structure Search: "structures.html"
   🎮Games:

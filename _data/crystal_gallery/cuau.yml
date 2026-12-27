@@ -1,0 +1,73 @@
+name: "CuAu (L1₀)"
+group: "Tetragonal · P4/mmm (No. 123)"
+description: "Alternating planes of the two elements give the L1₀ structure a unique stacking axis."
+characteristics:
+  Coordination: "In CuAu, each Cu has four Cu neighbors in its square plane and four Au neighbors in each adjacent plane."
+  Cell shape: "The two kinds of planes shift laterally by half a cell along a and b. The tetragonal distortion can split the in-plane and interplane neighbor distances."
+introduction:
+  title: "CuAu(I) (L1₀)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/9JUZ/"
+representative: CuAu.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CuAu"
+    cif: CuAu.cif
+    lengths: [2.8864, 2.8864, 3.6042]
+    source: JVASP-14758
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14758.xml
+    gap: 0.000
+  - formula: "FePt"
+    cif: FePt.cif
+    lengths: [2.7280, 2.7280, 3.7553]
+    source: JVASP-20447
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20447.xml
+    gap: 0.000
+  - formula: "CoPt"
+    cif: CoPt.cif
+    lengths: [2.6976, 2.6976, 3.7102]
+    source: JVASP-19910
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19910.xml
+    gap: 0.000
+  - formula: "FePd"
+    cif: FePd.cif
+    lengths: [2.7058, 2.7058, 3.7583]
+    source: JVASP-15076
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15076.xml
+    gap: 0.000
+  - formula: "MnAl"
+    cif: MnAl.cif
+    lengths: [2.7557, 2.7557, 3.4738]
+    source: JVASP-19826
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19826.xml
+    gap: 0.000
+  - formula: "MnGa"
+    cif: MnGa.cif
+    lengths: [2.7009, 2.7009, 3.6458]
+    source: JVASP-35990
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-35990.xml
+    gap: 0.000
+  - formula: "TiAl"
+    cif: TiAl.cif
+    lengths: [2.8188, 2.8188, 4.0891]
+    source: JVASP-20253
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20253.xml
+    gap: 0.000
+  - formula: "NiPt"
+    cif: NiPt.cif
+    lengths: [2.7199, 2.7199, 3.6313]
+    source: JVASP-8204
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8204.xml
+    gap: 0.000
+  - formula: "PdZn"
+    cif: PdZn.cif
+    lengths: [2.9028, 2.9028, 3.4269]
+    source: JVASP-19794
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19794.xml
+    gap: 0.000
+  - formula: "NbRu"
+    cif: NbRu.cif
+    lengths: [3.0581, 3.0581, 3.4492]
+    source: JVASP-14714
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14714.xml
+    gap: 0.000

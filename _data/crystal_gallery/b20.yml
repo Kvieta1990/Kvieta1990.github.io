@@ -1,0 +1,73 @@
+name: "Iron monosilicide (B20)"
+group: "Cubic · P213 (No. 198)"
+description: "Two sets of atoms form a chiral cubic arrangement with no mirror planes or inversion center."
+characteristics:
+  Coordination: "In FeSi, each Fe has seven nearby Si atoms. The distances split into one short contact, three intermediate contacts and three longer ones."
+  Symmetry: "The cell contains four Fe and four Si atoms. A twofold screw operation rotates the structure by 180° and advances it by half a cell along a cube axis."
+introduction:
+  title: "Iron monosilicide structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Iron_monosilicide_structure"
+representative: FeSi.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeSi"
+    cif: FeSi.cif
+    lengths: [4.4678, 4.4678, 4.4678]
+    source: JVASP-8178
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8178.xml
+    gap: 0.153
+  - formula: "MnSi"
+    cif: MnSi.cif
+    lengths: [4.5352, 4.5352, 4.5352]
+    source: JVASP-19710
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19710.xml
+    gap: 0.000
+  - formula: "CoSi"
+    cif: CoSi.cif
+    lengths: [4.4519, 4.4519, 4.4519]
+    source: JVASP-14893
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14893.xml
+    gap: 0.000
+  - formula: "CrSi"
+    cif: CrSi.cif
+    lengths: [4.6098, 4.6098, 4.6098]
+    source: JVASP-14892
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14892.xml
+    gap: 0.000
+  - formula: "FeGe"
+    cif: FeGe.cif
+    lengths: [4.6742, 4.6742, 4.6742]
+    source: JVASP-8480
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8480.xml
+    gap: 0.000
+  - formula: "MnGe"
+    cif: MnGe.cif
+    lengths: [4.7633, 4.7633, 4.7633]
+    source: JVASP-90797
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-90797.xml
+    gap: 0.000
+  - formula: "RuSi"
+    cif: RuSi.cif
+    lengths: [4.7630, 4.7630, 4.7630]
+    source: JVASP-2085
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2085.xml
+    gap: 0.242
+  - formula: "OsSi"
+    cif: OsSi.cif
+    lengths: [4.8284, 4.8284, 4.8284]
+    source: JVASP-8005
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8005.xml
+    gap: 0.503
+  - formula: "RhGe"
+    cif: RhGe.cif
+    lengths: [4.9746, 4.9746, 4.9746]
+    source: JVASP-8451
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8451.xml
+    gap: 0.000
+  - formula: "RuGe"
+    cif: RuGe.cif
+    lengths: [4.9099, 4.9099, 4.9099]
+    source: JVASP-35542
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-35542.xml
+    gap: 0.126

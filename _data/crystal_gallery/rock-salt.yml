@@ -1,0 +1,73 @@
+name: "Rock salt (halite)"
+group: "Cubic · Fm-3m (No. 225)"
+description: "Each ion has six neighbors of the opposite kind at the vertices of an octahedron."
+characteristics:
+  Packing: "Two face-centered cubic arrays interpenetrate. In NaCl, Na occupies every octahedral hole in the Cl array."
+  In the viewer: "Look down c for a checkerboard of Na and Cl. The nearest Na–Cl distance is half the cubic cell edge."
+introduction:
+  title: "Rock-salt structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Rock-salt_structure"
+representative: NaCl.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "NaCl"
+    cif: NaCl.cif
+    lengths: [5.6111, 5.6111, 5.6111]
+    source: JVASP-23862
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23862.xml
+    gap: 5.321
+  - formula: "KCl"
+    cif: KCl.cif
+    lengths: [6.2597, 6.2597, 6.2597]
+    source: JVASP-1145
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1145.xml
+    gap: 5.326
+  - formula: "LiF"
+    cif: LiF.cif
+    lengths: [4.0152, 4.0152, 4.0152]
+    source: JVASP-1130
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1130.xml
+    gap: 9.479
+  - formula: "NaF"
+    cif: NaF.cif
+    lengths: [4.6320, 4.6320, 4.6320]
+    source: JVASP-20326
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20326.xml
+    gap: 6.583
+  - formula: "MgO"
+    cif: MgO.cif
+    lengths: [4.2278, 4.2278, 4.2278]
+    source: JVASP-116
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-116.xml
+    gap: 5.131
+  - formula: "CaO"
+    cif: CaO.cif
+    lengths: [4.8097, 4.8097, 4.8097]
+    source: JVASP-1405
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1405.xml
+    gap: 3.742
+  - formula: "SrO"
+    cif: SrO.cif
+    lengths: [5.1744, 5.1744, 5.1744]
+    source: JVASP-1390
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1390.xml
+    gap: 3.405
+  - formula: "PbS"
+    cif: PbS.cif
+    lengths: [5.9848, 5.9848, 5.9848]
+    source: JVASP-254
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-254.xml
+    gap: 0.564
+  - formula: "TiC"
+    cif: TiC.cif
+    lengths: [4.3386, 4.3386, 4.3386]
+    source: JVASP-18916
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18916.xml
+    gap: 0.000
+  - formula: "NiO"
+    cif: NiO.cif
+    lengths: [4.1507, 4.1507, 4.1507]
+    source: JVASP-22694
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22694.xml
+    gap: 0.000

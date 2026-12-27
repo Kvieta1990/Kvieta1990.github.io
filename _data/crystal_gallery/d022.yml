@@ -1,0 +1,73 @@
+name: "Al₃Ti (D0₂₂)"
+group: "Tetragonal · I4/mmm (No. 139)"
+description: "Mixed and single-element planes alternate along the long axis of an ordered tetragonal cell."
+characteristics:
+  Site order: "In Al₃Ti, one kind of Al site shares a plane with Ti. The other forms Al-only layers at heights ¼ and ¾ of the cell."
+  Stacking: "Successive mixed planes shift by half a cell along both basal axes. At c = 2a the positions match those of an undistorted face-centered cubic parent lattice."
+introduction:
+  title: "Al₃Ti (D0₂₂)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/A3B_tI8_139_ad_b-001/"
+representative: Al3Ti.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Al3Ti"
+    cif: Al3Ti.cif
+    lengths: [3.8547, 3.8547, 8.6482]
+    source: JVASP-26272
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-26272.xml
+    gap: 0.000
+  - formula: "Al3V"
+    cif: Al3V.cif
+    lengths: [3.7764, 3.7764, 8.3398]
+    source: JVASP-14955
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14955.xml
+    gap: 0.000
+  - formula: "Al3Nb"
+    cif: Al3Nb.cif
+    lengths: [3.8635, 3.8635, 8.6744]
+    source: JVASP-20211
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20211.xml
+    gap: 0.000
+  - formula: "Al3Ta"
+    cif: Al3Ta.cif
+    lengths: [3.8663, 3.8663, 8.5918]
+    source: JVASP-19872
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19872.xml
+    gap: 0.000
+  - formula: "Al3Zr"
+    cif: Al3Zr.cif
+    lengths: [3.9723, 3.9723, 9.0734]
+    source: JVASP-79205
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-79205.xml
+    gap: 0.000
+  - formula: "Al3Hf"
+    cif: Al3Hf.cif
+    lengths: [3.9538, 3.9538, 8.9401]
+    source: JVASP-14981
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14981.xml
+    gap: 0.000
+  - formula: "Al3Sc"
+    cif: Al3Sc.cif
+    lengths: [4.0312, 4.0312, 8.8563]
+    source: JVASP-37099
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-37099.xml
+    gap: 0.000
+  - formula: "Ni3V"
+    cif: Ni3V.cif
+    lengths: [3.5273, 3.5273, 7.2116]
+    source: JVASP-14849
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14849.xml
+    gap: 0.000
+  - formula: "Al3Dy"
+    cif: Al3Dy.cif
+    lengths: [4.2006, 4.2006, 9.2112]
+    source: JVASP-18823
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18823.xml
+    gap: 0.000
+  - formula: "Ga3Ti"
+    cif: Ga3Ti.cif
+    lengths: [3.7880, 3.7880, 8.8420]
+    source: JVASP-15034
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15034.xml
+    gap: 0.000

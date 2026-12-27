@@ -1,0 +1,73 @@
+name: "CaCu₅"
+group: "Hexagonal · P6/mmm (No. 191)"
+description: "Copper forms two kinds of nets in CaCu₅, a honeycomb layer containing Ca and a kagome layer of corner-sharing triangles."
+characteristics:
+  Site count: "Two of the five Cu atoms per cell share a plane with Ca. The other three lie half a cell away along c."
+  In the viewer: "Look along a to separate the two planes, then down c to see how the triangular and hexagonal openings line up."
+introduction:
+  title: "The CaCu₅ structure"
+  source: "University of Wisconsin–Madison"
+  url: "https://www2.chem.wisc.edu/~danny/interactive/CaCu5.html"
+representative: CaCu5.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaCu5"
+    cif: CaCu5.cif
+    lengths: [5.1030, 5.1030, 4.0671]
+    source: JVASP-20222
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20222.xml
+    gap: 0.000
+  - formula: "LaNi5"
+    cif: LaNi5.cif
+    lengths: [5.0084, 5.0084, 3.9734]
+    source: JVASP-14495
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14495.xml
+    gap: 0.000
+  - formula: "CeNi5"
+    cif: CeNi5.cif
+    lengths: [4.8800, 4.8800, 4.0009]
+    source: JVASP-20234
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20234.xml
+    gap: 0.000
+  - formula: "PrNi5"
+    cif: PrNi5.cif
+    lengths: [4.9833, 4.9833, 3.9606]
+    source: JVASP-14521
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14521.xml
+    gap: 0.000
+  - formula: "NdNi5"
+    cif: NdNi5.cif
+    lengths: [4.9602, 4.9602, 3.9596]
+    source: JVASP-20463
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20463.xml
+    gap: 0.000
+  - formula: "SmCo5"
+    cif: SmCo5.cif
+    lengths: [4.9521, 4.9521, 3.9349]
+    source: JVASP-19709
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19709.xml
+    gap: 0.000
+  - formula: "YCo5"
+    cif: YCo5.cif
+    lengths: [4.9008, 4.9008, 3.9361]
+    source: JVASP-15074
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15074.xml
+    gap: 0.000
+  - formula: "LaCu5"
+    cif: LaCu5.cif
+    lengths: [5.2122, 5.2122, 4.1078]
+    source: JVASP-86375
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86375.xml
+    gap: 0.000
+  - formula: "LaZn5"
+    cif: LaZn5.cif
+    lengths: [5.4780, 5.4780, 4.2615]
+    source: JVASP-85870
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-85870.xml
+    gap: 0.000
+  - formula: "YbNi5"
+    cif: YbNi5.cif
+    lengths: [4.8121, 4.8121, 3.9413]
+    source: JVASP-14997
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14997.xml
+    gap: 0.000

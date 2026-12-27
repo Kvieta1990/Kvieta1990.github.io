@@ -1,0 +1,73 @@
+name: "ZrNiAl"
+group: "Hexagonal · P-62m (No. 189)"
+description: "The larger metal atoms form a distorted kagome net of corner-sharing triangles in the basal plane."
+characteristics:
+  Site order: "In ZrNiAl, Zr and Al occupy different planes. Ni occupies two distinct sites, with one Ni in the Zr plane and two in the Al plane per cell."
+  In the viewer: "Set the a and b repeats to 3, hide Ni and Al, and look down c to trace the Zr triangles and hexagons."
+introduction:
+  title: "The ZrNiAl structure"
+  source: "AFLOW"
+  url: "https://aflow.org/p/0T4U/"
+representative: ZrNiAl.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZrNiAl"
+    cif: ZrNiAl.cif
+    lengths: [6.8739, 6.8739, 3.5448]
+    source: JVASP-15629
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15629.xml
+    gap: 0.000
+  - formula: "CePdAl"
+    cif: CePdAl.cif
+    lengths: [7.1858, 7.1858, 4.1852]
+    source: JVASP-150416
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150416.xml
+    gap: 0.000
+  - formula: "CeRhSn"
+    cif: CeRhSn.cif
+    lengths: [7.4956, 7.4956, 4.0733]
+    source: JVASP-150303
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150303.xml
+    gap: 0.000
+  - formula: "CePtIn"
+    cif: CePtIn.cif
+    lengths: [7.6529, 7.6529, 4.0767]
+    source: JVASP-150376
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150376.xml
+    gap: 0.000
+  - formula: "CePdIn"
+    cif: CePdIn.cif
+    lengths: [7.6850, 7.6850, 4.0319]
+    source: JVASP-18068
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18068.xml
+    gap: 0.000
+  - formula: "CeNiIn"
+    cif: CeNiIn.cif
+    lengths: [7.3677, 7.3677, 4.0020]
+    source: JVASP-8499
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8499.xml
+    gap: 0.000
+  - formula: "HoAgGe"
+    cif: HoAgGe.cif
+    lengths: [7.3586, 7.3586, 4.0410]
+    source: JVASP-15735
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15735.xml
+    gap: 0.000
+  - formula: "CeIrSn"
+    cif: CeIrSn.cif
+    lengths: [7.5057, 7.5057, 4.0608]
+    source: JVASP-91291
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91291.xml
+    gap: 0.000
+  - formula: "CePdTl"
+    cif: CePdTl.cif
+    lengths: [7.8577, 7.8577, 3.9483]
+    source: JVASP-18662
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18662.xml
+    gap: 0.000
+  - formula: "LaPdSn"
+    cif: LaPdSn.cif
+    lengths: [7.7313, 7.7313, 4.2122]
+    source: JVASP-97323
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97323.xml
+    gap: 0.000

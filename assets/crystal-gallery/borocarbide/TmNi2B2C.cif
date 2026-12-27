@@ -1,0 +1,63 @@
+# borocarbide | TmNi2B2C | JVASP-15689
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15689.xml
+data_TmNi2B2C_JVASP-15689
+_chemical_formula_sum 'Tm Ni2 B2 C'
+_cell_formula_units_Z 2
+_cell_length_a 3.497355969
+_cell_length_b 3.497355969
+_cell_length_c 10.491797322
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'I 4/m m m'
+_space_group_name_Hall '-I 4 2'
+_space_group_IT_number 139
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-y,x,z'
+'-x,-y,z'
+'y,-x,z'
+'x,-y,-z'
+'-y,-x,-z'
+'-x,y,-z'
+'y,x,-z'
+'-x,-y,-z'
+'y,-x,-z'
+'x,y,-z'
+'-y,x,-z'
+'-x,y,z'
+'y,x,z'
+'x,-y,z'
+'-y,-x,z'
+'x+1/2,y+1/2,z+1/2'
+'-y+1/2,x+1/2,z+1/2'
+'-x+1/2,-y+1/2,z+1/2'
+'y+1/2,-x+1/2,z+1/2'
+'x+1/2,-y+1/2,-z+1/2'
+'-y+1/2,-x+1/2,-z+1/2'
+'-x+1/2,y+1/2,-z+1/2'
+'y+1/2,x+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z+1/2'
+'y+1/2,-x+1/2,-z+1/2'
+'x+1/2,y+1/2,-z+1/2'
+'-y+1/2,x+1/2,-z+1/2'
+'-x+1/2,y+1/2,z+1/2'
+'y+1/2,x+1/2,z+1/2'
+'x+1/2,-y+1/2,z+1/2'
+'-y+1/2,-x+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Tm1 Tm 2 0 0 0 1
+Ni2 Ni 4 0 0.5 0.25 1
+B3 B 4 0 0 0.358696311 1
+C4 C 2 0.5 0.5 0 1

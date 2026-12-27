@@ -1,0 +1,73 @@
+name: "Wolframite"
+group: "Monoclinic · P12/c1 (No. 13)"
+description: "Two kinds of edge-sharing octahedra form separate zigzag chains along c."
+characteristics:
+  Coordination: "In FeWO₄, both Fe and W have six oxygen neighbors. The W–O distances vary within the distorted WO₆ octahedron."
+  Connectivity: "FeO₆ octahedra share edges with FeO₆ neighbors, and WO₆ octahedra with WO₆ neighbors. Shared corners connect the two kinds of chains."
+introduction:
+  title: "The wolframite structure in MnWO₄"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Manganese(II)_tungstate#Structure_and_properties"
+representative: FeWO4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeWO4"
+    cif: FeWO4.cif
+    lengths: [4.6735, 5.7032, 4.9952]
+    source: JVASP-152641
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152641.xml
+    gap: 0.000
+  - formula: "MnWO4"
+    cif: MnWO4.cif
+    lengths: [4.7141, 5.7385, 5.0212]
+    source: JVASP-152568
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152568.xml
+    gap: 0.000
+  - formula: "MgWO4"
+    cif: MgWO4.cif
+    lengths: [5.4700, 5.4971, 5.5493]
+    source: JVASP-85413
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-85413.xml
+    gap: 2.826
+  - formula: "ZnWO4"
+    cif: ZnWO4.cif
+    lengths: [4.7047, 5.7736, 4.9713]
+    source: JVASP-152178
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152178.xml
+    gap: 0.586
+  - formula: "CoWO4"
+    cif: CoWO4.cif
+    lengths: [4.6206, 5.6843, 4.9658]
+    source: JVASP-151997
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151997.xml
+    gap: 0.000
+  - formula: "NiWO4"
+    cif: NiWO4.cif
+    lengths: [4.5530, 5.6602, 4.9626]
+    source: JVASP-151835
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151835.xml
+    gap: 0.084
+  - formula: "CdWO4"
+    cif: CdWO4.cif
+    lengths: [5.0712, 5.9461, 5.1220]
+    source: JVASP-96044
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-96044.xml
+    gap: 2.894
+  - formula: "MnMoO4"
+    cif: MnMoO4.cif
+    lengths: [4.4960, 5.5038, 4.8161]
+    source: JVASP-94267
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-94267.xml
+    gap: 0.000
+  - formula: "NiMoO4"
+    cif: NiMoO4.cif
+    lengths: [4.5486, 5.6773, 4.9091]
+    source: JVASP-11744
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11744.xml
+    gap: 0.147
+  - formula: "InTaO4"
+    cif: InTaO4.cif
+    lengths: [4.8714, 5.8581, 5.2152]
+    source: JVASP-10474
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-10474.xml
+    gap: 3.676

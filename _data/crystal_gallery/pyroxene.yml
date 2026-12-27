@@ -1,0 +1,73 @@
+name: "Clinopyroxene (diopside)"
+group: "Monoclinic · C12/c1 (No. 15)"
+description: "Single chains of corner-sharing SiO₄ tetrahedra extend along c."
+characteristics:
+  Connectivity: "Each tetrahedron shares two oxygen corners with its neighbors. Two tetrahedra make up the Si₂O₆ repeat of a chain."
+  Between chains: "Two distinct cation sites connect neighboring chains. In CaFeSi₂O₆, Fe sits in an oxygen octahedron and Ca occupies the larger site."
+introduction:
+  title: "Pyroxene chains"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Pyroxene#Structure"
+representative: CaMgSi2O6.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaMgSi2O6"
+    cif: CaMgSi2O6.cif
+    lengths: [10.0159, 9.7681, 5.5350]
+    source: JVASP-57277
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57277.xml
+    gap: 4.892
+  - formula: "CaFeSi2O6"
+    cif: CaFeSi2O6.cif
+    lengths: [9.9936, 8.9131, 5.2268]
+    source: JVASP-55320
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55320.xml
+    gap: 0.170
+  - formula: "CaMnSi2O6"
+    cif: CaMnSi2O6.cif
+    lengths: [9.9831, 9.1030, 5.2913]
+    source: JVASP-98475
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98475.xml
+    gap: 1.814
+  - formula: "CaCoSi2O6"
+    cif: CaCoSi2O6.cif
+    lengths: [9.9171, 8.9108, 5.2384]
+    source: JVASP-55322
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55322.xml
+    gap: 0.000
+  - formula: "CaZnSi2O6"
+    cif: CaZnSi2O6.cif
+    lengths: [9.9015, 8.9962, 5.2943]
+    source: JVASP-27483
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27483.xml
+    gap: 4.402
+  - formula: "NaAlSi2O6"
+    cif: NaAlSi2O6.cif
+    lengths: [9.5066, 8.6278, 5.2736]
+    source: JVASP-58320
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-58320.xml
+    gap: 5.683
+  - formula: "NaFeSi2O6"
+    cif: NaFeSi2O6.cif
+    lengths: [9.5307, 8.6129, 5.2660]
+    source: JVASP-27046
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27046.xml
+    gap: 0.000
+  - formula: "LiAlSi2O6"
+    cif: LiAlSi2O6.cif
+    lengths: [9.5912, 8.4359, 5.2678]
+    source: JVASP-58326
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-58326.xml
+    gap: 5.780
+  - formula: "LiFeSi2O6"
+    cif: LiFeSi2O6.cif
+    lengths: [9.5399, 8.4645, 5.2847]
+    source: JVASP-91391
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91391.xml
+    gap: 0.000
+  - formula: "LiCrSi2O6"
+    cif: LiCrSi2O6.cif
+    lengths: [9.6456, 8.6485, 5.3297]
+    source: JVASP-55292
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55292.xml
+    gap: 1.762

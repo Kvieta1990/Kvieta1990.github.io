@@ -1,0 +1,73 @@
+name: "Trirutile"
+group: "Tetragonal · P42/mnm (No. 136)"
+description: "Cation ordering triples the repeat along the edge-sharing octahedral chains of rutile."
+characteristics:
+  Sequence: "In FeSb₂O₆, the octahedral centers repeat in the order Fe–Sb–Sb along c. Both metals have six oxygen neighbors."
+  Connectivity: "Each chain shares corners with the surrounding chains. Look along a to follow the sequence of metals."
+introduction:
+  title: "Cation ordering in trirutiles (PDF)"
+  source: "IUCr"
+  url: "https://journals.iucr.org/a/issues/2017/a2/00/a55469/a55469.pdf"
+representative: FeSb2O6.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeSb2O6"
+    cif: FeSb2O6.cif
+    lengths: [4.7304, 4.7304, 9.5462]
+    source: JVASP-89293
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-89293.xml
+    gap: 0.000
+  - formula: "MgSb2O6"
+    cif: MgSb2O6.cif
+    lengths: [4.7085, 4.7085, 9.3866]
+    source: JVASP-9425
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9425.xml
+    gap: 1.233
+  - formula: "ZnSb2O6"
+    cif: ZnSb2O6.cif
+    lengths: [4.7284, 4.7284, 9.4348]
+    source: JVASP-9386
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9386.xml
+    gap: 0.753
+  - formula: "NiSb2O6"
+    cif: NiSb2O6.cif
+    lengths: [4.6932, 4.6932, 9.3868]
+    source: JVASP-27392
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27392.xml
+    gap: 0.306
+  - formula: "CuSb2O6"
+    cif: CuSb2O6.cif
+    lengths: [4.7116, 4.7116, 9.4302]
+    source: JVASP-21089
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21089.xml
+    gap: 0.000
+  - formula: "MgTa2O6"
+    cif: MgTa2O6.cif
+    lengths: [4.7567, 4.7567, 9.2578]
+    source: JVASP-10533
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-10533.xml
+    gap: 2.893
+  - formula: "FeTa2O6"
+    cif: FeTa2O6.cif
+    lengths: [4.7556, 4.7556, 8.8391]
+    source: JVASP-91366
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91366.xml
+    gap: 0.057
+  - formula: "CoTa2O6"
+    cif: CoTa2O6.cif
+    lengths: [4.7809, 4.7809, 9.1360]
+    source: JVASP-88440
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88440.xml
+    gap: 0.128
+  - formula: "CrTa2O6"
+    cif: CrTa2O6.cif
+    lengths: [4.7418, 4.7418, 9.1824]
+    source: JVASP-13174
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13174.xml
+    gap: 0.000
+  - formula: "CuTa2O6"
+    cif: CuTa2O6.cif
+    lengths: [4.7766, 4.7766, 9.2060]
+    source: JVASP-59737
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59737.xml
+    gap: 0.000

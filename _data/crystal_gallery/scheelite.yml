@@ -1,0 +1,73 @@
+name: "Scheelite"
+group: "Tetragonal · I41/a (No. 88)"
+description: "Isolated tetrahedra sit among eight-coordinate sites in a tetragonal framework."
+characteristics:
+  Coordination: "In CaWO₄, each W has four oxygen neighbors and each Ca has eight. Each oxygen connects one W and two Ca sites."
+  Connectivity: "Neighboring WO₄ groups have no common oxygen. The Ca coordination polyhedra connect them into a three-dimensional structure."
+introduction:
+  title: "The scheelite structure in SrWO₄"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Strontium_tungstate#Structure_and_properties"
+representative: CaWO4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaWO4"
+    cif: CaWO4.cif
+    lengths: [5.2713, 5.2713, 11.3929]
+    source: JVASP-88542
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88542.xml
+    gap: 3.982
+  - formula: "SrWO4"
+    cif: SrWO4.cif
+    lengths: [5.4563, 5.4563, 11.9964]
+    source: JVASP-89050
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-89050.xml
+    gap: 4.329
+  - formula: "BaWO4"
+    cif: BaWO4.cif
+    lengths: [5.6758, 5.6758, 12.7812]
+    source: JVASP-11753
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11753.xml
+    gap: 1.659
+  - formula: "PbWO4"
+    cif: PbWO4.cif
+    lengths: [5.5092, 5.5092, 12.0882]
+    source: JVASP-51629
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-51629.xml
+    gap: 3.302
+  - formula: "CaMoO4"
+    cif: CaMoO4.cif
+    lengths: [5.2370, 5.2370, 11.4221]
+    source: JVASP-151986
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151986.xml
+    gap: 3.321
+  - formula: "SrMoO4"
+    cif: SrMoO4.cif
+    lengths: [5.4281, 5.4281, 12.0421]
+    source: JVASP-11681
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11681.xml
+    gap: 3.704
+  - formula: "BaMoO4"
+    cif: BaMoO4.cif
+    lengths: [5.6261, 5.6261, 12.8469]
+    source: JVASP-98471
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98471.xml
+    gap: 3.996
+  - formula: "PbMoO4"
+    cif: PbMoO4.cif
+    lengths: [5.4677, 5.4677, 12.1289]
+    source: JVASP-152185
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152185.xml
+    gap: 2.698
+  - formula: "LiYF4"
+    cif: LiYF4.cif
+    lengths: [5.1775, 5.1775, 10.7989]
+    source: JVASP-14156
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14156.xml
+    gap: 8.150
+  - formula: "LiYbF4"
+    cif: LiYbF4.cif
+    lengths: [5.3790, 5.3790, 9.6934]
+    source: JVASP-14277
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14277.xml
+    gap: 0.010

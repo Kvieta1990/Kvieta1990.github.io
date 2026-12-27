@@ -1,0 +1,46 @@
+# matlockite | PbFBr | JVASP-3579
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3579.xml
+data_PbFBr_JVASP-3579
+_chemical_formula_sum 'Pb F Br'
+_cell_formula_units_Z 2
+_cell_length_a 4.20044742
+_cell_length_b 4.20044742
+_cell_length_c 7.614561051
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P 4/n m m'
+_space_group_name_Hall 'P 4ab 2ab -1ab'
+_space_group_IT_number 129
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-y+1/2,x+1/2,z'
+'-x,-y,z'
+'y+1/2,-x+1/2,z'
+'x+1/2,-y+1/2,-z'
+'-y,-x,-z'
+'-x+1/2,y+1/2,-z'
+'y,x,-z'
+'-x+1/2,-y+1/2,-z'
+'y,-x,-z'
+'x+1/2,y+1/2,-z'
+'-y,x,-z'
+'-x,y,z'
+'y+1/2,x+1/2,z'
+'x,-y,z'
+'-y+1/2,-x+1/2,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pb1 Pb 2 0 0.5 0.806212111 1
+Br2 Br 2 0.5 0 0.648133242 1
+F3 F 2 0.5 0.5 0 1

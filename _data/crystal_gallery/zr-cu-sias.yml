@@ -1,0 +1,73 @@
+name: "ZrCuSiAs (1111)"
+group: "Tetragonal · P4/nmm (No. 129)"
+description: "Two chemically distinct slabs alternate along c in a primitive tetragonal cell."
+characteristics:
+  Coordination: "In ZrCuSiAs, Cu lies inside an As tetrahedron and Si lies inside a Zr tetrahedron. The tetrahedra in each slab share edges."
+  In the viewer: "Look along a to separate the As–Cu–As and Zr–Si–Zr slabs. In LaFeAsO the corresponding slabs are As–Fe–As and La–O–La."
+introduction:
+  title: "ZrCuSiAs (listed as AsCuSiZr)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/1T51/"
+representative: ZrCuSiAs.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZrCuSiAs"
+    cif: ZrCuSiAs.cif
+    lengths: [3.6845, 3.6845, 9.7524]
+    source: JVASP-91656
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91656.xml
+    gap: 0.000
+  - formula: "LaFeAsO"
+    cif: LaFeAsO.cif
+    lengths: [4.0210, 4.0210, 8.5562]
+    source: JVASP-149624
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-149624.xml
+    gap: 0.000
+  - formula: "CeFeAsO"
+    cif: CeFeAsO.cif
+    lengths: [3.9565, 3.9565, 8.0608]
+    source: JVASP-54303
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-54303.xml
+    gap: 0.000
+  - formula: "PrFeAsO"
+    cif: PrFeAsO.cif
+    lengths: [4.0104, 4.0104, 8.4462]
+    source: JVASP-91814
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91814.xml
+    gap: 0.000
+  - formula: "NdFeAsO"
+    cif: NdFeAsO.cif
+    lengths: [3.9901, 3.9901, 8.3858]
+    source: JVASP-54616
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-54616.xml
+    gap: 0.000
+  - formula: "SmFeAsO"
+    cif: SmFeAsO.cif
+    lengths: [3.9509, 3.9509, 8.2868]
+    source: JVASP-5302
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-5302.xml
+    gap: 0.000
+  - formula: "LaFePO"
+    cif: LaFePO.cif
+    lengths: [3.9382, 3.9382, 8.4586]
+    source: JVASP-29362
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-29362.xml
+    gap: 0.000
+  - formula: "LaCoAsO"
+    cif: LaCoAsO.cif
+    lengths: [4.0541, 4.0541, 8.4429]
+    source: JVASP-91645
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91645.xml
+    gap: 0.000
+  - formula: "LaNiPO"
+    cif: LaNiPO.cif
+    lengths: [4.0422, 4.0422, 8.1686]
+    source: JVASP-90555
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-90555.xml
+    gap: 0.000
+  - formula: "LaCuSO"
+    cif: LaCuSO.cif
+    lengths: [3.9993, 3.9993, 8.5147]
+    source: JVASP-86926
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86926.xml
+    gap: 1.889

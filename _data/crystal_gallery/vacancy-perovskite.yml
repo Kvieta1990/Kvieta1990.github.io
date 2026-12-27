@@ -1,0 +1,73 @@
+name: "K₂PtCl₆ (vacancy-ordered double perovskite)"
+group: "Cubic · Fm-3m (No. 225)"
+description: "Ordered vacancies at every other octahedral center leave isolated BX₆ units in A₂BX₆."
+characteristics:
+  Connectivity: "Each X atom belongs to one occupied octahedron. The B sites form a face-centered cubic array."
+  In the viewer: "In K₂PtCl₆, find a PtCl₆ octahedron and follow a Pt–Cl direction. The next possible Pt site is empty."
+introduction:
+  title: "Vacancy ordering in the K₂PtCl₆ structure"
+  source: "Chemistry of Materials"
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046317/"
+representative: K2PtCl6.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "K2PtCl6"
+    cif: K2PtCl6.cif
+    lengths: [9.7145, 9.7145, 9.7145]
+    source: JVASP-3684
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3684.xml
+    gap: 1.646
+  - formula: "Cs2SnI6"
+    cif: Cs2SnI6.cif
+    lengths: [11.6458, 11.6458, 11.6458]
+    source: JVASP-8660
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8660.xml
+    gap: 0.000
+  - formula: "K2SnCl6"
+    cif: K2SnCl6.cif
+    lengths: [9.9425, 9.9425, 9.9425]
+    source: JVASP-8594
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8594.xml
+    gap: 2.167
+  - formula: "Rb2SnCl6"
+    cif: Rb2SnCl6.cif
+    lengths: [10.0784, 10.0784, 10.0784]
+    source: JVASP-3606
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3606.xml
+    gap: 2.220
+  - formula: "Rb2PtCl6"
+    cif: Rb2PtCl6.cif
+    lengths: [9.8786, 9.8786, 9.8786]
+    source: JVASP-3657
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3657.xml
+    gap: 1.716
+  - formula: "K2PtBr6"
+    cif: K2PtBr6.cif
+    lengths: [10.2758, 10.2758, 10.2758]
+    source: JVASP-3834
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3834.xml
+    gap: 1.113
+  - formula: "K2IrCl6"
+    cif: K2IrCl6.cif
+    lengths: [9.6551, 9.6551, 9.6551]
+    source: JVASP-156328
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-156328.xml
+    gap: 0.000
+  - formula: "K2ReCl6"
+    cif: K2ReCl6.cif
+    lengths: [9.7747, 9.7747, 9.7747]
+    source: JVASP-3540
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3540.xml
+    gap: 0.854
+  - formula: "K2TcCl6"
+    cif: K2TcCl6.cif
+    lengths: [9.7474, 9.7474, 9.7474]
+    source: JVASP-3828
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-3828.xml
+    gap: 0.995
+  - formula: "Rb2MnCl6"
+    cif: Rb2MnCl6.cif
+    lengths: [9.7251, 9.7251, 9.7251]
+    source: JVASP-22670
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22670.xml
+    gap: 0.000

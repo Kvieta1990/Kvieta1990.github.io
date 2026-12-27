@@ -1,0 +1,73 @@
+name: "Nickel arsenide (B8₁)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Both atoms have six neighbors of the opposite species, but the two coordination shapes differ."
+characteristics:
+  Coordination: "In NiAs, six As atoms form an octahedron around Ni. Six Ni atoms form a trigonal prism around As."
+  Connectivity: "The As layers follow hexagonal close packing. Ni fills all octahedral holes, forming columns of face-sharing NiAs₆ octahedra along c."
+introduction:
+  title: "Nickel arsenide structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Hexagonal_crystal_family#Nickel_arsenide_structure"
+representative: NiAs.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "NiAs"
+    cif: NiAs.cif
+    lengths: [3.6572, 3.6572, 5.0754]
+    source: JVASP-86309
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86309.xml
+    gap: 0.000
+  - formula: "MnAs"
+    cif: MnAs.cif
+    lengths: [3.6543, 3.6543, 5.5231]
+    source: JVASP-18910
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18910.xml
+    gap: 0.000
+  - formula: "MnSb"
+    cif: MnSb.cif
+    lengths: [4.0811, 4.0811, 5.6238]
+    source: JVASP-19831
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19831.xml
+    gap: 0.000
+  - formula: "MnBi"
+    cif: MnBi.cif
+    lengths: [4.3035, 4.3035, 5.7603]
+    source: JVASP-56072
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-56072.xml
+    gap: 0.000
+  - formula: "MnTe"
+    cif: MnTe.cif
+    lengths: [4.2071, 4.2071, 5.9481]
+    source: JVASP-14699
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14699.xml
+    gap: 0.000
+  - formula: "FeS"
+    cif: FeS.cif
+    lengths: [3.3377, 3.3377, 5.1145]
+    source: JVASP-20580
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20580.xml
+    gap: 0.000
+  - formula: "FeSe"
+    cif: FeSe.cif
+    lengths: [3.8121, 3.8121, 5.0565]
+    source: JVASP-20076
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20076.xml
+    gap: 0.000
+  - formula: "CoSe"
+    cif: CoSe.cif
+    lengths: [3.6060, 3.6060, 5.2404]
+    source: JVASP-14710
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14710.xml
+    gap: 0.000
+  - formula: "NiS"
+    cif: NiS.cif
+    lengths: [3.4536, 3.4536, 5.2255]
+    source: JVASP-14802
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14802.xml
+    gap: 0.000
+  - formula: "NiSe"
+    cif: NiSe.cif
+    lengths: [3.6962, 3.6962, 5.2629]
+    source: JVASP-18928
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18928.xml
+    gap: 0.000

@@ -1,0 +1,73 @@
+name: "Perovskite (LaAlO₃ type)"
+group: "Trigonal · R-3c (No. 167)"
+description: "Corner-sharing BO₆ octahedra rotate alternately clockwise and counterclockwise about a common body diagonal of the parent cube."
+characteristics:
+  Tilt pattern: "Equal out-of-phase rotations about the three pseudocubic axes give the a⁻a⁻a⁻ pattern."
+  In the viewer: "In LaAlO₃, look along the hexagonal c axis. It follows the threefold rotation axis of the tilted AlO₆ framework."
+introduction:
+  title: "Rhombohedral lanthanum aluminate"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Lanthanum_aluminate#Properties"
+representative: LaAlO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "LaAlO3"
+    cif: LaAlO3.cif
+    lengths: [5.4005, 5.4005, 13.1654]
+    source: JVASP-1139
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1139.xml
+    gap: 4.036
+  - formula: "LaCoO3"
+    cif: LaCoO3.cif
+    lengths: [5.4761, 5.4761, 13.0704]
+    source: JVASP-98207
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98207.xml
+    gap: 0.000
+  - formula: "LaNiO3"
+    cif: LaNiO3.cif
+    lengths: [5.4823, 5.4823, 13.0649]
+    source: JVASP-150512
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150512.xml
+    gap: 0.000
+  - formula: "LaMnO3"
+    cif: LaMnO3.cif
+    lengths: [5.5860, 5.5860, 13.3593]
+    source: JVASP-59582
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59582.xml
+    gap: 0.000
+  - formula: "LaGaO3"
+    cif: LaGaO3.cif
+    lengths: [5.5838, 5.5838, 13.4038]
+    source: JVASP-9400
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9400.xml
+    gap: 3.585
+  - formula: "LaCrO3"
+    cif: LaCrO3.cif
+    lengths: [5.5699, 5.5699, 13.2491]
+    source: JVASP-151461
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-151461.xml
+    gap: 0.647
+  - formula: "PrAlO3"
+    cif: PrAlO3.cif
+    lengths: [5.3857, 5.3857, 13.0534]
+    source: JVASP-9412
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9412.xml
+    gap: 4.142
+  - formula: "NdAlO3"
+    cif: NdAlO3.cif
+    lengths: [5.3696, 5.3696, 12.9804]
+    source: JVASP-9745
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9745.xml
+    gap: 4.370
+  - formula: "PrNiO3"
+    cif: PrNiO3.cif
+    lengths: [5.4844, 5.4844, 12.9065]
+    source: JVASP-59583
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59583.xml
+    gap: 0.000
+  - formula: "CeAlO3"
+    cif: CeAlO3.cif
+    lengths: [5.3694, 5.3694, 13.0576]
+    source: JVASP-57720
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57720.xml
+    gap: 0.000

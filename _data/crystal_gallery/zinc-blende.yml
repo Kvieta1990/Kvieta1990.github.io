@@ -1,0 +1,73 @@
+name: "Zinc blende (sphalerite)"
+group: "Cubic · F-43m (No. 216)"
+description: "Two interpenetrating face-centered cubic arrays form a network of corner-sharing tetrahedra."
+characteristics:
+  Coordination: "In ZnS, Zn occupies half the tetrahedral holes of the S array. Each Zn has four S neighbors and each S has four Zn neighbors."
+  Stacking: "The close-packed planes of a single species follow an ABC sequence along a body diagonal. Wurtzite has an AB sequence."
+introduction:
+  title: "Zinc blende structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cubic_crystal_system#Zincblende_structure"
+representative: ZnS.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ZnS"
+    cif: ZnS.cif
+    lengths: [5.4330, 5.4330, 5.4330]
+    source: JVASP-1702
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1702.xml
+    gap: 2.086
+  - formula: "GaAs"
+    cif: GaAs.cif
+    lengths: [5.7316, 5.7316, 5.7316]
+    source: JVASP-1174
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1174.xml
+    gap: 0.085
+  - formula: "GaP"
+    cif: GaP.cif
+    lengths: [5.4995, 5.4995, 5.4995]
+    source: JVASP-1393
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1393.xml
+    gap: 1.482
+  - formula: "InP"
+    cif: InP.cif
+    lengths: [5.9552, 5.9552, 5.9552]
+    source: JVASP-1183
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1183.xml
+    gap: 0.331
+  - formula: "AlAs"
+    cif: AlAs.cif
+    lengths: [5.7251, 5.7251, 5.7251]
+    source: JVASP-1372
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1372.xml
+    gap: 1.681
+  - formula: "ZnSe"
+    cif: ZnSe.cif
+    lengths: [5.7168, 5.7168, 5.7168]
+    source: JVASP-96
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-96.xml
+    gap: 1.224
+  - formula: "ZnTe"
+    cif: ZnTe.cif
+    lengths: [6.1635, 6.1635, 6.1635]
+    source: JVASP-54897
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-54897.xml
+    gap: 1.057
+  - formula: "CdTe"
+    cif: CdTe.cif
+    lengths: [6.5832, 6.5832, 6.5832]
+    source: JVASP-23
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23.xml
+    gap: 0.498
+  - formula: "InSb"
+    cif: InSb.cif
+    lengths: [6.6098, 6.6098, 6.6098]
+    source: JVASP-1189
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1189.xml
+    gap: 0.000
+  - formula: "AlSb"
+    cif: AlSb.cif
+    lengths: [6.2257, 6.2257, 6.2257]
+    source: JVASP-1408
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1408.xml
+    gap: 1.322

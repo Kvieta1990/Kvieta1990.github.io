@@ -1,0 +1,38 @@
+# ti-ni-si | HfNiGe | JVASP-152006
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152006.xml
+data_HfNiGe_JVASP-152006
+_chemical_formula_sum 'Hf Ni Ge'
+_cell_formula_units_Z 4
+_cell_length_a 6.510128568
+_cell_length_b 3.866127818
+_cell_length_c 7.304898346
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P n m a'
+_space_group_name_Hall '-P 2ac 2n'
+_space_group_IT_number 62
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x+1/2,-y,z+1/2'
+'x+1/2,-y+1/2,-z+1/2'
+'-x,y+1/2,-z'
+'-x,-y,-z'
+'x+1/2,y,-z+1/2'
+'-x+1/2,y+1/2,z+1/2'
+'x,-y+1/2,z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Hf1 Hf 4 0.019262709 0.25 0.309113562 1
+Ni2 Ni 4 0.140590057 0.25 0.936469877 1
+Ge3 Ge 4 0.763806011 0.25 0.885376068 1

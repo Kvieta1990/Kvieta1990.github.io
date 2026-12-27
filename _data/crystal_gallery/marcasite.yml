@@ -1,0 +1,73 @@
+name: "Marcasite"
+group: "Orthorhombic · Pnnm (No. 58)"
+description: "Octahedra share opposite edges to form straight chains along c in an orthorhombic cell."
+characteristics:
+  Coordination: "In marcasite FeS₂, sulfur forms S₂ pairs. Six sulfur atoms surround each Fe in a distorted octahedron."
+  Compare with pyrite: "Both forms contain S₂ pairs. The edge-sharing chains are a quick way to recognize marcasite, while pyrite has a cubic arrangement of corner-linked octahedra."
+introduction:
+  title: "Marcasite and pyrite"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Marcasite"
+representative: FeS2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeS2"
+    cif: FeS2.cif
+    lengths: [4.4647, 5.4297, 3.3877]
+    source: JVASP-2142
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2142.xml
+    gap: 0.866
+  - formula: "FeSe2"
+    cif: FeSe2.cif
+    lengths: [4.8323, 5.7975, 3.5926]
+    source: JVASP-8133
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8133.xml
+    gap: 0.328
+  - formula: "FeTe2"
+    cif: FeTe2.cif
+    lengths: [5.2976, 6.2834, 3.8860]
+    source: JVASP-7925
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7925.xml
+    gap: 0.000
+  - formula: "FeAs2"
+    cif: FeAs2.cif
+    lengths: [5.3134, 6.0069, 2.9117]
+    source: JVASP-2160
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2160.xml
+    gap: 0.240
+  - formula: "FeSb2"
+    cif: FeSb2.cif
+    lengths: [5.7665, 6.5358, 3.3096]
+    source: JVASP-17803
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17803.xml
+    gap: 0.000
+  - formula: "CoSb2"
+    cif: CoSb2.cif
+    lengths: [5.5933, 6.4356, 3.4470]
+    source: JVASP-99257
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-99257.xml
+    gap: 0.000
+  - formula: "CoAs2"
+    cif: CoAs2.cif
+    lengths: [5.1150, 5.9174, 3.1486]
+    source: JVASP-35847
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-35847.xml
+    gap: 0.000
+  - formula: "NiAs2"
+    cif: NiAs2.cif
+    lengths: [4.8235, 5.8585, 3.5821]
+    source: JVASP-17510
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17510.xml
+    gap: 0.000
+  - formula: "RuAs2"
+    cif: RuAs2.cif
+    lengths: [5.4939, 6.2593, 3.0289]
+    source: JVASP-2121
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2121.xml
+    gap: 0.567
+  - formula: "OsAs2"
+    cif: OsAs2.cif
+    lengths: [5.4873, 6.2772, 3.0720]
+    source: JVASP-2181
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2181.xml
+    gap: 0.614

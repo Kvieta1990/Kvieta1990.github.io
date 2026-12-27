@@ -1,0 +1,39 @@
+# fergusonite | YbNbO4 | JVASP-21059
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21059.xml
+data_YbNbO4_JVASP-21059
+_chemical_formula_sum 'Yb Nb O4'
+_cell_formula_units_Z 4
+_cell_length_a 7.40216614
+_cell_length_b 10.80024091
+_cell_length_c 5.237249895
+_cell_angle_alpha 90
+_cell_angle_beta 134.49918176
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Yb1 Yb 4 0 0.625285312 0.75 1
+Nb2 Nb 4 0.5 0.622634601 0.75 1
+O3 O 8 0.685548729 0.720184646 0.695241148 1
+O4 O 8 0.240166682 0.970862994 0.68167337 1

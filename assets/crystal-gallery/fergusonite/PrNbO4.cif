@@ -1,0 +1,39 @@
+# fergusonite | PrNbO4 | JVASP-9677
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9677.xml
+data_PrNbO4_JVASP-9677
+_chemical_formula_sum 'Pr Nb O4'
+_cell_formula_units_Z 4
+_cell_length_a 7.364385741
+_cell_length_b 11.496794455
+_cell_length_c 5.247448072
+_cell_angle_alpha 90
+_cell_angle_beta 131.345113197
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Pr1 Pr 4 0 0.371140864 0.25 1
+Nb2 Nb 4 0.5 0.394131439 0.25 1
+O3 O 8 0.347890354 0.707438138 0.840589848 1
+O4 O 8 0.741819392 0.532557555 0.190183847 1

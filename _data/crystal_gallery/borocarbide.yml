@@ -1,0 +1,73 @@
+name: "RNi₂B₂C borocarbide (YNi₂B₂C type)"
+group: "Tetragonal · I4/mmm (No. 139)"
+description: "Sheets of NiB₄ tetrahedra alternate with square layers containing rare-earth atoms and carbon."
+characteristics:
+  Coordination: "In YNi₂B₂C, each Ni has two B neighbors above and two below its plane. Each C has four Y neighbors in the plane."
+  In the viewer: "Look along a to find linear B–C–B groups running parallel to c. They connect the boron planes on opposite sides of the Y–C layer."
+introduction:
+  title: "Layering in YNi₂B₂C (Fig. 1)"
+  source: "Communications Physics"
+  url: "https://www.nature.com/articles/s42005-025-02180-4"
+representative: YNi2B2C.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "YNi2B2C"
+    cif: YNi2B2C.cif
+    lengths: [3.5494, 3.5494, 10.4035]
+    source: JVASP-15684
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15684.xml
+    gap: 0.000
+  - formula: "LuNi2B2C"
+    cif: LuNi2B2C.cif
+    lengths: [3.4697, 3.4697, 10.5514]
+    source: JVASP-15682
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15682.xml
+    gap: 0.000
+  - formula: "HoNi2B2C"
+    cif: HoNi2B2C.cif
+    lengths: [3.5340, 3.5340, 10.4024]
+    source: JVASP-15688
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15688.xml
+    gap: 0.000
+  - formula: "ErNi2B2C"
+    cif: ErNi2B2C.cif
+    lengths: [3.5149, 3.5149, 10.4509]
+    source: JVASP-15671
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15671.xml
+    gap: 0.000
+  - formula: "TmNi2B2C"
+    cif: TmNi2B2C.cif
+    lengths: [3.4974, 3.4974, 10.4918]
+    source: JVASP-15689
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15689.xml
+    gap: 0.000
+  - formula: "DyNi2B2C"
+    cif: DyNi2B2C.cif
+    lengths: [3.5526, 3.5526, 10.3569]
+    source: JVASP-15677
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15677.xml
+    gap: 0.000
+  - formula: "TbNi2B2C"
+    cif: TbNi2B2C.cif
+    lengths: [3.5729, 3.5729, 10.3062]
+    source: JVASP-15670
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15670.xml
+    gap: 0.000
+  - formula: "LaNi2B2C"
+    cif: LaNi2B2C.cif
+    lengths: [3.8071, 3.8071, 9.7886]
+    source: JVASP-86083
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86083.xml
+    gap: 0.000
+  - formula: "PrNi2B2C"
+    cif: PrNi2B2C.cif
+    lengths: [3.7526, 3.7526, 9.8865]
+    source: JVASP-15674
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15674.xml
+    gap: 0.000
+  - formula: "NdNi2B2C"
+    cif: NdNi2B2C.cif
+    lengths: [3.7169, 3.7169, 9.9581]
+    source: JVASP-15672
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15672.xml
+    gap: 0.000

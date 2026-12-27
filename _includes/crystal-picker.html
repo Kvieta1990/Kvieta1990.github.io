@@ -1,0 +1,20 @@
+<div id="gallery-picker" data-root="{{ '/assets/crystal-gallery/' | relative_url }}" data-default="{{ page.gallery-default | escape }}">
+  <div class="gallery-field">
+    <label for="gallery-type">Structure type</label>
+    <div class="gallery-nav">
+      <button class="button" type="button" id="gallery-prev" aria-label="Previous structure type" disabled>‹</button>
+      <select id="gallery-type" disabled><option>Loading structures…</option></select>
+      <button class="button" type="button" id="gallery-next" aria-label="Next structure type" disabled>›</button>
+    </div>
+  </div>
+  <div class="gallery-field">
+    <label for="gallery-material">Material</label>
+    <select id="gallery-material" disabled></select>
+  </div>
+  <div class="gallery-summary">
+    <strong id="gallery-group"></strong>
+    <a href="#gallery-features" id="gallery-details" hidden>Structural characteristics ↓</a>
+    <a href="#gallery-table" id="gallery-jump" hidden>Typical materials ↓</a>
+  </div>
+  <div id="gallery-status" role="status" hidden></div>
+</div>

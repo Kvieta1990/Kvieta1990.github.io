@@ -1,0 +1,73 @@
+name: "ThCr₂Si₂"
+group: "Tetragonal · I4/mmm (No. 139)"
+description: "Sheets of edge-sharing tetrahedra alternate with square nets of spacer atoms."
+characteristics:
+  Coordination: "In ThCr₂Si₂, Cr forms a square net. Two Si neighbors above and two below each Cr complete a CrSi₄ tetrahedron."
+  Stacking: "Body centering shifts the second sheet by half a cell along a and b. The height of Si above the Cr plane sets the shape of each tetrahedron."
+introduction:
+  title: "The ThCr₂Si₂ structure"
+  source: "AFLOW"
+  url: "https://aflow.org/p/LS62/"
+representative: ThCr2Si2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "ThCr2Si2"
+    cif: ThCr2Si2.cif
+    lengths: [4.0298, 4.0298, 10.5663]
+    source: JVASP-15569
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15569.xml
+    gap: 0.000
+  - formula: "BaFe2As2"
+    cif: BaFe2As2.cif
+    lengths: [3.9621, 3.9621, 12.6380]
+    source: JVASP-85125
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-85125.xml
+    gap: 0.000
+  - formula: "SrFe2As2"
+    cif: SrFe2As2.cif
+    lengths: [3.9533, 3.9533, 11.6703]
+    source: JVASP-15396
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15396.xml
+    gap: 0.000
+  - formula: "CaFe2As2"
+    cif: CaFe2As2.cif
+    lengths: [3.9729, 3.9729, 10.4946]
+    source: JVASP-97024
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97024.xml
+    gap: 0.000
+  - formula: "KFe2As2"
+    cif: KFe2As2.cif
+    lengths: [3.7461, 3.7461, 13.8981]
+    source: JVASP-108824
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-108824.xml
+    gap: 0.000
+  - formula: "BaCo2As2"
+    cif: BaCo2As2.cif
+    lengths: [3.9579, 3.9579, 12.6902]
+    source: JVASP-17754
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17754.xml
+    gap: 0.000
+  - formula: "SrCo2As2"
+    cif: SrCo2As2.cif
+    lengths: [3.9459, 3.9459, 11.7566]
+    source: JVASP-54898
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-54898.xml
+    gap: 0.000
+  - formula: "BaNi2As2"
+    cif: BaNi2As2.cif
+    lengths: [4.1536, 4.1536, 11.7839]
+    source: JVASP-92804
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-92804.xml
+    gap: 0.000
+  - formula: "LaRu2Si2"
+    cif: LaRu2Si2.cif
+    lengths: [4.2564, 4.2564, 9.9842]
+    source: JVASP-86491
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86491.xml
+    gap: 0.000
+  - formula: "CeCu2Si2"
+    cif: CeCu2Si2.cif
+    lengths: [4.0923, 4.0923, 9.8879]
+    source: JVASP-15580
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15580.xml
+    gap: 0.000

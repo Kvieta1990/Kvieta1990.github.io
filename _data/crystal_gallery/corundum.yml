@@ -1,0 +1,73 @@
+name: "Corundum"
+group: "Trigonal · R-3c (No. 167)"
+description: "Cations occupy two thirds of the octahedral holes in a nearly hexagonal close-packed array of anions."
+characteristics:
+  Connectivity: "In Al₂O₃, each AlO₆ octahedron shares a face with one partner. The pairs also link through shared edges in the basal layers."
+  Vacancy order: "Along c, two occupied octahedral sites alternate with one vacant site. Each oxygen has four Al neighbors."
+introduction:
+  title: "Corundum"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Corundum#Structure_and_physical_properties"
+representative: Al2O3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Al2O3"
+    cif: Al2O3.cif
+    lengths: [4.8035, 4.8035, 13.0974]
+    source: JVASP-32
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-32.xml
+    gap: 6.430
+  - formula: "Fe2O3"
+    cif: Fe2O3.cif
+    lengths: [4.7553, 4.7553, 13.2682]
+    source: JVASP-101
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-101.xml
+    gap: 0.000
+  - formula: "Cr2O3"
+    cif: Cr2O3.cif
+    lengths: [5.0232, 5.0232, 13.5568]
+    source: JVASP-12241
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12241.xml
+    gap: 0.735
+  - formula: "V2O3"
+    cif: V2O3.cif
+    lengths: [4.8642, 4.8642, 14.2830]
+    source: JVASP-52384
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-52384.xml
+    gap: 0.000
+  - formula: "Ti2O3"
+    cif: Ti2O3.cif
+    lengths: [5.0993, 5.0993, 14.0029]
+    source: JVASP-20308
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20308.xml
+    gap: 0.000
+  - formula: "Ga2O3"
+    cif: Ga2O3.cif
+    lengths: [5.0514, 5.0514, 13.5683]
+    source: JVASP-9082
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9082.xml
+    gap: 2.694
+  - formula: "In2O3"
+    cif: In2O3.cif
+    lengths: [5.5694, 5.5694, 14.6562]
+    source: JVASP-12424
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12424.xml
+    gap: 1.195
+  - formula: "Rh2O3"
+    cif: Rh2O3.cif
+    lengths: [5.1814, 5.1814, 13.9237]
+    source: JVASP-150567
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150567.xml
+    gap: 0.583
+  - formula: "Sc2O3"
+    cif: Sc2O3.cif
+    lengths: [5.3577, 5.3577, 14.2858]
+    source: JVASP-50097
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-50097.xml
+    gap: 4.187
+  - formula: "Y2O3"
+    cif: Y2O3.cif
+    lengths: [5.8053, 5.8053, 15.1088]
+    source: JVASP-49913
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-49913.xml
+    gap: 4.673

@@ -1,0 +1,73 @@
+name: "Cadmium chloride (3R)"
+group: "Trigonal · R-3m (No. 166)"
+description: "Edge-sharing octahedral sheets shift sideways from one layer to the next in a three-layer repeat."
+characteristics:
+  Coordination: "In CdCl₂, every Cd has six Cl neighbors and every Cl has three Cd neighbors in the same sheet."
+  Stacking: "The Cl planes follow cubic close packing. Look along a to see three Cl–Cd–Cl sandwiches in the conventional hexagonal cell."
+introduction:
+  title: "Anhydrous cadmium chloride"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Cadmium_chloride#Anhydrous"
+representative: CdCl2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CdCl2"
+    cif: CdCl2.cif
+    lengths: [3.8729, 3.8729, 17.4565]
+    source: JVASP-1933
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1933.xml
+    gap: 3.342
+  - formula: "NiCl2"
+    cif: NiCl2.cif
+    lengths: [3.4641, 3.4641, 16.8681]
+    source: JVASP-2020
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2020.xml
+    gap: 0.781
+  - formula: "CoCl2"
+    cif: CoCl2.cif
+    lengths: [3.4761, 3.4761, 17.2866]
+    source: JVASP-1990
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1990.xml
+    gap: 0.000
+  - formula: "FeCl2"
+    cif: FeCl2.cif
+    lengths: [3.5004, 3.5004, 17.5829]
+    source: JVASP-4189
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-4189.xml
+    gap: 0.000
+  - formula: "MgCl2"
+    cif: MgCl2.cif
+    lengths: [3.6456, 3.6456, 17.4600]
+    source: JVASP-170
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-170.xml
+    gap: 5.641
+  - formula: "MnCl2"
+    cif: MnCl2.cif
+    lengths: [3.6813, 3.6813, 17.4009]
+    source: JVASP-2038
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2038.xml
+    gap: 1.553
+  - formula: "CdBr2"
+    cif: CdBr2.cif
+    lengths: [4.0240, 4.0240, 18.8629]
+    source: JVASP-22646
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-22646.xml
+    gap: 2.682
+  - formula: "NiBr2"
+    cif: NiBr2.cif
+    lengths: [3.6619, 3.6619, 18.1361]
+    source: JVASP-2026
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2026.xml
+    gap: 0.451
+  - formula: "MnBr2"
+    cif: MnBr2.cif
+    lengths: [3.5802, 3.5802, 18.0140]
+    source: JVASP-29599
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-29599.xml
+    gap: 0.000
+  - formula: "NiI2"
+    cif: NiI2.cif
+    lengths: [3.9356, 3.9356, 19.6067]
+    source: JVASP-12083
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12083.xml
+    gap: 0.000

@@ -1,0 +1,73 @@
+name: "Tungsten carbide"
+group: "Hexagonal · P-6m2 (No. 187)"
+description: "Alternating triangular planes give both species trigonal-prismatic coordination."
+characteristics:
+  Coordination: "In WC, a carbon atom sits between two aligned triangles of tungsten atoms. A tungsten atom has the same arrangement of carbon neighbors."
+  In the viewer: "Increase the a and b repeats and look down c. The two triangular arrays project onto a honeycomb pattern with alternating W and C sites."
+introduction:
+  title: "Tungsten carbide"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Tungsten_carbide#Structure"
+representative: WC.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "WC"
+    cif: WC.cif
+    lengths: [2.9300, 2.9300, 2.8539]
+    source: JVASP-20229
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20229.xml
+    gap: 0.000
+  - formula: "MoC"
+    cif: MoC.cif
+    lengths: [2.9231, 2.9231, 2.8316]
+    source: JVASP-14490
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14490.xml
+    gap: 0.000
+  - formula: "MoP"
+    cif: MoP.cif
+    lengths: [3.2565, 3.2565, 3.2072]
+    source: JVASP-14866
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14866.xml
+    gap: 0.000
+  - formula: "TaN"
+    cif: TaN.cif
+    lengths: [2.9536, 2.9536, 2.9033]
+    source: JVASP-19720
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19720.xml
+    gap: 0.000
+  - formula: "WN"
+    cif: WN.cif
+    lengths: [2.8791, 2.8791, 2.9096]
+    source: JVASP-19932
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19932.xml
+    gap: 0.000
+  - formula: "NbN"
+    cif: NbN.cif
+    lengths: [2.9805, 2.9805, 2.9059]
+    source: JVASP-14989
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14989.xml
+    gap: 0.000
+  - formula: "TaS"
+    cif: TaS.cif
+    lengths: [3.2794, 3.2794, 3.3567]
+    source: JVASP-16275
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16275.xml
+    gap: 0.000
+  - formula: "ZrTe"
+    cif: ZrTe.cif
+    lengths: [3.8064, 3.8064, 3.8938]
+    source: JVASP-19746
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19746.xml
+    gap: 0.000
+  - formula: "TiS"
+    cif: TiS.cif
+    lengths: [3.2756, 3.2756, 3.2245]
+    source: JVASP-35689
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-35689.xml
+    gap: 0.000
+  - formula: "MoN"
+    cif: MoN.cif
+    lengths: [2.8778, 2.8778, 2.8559]
+    source: JVASP-16897
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16897.xml
+    gap: 0.000

@@ -1,0 +1,73 @@
+name: "Face-centered cubic (FCC, A1)"
+group: "Cubic · Fm-3m (No. 225)"
+description: "Close-packed triangular planes repeat in an ABC sequence along a cube body diagonal."
+characteristics:
+  Coordination: "Each atom touches six neighbors in its own close-packed plane, three above and three below."
+  Cell geometry: "The eight corners and six face centers contribute four atoms to the conventional cell. The nearest distance is a/√2."
+introduction:
+  title: "Face-centered cubic packing"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Close-packing_of_equal_spheres#FCC_and_HCP_lattices"
+representative: Cu.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Cu"
+    cif: Cu.cif
+    lengths: [3.6262, 3.6262, 3.6262]
+    source: JVASP-14648
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14648.xml
+    gap: 0.000
+  - formula: "Ag"
+    cif: Ag.cif
+    lengths: [4.1240, 4.1240, 4.1240]
+    source: JVASP-14606
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14606.xml
+    gap: 0.000
+  - formula: "Au"
+    cif: Au.cif
+    lengths: [4.1529, 4.1529, 4.1529]
+    source: JVASP-825
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-825.xml
+    gap: 0.000
+  - formula: "Al"
+    cif: Al.cif
+    lengths: [4.0674, 4.0674, 4.0674]
+    source: JVASP-14615
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14615.xml
+    gap: 0.000
+  - formula: "Ni"
+    cif: Ni.cif
+    lengths: [3.5120, 3.5120, 3.5120]
+    source: JVASP-14630
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14630.xml
+    gap: 0.000
+  - formula: "Pd"
+    cif: Pd.cif
+    lengths: [3.9379, 3.9379, 3.9379]
+    source: JVASP-14644
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14644.xml
+    gap: 0.000
+  - formula: "Pt"
+    cif: Pt.cif
+    lengths: [3.9768, 3.9768, 3.9768]
+    source: JVASP-14607
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14607.xml
+    gap: 0.000
+  - formula: "Ir"
+    cif: Ir.cif
+    lengths: [3.8835, 3.8835, 3.8835]
+    source: JVASP-14588
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14588.xml
+    gap: 0.000
+  - formula: "Rh"
+    cif: Rh.cif
+    lengths: [3.8322, 3.8322, 3.8322]
+    source: JVASP-14817
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14817.xml
+    gap: 0.000
+  - formula: "Ca"
+    cif: Ca.cif
+    lengths: [5.4567, 5.4567, 5.4567]
+    source: JVASP-14729
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-14729.xml
+    gap: 0.000

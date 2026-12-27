@@ -4090,7 +4090,74 @@ void main() {
 ;
 `},n=["data_crystal_viewer","# Average structure edited in CIF Crystal Viewer"];i.hm!=="Unspecified"&&n.push("_space_group_name_H-M_alt "+t(i.hm)),i.hall&&n.push("_space_group_name_Hall "+t(i.hall)),i.groupNo&&n.push("_space_group_IT_number "+i.groupNo);let s=["length_a","length_b","length_c","angle_alpha","angle_beta","angle_gamma"];n.push(...s.map((o,l)=>"_cell_"+o+" "+e(i.cell[l]))),n.push("_cell_volume "+e(Yo(i.basis)),"","loop_","_space_group_symop_id","_space_group_symop_operation_xyz",...i.operations.map((o,l)=>l+1+" "+t(o)),"","loop_",...["label","type_symbol","fract_x","fract_y","fract_z","occupancy","adp_type","U_iso_or_equiv"].map(o=>"_atom_site_"+o));let r=new Set,a=i.atoms.map((o,l)=>{let c=o.name||o.el+(l+1);for(;r.has(c);)c+="_";return r.add(c),c});return i.atoms.forEach((o,l)=>n.push([t(a[l]),o.el,...o.pos.map(e),e(o.occupancy),o.uani?"Uani":o.uiso===null?".":"Uiso",e(o.uiso)].join(" "))),i.atoms.some(o=>o.uani)&&(n.push("","loop_","_atom_site_aniso_label",...["11","22","33","12","13","23"].map(o=>"_atom_site_aniso_U_"+o)),i.atoms.forEach((o,l)=>{o.uani&&n.push([t(a[l]),...o.uani.map(e)].join(" "))})),n.join(`
 `)+`
-`}function qp({sites:i,basis:e,maxDistance:t,binCount:n,sigma:s}){let[r,a,o]=e,l=(T,I)=>[T[1]*I[2]-T[2]*I[1],T[2]*I[0]-T[0]*I[2],T[0]*I[1]-T[1]*I[0]],c=[l(a,o),l(o,r),l(r,a)],u=Math.abs(c[0].reduce((T,I,N)=>T+I*r[N],0));if(!Number.isFinite(u)||u<=0)throw Error("The unit cell has no finite volume.");let d=c.map(T=>t*Math.hypot(...T)/u+1e-9),h=new Float64Array(n),x=t/n,p=t**2,g=i.filter(T=>T.center>0),y=i.filter(T=>T.neighbor>0),f=g.reduce((T,I)=>T+I.center,0),v=y.reduce((T,I)=>T+I.neighbor,0)/u,S="This range requires too many periodic pairs. Reduce the maximum distance or narrow the element selection.",b=g.length*y.length;if(b>35e6)throw Error("This structure has too many site pairs. Narrow the element selection.");for(let T of g)for(let I of y){let N=I.position[0]-T.position[0],B=I.position[1]-T.position[1],O=I.position[2]-T.position[2],U=Math.ceil(-d[0]-N),k=Math.floor(d[0]-N),j=Math.ceil(-d[1]-B),K=Math.floor(d[1]-B),J=Math.ceil(-d[2]-O),se=Math.floor(d[2]-O);if(k<U||K<j||se<J)continue;if(b+=(k-U+1)*(K-j+1)*(se-J+1),b>35e6)throw Error(S);let le=T.center*I.neighbor/f;for(let Se=U;Se<=k;Se++)for(let Xe=j;Xe<=K;Xe++){let Ye=Se+N,X=Xe+B,ee=r[0]*Ye+a[0]*X,ie=r[1]*Ye+a[1]*X,Re=r[2]*Ye+a[2]*X;for(let ve=J;ve<=se;ve++){if(T===I&&Se===0&&Xe===0&&ve===0)continue;let we=ve+O,dt=ee+o[0]*we,We=ie+o[1]*we,Ze=Re+o[2]*we,$e=dt*dt+We*We+Ze*Ze;if($e<=p+1e-10){let Ue=Math.min(n-1,Math.floor(Math.sqrt($e)/x));h[Ue]+=le}}}}let E=s/x,P=Math.ceil(4*E),w=Array.from({length:2*P+1},(T,I)=>Math.exp(-.5*((I-P)/E)**2)),z=0,M=h.map((T,I)=>{z+=T;let N=I*x,B=(I+1)*x,O=4*Math.PI/3*(B**3-N**3);return T/(O*v)});return{curve:M.map((T,I)=>{let N=0,B=0;for(let O=Math.max(-P,-I);O<=Math.min(P,n-1-I);O++){let U=w[O+P];N+=M[I+O]*U,B+=U}return N/B}),total:z,maxDistance:t}}function d1(i){let e=p=>document.getElementById(p),t=e("pair-dialog"),n=e("pair-form"),s=e("pair-chart"),r=e("pair-status"),a=e("pair-center"),o=e("pair-neighbor"),l=window.Plotly,c=null;function u({curve:p,maxDistance:g}){let y=g/p.length,f={type:"scatter",mode:"lines",name:"g(r)",x:Array.from(p,(E,P)=>(P+.5)*y),y:p,line:{color:"#0085a1",width:2},hovertemplate:"r = %{x:.3f} \xC5<br>g(r) = %{y:.4g}<extra></extra>"},v={showline:!0,mirror:!0,linecolor:"#777",ticks:"outside",gridcolor:"#e5e5e5",zeroline:!1},S={font:{family:"Open Sans, Arial, sans-serif",size:13,color:"#404040"},margin:{l:58,r:24,t:39,b:54},hovermode:"closest",dragmode:"zoom",xaxis:{...v,title:{text:"Pair distance r (\xC5)"},range:[0,g]},yaxis:{...v,title:{text:"g(r)"},range:[0,Math.max(1.1,...p)*1.05],rangemode:"tozero"},shapes:[{type:"line",xref:"paper",x0:0,x1:1,y0:1,y1:1,layer:"below",line:{color:"#777",dash:"dash",width:1}}]},b={responsive:!0,displaylogo:!1,displayModeBar:!0,doubleClick:"reset",modeBarButtons:[["toImage","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d"]],toImageButtonOptions:{filename:"radial-distribution",scale:2}};l.newPlot(s,[f],S,b).catch(()=>{h("The radial distribution was calculated, but the plot could not be displayed.",!0)})}function d(){c?.terminate(),c=null}function h(p,g=!1){r.textContent=p,r.classList.toggle("error",g)}function x(){let p=i();if(!p||!n.reportValidity())return;d(),l.purge(s);let g=e("pair-max").valueAsNumber,y=e("pair-width").valueAsNumber,f=(P,w)=>P.reduce((z,M)=>z+(!w||M.el===w?M.occupancy:0),0),v=Sr(p,!0).map(({position:P,mix:w})=>({position:P,center:f(w,a.value),neighbor:f(w,o.value)}));if(!v.some(P=>P.center>0)||!v.some(P=>P.neighbor>0)){h("The selected elements have no occupied sites.",!0);return}h("Calculating pair distances\u2026");let S="self.onmessage=event=>{try{const result=("+qp.toString()+")(event.data);self.postMessage({result},[result.curve.buffer]);}catch(error){self.postMessage({error:error.message});}}",b=URL.createObjectURL(new Blob([S],{type:"text/javascript"})),E;try{E=new Worker(b)}catch{h("This browser could not start the local calculation worker.",!0);return}finally{URL.revokeObjectURL(b)}c=E,E.onmessage=P=>{if(c!==E)return;if(d(),P.data.error){h(P.data.error,!0);return}let{result:w}=P.data;h(w.total>0?w.total.toLocaleString(void 0,{maximumFractionDigits:3})+" neighbors per center within "+g+" \xC5.":"No pairs found in this distance range."),u(w)},E.onerror=()=>{c===E&&(d(),h("The pair-distance calculation could not run in this browser.",!0))},E.postMessage({sites:v,basis:p.basis,maxDistance:g,binCount:Math.ceil(g/.02),sigma:y})}e("pair-open").onclick=()=>{let p=i();if(!p)return;let g=[...new Set(p.atoms.filter(y=>y.occupancy>0).map(y=>y.el))].sort();for(let y of[a,o]){let f=y.value;y.replaceChildren(new Option("All elements",""),...g.map(v=>new Option(v,v))),y.value=g.includes(f)?f:""}t.showModal(),x()},n.onsubmit=p=>{p.preventDefault(),x()},n.oninput=()=>{d(),l.purge(s),h("Select Calculate to update the distribution.")},e("pair-close").onclick=()=>t.close(),t.addEventListener("close",d)}var ne=i=>document.getElementById(i);for(let i of[ne("editor"),ne("pair-dialog")]){let t=function(n){if(n.target!==i)return!1;let{left:s,right:r,top:a,bottom:o}=i.getBoundingClientRect();return n.clientX<s||n.clientX>=r||n.clientY<a||n.clientY>=o},e=!1;i.addEventListener("pointerdown",n=>{e=n.isPrimary&&n.button===0&&t(n)},!0),i.addEventListener("pointercancel",()=>{e=!1},!0),i.addEventListener("click",n=>{e&&t(n)&&i.close(),e=!1},!0)}var Ts=i=>new D(...i),Yp={H:"#dedfe3",C:"#617180",N:"#4d83f4",O:"#eb6661",F:"#6bcd4c",Na:"#a27beb",Mg:"#6cce97",Al:"#abb4c5",Si:"#e6bc82",Cl:"#8bce51",P:"#f7a94a",S:"#f4d653",Ti:"#8fa6c2",Cr:"#6b84dd",Mn:"#b18cdc",Fe:"#ed9b57",Co:"#5c9bd1",Ni:"#52c4a4",Cu:"#c88060",Zn:"#a8aed7",Pd:"#72b9bc",Ag:"#bbc9d1",Au:"#efc44b",Li:"#d88ab5",Ca:"#94d15d",K:"#955ed0",Cs:"#7850c5",Ba:"#82aa64",Pb:"#929fae"},x1=i=>Yp[i]||`hsl(${[...i].reduce((e,t)=>e*49+t.charCodeAt(0),0)%360} 58% 66%)`,Ni=ne("viewport"),ct;try{ct=new Oo({antialias:!0,alpha:!0,preserveDrawingBuffer:!0})}catch{throw ne("message").textContent="WebGL 2 is unavailable. Open this file in a browser with hardware acceleration enabled.",Error("WebGL 2 unavailable")}ct.setPixelRatio(Math.min(window.devicePixelRatio,2));ct.setClearColor("#ffffff");ct.domElement.setAttribute("aria-label","Interactive crystal structure");Ni.prepend(ct.domElement);var ec=new ls;ec.add(new xs("#ffffff","#8c9eaf",2));var y1=new ys("#ffffff",2.65);y1.position.set(-4,7,8);ec.add(y1);var tc=new Lt(38,1,.01,2e3),Ps=new Gn(-1,1,1,-1,.01,2e3),Qo=Math.tan(wi.degToRad(tc.fov/2)),Gt=tc,Er=1,Fi=1;Gt.position.set(9,7,12);var Vt=new Go(Gt,ct.domElement);Vt.screenSpacePanning=!0;Vt.mouseButtons.MIDDLE=bn.PAN;Vt.minZoom=.12;Vt.maxZoom=15;
+`}function qp({sites:i,basis:e,maxDistance:t,binCount:n,sigma:s}){let[r,a,o]=e,l=(T,I)=>[T[1]*I[2]-T[2]*I[1],T[2]*I[0]-T[0]*I[2],T[0]*I[1]-T[1]*I[0]],c=[l(a,o),l(o,r),l(r,a)],u=Math.abs(c[0].reduce((T,I,N)=>T+I*r[N],0));if(!Number.isFinite(u)||u<=0)throw Error("The unit cell has no finite volume.");let d=c.map(T=>t*Math.hypot(...T)/u+1e-9),h=new Float64Array(n),x=t/n,p=t**2,g=i.filter(T=>T.center>0),y=i.filter(T=>T.neighbor>0),f=g.reduce((T,I)=>T+I.center,0),v=y.reduce((T,I)=>T+I.neighbor,0)/u,S="This range requires too many periodic pairs. Reduce the maximum distance or narrow the element selection.",b=g.length*y.length;if(b>35e6)throw Error("This structure has too many site pairs. Narrow the element selection.");for(let T of g)for(let I of y){let N=I.position[0]-T.position[0],B=I.position[1]-T.position[1],O=I.position[2]-T.position[2],U=Math.ceil(-d[0]-N),k=Math.floor(d[0]-N),j=Math.ceil(-d[1]-B),K=Math.floor(d[1]-B),J=Math.ceil(-d[2]-O),se=Math.floor(d[2]-O);if(k<U||K<j||se<J)continue;if(b+=(k-U+1)*(K-j+1)*(se-J+1),b>35e6)throw Error(S);let le=T.center*I.neighbor/f;for(let Se=U;Se<=k;Se++)for(let Xe=j;Xe<=K;Xe++){let Ye=Se+N,X=Xe+B,ee=r[0]*Ye+a[0]*X,ie=r[1]*Ye+a[1]*X,Re=r[2]*Ye+a[2]*X;for(let ve=J;ve<=se;ve++){if(T===I&&Se===0&&Xe===0&&ve===0)continue;let we=ve+O,dt=ee+o[0]*we,We=ie+o[1]*we,Ze=Re+o[2]*we,$e=dt*dt+We*We+Ze*Ze;if($e<=p+1e-10){let Ue=Math.min(n-1,Math.floor(Math.sqrt($e)/x));h[Ue]+=le}}}}let E=s/x,P=Math.ceil(4*E),w=Array.from({length:2*P+1},(T,I)=>Math.exp(-.5*((I-P)/E)**2)),z=0,M=h.map((T,I)=>{z+=T;let N=I*x,B=(I+1)*x,O=4*Math.PI/3*(B**3-N**3);return T/(O*v)});return{curve:M.map((T,I)=>{let N=0,B=0;for(let O=Math.max(-P,-I);O<=Math.min(P,n-1-I);O++){let U=w[O+P];N+=M[I+O]*U,B+=U}return N/B}),total:z,maxDistance:t}}function d1(i){let e=p=>document.getElementById(p),t=e("pair-dialog"),n=e("pair-form"),s=e("pair-chart"),r=e("pair-status"),a=e("pair-center"),o=e("pair-neighbor"),l=window.Plotly,c=null;function u({curve:p,maxDistance:g}){let y=g/p.length,f={type:"scatter",mode:"lines",name:"g(r)",x:Array.from(p,(E,P)=>(P+.5)*y),y:p,line:{color:"#0085a1",width:2},hovertemplate:"r = %{x:.3f} \xC5<br>g(r) = %{y:.4g}<extra></extra>"},v={showline:!0,mirror:!0,linecolor:"#777",ticks:"outside",gridcolor:"#e5e5e5",zeroline:!1},S={font:{family:"Open Sans, Arial, sans-serif",size:13,color:"#404040"},margin:{l:58,r:24,t:39,b:54},hovermode:"closest",dragmode:"zoom",xaxis:{...v,title:{text:"Pair distance r (\xC5)"},range:[0,g]},yaxis:{...v,title:{text:"g(r)"},range:[0,Math.max(1.1,...p)*1.05],rangemode:"tozero"},shapes:[{type:"line",xref:"paper",x0:0,x1:1,y0:1,y1:1,layer:"below",line:{color:"#777",dash:"dash",width:1}}]},b={responsive:!0,displaylogo:!1,displayModeBar:!0,doubleClick:"reset",modeBarButtons:[["toImage","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d"]],toImageButtonOptions:{filename:"radial-distribution",scale:2}};l.newPlot(s,[f],S,b).catch(()=>{h("The radial distribution was calculated, but the plot could not be displayed.",!0)})}function d(){c?.terminate(),c=null}function h(p,g=!1){r.textContent=p,r.classList.toggle("error",g)}function x(){let p=i();if(!p||!n.reportValidity())return;d(),l.purge(s);let g=e("pair-max").valueAsNumber,y=e("pair-width").valueAsNumber,f=(P,w)=>P.reduce((z,M)=>z+(!w||M.el===w?M.occupancy:0),0),v=Sr(p,!0).map(({position:P,mix:w})=>({position:P,center:f(w,a.value),neighbor:f(w,o.value)}));if(!v.some(P=>P.center>0)||!v.some(P=>P.neighbor>0)){h("The selected elements have no occupied sites.",!0);return}h("Calculating pair distances\u2026");let S="self.onmessage=event=>{try{const result=("+qp.toString()+")(event.data);self.postMessage({result},[result.curve.buffer]);}catch(error){self.postMessage({error:error.message});}}",b=URL.createObjectURL(new Blob([S],{type:"text/javascript"})),E;try{E=new Worker(b)}catch{h("This browser could not start the local calculation worker.",!0);return}finally{URL.revokeObjectURL(b)}c=E,E.onmessage=P=>{if(c!==E)return;if(d(),P.data.error){h(P.data.error,!0);return}let{result:w}=P.data;h(w.total>0?w.total.toLocaleString(void 0,{maximumFractionDigits:3})+" neighbors per center within "+g+" \xC5.":"No pairs found in this distance range."),u(w)},E.onerror=()=>{c===E&&(d(),h("The pair-distance calculation could not run in this browser.",!0))},E.postMessage({sites:v,basis:p.basis,maxDistance:g,binCount:Math.ceil(g/.02),sigma:y})}e("pair-open").onclick=()=>{let p=i();if(!p)return;let g=[...new Set(p.atoms.filter(y=>y.occupancy>0).map(y=>y.el))].sort();for(let y of[a,o]){let f=y.value;y.replaceChildren(new Option("All elements",""),...g.map(v=>new Option(v,v))),y.value=g.includes(f)?f:""}t.showModal(),x()},n.onsubmit=p=>{p.preventDefault(),x()},n.oninput=()=>{d(),l.purge(s),h("Select Calculate to update the distribution.")},e("pair-close").onclick=()=>t.close(),t.addEventListener("close",d)}var ne=i=>document.getElementById(i);for(let i of[ne("editor"),ne("pair-dialog")]){let t=function(n){if(n.target!==i)return!1;let{left:s,right:r,top:a,bottom:o}=i.getBoundingClientRect();return n.clientX<s||n.clientX>=r||n.clientY<a||n.clientY>=o},e=!1;i.addEventListener("pointerdown",n=>{e=n.isPrimary&&n.button===0&&t(n)},!0),i.addEventListener("pointercancel",()=>{e=!1},!0),i.addEventListener("click",n=>{e&&t(n)&&i.close(),e=!1},!0)}var Ts=i=>new D(...i),Yp={H:"#dedfe3",C:"#617180",N:"#4d83f4",O:"#eb6661",F:"#6bcd4c",Na:"#a27beb",Mg:"#6cce97",Al:"#abb4c5",Si:"#e6bc82",Cl:"#8bce51",P:"#f7a94a",S:"#f4d653",Ti:"#8fa6c2",Cr:"#6b84dd",Mn:"#b18cdc",Fe:"#ed9b57",Co:"#5c9bd1",Ni:"#52c4a4",Cu:"#c88060",Zn:"#a8aed7",Pd:"#72b9bc",Ag:"#bbc9d1",Au:"#efc44b",Li:"#d88ab5",Ca:"#94d15d",K:"#955ed0",Cs:"#7850c5",Ba:"#82aa64",Pb:"#929fae"};
+
+// Element colors are shared by the gallery and the standalone viewer.
+const viewerColorKey = "cif-viewer.color.";
+const viewerColors = new Map();
+const viewerMaterials = new Map();
+
+function defaultElementColor(el) {
+  if (Yp[el]) return Yp[el];
+  // Keep the generated palette for elements without a predefined color.
+  const hue = [...el].reduce((value, letter) => value * 49 + letter.charCodeAt(0), 0) % 360;
+  return "#" + new Ge("hsl(" + hue + ", 58%, 66%)").getHexString();
+}
+
+function viewerElementColor(el) {
+  if (!viewerColors.has(el)) {
+    let saved;
+    try { saved = localStorage.getItem(viewerColorKey + el); } catch {}
+    viewerColors.set(el, /^#[0-9a-f]{6}$/i.test(saved) ? saved : defaultElementColor(el));
+  }
+  return viewerColors.get(el);
+}
+
+// Each material is shared by many sites. Keep just the current scene's color
+// references so palette edits preserve the camera, selection and measurements.
+function viewerElementMaterial(el, material, shade = 1) {
+  if (!viewerMaterials.has(el)) viewerMaterials.set(el, []);
+  viewerMaterials.get(el).push({color: material.color, shade});
+  material.color.set(viewerElementColor(el)).multiplyScalar(shade);
+  return material;
+}
+
+function refreshViewerColors() {
+  for (const [el, materials] of viewerMaterials) {
+    for (const {color, shade} of materials) color.set(viewerElementColor(el)).multiplyScalar(shade);
+  }
+  for (const button of ne("polyhedra-centers").children) {
+    button.querySelector(".swatch").style.background = viewerElementColor(button.dataset.center);
+  }
+  let custom = false;
+  for (const input of ne("elements").querySelectorAll("input[type=color]")) {
+    const el = input.dataset.element;
+    const color = viewerElementColor(el);
+    if (input.value !== color) input.value = color;
+    if (color !== defaultElementColor(el)) custom = true;
+  }
+  ne("reset-element-colors").disabled = !custom;
+  Cn();
+}
+
+function saveViewerColor(el, color) {
+  viewerColors.set(el, color);
+  try {
+    if (color === defaultElementColor(el)) localStorage.removeItem(viewerColorKey + el);
+    else localStorage.setItem(viewerColorKey + el, color);
+  } catch {
+    // The in-memory palette still works when browser storage is disabled.
+  }
+}
+
+window.addEventListener("storage", event => {
+  if (event.key === null) viewerColors.clear();
+  else if (event.key.startsWith(viewerColorKey)) viewerColors.delete(event.key.slice(viewerColorKey.length));
+  else return;
+  refreshViewerColors();
+});
+
+var Ni=ne("viewport"),ct;try{ct=new Oo({antialias:!0,alpha:!0,preserveDrawingBuffer:!0})}catch{throw ne("message").textContent="WebGL 2 is unavailable. Open this file in a browser with hardware acceleration enabled.",Error("WebGL 2 unavailable")}ct.setPixelRatio(Math.min(window.devicePixelRatio,2));ct.setClearColor("#ffffff");ct.domElement.setAttribute("aria-label","Interactive crystal structure");Ni.prepend(ct.domElement);var ec=new ls;ec.add(new xs("#ffffff","#8c9eaf",2));var y1=new ys("#ffffff",2.65);y1.position.set(-4,7,8);ec.add(y1);var tc=new Lt(38,1,.01,2e3),Ps=new Gn(-1,1,1,-1,.01,2e3),Qo=Math.tan(wi.degToRad(tc.fov/2)),Gt=tc,Er=1,Fi=1;Gt.position.set(9,7,12);var Vt=new Go(Gt,ct.domElement);Vt.screenSpacePanning=!0;Vt.mouseButtons.MIDDLE=bn.PAN;Vt.minZoom=.12;Vt.maxZoom=15;
 // Free rotation: turn the camera about its own screen axes and carry "up" along.
 // OrbitControls alone keeps +y up and stops at the poles (the view down b).
 function setViewerUp(up){
@@ -4106,17 +4173,17 @@ function turnViewer(axis,angle){
 }
 Vt._rotateLeft=angle=>turnViewer(new D(0,1,0),-angle);
 Vt._rotateUp=angle=>turnViewer(new D(1,0,0),-angle);
-var wn=new en;ec.add(wn);var Ir=new ls,Ss=new Gn(-1.45,1.45,1.45,-1.45,.1,8);Ir.add(new xs(16777215,11186362,1.8));var p1=new ys(16777215,2);p1.position.set(2,4,6);Ir.add(p1);var Zp=new D(0,1,0),Pr=new Te,m1=["a","b","c"].map((i,e)=>{let t=["#af3232","#218050","#2955aa"][e],n=new en,s=new ti({color:t,roughness:.65}),r=new gt(new Ai(.038,.038,.76,20),s);r.position.y=.38;let a=new gt(new sr(.105,.24,20),s);a.position.y=.88,n.add(r,a);let o=document.createElement("canvas");o.width=o.height=128;let l=o.getContext("2d");l.font="bold 98px Arial",l.textAlign="center",l.textBaseline="middle",l.fillStyle=t,l.fillText(i,64,63);let c=new nr(o);c.colorSpace=Ut;let u=new Ks(new hs({map:c,depthTest:!1,depthWrite:!1,toneMapped:!1}));return u.scale.setScalar(.47),Ir.add(n,u),{arrow:n,label:u,direction:new D}}),Jp=new gt(new Pi(.065,16,12),new ti({color:"#626262"}));Ir.add(Jp);var He,Bl=[],nc="",As=new Set,Jo=new D,Es=1,Wl=[],Li=null,Nl=!1,$o=0,ui=new en,Tt=[],kl=0,wr=null,Xt=ne("hover-tip");wn.add(ui);var z1=ne("selection");function g1(){if(ct.render(ec,Gt),!He)return;ct.getSize(Pr);let i=Math.min(172,Pr.x*.48,Pr.y*.48);Ss.quaternion.copy(Gt.quaternion),Ss.position.set(0,0,4).applyQuaternion(Gt.quaternion),Ss.updateMatrixWorld();let e=[];for(let{direction:s,label:r}of m1){let a=s.clone().applyQuaternion(Ss.quaternion.clone().invert()),o=new Te(a.x,a.y);o.addScaledVector(o.clone().normalize(),.21),e.push({label:r,projected:o})}for(let s=0;s<e.length;s++)for(let r=0;r<s;r++){let a=e[s].projected,o=e[r].projected,l=a.clone().sub(o);l.length()<.29&&(l.lengthSq()<1e-4&&l.set(1,0),a.copy(o).add(l.setLength(.29)))}for(let{label:s,projected:r}of e)s.position.set(r.x,r.y,0).applyQuaternion(Ss.quaternion);let t=5,n=5;ct.setViewport(t,n,i,i),ct.setScissor(t,n,i,i),ct.setScissorTest(!0),ct.autoClear=!1,ct.clearDepth(),ct.render(Ir,Ss),ct.autoClear=!0,ct.setScissorTest(!1),ct.setViewport(0,0,Pr.x,Pr.y)}function Cn(){Nl||(Nl=!0,requestAnimationFrame(()=>{Nl=!1,g1()}))}Vt.addEventListener("change",Cn);new ResizeObserver(()=>{let{width:i,height:e}=Ni.getBoundingClientRect();i<1||e<1||(ct.setSize(i,e,!1),Er=i/e,Xl(),Cn())}).observe(Ni);ct.domElement.addEventListener("webglcontextlost",i=>{i.preventDefault(),ne("message").textContent="The WebGL context was lost. Reload the viewer to reopen the structure."});function ws(i,e=!1){ne("message").textContent=i,ne("message").classList.toggle("error",e)}function ic(){z1.hidden=!0,Li&&(wn.remove(Li),Li.geometry.dispose(),Li.material.dispose(),Li=null)}function $p(){ic(),wn.traverse(i=>{i.geometry&&i.geometry.dispose(),i.material&&i.material.dispose(),i.isInstancedMesh&&i.dispose()}),wn.clear(),ui=new en,wn.add(ui),Wl=[],Tt=[],Xt.hidden=!0,w1()}function Vl(i){return new D().addScaledVector(Ts(He.basis[0]),i[0]).addScaledVector(Ts(He.basis[1]),i[1]).addScaledVector(Ts(He.basis[2]),i[2])}var Ko=[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]];
-// Use cylinders for frame edges so the diameter works in WebGL on all platforms.
+var wn=new en;ec.add(wn);var Ir=new ls,Ss=new Gn(-1.45,1.45,1.45,-1.45,.1,8);Ir.add(new xs(16777215,11186362,1.8));var p1=new ys(16777215,2);p1.position.set(2,4,6);Ir.add(p1);var Zp=new D(0,1,0),Pr=new Te,m1=["a","b","c"].map((i,e)=>{let t=["#af3232","#218050","#2955aa"][e],n=new en,s=new ti({color:t,roughness:.65}),r=new gt(new Ai(.038,.038,.76,20),s);r.position.y=.38;let a=new gt(new sr(.105,.24,20),s);a.position.y=.88,n.add(r,a);let o=document.createElement("canvas");o.width=o.height=128;let l=o.getContext("2d");l.font="bold 98px Arial",l.textAlign="center",l.textBaseline="middle",l.fillStyle=t,l.fillText(i,64,63);let c=new nr(o);c.colorSpace=Ut;let u=new Ks(new hs({map:c,depthTest:!1,depthWrite:!1,toneMapped:!1}));return u.scale.setScalar(.47),Ir.add(n,u),{arrow:n,label:u,direction:new D}}),Jp=new gt(new Pi(.065,16,12),new ti({color:"#626262"}));Ir.add(Jp);var He,Bl=[],nc="",As=new Set,Jo=new D,Es=1,Wl=[],Nl=!1,$o=0,ui=new en,Tt=[],kl=0,wr=null,Xt=ne("hover-tip");wn.add(ui);var z1=ne("selection");function g1(){if(ct.render(ec,Gt),!He)return;ct.getSize(Pr);let i=Math.min(172,Pr.x*.48,Pr.y*.48);Ss.quaternion.copy(Gt.quaternion),Ss.position.set(0,0,4).applyQuaternion(Gt.quaternion),Ss.updateMatrixWorld();let e=[];for(let{direction:s,label:r}of m1){let a=s.clone().applyQuaternion(Ss.quaternion.clone().invert()),o=new Te(a.x,a.y);o.addScaledVector(o.clone().normalize(),.21),e.push({label:r,projected:o})}for(let s=0;s<e.length;s++)for(let r=0;r<s;r++){let a=e[s].projected,o=e[r].projected,l=a.clone().sub(o);l.length()<.29&&(l.lengthSq()<1e-4&&l.set(1,0),a.copy(o).add(l.setLength(.29)))}for(let{label:s,projected:r}of e)s.position.set(r.x,r.y,0).applyQuaternion(Ss.quaternion);let t=5,n=5;ct.setViewport(t,n,i,i),ct.setScissor(t,n,i,i),ct.setScissorTest(!0),ct.autoClear=!1,ct.clearDepth(),ct.render(Ir,Ss),ct.autoClear=!0,ct.setScissorTest(!1),ct.setViewport(0,0,Pr.x,Pr.y)}function Cn(){Nl||(Nl=!0,requestAnimationFrame(()=>{Nl=!1,g1()}))}Vt.addEventListener("change",Cn);new ResizeObserver(()=>{let{width:i,height:e}=Ni.getBoundingClientRect();i<1||e<1||(ct.setSize(i,e,!1),Er=i/e,Xl(),Cn())}).observe(Ni);ct.domElement.addEventListener("webglcontextlost",i=>{i.preventDefault(),ne("message").textContent="The WebGL context was lost. Reload the viewer to reopen the structure."});function ws(i,e=!1){ne("message").textContent=i,ne("message").classList.toggle("error",e)}function $p(){viewerMaterials.clear();clearViewerSelection();displayedBonds=[];wr=null;wn.traverse(i=>{i.geometry&&i.geometry.dispose(),i.material&&i.material.dispose(),i.isInstancedMesh&&i.dispose()}),wn.clear(),ui=new en,wn.add(ui),Wl=[],Tt=[],Xt.hidden=!0,updateViewerPrompt()}function Vl(i){return new D().addScaledVector(Ts(He.basis[0]),i[0]).addScaledVector(Ts(He.basis[1]),i[1]).addScaledVector(Ts(He.basis[2]),i[2])}var Ko=[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]];
+// The frame and lattice plane clipping use the same twelve cell edges.
+const viewerCellEdges = [];
+for (let i=0; i<Ko.length; i++) {
+  for (let j=i+1; j<Ko.length; j++) {
+    if (Ko[i].filter((x,k) => x !== Ko[j][k]).length === 1) viewerCellEdges.push([i,j]);
+  }
+}
 function Kp(repeats){
   const corners=Ko.map(corner=>Vl(corner.map((value,axis)=>value*repeats[axis])).sub(Jo));
-  const edges=[];
-  for(let a=0;a<corners.length;a++){
-    for(let b=a+1;b<corners.length;b++){
-      if(Ko[a].filter((value,axis)=>value!==Ko[b][axis]).length===1)
-        edges.push([corners[a],corners[b]]);
-    }
-  }
+  const edges=viewerCellEdges.map(([i,j])=>[corners[i],corners[j]]);
   const radius=ne("frame-thickness").valueAsNumber/2;
   addViewerCylinders(edges,radius,new Mi({color:"#577286"}),radius);
 }
@@ -4132,11 +4199,11 @@ const viewerElectronegativity=Object.fromEntries((
 
 // User choices of polyhedron centers (element -> shown); cleared for each structure.
 const viewerPolyhedronChoice=new Map();
+const viewerVertexChoice=new Map();
 
-// Bonded neighbors of every unit-cell site, including periodic images. The
-// distance rule is the one used for the drawn bonds.
-function findViewerNeighbors(sites){
-  const size=6;
+// Search periodic images in Cartesian bins. Coordination uses inferred
+// distances. Vertex networks instead need same-element pairs, including unbonded ones.
+function findViewerNeighbors(sites,vertexElements=null,size=6){
   const volume=Yo(He.basis);
   const pad=[0,1,2].map(axis=>{
     const [u,v]=[0,1,2].filter(other=>other!==axis).map(other=>He.basis[other]);
@@ -4158,15 +4225,16 @@ function findViewerNeighbors(sites){
       grid.get(bin).push({index,shift,xyz});
     }
   });
-  return sites.map(site=>{
+  return sites.map((site,index)=>{
     const center=Vl(site.position);
     const [x,y,z]=key(center);
     const found=[];
     for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) for(let k=-1;k<=1;k++)
       for(const image of grid.get([x+i,y+j,z+k].join(","))||[]){
+        if(vertexElements && vertexElements[image.index]!==vertexElements[index]) continue;
         const distance=center.distanceToSquared(image.xyz);
-        const limit=1.18*(Xo(site.mix[0].el)+Xo(sites[image.index].mix[0].el));
-        if(distance>.16&&distance<limit*limit)
+        const limit=vertexElements ? size : inferredBondLimit(site.mix[0].el,sites[image.index].mix[0].el);
+        if(distance>.16&&(vertexElements?distance<=limit*limit:distance<limit*limit))
           found.push({index:image.index,shift:image.shift,offset:image.xyz.clone().sub(center)});
       }
     return found;
@@ -4224,21 +4292,86 @@ function buildViewerHull(points){
   return faces;
 }
 
-function showViewerPolyhedronCenters(centers){
-  ne("polyhedra-centers").replaceChildren(...[...centers].map(([el,{counts,elements,shown}])=>{
+// Four periodic sites form a tetrahedron when all six edges are short
+// enough and the vertices span a volume. The center may be vacant.
+function findViewerTetrahedra(sites,element){
+  const input=ne("tetrahedron-edge");
+  if(!input.validity.valid) return {error:"Use a limit from 0.4 to 10 Å or leave it blank for Auto."};
+  const manual=input.valueAsNumber;
+  const neighbors=findViewerNeighbors(sites,element,manual||6);
+  const limits=new Map();
+  for(const [index,list] of neighbors.entries()){
+    const el=element[index];
+    let limit=limits.get(el)??(manual||6);
+    if(!manual) for(const image of list) limit=Math.min(limit,1.1*image.offset.length());
+    limits.set(el,limit);
+  }
+
+  const found=[];
+  const centers=new Map();
+  for(const [index,list] of neighbors.entries()){
+    const el=element[index];
+    const max2=limits.get(el)**2;
+    // Enumerate from the lowest (site index, lattice translation) only.
+    // This counts each periodic tetrahedron once even for a one-site cell.
+    const candidates=list.filter(v=>v.offset.lengthSq()<=max2 &&
+      (v.index>index || (v.index===index && v.shift.find(n=>n!==0)>0)));
+    if(candidates.length>24) return {error:"Too many neighbors. Reduce the maximum edge length."};
+    for(let i=0;i<candidates.length;i++) for(let j=i+1;j<candidates.length;j++){
+      const a=candidates[i], b=candidates[j];
+      if(a.offset.distanceToSquared(b.offset)>max2) continue;
+      const normal=a.offset.clone().cross(b.offset);
+      for(let k=j+1;k<candidates.length;k++){
+        const c=candidates[k];
+        if(a.offset.distanceToSquared(c.offset)>max2 || b.offset.distanceToSquared(c.offset)>max2) continue;
+        const scale=Math.max(a.offset.length(),b.offset.length(),c.offset.length());
+        if(Math.abs(normal.dot(c.offset))<.01*scale**3) continue;
+        if(found.length>=5000) return {error:"Too many tetrahedra. Reduce the maximum edge length."};
+        // Wrap the centroid, translating all four corners together so an
+        // edge across a cell boundary stays short.
+        const vertices=[{index,shift:[0,0,0],offset:new D()},a,b,c];
+        const centroid=[0,1,2].map(axis=>vertices.reduce((sum,v)=>
+          sum+sites[v.index].position[axis]+v.shift[axis],0)/4);
+        const origin=centroid.map(value=>Math.floor(value+1e-7));
+        const position=centroid.map((value,axis)=>Math.abs(value-origin[axis])<1e-7?0:value-origin[axis]);
+        const centerOffset=a.offset.clone().add(b.offset).add(c.offset).multiplyScalar(.25);
+        const corners=vertices.map(v=>({
+          index:v.index,
+          shift:v.shift.map((value,axis)=>value-origin[axis]),
+          offset:v.offset.clone().sub(centerOffset)
+        }));
+        const faces=buildViewerHull(corners.map(corner=>corner.offset));
+        if(faces.length!==4) continue;
+        if(!centers.has(el)) centers.set(el,{count:0,limit:limits.get(el)});
+        centers.get(el).count++;
+        found.push({position,el,corners,faces});
+      }
+    }
+  }
+  // Prefer metal networks, keeping every detected species selectable.
+  const prefer=el=>viewerElectronegativity[el]<2.5;
+  const hasPreferred=[...centers.keys()].some(prefer);
+  for(const [el,group] of centers)
+    group.shown=viewerVertexChoice.get(el)??(!hasPreferred||prefer(el));
+  return {found,centers};
+}
+
+function showViewerPolyhedronCenters(centers,vertices=false){
+  ne("polyhedra-centers").replaceChildren(...[...centers].map(([el,group])=>{
     const button=document.createElement("button");
     const swatch=document.createElement("span");
     swatch.className="swatch";
-    swatch.style.background=x1(el);
+    swatch.style.background=viewerElementColor(el);
     button.type="button";
     button.className="element";
     button.dataset.center=el;
-    const label=[...elements].join("/");
-    button.title="Coordination number of "+label;
-    button.setAttribute("aria-pressed",String(shown));
-    button.append(swatch,document.createTextNode(label+" · CN "+[...counts].sort((a,b)=>a-b).join(", ")));
+    const label=vertices?el:[...group.elements].join("/");
+    const detail=vertices?group.count:"CN "+[...group.counts].sort((a,b)=>a-b).join(", ");
+    button.title=vertices?"Toggle "+el+" tetrahedra":"Coordination number of "+label;
+    button.setAttribute("aria-pressed",String(group.shown));
+    button.append(swatch,document.createTextNode(label+" · "+detail));
     button.onclick=()=>{
-      viewerPolyhedronChoice.set(el,!shown);
+      (vertices?viewerVertexChoice:viewerPolyhedronChoice).set(el,!group.shown);
       di();
       // The buttons are rebuilt by di(), so put keyboard focus back.
       ne("polyhedra-centers").querySelector(`[data-center="${el}"]`)?.focus();
@@ -4247,24 +4380,7 @@ function showViewerPolyhedronCenters(centers){
   }));
 }
 
-// Draws polyhedra around the shown centers and appends corner atoms that lie
-// outside the displayed cells to `atoms`. Returns a note for the status line.
-function addViewerPolyhedra(shownSites,repeats,boundary,atoms,shapeOf){
-  if(!ne("polyhedra").checked) return "";
-  if(atoms.length>5000){
-    showViewerPolyhedronCenters(new Map());
-    return "Polyhedra hidden above 5,000 sites";
-  }
-  // Without symmetry expansion, corners still come from the full structure.
-  const sites=ne("expand").checked?shownSites:Sr(He,!0,ne("atom-display").value==="ellipsoid");
-  if(sites.length>5000){
-    showViewerPolyhedronCenters(new Map());
-    return "Polyhedra hidden above 5,000 sites per cell";
-  }
-  const shownKeys=new Set(shownSites.map(site=>Hp(site.position)));
-  const displayed=sites.map(site=>shownKeys.has(Hp(site.position)));
-  const extent=sites.map(site=>repeats.map((count,axis)=>count+(boundary&&site.position[axis]===0?1:0)));
-  const element=sites.map(site=>site.mix.reduce((best,atom)=>atom.occupancy>best.occupancy?atom:best).el);
+function findViewerCoordination(sites,element,displayed){
   const strength=element.map(el=>viewerElectronegativity[el]??2);
   const neighbors=findViewerNeighbors(sites);
   const rule=ne("polyhedra-corners").value;
@@ -4285,24 +4401,63 @@ function addViewerPolyhedra(shownSites,repeats,boundary,atoms,shapeOf){
     if(!centers.has(el)) centers.set(el,{counts:new Set(),elements:new Set([el]),shown:false});
     site.mix.forEach(atom=>centers.get(el).elements.add(atom.el));
     centers.get(el).counts.add(corners.length);
-    found.push({index,el,corners,faces});
+    found.push({position:site.position,el,corners,faces});
   });
   // Large cages (such as a perovskite A site) start hidden when smaller ones exist.
   const small=[...centers.values()].some(({counts})=>Math.max(...counts)<=6);
   for(const [el,center] of centers)
     center.shown=viewerPolyhedronChoice.get(el)??(!small||Math.max(...center.counts)<=6);
-  showViewerPolyhedronCenters(centers);
-  if(!found.length) return "No polyhedra found for these corners";
+  return {found,centers};
+}
+
+// Both modes use the same rendering, opacity, colors and periodic copies.
+function addViewerPolyhedra(shownSites,repeats,boundary,atoms,shapeOf){
+  if(!ne("polyhedra").checked) return "";
+  const vertices=ne("polyhedra-mode").value==="tetrahedra";
+  const status=ne("tetrahedron-status");
+  status.hidden=true;
+  function warn(message){
+    if(vertices){
+      status.textContent=message;
+      status.hidden=false;
+    }
+    return message;
+  }
+  ne("polyhedra-centers").replaceChildren();
+  if(atoms.length>5000) return warn("Polyhedra hidden above 5,000 sites");
+  // An asymmetric-unit center can still use its complete coordination shell.
+  const sites=vertices||ne("expand").checked?shownSites:Sr(He,!0,ne("atom-display").value==="ellipsoid");
+  if(sites.length>5000) return warn("Polyhedra hidden above 5,000 sites per cell");
+  const shownKeys=new Set(shownSites.map(site=>Hp(site.position)));
+  const displayed=sites.map(site=>shownKeys.has(Hp(site.position)));
+  const copies=(position,includeBoundary)=>repeats.map((count,axis)=>count+(includeBoundary&&position[axis]===0?1:0));
+  const extent=sites.map(site=>copies(site.position,boundary));
+  const includeCopies=vertices?ne("tetrahedron-boundary").checked:boundary;
+  const element=sites.map(site=>site.mix.reduce((best,atom)=>atom.occupancy>best.occupancy?atom:best).el);
+  const {found,centers,error}=vertices?findViewerTetrahedra(sites,element):findViewerCoordination(sites,element,displayed);
+  if(error) return warn(error);
+  showViewerPolyhedronCenters(centers,vertices);
+  if(!found.length) return warn(vertices?"No tetrahedra found. Check symmetry expansion or adjust the edge length.":"No polyhedra found for these corners");
+  const active=found.filter(shape=>centers.get(shape.el).shown);
+  if(!active.length) return vertices?warn("Select a vertex element to show its tetrahedra."):"";
+  const onlyVertices=vertices&&ne("tetrahedron-only").checked;
+  if(vertices){
+    const count=active.reduce((total,shape)=>total+copies(shape.position,includeCopies).reduce((a,b)=>a*b,1),0);
+    if(count>5000) return warn("More than 5,000 tetrahedra. Reduce the repeats or the edge length.");
+    const limits=[...centers].filter(([,group])=>group.shown).map(([el,group])=>el+" ≤ "+group.limit.toFixed(2)+" Å");
+    status.textContent=count+(count===1?" tetrahedron":" tetrahedra")+" shown · "+limits.join(", ");
+    status.hidden=false;
+    if(onlyVertices) atoms.length=0;
+  }
 
   const opacity=ne("polyhedra-opacity").valueAsNumber/100;
   const materials=new Map();
   const edges=new Map();
   const added=new Set();
-  for(const {index,el,corners,faces} of found){
-    if(!centers.get(el).shown) continue;
+  for(const {position,el,corners,faces} of active){
     if(!materials.has(el)){
-      materials.set(el,new ti({color:x1(el),roughness:.7,metalness:0,side:Mn,
-        transparent:opacity<1,opacity,depthWrite:opacity===1}));
+      materials.set(el,viewerElementMaterial(el,new ti({roughness:.7,metalness:0,side:Mn,
+        transparent:opacity<1,opacity,depthWrite:opacity===1})));
       edges.set(el,[]);
     }
     const triangles=[];
@@ -4316,17 +4471,17 @@ function addViewerPolyhedra(shownSites,repeats,boundary,atoms,shapeOf){
       const pair=[start,face[(n+1)%face.length]];
       outline.set(pair.map(point=>corners.findIndex(corner=>corner.offset===point)).sort((a,b)=>a-b).join(),pair);
     });
-    const [na,nb,nc]=extent[index];
+    const [na,nb,nc]=copies(position,includeCopies);
     for(let i=0;i<na;i++) for(let j=0;j<nb;j++) for(let k=0;k<nc;k++){
       const cell=[i,j,k];
       const mesh=new gt(geometry,materials.get(el));
-      mesh.position.copy(Vl(sites[index].position.map((value,axis)=>value+cell[axis])).sub(Jo));
+      mesh.position.copy(Vl(position.map((value,axis)=>value+cell[axis])).sub(Jo));
       wn.add(mesh);
       for(const [start,end] of outline.values())
         edges.get(el).push([start.clone().add(mesh.position),end.clone().add(mesh.position)]);
       for(const corner of corners){
         const shift=corner.shift.map((value,axis)=>value+cell[axis]);
-        if(displayed[corner.index]&&shift.every((value,axis)=>value>=0&&value<extent[corner.index][axis])) continue;
+        if(!onlyVertices&&displayed[corner.index]&&shift.every((value,axis)=>value>=0&&value<extent[corner.index][axis])) continue;
         const id=corner.index+":"+shift;
         if(added.has(id)) continue;
         added.add(id);
@@ -4339,13 +4494,13 @@ function addViewerPolyhedra(shownSites,repeats,boundary,atoms,shapeOf){
     }
   }
   for(const [el,list] of edges)
-    addViewerCylinders(list,.018,new Mi({color:new Ge(x1(el)).multiplyScalar(.45)}));
+    addViewerCylinders(list,.018,viewerElementMaterial(el,new Mi(),.45));
   // Let "Reset view" fit corners that reach outside the cell.
   for(const atom of atoms) Es=Math.max(Es,2*atom.xyz.length());
   return "";
 }
 
-function addViewerCylinders(edges,radius,material,extension=0){
+function addViewerCylinders(edges,radius,material,extension=0,parent=wn){
   const mesh=new us(new Ai(radius,radius,1,9),material,edges.length);
   const instance=new yt();
   const up=new D(0,1,0);
@@ -4358,10 +4513,812 @@ function addViewerCylinders(edges,radius,material,extension=0){
     instance.updateMatrix();
     mesh.setMatrixAt(index,instance.matrix);
   });
-  wn.add(mesh);
+  parent.add(mesh);
 }
-function jp(i,e,t){let n=Array.from({length:3},()=>[0,0,0]),s=0,r=!1;if(i.mix.forEach((u,d)=>{if(!e.includes(u))return;let h=l1(He.basis,u,i.operations[d]);if(!Ll(h)){r=!0;return}s+=u.occupancy,h.forEach((x,p)=>x.forEach((g,y)=>{n[p][y]+=g*u.occupancy}))}),!s)return null;let a=Ll(n.map(u=>u.map(d=>d/s)));if(!a)return null;let o=Ts(a.variances.map(u=>t*Math.sqrt(u))),l=new Qe().makeBasis(...a.axes.map(Ts)),c=new Bt().setFromRotationMatrix(l).normalize();return{axes:o,quaternion:c,inverse:c.clone().invert(),incomplete:r}}function Qp(i,e){let t=new Map;for(let s of i){let r=s.visible.reduce((o,l)=>o+l.occupancy,0);s.radius=s.shape?Math.max(...s.shape.axes.toArray()):e*Math.max(.28,Math.min(.75,.35*Xo(s.visible[0].el)+.1));let a=0;for(let o of s.visible){let l=2*Math.PI*o.occupancy/r,c=[o.el,a.toFixed(7),l.toFixed(7)].join("/");t.has(c)||t.set(c,{el:o.el,start:a,span:l,sites:[]}),t.get(c).sites.push(s),a+=l}}let n=new yt;for(let s of t.values()){let r=new Pi(1,Math.max(7,Math.round(26*s.span/(2*Math.PI))),18,s.start,s.span),a=new us(r,new ti({color:x1(s.el),roughness:.48,metalness:.04}),s.sites.length);s.sites.forEach((o,l)=>{n.position.copy(o.xyz),o.shape?(n.scale.copy(o.shape.axes),n.quaternion.copy(o.shape.quaternion)):(n.scale.setScalar(o.radius),n.quaternion.identity()),n.updateMatrix(),a.setMatrixAt(l,n.matrix)}),wn.add(a)}}function em(i,e){let t=new Map,n=[],s=6,r=c=>c.toArray().map(u=>Math.floor(u/s));for(let c of i){let[u,d,h]=r(c.xyz);for(let p=-1;p<=1;p++)for(let g=-1;g<=1;g++)for(let y=-1;y<=1;y++)for(let f of t.get([u+p,d+g,h+y].join(","))||[]){let v=c.xyz.distanceToSquared(f.xyz),S=1.18*(Xo(c.visible[0].el)+Xo(f.visible[0].el));v>.16&&v<S*S&&n.push([c.xyz,f.xyz])}let x=[u,d,h].join(",");t.has(x)||t.set(x,[]),t.get(x).push(c)}if(n.length)addViewerCylinders(n,e,new ti({color:"#8396a8",roughness:.78}));}function Xl(){tc.aspect=Er,Ps.left=-Fi*Er,Ps.right=Fi*Er,Ps.top=Fi,Ps.bottom=-Fi,Gt.near=Math.max(.005,Es*.002),Gt.far=Es*30,Gt.updateProjectionMatrix()}function tm(){let i=ne("projection").value==="ortho"?Ps:tc;if(i===Gt)return;let e=Gt.position.clone().sub(Vt.target);i.isOrthographicCamera?(Fi=e.length()*Qo,i.zoom=1):e.setLength(wi.clamp(Fi/Gt.zoom/Qo,Vt.minDistance,Vt.maxDistance)),i.position.copy(Vt.target).add(e),i.up.copy(Gt.up),Gt=i,Vt.object=Gt,Xl(),Vt.update(),Cn()}function ql(i=[1.1,.81,1.28]){Vt.target.set(0,0,0);let e=Es/(2*Qo)*Math.max(1,1/Er)*1.22;Gt.position.copy(Ts(i).normalize().multiplyScalar(e));let t=Ts(i).normalize(),n=Math.abs(t.y)>.999?new D(0,0,-1):new D(0,1,0);setViewerUp(n.addScaledVector(t,-n.dot(t)).normalize()),Vt.minDistance=Es*.08,Vt.maxDistance=Es*10,Fi=e*Qo,Ps.zoom=1,Xl(),Vt.update(),Cn()}function di(i=!1){if(!He)return;$p(),m1.forEach(({arrow:d,direction:h},x)=>{h.fromArray(He.basis[x]).normalize(),d.quaternion.setFromUnitVectors(Zp,h)}),nm();let e=["ra","rb","rc"].map(d=>{let h=ne(d),x=Math.min(8,Math.max(1,parseInt(h.value,10)||1));return h.value=x,x}),t=ne("atom-display").value==="ellipsoid",n=t?h1(ne("ellipsoid-probability").valueAsNumber/100):0,s=Sr(He,ne("expand").checked,t),r=ne("boundary").checked,a=s.reduce((d,h)=>d+e.reduce((x,p,g)=>x*(p+(r&&h.position[g]===0?1:0)),1),0);if(ne("base").textContent=s.length.toLocaleString(),a>24e3){ne("count").textContent="\u2014",ws("This supercell exceeds 24,000 sites. Reduce the repeats to render it.",!0),Cn();return}let o=Ko.map(d=>Vl(d.map((h,x)=>h*e[x])));Jo=new tn().setFromPoints(o).getCenter(new D),Es=2*Math.max(...o.map(d=>d.distanceTo(Jo)));let c=[];for(let d of s){let h=d.mix,x=h.filter(v=>As.has(v.el));if(!x.length)continue;let p=t?jp(d,x,n):null,[g,y,f]=e.map((v,S)=>v+(r&&d.position[S]===0?1:0));for(let v=0;v<g;v++)for(let S=0;S<y;S++)for(let b=0;b<f;b++){let E=d.position.map((P,w)=>P+[v,S,b][w]);c.push({visible:x,mix:h,f:E,shape:p,xyz:Vl(E).sub(Jo)})}}let polyhedraNote=addViewerPolyhedra(s,e,r,c,(d,h)=>t?jp(d,h,n):null);ne("cell").checked&&Kp(e),ne("bonds").checked&&c.length<=5e3&&em(c,ne("bond-thickness").valueAsNumber/2),Qp(c,Number(ne("radius").value)),Wl=c,ne("count").textContent=c.length.toLocaleString();let u=[He.symmetrySource];polyhedraNote&&u.push(polyhedraNote);if(t){let d=c.filter(h=>h.shape?.incomplete).length;d&&u.push(d+" mixed sites use the available ADPs")}He.skipped&&u.push(He.skipped+" invalid coordinate rows skipped"),ne("bonds").checked&&c.length>5e3&&u.push("Bonds hidden above 5,000 sites"),c.length||u.push("No selected elements"),ws(u.join(" \u2022 ")),i?ql():Cn()}function nm(){let i=Sr(He,!0),e=Yo(He.basis),t=0,n=0,s=!1;for(let r of i)for(let a of r.mix){t+=a.occupancy;let o=i1(a.el);o?n+=o*a.occupancy:s=!0}ne("volume").textContent=e.toFixed(3)+" \xC5\xB3",ne("number-density").textContent=(t/e).toFixed(5)+" atoms/\xC5\xB3",ne("mass-density").textContent=s?"Unavailable":(n/e*1.6605390666).toFixed(3)+" g/cm\xB3"}function _1(){for(let[i,e]of["a","b","c","alpha","beta","gamma"].entries())ne(e).textContent=Number(He.cell[i].toPrecision(6))+(i<3?" \xC5":"\xB0")}function im(){let i=ne("elements");i.replaceChildren();let e=[...new Set(He.atoms.map(t=>t.el))].sort();As=new Set(e);viewerPolyhedronChoice.clear();ne("polyhedra-corners").replaceChildren(new Option("Automatic (anions)","auto"),new Option("All bonded neighbors","any"),...e.map(t=>new Option(t+" only","el:"+t)));for(let t of e){let n=document.createElement("button"),s=document.createElement("span");s.className="swatch",s.style.background=x1(t),n.type="button",n.className="element",n.setAttribute("aria-pressed","true"),n.append(s,document.createTextNode(t)),n.addEventListener("click",()=>{As.has(t)?As.delete(t):As.add(t),n.setAttribute("aria-pressed",String(As.has(t))),di()}),i.append(n)}}function v1(i){try{He=t1(Bl[i]),ne("file-name").textContent=nc,ne("structure-name").textContent=He.formula||Bl[i].name,ne("space-group").textContent=He.hm,_1(),ne("expand").checked=!0;for(let t of["ra","rb","rc"])ne(t).value=1;im(),di(!0)}catch(e){ws(e.message,!0)}}function Yl(i,e){try{let t=e1(i);if(!t.length)throw Error("No CIF block contains an atomic coordinate loop.");Bl=t,nc=e,ne("blocks").replaceChildren(...t.map((s,r)=>{let a=document.createElement("option");return a.value=r,a.textContent=s.name,a})),ne("block-row").hidden=t.length===1,v1(0)}catch(t){ws(t.message,!0)}}async function b1(i){if(!i)return;if(i.size>25*1024*1024){ws("Choose a CIF smaller than 25 MB.",!0);return}let e=++$o;try{let t=await i.text();e===$o&&Yl(t,i.name)}catch{e===$o&&ws("The file could not be read.",!0)}}ne("open").onclick=()=>ne("file").click();ne("file").onchange=i=>{b1(i.target.files[0]),i.target.value=""};ne("blocks").onchange=i=>v1(Number(i.target.value));ne("reset").onclick=()=>ql();ne("projection").onchange=tm;d1(()=>He);for(let i of document.querySelectorAll("[data-axis]"))i.onclick=()=>ql(He.basis[Number(i.dataset.axis)]);for(let i of["ra","rb","rc","cell","boundary","bonds","expand"])ne(i).onchange=()=>di(["ra","rb","rc"].includes(i));ne("radius").oninput=()=>di();var Ul=0;function M1(i,e){ne(i+"-value").value=e,!Ul&&(Ul=requestAnimationFrame(()=>{Ul=0,di()}))}ne("bond-thickness").oninput=i=>M1("bond-thickness",i.target.valueAsNumber.toFixed(3)+" \xC5");
-ne("polyhedra").onchange=()=>{ne("polyhedra-controls").hidden=!ne("polyhedra").checked,di()};ne("polyhedra-corners").onchange=()=>{viewerPolyhedronChoice.clear(),di()};ne("polyhedra-opacity").oninput=i=>M1("polyhedra-opacity",i.target.value+"%");ne("frame-thickness").oninput=i=>M1("frame-thickness",i.target.valueAsNumber.toFixed(3)+" \xC5");ne("ellipsoid-probability").oninput=i=>M1("ellipsoid-probability",i.target.value+"%");ne("atom-display").onchange=()=>{ne("ellipsoid-controls").hidden=ne("atom-display").value!=="ellipsoid",di()};ne("close-detail").onclick=()=>{ic(),Cn()};ne("snapshot").onclick=()=>{g1(),ct.domElement.toBlob(i=>{if(!i)return;let e=document.createElement("a"),t=URL.createObjectURL(i);e.href=t,e.download=(nc.replace(/\.[^.]+$/,"")||"crystal")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(t),1500)},"image/png")};for(let i of["dragenter","dragover","dragleave","drop"])window.addEventListener(i,e=>{e.dataTransfer?.types.includes("Files")&&(e.preventDefault(),(i==="dragenter"||i==="dragover")&&Ni.classList.add("drop"),(i==="dragleave"||i==="drop")&&Ni.classList.remove("drop"),i==="drop"&&b1(e.dataTransfer.files[0]))});var Tr=new lr,f1=new nn,Zo=new D,Ol=new vn,sm=new nn(new D,1);function Gl(){return document.querySelector('input[name="pick-mode"]:checked').value}function S1(i,e){let t=ct.domElement.getBoundingClientRect(),n=new Te((i-t.left)/t.width*2-1,1-(e-t.top)/t.height*2);Tr.setFromCamera(n,Gt);let s=1/0,r=null;for(let a of Wl){if(f1.set(a.xyz,a.radius),!Tr.ray.intersectSphere(f1,Zo))continue;if(a.shape){let{axes:l,quaternion:c,inverse:u}=a.shape;if(Ol.origin.copy(Tr.ray.origin).sub(a.xyz).applyQuaternion(u).divide(l),Ol.direction.copy(Tr.ray.direction).applyQuaternion(u).divide(l).normalize(),!Ol.intersectSphere(sm,Zo))continue;Zo.multiply(l).applyQuaternion(c).add(a.xyz)}let o=Tr.ray.origin.distanceToSquared(Zo);o<s&&(s=o,r=a)}return r}function A1(i){return i.mix.map(e=>e.name).join(" / ")}function P1(i){return i.mix.map(e=>e.el+" "+e.occupancy.toFixed(3)).join(" \xB7 ")}function rm(i){let e=[...new Set(i.visible.map(t=>t.el))];return e.length===1?e[0]:"("+e.join("/")+")"}function T1(i){return i.f.map(e=>e.toFixed(4)).join(", ")}function am(){if(kl=0,!wr){Xt.hidden=!0;return}let{clientX:i,clientY:e}=wr,t=S1(i,e);if(!t){Xt.hidden=!0;return}let n=Ni.getBoundingClientRect();Xt.textContent="";let s=document.createElement("strong");s.textContent=A1(t);let r=document.createElement("div");r.textContent=P1(t);let a=document.createElement("div");if(a.textContent="Fractional "+T1(t),Xt.append(s,r,a),t.shape){let o=document.createElement("div");o.textContent=ne("ellipsoid-probability").value+"% semiaxes "+t.shape.axes.toArray().sort((l,c)=>c-l).map(l=>l.toFixed(3)).join(", ")+" \xC5",Xt.append(o)}Xt.hidden=!1,Xt.style.left=Math.max(6,Math.min(i-n.left+15,n.width-Xt.offsetWidth-8))+"px",Xt.style.top=Math.max(6,Math.min(e-n.top+15,n.height-Xt.offsetHeight-8))+"px"}ct.domElement.addEventListener("pointermove",i=>{if(i.buttons||i.pointerType==="touch"){wr=null,Xt.hidden=!0;return}wr=i,kl||(kl=requestAnimationFrame(am))});ct.domElement.addEventListener("pointerleave",()=>{wr=null,Xt.hidden=!0});function E1(i,e){let t=new gt(new Pi(1,22,14),new Mi({color:e,side:Ct}));return t.position.copy(i.xyz),i.shape?(t.scale.copy(i.shape.axes).multiplyScalar(1.13),t.quaternion.copy(i.shape.quaternion)):t.scale.setScalar(i.radius*1.13),t}function w1(){let i=Gl(),e=i==="angle"?3:2;if(i==="inspect"){ne("measure-result").textContent="Click an atom to inspect its site.";return}if(Tt.length<e){ne("measure-result").textContent=i==="angle"?["Choose the first atom.","Choose the vertex atom.","Choose the third atom."][Tt.length]:["Choose the first atom.","Choose the second atom."][Tt.length];return}let t=Tt.map(rm).join("\u2013");if(i==="distance"){let n=Tt[0].xyz.distanceTo(Tt[1].xyz);ne("measure-result").textContent=t+" Distance: "+n.toFixed(4)+" \xC5"}else{let[n,s,r]=Tt.map(o=>o.xyz),a=wi.radToDeg(n.clone().sub(s).angleTo(r.clone().sub(s)));ne("measure-result").textContent=t+" Angle: "+a.toFixed(2)+"\xB0"}}function Zl(){for(let e of[...ui.children])e.geometry.dispose(),e.material.dispose(),ui.remove(e);let i=[13924393,34209,10178687];if(Tt.forEach((e,t)=>ui.add(E1(e,i[t]))),Tt.length>1){let e=Tt.map(t=>t.xyz);if(ui.add(new Si(new Pt().setFromPoints(e),new Qn({color:"#0085a1",depthTest:!1}))),Tt.length===3){let[t,n,s]=e,r=t.clone().sub(n),a=s.clone().sub(n),o=Math.min(r.length(),a.length())*.34,l=r.angleTo(a),c=r.clone().cross(a).normalize();if(c.lengthSq()>.1){let u=Array.from({length:25},(d,h)=>r.clone().setLength(o).applyAxisAngle(c,l*h/24).add(n));ui.add(new Si(new Pt().setFromPoints(u),new Qn({color:"#0085a1",depthTest:!1})))}}}w1(),Cn()}document.querySelectorAll('input[name="pick-mode"]').forEach(i=>i.addEventListener("change",()=>{Tt=[],ic(),Zl()}));ne("clear-measure").onclick=()=>{Tt=[],Zl()};var jo=null;ct.domElement.addEventListener("pointerdown",i=>{i.button===1&&i.preventDefault(),jo=i.button===0?{x:i.clientX,y:i.clientY}:null,Xt.hidden=!0});ct.domElement.addEventListener("pointerup",i=>{if(!jo||i.button!==0||Math.hypot(i.clientX-jo.x,i.clientY-jo.y)>5)return;let e=S1(i.clientX,i.clientY);if(Gl()!=="inspect"){if(!e)return;let t=Gl()==="angle"?3:2;Tt.length===t&&(Tt=[]),Tt.includes(e)||Tt.push(e),Zl();return}ic(),e&&(ne("selected-label").textContent=A1(e),ne("selected-mix").textContent=P1(e),ne("selected-frac").textContent=T1(e),z1.hidden=!1,Li=E1(e,2312291),wn.add(Li)),Cn()});function Jl(){let i=ne("transparent").checked;ct.setClearColor(ne("background").value,i?0:1),ne("background").disabled=i,Ni.classList.toggle("transparent",i),Cn()}ne("transparent").onchange=Jl;ne("background").oninput=Jl;Jl();var C1=ne("editor"),Rr=ne("atom-list"),I1=["ex","ey","ez"],R1=["ea","eb","ec","ealpha","ebeta","egamma"],D1=["u11","u22","u33","u12","u13","u23"],$l=i=>Number(i.toFixed(9));function Kl(i,e,t){i.forEach((n,s)=>{ne(n).value=e[s]===null?"":$l(e[s]),ne(n).disabled=!t.includes(s),ne(n).title=ne(n).disabled?"Determined by symmetry":""})}function Hl(i,e,t){return i.map((n,s)=>{if(!t.includes(s))return e[s];let r=ne(n).value.trim(),a=Number(r);if(!r||!Number.isFinite(a))throw Error("Enter a number in each editable field.");return a})}function L1(){let i=Rl(He);Kl(R1,He.cell,i.free)}function F1(){let i=He.atoms[Number(Rr.value)],e=ne("adp-type").value==="Uani";if(ne("iso-panel").hidden=e,ne("aniso-panel").hidden=!e,e){let t=Fl(He,i);Kl(D1,t.initial,t.free)}else ne("ui").value=i.uiso===null?"":$l(i.uiso)}function sc(){let i=He.atoms[Number(Rr.value)];i&&(Kl(I1,i.pos,Dl(He,i).free),ne("site-occ").value=$l(i.occupancy),ne("adp-type").value=i.uani?"Uani":"Uiso",F1())}function Cr(i,e=!1){ne("edit-status").textContent=i,ne("edit-status").classList.toggle("error",e)}ne("edit").onclick=()=>{He&&(Rr.replaceChildren(...He.atoms.map((i,e)=>{let t=document.createElement("option");return t.value=e,t.textContent=i.name+" ("+i.el+")",t})),L1(),sc(),Cr(""),C1.showModal())};ne("exit-edit").onclick=()=>C1.close();Rr.onchange=sc;ne("adp-type").onchange=F1;ne("apply-cell").onclick=()=>{try{let i=Rl(He),e=i.apply(Hl(R1,He.cell,i.free));He.basis=Mr(e),He.cell=e,_1(),di(!0),L1(),sc(),Cr("Lattice parameters applied.")}catch(i){Cr(i.message,!0)}};ne("apply-site").onclick=()=>{try{let i=He.atoms[Number(Rr.value)],e=Dl(He,i),t=e.apply(Hl(I1,i.pos,e.free)),n=Number(ne("site-occ").value);if(!ne("site-occ").value.trim()||!Number.isFinite(n)||n<0||n>1)throw Error("Occupancy must be between 0 and 1.");let s;if(ne("adp-type").value==="Uani"){let r=Fl(He,{...i,pos:t});s=r.apply(Hl(D1,r.initial,r.free))}else{let r=ne("ui").value.trim(),a=r?Number(r):null;if(a!==null&&(!Number.isFinite(a)||a<0))throw Error("Uiso must be nonnegative.");s={uiso:a,uani:null}}Object.assign(i,{...s,pos:t,occupancy:n}),di(),sc(),Cr("Atom site applied.")}catch(i){Cr(i.message,!0)}};ne("export-cif").onclick=()=>{if(!He)return;let i=document.createElement("a"),e=URL.createObjectURL(new Blob([u1(He)],{type:"chemical/x-cif"}));i.href=e,i.download=(nc.replace(/\.[^.]+$/,"")||"crystal")+"_structure.cif",i.click(),setTimeout(()=>URL.revokeObjectURL(e),1500)};var N1=`data_rocksalt
+function jp(i,e,t){let n=Array.from({length:3},()=>[0,0,0]),s=0,r=!1;if(i.mix.forEach((u,d)=>{if(!e.includes(u))return;let h=l1(He.basis,u,i.operations[d]);if(!Ll(h)){r=!0;return}s+=u.occupancy,h.forEach((x,p)=>x.forEach((g,y)=>{n[p][y]+=g*u.occupancy}))}),!s)return null;let a=Ll(n.map(u=>u.map(d=>d/s)));if(!a)return null;let o=Ts(a.variances.map(u=>t*Math.sqrt(u))),l=new Qe().makeBasis(...a.axes.map(Ts)),c=new Bt().setFromRotationMatrix(l).normalize();return{axes:o,quaternion:c,inverse:c.clone().invert(),incomplete:r}}function Qp(i,e){let t=new Map;for(let s of i){let r=s.visible.reduce((o,l)=>o+l.occupancy,0);s.radius=s.shape?Math.max(...s.shape.axes.toArray()):e*Math.max(.28,Math.min(.75,.35*Xo(s.visible[0].el)+.1));let a=0;for(let o of s.visible){let l=2*Math.PI*o.occupancy/r,c=[o.el,a.toFixed(7),l.toFixed(7)].join("/");t.has(c)||t.set(c,{el:o.el,start:a,span:l,sites:[]}),t.get(c).sites.push(s),a+=l}}let n=new yt;for(let s of t.values()){let r=new Pi(1,Math.max(7,Math.round(26*s.span/(2*Math.PI))),18,s.start,s.span),a=new us(r,viewerElementMaterial(s.el,new ti({roughness:.48,metalness:.04})),s.sites.length);s.sites.forEach((o,l)=>{n.position.copy(o.xyz),o.shape?(n.scale.copy(o.shape.axes),n.quaternion.copy(o.shape.quaternion)):(n.scale.setScalar(o.radius),n.quaternion.identity()),n.updateMatrix(),a.setMatrixAt(l,n.matrix)}),wn.add(a)}}
+// Keep the saved cutoffs separate from the pairs that produced visible edges.
+// Changing the master switch, element visibility or repeats never edits a cutoff.
+const viewerBondRules = new Map();
+let visibleBondPairs = new Set();
+const bondFirst = ne("bond-first"), bondSecond = ne("bond-second");
+const bondMin = ne("bond-min"), bondMax = ne("bond-max");
+const bondPairKey = (a, b) => a < b ? a + "-" + b : b + "-" + a;
+const inferredBondLimit = (a, b) => 1.18 * (Xo(a) + Xo(b));
+
+// A displayed copy includes the lattice translation. These keys never change
+// the asymmetric unit, exported CIF, or coordination and distance calculations.
+const hiddenAtoms = new Set();
+const hiddenBonds = new Set();
+const manualBonds = new Map();
+const selectedAtoms = new Set();
+const selectedBonds = new Set();
+let displayedBonds = [];
+const edgeKey = (a, b) => a.key < b.key ? a.key + "|" + b.key : b.key + "|" + a.key;
+
+function resetBondEdits() {
+  hiddenBonds.clear();
+  manualBonds.clear();
+}
+
+function resetDisplayEdits() {
+  hiddenAtoms.clear();
+  resetBondEdits();
+}
+
+function selectBondPair() {
+  const a = bondFirst.value, b = bondSecond.value;
+  const key = bondPairKey(a, b);
+  const rule = viewerBondRules.get(key);
+  const shown = visibleBondPairs.has(key);
+  bondMin.value = shown ? (rule?.min ?? 0.4) : 0;
+  bondMax.value = shown ? (rule?.max ?? Number(inferredBondLimit(a, b).toFixed(4))) : 0;
+  bondMax.setCustomValidity("");
+}
+
+function showBondStatus(pairs = new Set(), message = "") {
+  visibleBondPairs = pairs;
+  ne("bond-count").textContent = message;
+  bondMin.disabled = bondMax.disabled = ne("bond-save").disabled = !ne("bonds").checked;
+  selectBondPair();
+}
+
+function resetBondPairs(elements) {
+  resetDisplayEdits();
+  for (const select of [bondFirst, bondSecond]) {
+    select.replaceChildren(...elements.map(el => new Option(el, el)));
+  }
+  bondSecond.selectedIndex = elements.length > 1 ? 1 : 0;
+  viewerBondRules.clear();
+}
+
+bondFirst.onchange = bondSecond.onchange = selectBondPair;
+bondMin.oninput = bondMax.oninput = () => bondMax.setCustomValidity("");
+ne("bond-form").onsubmit = event => {
+  event.preventDefault();
+  if (!ne("bonds").checked) return;
+  const min = bondMin.valueAsNumber, max = bondMax.valueAsNumber;
+  if (max < min) {
+    bondMax.setCustomValidity("Max must be at least as large as Min.");
+    bondMax.reportValidity();
+    return;
+  }
+  const key = bondPairKey(bondFirst.value, bondSecond.value);
+  viewerBondRules.set(key, {min, max});
+  manualBonds.clear();
+  di();
+  // Only a range that produces bonds restores temporarily hidden edges.
+  if (hiddenBonds.size && visibleBondPairs.has(key)) {
+    hiddenBonds.clear();
+    di();
+  }
+};
+ne("bond-reset").onclick = () => {
+  viewerBondRules.clear();
+  resetBondEdits();
+  di();
+};
+
+function matchesViewerBond(first, second, distanceSq, pairs) {
+  // Record every matching component of a mixed site, but draw only one edge.
+  let matched = false;
+  for (const a of first) for (const b of second) {
+    const key = bondPairKey(a.el, b.el);
+    const rule = viewerBondRules.get(key);
+    if (rule) {
+      if (!rule.max || !distanceSq) continue;
+      const distance = Math.sqrt(distanceSq);
+      if (distance < rule.min - 1e-9 || distance > rule.max + 1e-9) continue;
+    } else {
+      const limit = inferredBondLimit(a.el, b.el);
+      if (distanceSq <= .16 || distanceSq >= limit * limit) continue;
+    }
+    pairs.add(key);
+    matched = true;
+  }
+  return matched;
+}
+
+function drawViewerBonds(atoms) {
+  displayedBonds = [];
+  if (!ne("bonds").checked || atoms.length > 5000) return showBondStatus();
+  const bins = new Map(), pairs = new Set(), edges = [];
+  const index = new Map(atoms.map(atom => [atom.key, atom]));
+  // Infer before filtering so hiding even the last edge leaves the pair's
+  // range intact. Manual edges are independent of the distance search.
+  function addEdge(a, b, key) {
+    if (!hiddenAtoms.has(a.key) && !hiddenAtoms.has(b.key) && !hiddenBonds.has(key)) {
+      edges.push({a, b, key});
+    }
+  }
+  for (const [key, [start, end]] of manualBonds) {
+    const a = index.get(start), b = index.get(end);
+    if (a && b) addEdge(a, b, key);
+  }
+  // One adjacent bin in each direction covers even the longest requested pair.
+  let size = 6;
+  for (const rule of viewerBondRules.values()) size = Math.max(size, rule.max + 1e-9);
+  for (const atom of atoms) {
+    const [x, y, z] = atom.xyz.toArray().map(v => Math.floor(v / size));
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
+      const nearby = bins.get([x + i, y + j, z + k].join(","));
+      if (!nearby) continue;
+      for (const other of nearby) {
+        if (!matchesViewerBond(atom.visible, other.visible, atom.xyz.distanceToSquared(other.xyz), pairs)) continue;
+        const key = edgeKey(atom, other);
+        if (!manualBonds.has(key)) addEdge(atom, other, key);
+        if (edges.length > 100000) return showBondStatus(new Set(), "Too many bonds. Narrow the range.");
+      }
+    }
+    const key = [x, y, z].join(",");
+    if (!bins.has(key)) bins.set(key, []);
+    bins.get(key).push(atom);
+  }
+  displayedBonds = edges;
+  if (edges.length) addViewerCylinders(edges.map(({a,b}) => [a.xyz,b.xyz]), ne("bond-thickness").valueAsNumber / 2, new ti({color:"#8396a8", roughness:.78}));
+  showBondStatus(pairs, edges.length.toLocaleString() + " shown");
+}
+
+function renderViewerSites(atoms) {
+  for (const atom of atoms) atom.key = atom.f.map(value => Math.round(value * 1e8)).join(",");
+  drawViewerBonds(atoms);
+  Wl = atoms.filter(atom => !hiddenAtoms.has(atom.key));
+  Qp(Wl, Number(ne("radius").value));
+  ne("count").textContent = Wl.length.toLocaleString();
+}
+function Xl(){tc.aspect=Er,Ps.left=-Fi*Er,Ps.right=Fi*Er,Ps.top=Fi,Ps.bottom=-Fi,Gt.near=Math.max(.005,Es*.002),Gt.far=Es*30,Gt.updateProjectionMatrix()}function tm(){let i=ne("projection").value==="ortho"?Ps:tc;if(i===Gt)return;let e=Gt.position.clone().sub(Vt.target);i.isOrthographicCamera?(Fi=e.length()*Qo,i.zoom=1):e.setLength(wi.clamp(Fi/Gt.zoom/Qo,Vt.minDistance,Vt.maxDistance)),i.position.copy(Vt.target).add(e),i.up.copy(Gt.up),Gt=i,Vt.object=Gt,Xl(),Vt.update(),Cn()}function ql(i=[1.1,.81,1.28]){Vt.target.set(0,0,0);let e=Es/(2*Qo)*Math.max(1,1/Er)*1.22;Gt.position.copy(Ts(i).normalize().multiplyScalar(e));let t=Ts(i).normalize(),n=Math.abs(t.y)>.999?new D(0,0,-1):new D(0,1,0);setViewerUp(n.addScaledVector(t,-n.dot(t)).normalize()),Vt.minDistance=Es*.08,Vt.maxDistance=Es*10,Fi=e*Qo,Ps.zoom=1,Xl(),Vt.update(),Cn()}function di(i=!1){if(!He)return;$p(),m1.forEach(({arrow:d,direction:h},x)=>{h.fromArray(He.basis[x]).normalize(),d.quaternion.setFromUnitVectors(Zp,h)}),nm();let e=["ra","rb","rc"].map(d=>{let h=ne(d),x=Math.min(8,Math.max(1,parseInt(h.value,10)||1));return h.value=x,x}),t=ne("atom-display").value==="ellipsoid",n=t?h1(ne("ellipsoid-probability").valueAsNumber/100):0,s=Sr(He,ne("expand").checked,t),r=ne("boundary").checked,a=s.reduce((d,h)=>d+e.reduce((x,p,g)=>x*(p+(r&&h.position[g]===0?1:0)),1),0);if(ne("base").textContent=s.length.toLocaleString(),a>24e3){showBondStatus();drawLatticePlanes();ne("count").textContent="\u2014",ws("This supercell exceeds 24,000 sites. Reduce the repeats to render it.",!0),Cn();return}let o=Ko.map(d=>Vl(d.map((h,x)=>h*e[x])));Jo=new tn().setFromPoints(o).getCenter(new D),Es=2*Math.max(...o.map(d=>d.distanceTo(Jo)));let c=[];for(let d of s){let h=d.mix,x=h.filter(v=>As.has(v.el));if(!x.length)continue;let p=t?jp(d,x,n):null,[g,y,f]=e.map((v,S)=>v+(r&&d.position[S]===0?1:0));for(let v=0;v<g;v++)for(let S=0;S<y;S++)for(let b=0;b<f;b++){let E=d.position.map((P,w)=>P+[v,S,b][w]);c.push({visible:x,mix:h,f:E,shape:p,xyz:Vl(E).sub(Jo)})}}let polyhedraNote=addViewerPolyhedra(s,e,r,c,(d,h)=>t?jp(d,h,n):null);ne("cell").checked&&Kp(e),drawLatticePlanes(e),renderViewerSites(c);let u=[He.symmetrySource];polyhedraNote&&u.push(polyhedraNote);if(t){let d=c.filter(h=>h.shape?.incomplete).length;d&&u.push(d+" mixed sites use the available ADPs")}He.skipped&&u.push(He.skipped+" invalid coordinate rows skipped"),ne("bonds").checked&&c.length>5e3&&u.push("Bonds hidden above 5,000 sites"),c.length||u.push("No selected elements"),ws(u.join(" \u2022 ")),i?ql():Cn()}function nm(){let i=Sr(He,!0),e=Yo(He.basis),t=0,n=0,s=!1;for(let r of i)for(let a of r.mix){t+=a.occupancy;let o=i1(a.el);o?n+=o*a.occupancy:s=!0}ne("volume").textContent=e.toFixed(3)+" \xC5\xB3",ne("number-density").textContent=(t/e).toFixed(5)+" atoms/\xC5\xB3",ne("mass-density").textContent=s?"Unavailable":(n/e*1.6605390666).toFixed(3)+" g/cm\xB3"}function _1(){for(let[i,e]of["a","b","c","alpha","beta","gamma"].entries())ne(e).textContent=Number(He.cell[i].toPrecision(6))+(i<3?" \xC5":"\xB0")}
+function im() {
+  const elements = [...new Set(He.atoms.map(atom => atom.el))].sort();
+  As = new Set(elements);
+  resetBondPairs(elements);
+  viewerPolyhedronChoice.clear();
+  viewerVertexChoice.clear();
+  ne("tetrahedron-edge").value = "";
+  ne("polyhedra-corners").replaceChildren(
+    new Option("Automatic (anions)", "auto"),
+    new Option("All bonded neighbors", "any"),
+    ...elements.map(el => new Option(el + " only", "el:" + el))
+  );
+
+  const list = ne("elements");
+  list.replaceChildren();
+  for (const el of elements) {
+    const control = document.createElement("div");
+    control.className = "element-control";
+
+    const input = document.createElement("input");
+    input.type = "color";
+    input.dataset.element = el;
+    input.value = viewerElementColor(el);
+    input.title = "Change color for " + el;
+    input.setAttribute("aria-label", input.title);
+    input.oninput = () => {
+      viewerColors.set(el, input.value);
+      refreshViewerColors();
+    };
+    input.onchange = () => {
+      saveViewerColor(el, input.value);
+      refreshViewerColors();
+    };
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "element";
+    toggle.title = "Show or hide " + el;
+    toggle.textContent = el;
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.onclick = () => {
+      if (As.has(el)) As.delete(el);
+      else As.add(el);
+      toggle.setAttribute("aria-pressed", String(As.has(el)));
+      di();
+    };
+    control.append(input, toggle);
+    list.append(control);
+  }
+  ne("reset-element-colors").onclick = () => {
+    for (const el of elements) saveViewerColor(el, defaultElementColor(el));
+    refreshViewerColors();
+  };
+  refreshViewerColors();
+}
+
+function v1(i){try{He=t1(Bl[i]),ne("file-name").textContent=nc,ne("structure-name").textContent=He.formula||Bl[i].name,ne("space-group").textContent=He.hm,_1(),ne("expand").checked=!0;for(let t of["ra","rb","rc"])ne(t).value=1;im(),di(!0)}catch(e){ws(e.message,!0)}}function Yl(i,e){try{let t=e1(i);if(!t.length)throw Error("No CIF block contains an atomic coordinate loop.");Bl=t,nc=e,ne("blocks").replaceChildren(...t.map((s,r)=>{let a=document.createElement("option");return a.value=r,a.textContent=s.name,a})),ne("block-row").hidden=t.length===1,v1(0)}catch(t){ws(t.message,!0)}}async function b1(i){if(!i)return;if(i.size>25*1024*1024){ws("Choose a CIF smaller than 25 MB.",!0);return}let e=++$o;try{let t=await i.text();e===$o&&Yl(t,i.name)}catch{e===$o&&ws("The file could not be read.",!0)}}if(ne("file")){ne("open").onclick=()=>ne("file").click();ne("file").onchange=i=>{b1(i.target.files[0]),i.target.value=""}}ne("blocks").onchange=i=>v1(Number(i.target.value));ne("reset").onclick=()=>ql();ne("projection").onchange=tm;d1(()=>He);for(let i of document.querySelectorAll("[data-axis]"))i.onclick=()=>ql(He.basis[Number(i.dataset.axis)]);for(let i of["ra","rb","rc","cell","boundary","expand"])ne(i).onchange=()=>di(["ra","rb","rc"].includes(i));ne("radius").oninput=()=>di();var Ul=0;function M1(i,e){ne(i+"-value").value=e,!Ul&&(Ul=requestAnimationFrame(()=>{Ul=0,di()}))}ne("bond-thickness").oninput=i=>M1("bond-thickness",i.target.valueAsNumber.toFixed(3)+" \xC5");
+function updatePolyhedronMode(){
+  const vertices=ne("polyhedra-mode").value==="tetrahedra";
+  const enabled=ne("polyhedra").checked;
+  ne("polyhedra-controls").hidden=!enabled;
+  ne("polyhedra-coordination").hidden=vertices;
+  ne("polyhedra-vertices").hidden=!vertices;
+  di();
+}
+ne("polyhedra").onchange=updatePolyhedronMode;
+ne("polyhedra-mode").onchange=updatePolyhedronMode;
+ne("tetrahedron-only").onchange=()=>di();
+ne("tetrahedron-boundary").onchange=()=>di();
+ne("tetrahedron-edge").onchange=()=>di();
+ne("tetrahedron-edge").onkeydown=event=>{
+  if(event.key==="Enter") event.target.blur();
+};
+ne("polyhedra-corners").onchange=()=>{viewerPolyhedronChoice.clear(),di()};ne("polyhedra-opacity").oninput=i=>M1("polyhedra-opacity",i.target.value+"%");ne("frame-thickness").oninput=i=>M1("frame-thickness",i.target.valueAsNumber.toFixed(3)+" \xC5");ne("ellipsoid-probability").oninput=i=>M1("ellipsoid-probability",i.target.value+"%");ne("atom-display").onchange=()=>{ne("ellipsoid-controls").hidden=ne("atom-display").value!=="ellipsoid",di()};ne("snapshot").onclick=()=>{g1(),ct.domElement.toBlob(i=>{if(!i)return;let e=document.createElement("a"),t=URL.createObjectURL(i);e.href=t,e.download=(nc.replace(/\.[^.]+$/,"")||"crystal")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(t),1500)},"image/png")};if(ne("file"))for(let i of["dragenter","dragover","dragleave","drop"])window.addEventListener(i,e=>{e.dataTransfer?.types.includes("Files")&&(e.preventDefault(),(i==="dragenter"||i==="dragover")&&Ni.classList.add("drop"),(i==="dragleave"||i==="drop")&&Ni.classList.remove("drop"),i==="drop"&&b1(e.dataTransfer.files[0]))});var Tr=new lr,f1=new nn,Zo=new D,Ol=new vn,sm=new nn(new D,1);function Gl(){return document.querySelector('input[name="pick-mode"]:checked').value}let pickedAtomDistance = Infinity;
+function S1(i,e){let t=ct.domElement.getBoundingClientRect(),n=new Te((i-t.left)/t.width*2-1,1-(e-t.top)/t.height*2);Tr.setFromCamera(n,Gt);let s=1/0,r=null;for(let a of Wl){if(f1.set(a.xyz,a.radius),!Tr.ray.intersectSphere(f1,Zo))continue;if(a.shape){let{axes:l,quaternion:c,inverse:u}=a.shape;if(Ol.origin.copy(Tr.ray.origin).sub(a.xyz).applyQuaternion(u).divide(l),Ol.direction.copy(Tr.ray.direction).applyQuaternion(u).divide(l).normalize(),!Ol.intersectSphere(sm,Zo))continue;Zo.multiply(l).applyQuaternion(c).add(a.xyz)}let o=Tr.ray.origin.distanceToSquared(Zo);o<s&&(s=o,r=a)}pickedAtomDistance=Math.sqrt(s);return r}function A1(i){return i.mix.map(e=>e.name).join(" / ")}function P1(i){return i.mix.map(e=>e.el+" "+e.occupancy.toFixed(3)).join(" \xB7 ")}function rm(i){let e=[...new Set(i.visible.map(t=>t.el))];return e.length===1?e[0]:"("+e.join("/")+")"}function T1(i){return i.f.map(e=>e.toFixed(4)).join(", ")}
+function am() {
+  kl = 0;
+  if (!wr) { Xt.hidden = true; return; }
+  const {clientX:x, clientY:y} = wr;
+  const atom = S1(x,y);
+  const plane = (!atom || Gl() === "plane") && pickViewerPlane();
+  if (!atom && !plane) { Xt.hidden = true; return; }
+  const lines = plane ? planeInfo(plane) : [A1(atom),P1(atom),"Fractional " + T1(atom)];
+  if (!plane && atom.shape) {
+    const axes = atom.shape.axes.toArray().sort((a,b) => b-a).map(n => n.toFixed(3));
+    lines.push(ne("ellipsoid-probability").value + "% semiaxes " + axes.join(", ") + " Å");
+  }
+  Xt.replaceChildren(...lines.map((text,i) => {
+    const line = document.createElement(i ? "div" : "strong");
+    line.textContent = text;
+    return line;
+  }));
+  const rect = Ni.getBoundingClientRect();
+  Xt.hidden = false;
+  Xt.style.left = Math.max(6,Math.min(x-rect.left+15,rect.width-Xt.offsetWidth-8))+"px";
+  Xt.style.top = Math.max(6,Math.min(y-rect.top+15,rect.height-Xt.offsetHeight-8))+"px";
+}
+ct.domElement.addEventListener("pointermove",i=>{if(i.buttons||i.pointerType==="touch"){wr=null,Xt.hidden=!0;return}wr=i,kl||(kl=requestAnimationFrame(am))});ct.domElement.addEventListener("pointerleave",()=>{wr=null,Xt.hidden=!0});function E1(i,e){let t=new gt(new Pi(1,22,14),new Mi({color:e,side:Ct}));return t.position.copy(i.xyz),i.shape?(t.scale.copy(i.shape.axes).multiplyScalar(1.13),t.quaternion.copy(i.shape.quaternion)):t.scale.setScalar(i.radius*1.13),t}
+// Measurements and selection use different state. A bond edit can therefore
+// never accidentally turn a measurement point into a deletion target.
+const canvas = ct.domElement;
+canvas.tabIndex = 0;
+const selectionBox = ne("selection-box");
+const measureResult = ne("measure-result");
+const measurementSize = {distance: 2, angle: 3, dihedral: 4, "edit-bonds": 2};
+const editingSelection = () => Gl() === "inspect" || Gl() === "select";
+const cameraHelp = ne("viewer-gestures").textContent;
+
+// Use one representative of each (h k l) family. Fractional coordinates
+// span the displayed repeats, while spacing always refers to the unit cell.
+const planeDefinitions = new Map();
+const displayedPlanes = [];
+const selectedPlanes = new Set();
+const planeColors = ["#087da1","#df7226","#8355b8","#25894f","#ca416c","#99721a"];
+const planeMode = ne("plane-mode");
+const planeFields = ["h","k","l"].map(axis => ne("plane-" + axis));
+const planeMessage = ne("plane-message");
+
+function latticePlaneSection(hkl, repeats) {
+  const [a,b,c] = He.basis.map(axis => new D().fromArray(axis));
+  const bc = b.clone().cross(c);
+  const reciprocal = bc.clone().multiplyScalar(hkl[0])
+    .addScaledVector(c.clone().cross(a),hkl[1])
+    .addScaledVector(a.clone().cross(b),hkl[2])
+    .divideScalar(a.dot(bc));
+  const spacing = 1 / reciprocal.length();
+  const normal = reciprocal.normalize();
+  const corners = Ko.map(coords => coords.map((x,i) => x*repeats[i]));
+  const values = corners.map(coords => coords.reduce((n,x,i) => n + x*hkl[i],0));
+  const low = Math.min(...values), high = Math.max(...values);
+  // Prefer hx + ky + lz = 1. Translate to a parallel lattice plane when
+  // that level misses the cell or touches only an edge or vertex.
+  const level = high > 1 || (high === 1 && low === 0) ? 1 : high === 0 && low < -1 ? -1 : 0;
+  const points = [];
+  corners.forEach((corner,i) => {
+    if (values[i] === level) points.push(Vl(corner).sub(Jo));
+  });
+  for (const [i,j] of viewerCellEdges) {
+    const start = values[i]-level, end = values[j]-level;
+    if (start * end >= 0) continue;
+    const t = start / (start-end);
+    const position = corners[i].map((x,k) => x + t*(corners[j][k]-x));
+    points.push(Vl(position).sub(Jo));
+  }
+  const center = points.reduce((sum,p) => sum.add(p),new D()).divideScalar(points.length);
+  const u = points[0].clone().sub(center).normalize(), v = normal.clone().cross(u);
+  const angle = p => {
+    const offset = p.clone().sub(center);
+    return Math.atan2(offset.dot(v),offset.dot(u));
+  };
+  points.sort((p,q) => angle(p)-angle(q));
+  return {points, center, spacing, normal, level};
+}
+
+function planeInfo(plane) {
+  const {label,hkl,spacing,level,normal} = plane;
+  const equation = hkl.map((n,i) => n ? (n < 0 ? "− " : "+ ") +
+    (Math.abs(n) === 1 ? "" : Math.abs(n)) + "xyz"[i] : "").filter(Boolean).join(" ").replace(/^\+ /,"");
+  const components = normal.toArray().map(n => (Math.abs(n) < .00005 ? 0 : n).toFixed(4));
+  return ["Lattice plane " + label, "d-spacing " + spacing.toFixed(4) + " Å",
+    "Fractional " + equation + " = " + level, "Unit normal (" + components.join(", ") + ")"];
+}
+
+function updatePlaneMode() {
+  planeMode.disabled = displayedPlanes.length < 2;
+  planeMode.parentElement.title = planeMode.disabled
+    ? "Show at least two lattice planes to measure their angle"
+    : "Select two planes to measure the smaller angle between them";
+  if (planeMode.disabled && planeMode.checked) {
+    document.querySelector('input[name="pick-mode"][value="inspect"]').checked = true;
+    Ni.dataset.mode = "inspect";
+  }
+  updateViewerPrompt();
+}
+
+function drawLatticePlanes(repeats) {
+  const list = ne("plane-list");
+  list.replaceChildren();
+  displayedPlanes.length = 0;
+  if (repeats && ne("lattice-planes").checked) {
+    for (const [label,definition] of planeDefinitions) {
+      const {hkl,color} = definition;
+      const section = latticePlaneSection(hkl,repeats);
+      const {points,spacing} = section;
+      const triangles = [];
+      for (let i=1; i<points.length-1; i++) triangles.push(0,i,i+1);
+      const geometry = new Pt().setFromPoints(points);
+      geometry.setIndex(triangles);
+      const mesh = new gt(geometry,new Mi({color,side:Mn,transparent:true,opacity:.27,depthWrite:false}));
+      const outline = new Si(new Pt().setFromPoints([...points,points[0]]),new Qn({color}));
+      wn.add(mesh,outline);
+
+      const row = document.createElement("div");
+      const button = document.createElement("button"), remove = document.createElement("button");
+      button.type = remove.type = "button";
+      button.textContent = label + " · " + spacing.toFixed(4) + " Å";
+      button.style.borderLeftColor = color;
+      button.setAttribute("aria-pressed","false");
+      const plane = {label,hkl,mesh,outline,color,button,...section};
+      displayedPlanes.push(plane);
+      button.title = planeInfo(plane).join("\n");
+      button.onclick = event => {
+        if (!editingSelection() && Gl() !== "plane") {
+          document.querySelector('input[name="pick-mode"][value="inspect"]').click();
+        }
+        chooseViewerPlane(plane,event);
+      };
+      remove.textContent = "×";
+      remove.setAttribute("aria-label","Remove plane " + label);
+      remove.onclick = () => {
+        planeDefinitions.delete(label);
+        planeMessage.textContent = "";
+        di();
+      };
+      row.append(button,remove);
+      list.append(row);
+    }
+  }
+  updatePlaneMode();
+}
+
+ne("lattice-planes").onchange = event => {
+  ne("plane-controls").hidden = !event.target.checked;
+  di();
+};
+ne("plane-form").oninput = () => { planeMessage.textContent = ""; };
+ne("plane-form").onsubmit = event => {
+  event.preventDefault();
+  const hkl = planeFields.map(input => input.valueAsNumber);
+  if (!hkl.every(Number.isSafeInteger) || hkl.every(n => n === 0)) {
+    planeMessage.textContent = "Use three integers with at least one nonzero index.";
+    return;
+  }
+  const label = "(" + hkl.join(" ") + ")";
+  if (planeDefinitions.has(label)) {
+    planeMessage.textContent = label + " is already shown.";
+    return;
+  }
+  const used = new Set([...planeDefinitions.values()].map(def => def.color));
+  const color = planeColors.find(c => !used.has(c)) || planeColors[planeDefinitions.size % planeColors.length];
+  planeDefinitions.set(label,{hkl,color});
+  planeMessage.textContent = "";
+  di();
+};
+
+function pickViewerPlane() {
+  // S1 has set the ray for this pointer. In Plane mode the second pick may
+  // pass through the first translucent plane to reach an overlapping one.
+  let closest = Infinity, picked = null;
+  for (const plane of displayedPlanes) {
+    if (Gl() === "plane" && selectedPlanes.size === 1 && selectedPlanes.has(plane)) continue;
+    const hit = Tr.intersectObject(plane.mesh,false)[0];
+    if (hit && hit.distance < closest) {
+      picked = plane;
+      closest = hit.distance;
+    }
+  }
+  return picked;
+}
+
+function chooseViewerPlane(plane,event) {
+  if (Gl() === "plane") {
+    if (selectedPlanes.size === 2) selectedPlanes.clear();
+    selectedPlanes.add(plane);
+    refreshViewerOverlay();
+  } else {
+    changeSelection([],[],event.ctrlKey || event.metaKey,[plane]);
+  }
+}
+
+function highlightViewerPlanes() {
+  for (const plane of displayedPlanes) {
+    const active = selectedPlanes.has(plane);
+    plane.mesh.material.opacity = active ? .5 : .27;
+    plane.outline.material.color.set(active ? "#192d46" : plane.color);
+    plane.button.setAttribute("aria-pressed",String(active));
+  }
+}
+
+function planeAnglePrompt() {
+  const [first,second] = selectedPlanes;
+  if (!first) return "Choose the first plane.";
+  if (!second) return first.label + " · Choose a second plane.";
+  const cosine = Math.min(1,Math.abs(first.normal.dot(second.normal)));
+  return first.label + " and " + second.label + " · Plane angle " +
+    wi.radToDeg(Math.acos(cosine)).toFixed(2) + "°";
+}
+
+function updateViewerPrompt() {
+  const mode = Gl();
+  const atoms = selectedAtoms.size, bonds = selectedBonds.size, planes = selectedPlanes.size;
+  let text;
+  if (mode === "plane") {
+    text = planeAnglePrompt();
+  } else if (editingSelection()) {
+    if (atoms || bonds || planes) {
+      const items = [];
+      if (atoms) items.push(atoms + (atoms === 1 ? " atom" : " atoms"));
+      if (bonds) items.push(bonds + (bonds === 1 ? " bond" : " bonds"));
+      if (planes) items.push(planes + (planes === 1 ? " plane" : " planes"));
+      text = items.join(", ") + " selected";
+      if (atoms || bonds) text += planes ? " · Delete hides atoms and bonds" : " · Delete to hide";
+    } else {
+      if (mode === "select") text = "Drag a box. Ctrl/Cmd toggles items inside.";
+      else if (displayedPlanes.length) text = "Click an atom, bond or plane to inspect it.";
+      else text = "Click an atom or bond. Ctrl/Cmd toggles selection.";
+    }
+  } else if (mode === "edit-bonds") {
+    text = !ne("bonds").checked ? "Turn on Show bonds to edit bonds." :
+      Tt.length ? "Choose a second atom to toggle the bond." : "Choose two atoms to add or remove a bond.";
+  } else if (Tt.length < measurementSize[mode]) {
+    const step = mode === "angle" && Tt.length === 1 ? "vertex" : ["first","second","third","fourth"][Tt.length];
+    text = "Choose the " + step + " atom.";
+  } else {
+    const [a,b,c,d] = Tt.map(atom => atom.xyz);
+    const names = Tt.map(rm).join("–");
+    if (mode === "distance") {
+      text = names + " Distance: " + a.distanceTo(b).toFixed(4) + " Å";
+    } else if (mode === "angle") {
+      const angle = a.clone().sub(b).angleTo(c.clone().sub(b));
+      text = names + " Angle: " + wi.radToDeg(angle).toFixed(2) + "°";
+    } else {
+      // Signed torsion about B → C. Project BA and CD onto the plane normal to BC.
+      const axis = c.clone().sub(b).normalize();
+      const v = a.clone().sub(b).projectOnPlane(axis);
+      const w = d.clone().sub(c).projectOnPlane(axis);
+      if (!axis.lengthSq() || v.lengthSq() < 1e-16 || w.lengthSq() < 1e-16) {
+        text = "Dihedral undefined for collinear or coincident sites.";
+      } else {
+        const angle = Math.atan2(axis.dot(v.clone().cross(w)), v.dot(w));
+        text = names + " Dihedral: " + wi.radToDeg(angle).toFixed(2) + "°";
+      }
+    }
+  }
+  measureResult.textContent = text;
+}
+
+function clearViewerSelection() {
+  selectedAtoms.clear();
+  selectedBonds.clear();
+  selectedPlanes.clear();
+  z1.hidden = true;
+}
+
+function highlightViewerSelection() {
+  // One instanced outline per kind, including when an entire supercell is selected.
+  if (selectedAtoms.size) {
+    const mesh = new us(new Pi(1,22,14), new Mi({color:0x0085a1,side:Ct}), selectedAtoms.size);
+    const instance = new yt();
+    let index = 0;
+    for (const atom of selectedAtoms) {
+      instance.position.copy(atom.xyz);
+      if (atom.shape) {
+        instance.scale.copy(atom.shape.axes).multiplyScalar(1.15);
+        instance.quaternion.copy(atom.shape.quaternion);
+      } else {
+        instance.scale.setScalar(atom.radius * 1.15);
+        instance.quaternion.identity();
+      }
+      instance.updateMatrix();
+      mesh.setMatrixAt(index++, instance.matrix);
+    }
+    ui.add(mesh);
+  }
+  if (selectedBonds.size) {
+    const segments = Array.from(selectedBonds, ({a,b}) => [a.xyz,b.xyz]);
+    addViewerCylinders(segments,ne("bond-thickness").valueAsNumber / 2 + .045,new Mi({color:0xf08b22}),0,ui);
+  }
+  const onePlane = selectedPlanes.size === 1;
+  const oneAtom = !selectedPlanes.size && selectedAtoms.size === 1 && !selectedBonds.size && Gl() === "inspect";
+  z1.hidden = !onePlane && !oneAtom;
+  ne("selected-coordinates").hidden = onePlane;
+  ne("selected-plane").hidden = !onePlane;
+  if (onePlane) {
+    const [title,spacing,...details] = planeInfo([...selectedPlanes][0]);
+    ne("selected-label").textContent = title;
+    ne("selected-mix").textContent = spacing;
+    ne("selected-plane").textContent = details.join("\n");
+  } else if (oneAtom) {
+    const [atom] = selectedAtoms;
+    ne("selected-label").textContent = A1(atom);
+    ne("selected-mix").textContent = P1(atom);
+    ne("selected-frac").textContent = T1(atom);
+  }
+}
+
+function refreshViewerOverlay() {
+  for (const mesh of [...ui.children]) {
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+    if (mesh.isInstancedMesh) mesh.dispose();
+    ui.remove(mesh);
+  }
+  highlightViewerPlanes();
+  if (editingSelection()) highlightViewerSelection();
+  const colors = [0xd49429,0x0085a1,0x9b507f,0x238353];
+  Tt.forEach((atom,i) => ui.add(E1(atom,colors[i])));
+  const line = points => ui.add(new Si(new Pt().setFromPoints(points),new Qn({color:"#0085a1",depthTest:false})));
+  if (Tt.length > 1) line(Tt.map(atom => atom.xyz));
+  if (Gl() === "angle" && Tt.length === 3) {
+    const [a,b,c] = Tt.map(atom => atom.xyz);
+    const u = a.clone().sub(b), v = c.clone().sub(b);
+    const radius = Math.min(u.length(),v.length()) * .34;
+    const angle = u.angleTo(v), axis = u.clone().cross(v).normalize();
+    if (axis.lengthSq() > .1) {
+      line(Array.from({length:25}, (_,i) => u.clone().setLength(radius).applyAxisAngle(axis,angle*i/24).add(b)));
+    }
+  }
+  updateViewerPrompt();
+  Cn();
+}
+
+function changeSelection(atoms, bonds, toggle, planes = []) {
+  if (!toggle) clearViewerSelection();
+  for (const [items, selection] of [[atoms,selectedAtoms],[bonds,selectedBonds],[planes,selectedPlanes]]) {
+    for (const item of items) {
+      if (!selection.delete(item)) selection.add(item);
+    }
+  }
+  refreshViewerOverlay();
+}
+
+// Shards start in the actual 3D atom or along the broken cylinder. A single
+// short-lived instanced mesh keeps a large box deletion bounded.
+function shatterViewerItems(atoms, bonds) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const shards = [];
+  const total = atoms.length * 24 + bonds.length * 12;
+  if (!total) return;
+  const stride = Math.max(1, Math.ceil(total / 3600));
+  let sample = 0;
+  function emit(a, b, radius, color, count) {
+    for (let i = 0; i < count; i++) {
+      if (sample++ % stride) continue;
+      const direction = new D().randomDirection();
+      const start = a.clone();
+      if (b) start.lerp(b, (i + .5) / count);
+      start.addScaledVector(direction, radius * Math.cbrt(Math.random()));
+      const velocity = direction.multiplyScalar((.3 + Math.random()) * (.65 + radius));
+      shards.push({start, velocity, color, size: (b ? Math.max(.062,radius) : radius*.31) * (.6 + Math.random()*.8)});
+    }
+  }
+  for (const atom of atoms) emit(atom.xyz,null,atom.radius,viewerElementColor(atom.visible[0].el),24);
+  for (const {a,b} of bonds) emit(a.xyz,b.xyz,ne("bond-thickness").valueAsNumber/2,"#7298b6",12);
+  const pieces = new us(new Pi(1,4,3),new ti({flatShading:true,roughness:.7}),shards.length);
+  pieces.frustumCulled = false;
+  const instance = new yt();
+  shards.forEach((shard,i) => pieces.setColorAt(i,new Ge(shard.color)));
+  wn.add(pieces);
+  const start = performance.now();
+  function frame(now) {
+    if (!pieces.parent) return; // A full redraw already disposed the effect.
+    const t = (now-start)/480;
+    if (t >= 1) {
+      wn.remove(pieces);
+      pieces.geometry.dispose();
+      pieces.material.dispose();
+      pieces.dispose();
+    } else {
+      shards.forEach(({start,velocity,size},i) => {
+        instance.position.copy(start).addScaledVector(velocity,t);
+        instance.position.y -= .7*t*t;
+        instance.rotation.set(i+5*t,i*3-7*t,4*t);
+        instance.scale.set(1,.62,1.36).multiplyScalar(size*(1-t*t));
+        instance.updateMatrix();
+        pieces.setMatrixAt(i,instance.matrix);
+      });
+      pieces.instanceMatrix.needsUpdate = true;
+      requestAnimationFrame(frame);
+    }
+    Cn();
+  }
+  frame(start);
+}
+
+function hideViewerSelection() {
+  const atoms = [...selectedAtoms];
+  const bonds = displayedBonds.filter(edge => selectedBonds.has(edge) ||
+    selectedAtoms.has(edge.a) || selectedAtoms.has(edge.b));
+  for (const atom of atoms) hiddenAtoms.add(atom.key);
+  for (const edge of selectedBonds) hiddenBonds.add(edge.key);
+  di();
+  shatterViewerItems(atoms,bonds);
+}
+
+function toggleViewerBond(a,b) {
+  const key = edgeKey(a,b);
+  const existing = displayedBonds.find(edge => edge.key === key);
+  if (existing) {
+    manualBonds.delete(key);
+    hiddenBonds.add(key);
+  } else {
+    hiddenBonds.delete(key);
+    manualBonds.set(key,[a.key,b.key]);
+  }
+  di();
+  if (existing) shatterViewerItems([], [existing]);
+}
+
+function viewerClick(event) {
+  const mode = Gl();
+  const atom = S1(event.clientX,event.clientY);
+  if (mode === "plane") {
+    const plane = pickViewerPlane();
+    if (plane) chooseViewerPlane(plane,event);
+    return;
+  }
+  if (editingSelection()) {
+    const bond = pickViewerBond();
+    const plane = !atom && !bond && pickViewerPlane();
+    if (plane) return chooseViewerPlane(plane,event);
+    changeSelection(atom && !bond ? [atom] : [],bond ? [bond] : [],event.ctrlKey || event.metaKey);
+    return;
+  }
+  if (!atom || (mode === "edit-bonds" && !ne("bonds").checked)) return;
+  if (Tt.length === measurementSize[mode]) Tt = [];
+  if (Tt.includes(atom)) return;
+  Tt.push(atom);
+  if (mode === "edit-bonds" && Tt.length === 2) toggleViewerBond(...Tt);
+  else refreshViewerOverlay();
+}
+
+// S1 has already set the camera ray and tested sphere/ellipsoid surfaces.
+// A few screen pixels of tolerance keep very thin bonds clickable at low zoom.
+function pickViewerBond() {
+  const rayPoint = new D(), bondPoint = new D();
+  let best = pickedAtomDistance, picked = null;
+  const radius = ne("bond-thickness").valueAsNumber / 2;
+  const pixel = 2 / (canvas.clientHeight * Gt.projectionMatrix.elements[5]);
+  for (const edge of displayedBonds) {
+    const gapSq = Tr.ray.distanceSqToSegment(edge.a.xyz,edge.b.xyz,rayPoint,bondPoint);
+    const depth = Tr.ray.origin.distanceTo(rayPoint);
+    const tolerance = Math.max(radius,3 * pixel * (Gt.isPerspectiveCamera ? depth : 1));
+    if (gapSq > tolerance*tolerance) continue;
+    const near = depth - Math.sqrt(Math.max(0,radius*radius-gapSq));
+    if (near < best) {
+      best = near;
+      picked = edge;
+    }
+  }
+  return picked;
+}
+
+function selectViewerBox(start,event) {
+  const rect = canvas.getBoundingClientRect();
+  const left = Math.min(start.x,event.clientX), right = Math.max(start.x,event.clientX);
+  const top = Math.min(start.y,event.clientY), bottom = Math.max(start.y,event.clientY);
+  const projected = new D(), midpoint = new D();
+  function inside(point) {
+    projected.copy(point).project(Gt);
+    const x = rect.left + (projected.x+1)*rect.width/2;
+    const y = rect.top + (1-projected.y)*rect.height/2;
+    return Math.abs(projected.z) <= 1 && x >= left && x <= right && y >= top && y <= bottom;
+  }
+  const atoms = Wl.filter(atom => inside(atom.xyz));
+  const bonds = displayedBonds.filter(({a,b}) => inside(midpoint.copy(a.xyz).lerp(b.xyz,.5)));
+  const planes = displayedPlanes.filter(plane => inside(plane.center));
+  changeSelection(atoms,bonds,start.toggle || event.ctrlKey || event.metaKey,planes);
+}
+
+let viewerGesture = null;
+function cancelViewerGesture() {
+  if (viewerGesture?.box && canvas.hasPointerCapture(viewerGesture.id)) {
+    canvas.releasePointerCapture(viewerGesture.id);
+  }
+  viewerGesture = null;
+  selectionBox.hidden = true;
+}
+
+canvas.addEventListener("pointerdown",event => {
+  if (event.button === 1) event.preventDefault();
+  if (event.button !== 0 || !event.isPrimary) {
+    cancelViewerGesture();
+    return;
+  }
+  canvas.focus({preventScroll:true});
+  wr = null;
+  Xt.hidden = true;
+  const box = Gl() === "select";
+  viewerGesture = {id:event.pointerId, x:event.clientX, y:event.clientY, box,
+    toggle:event.ctrlKey || event.metaKey, moved:false};
+  if (box) {
+    // Intercept left drags before OrbitControls starts rotating the camera.
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    canvas.setPointerCapture(event.pointerId);
+  }
+},true);
+canvas.addEventListener("pointermove",event => {
+  const start = viewerGesture;
+  if (!start || start.id !== event.pointerId) return;
+  if (Math.hypot(event.clientX-start.x,event.clientY-start.y) > 4) start.moved = true;
+  if (!start.box || !start.moved) return;
+  const rect = canvas.getBoundingClientRect();
+  selectionBox.hidden = false;
+  Object.assign(selectionBox.style,{
+    left: Math.min(start.x,event.clientX) - rect.left + "px",
+    top: Math.min(start.y,event.clientY) - rect.top + "px",
+    width: Math.abs(event.clientX-start.x) + "px",
+    height: Math.abs(event.clientY-start.y) + "px"
+  });
+},true);
+canvas.addEventListener("pointerup",event => {
+  const start = viewerGesture;
+  if (!start || start.id !== event.pointerId) return;
+  cancelViewerGesture();
+  if (event.button !== 0) return;
+  if (start.moved || Math.hypot(event.clientX-start.x,event.clientY-start.y) > 4) {
+    if (start.box) selectViewerBox(start,event);
+  } else viewerClick(event);
+},true);
+canvas.addEventListener("pointercancel",cancelViewerGesture);
+canvas.addEventListener("lostpointercapture",cancelViewerGesture);
+window.addEventListener("blur",cancelViewerGesture);
+
+document.addEventListener("keydown",event => {
+  if (event.defaultPrevented || event.repeat || ne("editor").open || ne("pair-dialog").open ||
+      event.target.isContentEditable || event.target.closest?.("input:not([type=radio]),select,textarea")) return;
+  if (event.key === "Escape") {
+    cancelViewerGesture();
+    clearViewerSelection();
+    Tt = [];
+    refreshViewerOverlay();
+  }
+  if ((event.key === "Delete" || event.key === "Backspace") && editingSelection() &&
+      (selectedAtoms.size || selectedBonds.size)) {
+    event.preventDefault();
+    hideViewerSelection();
+  }
+});
+
+document.querySelectorAll('input[name="pick-mode"]').forEach(input => input.onchange = () => {
+  cancelViewerGesture();
+  Tt = [];
+  if (!editingSelection() || Ni.dataset.mode === "plane") clearViewerSelection();
+  Ni.dataset.mode = Gl();
+  ne("viewer-gestures").textContent = Gl() === "select"
+    ? "Drag to select · Scroll to zoom · Middle-drag to pan" : cameraHelp;
+  refreshViewerOverlay();
+});
+ne("clear-measure").onclick = () => {
+  resetDisplayEdits();
+  di();
+};
+ne("close-detail").onclick = () => {
+  clearViewerSelection();
+  refreshViewerOverlay();
+};
+ne("bonds").onchange = () => {
+  resetBondEdits();
+  di();
+};
+function Jl(){let i=ne("transparent").checked;ct.setClearColor(ne("background").value,i?0:1),ne("background").disabled=i,Ni.classList.toggle("transparent",i),Cn()}ne("transparent").onchange=Jl;ne("background").oninput=Jl;Jl();var C1=ne("editor"),Rr=ne("atom-list"),I1=["ex","ey","ez"],R1=["ea","eb","ec","ealpha","ebeta","egamma"],D1=["u11","u22","u33","u12","u13","u23"],$l=i=>Number(i.toFixed(9));function Kl(i,e,t){i.forEach((n,s)=>{ne(n).value=e[s]===null?"":$l(e[s]),ne(n).disabled=!t.includes(s),ne(n).title=ne(n).disabled?"Determined by symmetry":""})}function Hl(i,e,t){return i.map((n,s)=>{if(!t.includes(s))return e[s];let r=ne(n).value.trim(),a=Number(r);if(!r||!Number.isFinite(a))throw Error("Enter a number in each editable field.");return a})}function L1(){let i=Rl(He);Kl(R1,He.cell,i.free)}function F1(){let i=He.atoms[Number(Rr.value)],e=ne("adp-type").value==="Uani";if(ne("iso-panel").hidden=e,ne("aniso-panel").hidden=!e,e){let t=Fl(He,i);Kl(D1,t.initial,t.free)}else ne("ui").value=i.uiso===null?"":$l(i.uiso)}function sc(){let i=He.atoms[Number(Rr.value)];i&&(Kl(I1,i.pos,Dl(He,i).free),ne("site-occ").value=$l(i.occupancy),ne("adp-type").value=i.uani?"Uani":"Uiso",F1())}function Cr(i,e=!1){ne("edit-status").textContent=i,ne("edit-status").classList.toggle("error",e)}ne("edit").onclick=()=>{He&&(Rr.replaceChildren(...He.atoms.map((i,e)=>{let t=document.createElement("option");return t.value=e,t.textContent=i.name+" ("+i.el+")",t})),L1(),sc(),Cr(""),C1.showModal())};ne("exit-edit").onclick=()=>C1.close();Rr.onchange=sc;ne("adp-type").onchange=F1;ne("apply-cell").onclick=()=>{try{let i=Rl(He),e=i.apply(Hl(R1,He.cell,i.free));He.basis=Mr(e),He.cell=e,_1(),di(!0),L1(),sc(),Cr("Lattice parameters applied.")}catch(i){Cr(i.message,!0)}};ne("apply-site").onclick=()=>{try{let i=He.atoms[Number(Rr.value)],e=Dl(He,i),t=e.apply(Hl(I1,i.pos,e.free)),n=Number(ne("site-occ").value);if(!ne("site-occ").value.trim()||!Number.isFinite(n)||n<0||n>1)throw Error("Occupancy must be between 0 and 1.");let s;if(ne("adp-type").value==="Uani"){let r=Fl(He,{...i,pos:t});s=r.apply(Hl(D1,r.initial,r.free))}else{let r=ne("ui").value.trim(),a=r?Number(r):null;if(a!==null&&(!Number.isFinite(a)||a<0))throw Error("Uiso must be nonnegative.");s={uiso:a,uani:null}}Object.assign(i,{...s,pos:t,occupancy:n}),resetDisplayEdits(),di(),sc(),Cr("Atom site applied.")}catch(i){Cr(i.message,!0)}};ne("export-cif").onclick=()=>{if(!He)return;let i=document.createElement("a"),e=URL.createObjectURL(new Blob([u1(He)],{type:"chemical/x-cif"}));i.href=e,i.download=(nc.replace(/\.[^.]+$/,"")||"crystal")+"_structure.cif",i.click(),setTimeout(()=>URL.revokeObjectURL(e),1500)};var N1=`data_rocksalt
 _chemical_formula_sum 'Na Cl'
 _cell_length_a 5.6402
 _cell_length_b 5.6402
@@ -4379,4 +5336,15 @@ _atom_site_fract_z
 _atom_site_occupancy
 Na1 Na 0 0 0 1
 Cl1 Cl 0.5 0.5 0.5 1
-`;ne("example").onclick=()=>{$o++,Yl(N1,"Rocksalt example.cif")};Yl(N1,"Rocksalt example.cif");})();
+`;
+// Allow the gallery to use the same block parser and supersede pending file reads.
+const viewer = ne("cif-app");
+viewer.loadCif = (text, name) => {
+  $o++;
+  Yl(text, name);
+};
+if (!viewer.classList.contains("crystal-gallery")) {
+  ne("example").onclick = () => viewer.loadCif(N1, "Rocksalt example.cif");
+  ne("example").onclick();
+}
+})();

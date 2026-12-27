@@ -1,0 +1,73 @@
+name: "Cu₃Au (L1₂)"
+group: "Cubic · Pm-3m (No. 221)"
+description: "Chemical order places Au at the corners of a cube and Cu at the face centers in Cu₃Au."
+characteristics:
+  Coordination: "Each Au has twelve Cu neighbors. Each Cu has eight Cu and four Au neighbors at the same distance."
+  Symmetry: "The atomic positions follow face-centered cubic packing. Chemical order makes the three face-center sites distinct from the corner site."
+introduction:
+  title: "Cu₃Au (L1₂)"
+  source: "AFLOW"
+  url: "https://aflow.org/p/NK1T/"
+representative: Cu3Au.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Cu3Au"
+    cif: Cu3Au.cif
+    lengths: [3.7840, 3.7840, 3.7840]
+    source: JVASP-20446
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20446.xml
+    gap: 0.000
+  - formula: "Ni3Al"
+    cif: Ni3Al.cif
+    lengths: [3.5664, 3.5664, 3.5664]
+    source: JVASP-11968
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11968.xml
+    gap: 0.000
+  - formula: "Ni3Ga"
+    cif: Ni3Ga.cif
+    lengths: [3.5827, 3.5827, 3.5827]
+    source: JVASP-19846
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19846.xml
+    gap: 0.000
+  - formula: "Pt3Al"
+    cif: Pt3Al.cif
+    lengths: [3.9251, 3.9251, 3.9251]
+    source: JVASP-7864
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7864.xml
+    gap: 0.000
+  - formula: "Au3Cu"
+    cif: Au3Cu.cif
+    lengths: [4.0418, 4.0418, 4.0418]
+    source: JVASP-20582
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20582.xml
+    gap: 0.000
+  - formula: "Fe3Pt"
+    cif: Fe3Pt.cif
+    lengths: [3.7245, 3.7245, 3.7245]
+    source: JVASP-19792
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-19792.xml
+    gap: 0.000
+  - formula: "Pd3Fe"
+    cif: Pd3Fe.cif
+    lengths: [3.8826, 3.8826, 3.8826]
+    source: JVASP-18123
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18123.xml
+    gap: 0.000
+  - formula: "Pt3Fe"
+    cif: Pt3Fe.cif
+    lengths: [3.9120, 3.9120, 3.9120]
+    source: JVASP-18924
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18924.xml
+    gap: 0.000
+  - formula: "Al3Sc"
+    cif: Al3Sc.cif
+    lengths: [4.1142, 4.1142, 4.1142]
+    source: JVASP-20399
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20399.xml
+    gap: 0.000
+  - formula: "Al3Y"
+    cif: Al3Y.cif
+    lengths: [4.2757, 4.2757, 4.2757]
+    source: JVASP-16432
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16432.xml
+    gap: 0.000

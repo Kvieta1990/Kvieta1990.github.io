@@ -1,0 +1,43 @@
+# zrnial | CePdAl | JVASP-150416
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-150416.xml
+data_CePdAl_JVASP-150416
+_chemical_formula_sum 'Ce Pd Al'
+_cell_formula_units_Z 3
+_cell_length_a 7.185833096
+_cell_length_b 7.185833096
+_cell_length_c 4.185196013
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_space_group_name_H-M_alt 'P -6 2 m'
+_space_group_name_Hall 'P -6 -2'
+_space_group_IT_number 189
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x+y,-x,-z'
+'-y,x-y,z'
+'x,y,-z'
+'-x+y,-x,z'
+'-y,x-y,-z'
+'y,x,z'
+'-x,-x+y,-z'
+'x-y,-y,z'
+'y,x,-z'
+'-x,-x+y,z'
+'x-y,-y,-z'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Ce1 Ce 3 0.577915719 0 0.5 1
+Al2 Al 3 0.232849 0 0 1
+Pd3 Pd 1 0 0 0.5 1
+Pd4 Pd 2 0.333333333 0.666666667 0 1

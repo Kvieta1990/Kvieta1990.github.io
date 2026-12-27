@@ -1,0 +1,73 @@
+name: "Perovskite (GdFeO₃ type)"
+group: "Orthorhombic · Pnma (No. 62)"
+description: "The BO₆ octahedra share corners in three dimensions and tilt about all three pseudocubic axes."
+characteristics:
+  Tilt pattern: "In the Pnma setting, neighboring octahedra rotate in phase about one axis and out of phase about the other two. This pattern is written a⁻b⁺a⁻."
+  Bond angles: "In CaTiO₃, the tilts bend the Ti–O–Ti links away from 180°. Four CaTiO₃ units make up the orthorhombic cell."
+introduction:
+  title: "Octahedral tilting in perovskites"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Perovskite_(structure)#Octahedral_tilting"
+representative: CaTiO3.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CaTiO3"
+    cif: CaTiO3.cif
+    lengths: [5.4909, 7.6669, 5.3880]
+    source: JVASP-20955
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20955.xml
+    gap: 2.348
+  - formula: "LaFeO3"
+    cif: LaFeO3.cif
+    lengths: [5.4516, 7.7193, 5.4998]
+    source: JVASP-154888
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-154888.xml
+    gap: 0.000
+  - formula: "YFeO3"
+    cif: YFeO3.cif
+    lengths: [5.7017, 7.4841, 5.2205]
+    source: JVASP-154999
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-154999.xml
+    gap: 0.000
+  - formula: "LaMnO3"
+    cif: LaMnO3.cif
+    lengths: [5.5469, 7.8252, 5.5478]
+    source: JVASP-97345
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97345.xml
+    gap: 0.000
+  - formula: "TbMnO3"
+    cif: TbMnO3.cif
+    lengths: [5.6474, 7.5874, 5.2867]
+    source: JVASP-98484
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98484.xml
+    gap: 0.000
+  - formula: "YVO3"
+    cif: YVO3.cif
+    lengths: [5.6390, 7.6087, 5.2679]
+    source: JVASP-55317
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55317.xml
+    gap: 0.000
+  - formula: "CaZrO3"
+    cif: CaZrO3.cif
+    lengths: [5.7997, 8.0477, 5.6012]
+    source: JVASP-13829
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13829.xml
+    gap: 4.048
+  - formula: "CaRuO3"
+    cif: CaRuO3.cif
+    lengths: [5.5869, 7.6770, 5.3291]
+    source: JVASP-23511
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23511.xml
+    gap: 0.000
+  - formula: "LaGaO3"
+    cif: LaGaO3.cif
+    lengths: [5.5547, 7.8478, 5.5514]
+    source: JVASP-97488
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97488.xml
+    gap: 3.461
+  - formula: "ErFeO3"
+    cif: ErFeO3.cif
+    lengths: [5.5251, 7.3228, 5.0784]
+    source: JVASP-88414
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-88414.xml
+    gap: 0.000

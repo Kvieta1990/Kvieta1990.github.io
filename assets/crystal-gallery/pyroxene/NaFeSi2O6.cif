@@ -1,0 +1,41 @@
+# pyroxene | NaFeSi2O6 | JVASP-27046
+# Computed structure, JARVIS-DFT 3D, 2022-12-12, standardized with spglib
+# K. Choudhary et al., doi:10.1038/s41524-020-00440-1
+# https://doi.org/10.6084/m9.figshare.6815699
+# https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-27046.xml
+data_NaFeSi2O6_JVASP-27046
+_chemical_formula_sum 'Na Fe Si2 O6'
+_cell_formula_units_Z 4
+_cell_length_a 9.530656695
+_cell_length_b 8.612874024
+_cell_length_c 5.266027237
+_cell_angle_alpha 90
+_cell_angle_beta 107.59463986
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_name_Hall '-C 2yc'
+_space_group_IT_number 15
+loop_
+_space_group_symop_operation_xyz
+'x,y,z'
+'-x,y,-z+1/2'
+'-x,-y,-z'
+'x,-y,z+1/2'
+'x+1/2,y+1/2,z'
+'-x+1/2,y+1/2,-z+1/2'
+'-x+1/2,-y+1/2,-z'
+'x+1/2,-y+1/2,z+1/2'
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Na1 Na 4 0 0.701097479 0.75 1
+Fe2 Fe 4 0 0.086150029 0.75 1
+Si3 Si 8 0.792967247 0.405756222 0.728579467 1
+O4 O 8 0.389404664 0.420206843 0.867647825 1
+O5 O 8 0.855172229 0.487954671 0.502218543 1
+O6 O 8 0.861330737 0.765321601 0.306442607 1

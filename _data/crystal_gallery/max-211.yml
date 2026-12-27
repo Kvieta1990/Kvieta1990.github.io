@@ -1,0 +1,73 @@
+name: "MAX phase (211)"
+group: "Hexagonal · P63/mmc (No. 194)"
+description: "Single A layers separate M₂X slabs of edge-sharing XM₆ octahedra."
+characteristics:
+  Coordination: "In Ti₂AlC, six Ti atoms enclose each C. The C plane sits between two Ti planes, forming a Ti–C–Ti slab."
+  Layer sequence: "Look along a to see the Al planes separating successive slabs. The label 211 counts two M atoms, one A atom and one X atom per formula unit."
+introduction:
+  title: "Layered MAX phases"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/MAX_phases"
+representative: Ti2AlC.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "Ti2AlC"
+    cif: Ti2AlC.cif
+    lengths: [3.0734, 3.0734, 13.7310]
+    source: JVASP-16891
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16891.xml
+    gap: 0.000
+  - formula: "Ti2AlN"
+    cif: Ti2AlN.cif
+    lengths: [3.0008, 3.0008, 13.6342]
+    source: JVASP-15492
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15492.xml
+    gap: 0.000
+  - formula: "Ti2SnC"
+    cif: Ti2SnC.cif
+    lengths: [3.1811, 3.1811, 13.7438]
+    source: JVASP-13824
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13824.xml
+    gap: 0.000
+  - formula: "Ti2SC"
+    cif: Ti2SC.cif
+    lengths: [3.2104, 3.2104, 11.2596]
+    source: JVASP-15261
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15261.xml
+    gap: 0.000
+  - formula: "Ti2CdC"
+    cif: Ti2CdC.cif
+    lengths: [3.1039, 3.1039, 14.4180]
+    source: JVASP-16220
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16220.xml
+    gap: 0.000
+  - formula: "V2AlC"
+    cif: V2AlC.cif
+    lengths: [2.9173, 2.9173, 13.1260]
+    source: JVASP-35598
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-35598.xml
+    gap: 0.000
+  - formula: "Cr2AlC"
+    cif: Cr2AlC.cif
+    lengths: [2.8487, 2.8487, 12.6807]
+    source: JVASP-16216
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-16216.xml
+    gap: 0.000
+  - formula: "Nb2AlC"
+    cif: Nb2AlC.cif
+    lengths: [3.1406, 3.1406, 13.9432]
+    source: JVASP-36744
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-36744.xml
+    gap: 0.000
+  - formula: "Nb2SnC"
+    cif: Nb2SnC.cif
+    lengths: [3.2910, 3.2910, 13.8395]
+    source: JVASP-15577
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15577.xml
+    gap: 0.000
+  - formula: "Ta2AlC"
+    cif: Ta2AlC.cif
+    lengths: [3.0914, 3.0914, 15.7797]
+    source: JVASP-91650
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-91650.xml
+    gap: 0.000

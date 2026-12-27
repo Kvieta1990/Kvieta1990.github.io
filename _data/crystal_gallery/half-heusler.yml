@@ -1,0 +1,73 @@
+name: "Half-Heusler (C1b)"
+group: "Cubic · F-43m (No. 216)"
+description: "Three of four interpenetrating face-centered cubic sublattices are occupied. The fourth is empty."
+characteristics:
+  Coordination: "In TiNiSn, the Ti and Sn arrays together form a rock-salt pattern. Ni fills half the tetrahedral holes of the Sn array, with four Sn and four Ti neighbors."
+  Compare with full Heusler: "Leaving one of the two tetrahedral sublattices empty removes the inversion symmetry of the ordered full-Heusler structure."
+introduction:
+  title: "Half-Heusler and full Heusler compounds"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Heusler_compound"
+representative: TiNiSn.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "TiNiSn"
+    cif: TiNiSn.cif
+    lengths: [5.9367, 5.9367, 5.9367]
+    source: JVASP-78738
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-78738.xml
+    gap: 0.463
+  - formula: "ZrNiSn"
+    cif: ZrNiSn.cif
+    lengths: [6.1425, 6.1425, 6.1425]
+    source: JVASP-1091
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1091.xml
+    gap: 0.486
+  - formula: "HfNiSn"
+    cif: HfNiSn.cif
+    lengths: [6.1013, 6.1013, 6.1013]
+    source: JVASP-40743
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-40743.xml
+    gap: 0.375
+  - formula: "NbFeSb"
+    cif: NbFeSb.cif
+    lengths: [5.9718, 5.9718, 5.9718]
+    source: JVASP-1684
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1684.xml
+    gap: 0.748
+  - formula: "TiCoSb"
+    cif: TiCoSb.cif
+    lengths: [5.8914, 5.8914, 5.8914]
+    source: JVASP-1513
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1513.xml
+    gap: 1.071
+  - formula: "NiMnSb"
+    cif: NiMnSb.cif
+    lengths: [5.9082, 5.9082, 5.9082]
+    source: JVASP-78685
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-78685.xml
+    gap: 0.000
+  - formula: "PtMnSb"
+    cif: PtMnSb.cif
+    lengths: [6.2327, 6.2327, 6.2327]
+    source: JVASP-15618
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15618.xml
+    gap: 0.000
+  - formula: "LuNiSb"
+    cif: LuNiSb.cif
+    lengths: [6.2533, 6.2533, 6.2533]
+    source: JVASP-1891
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1891.xml
+    gap: 0.192
+  - formula: "ErNiSb"
+    cif: ErNiSb.cif
+    lengths: [6.3047, 6.3047, 6.3047]
+    source: JVASP-1903
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1903.xml
+    gap: 0.244
+  - formula: "YNiSb"
+    cif: YNiSb.cif
+    lengths: [6.3572, 6.3572, 6.3572]
+    source: JVASP-7715
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7715.xml
+    gap: 0.274

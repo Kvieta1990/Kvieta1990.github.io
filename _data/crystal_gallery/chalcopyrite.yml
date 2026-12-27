@@ -1,0 +1,73 @@
+name: "Chalcopyrite"
+group: "Tetragonal · I-42d (No. 122)"
+description: "Two cation species order within a zinc-blende-like network of corner-sharing tetrahedra."
+characteristics:
+  Coordination: "In CuFeS₂, each S has two Cu and two Fe neighbors. Each metal has four S neighbors, and the Cu–S and Fe–S distances can differ."
+  Cell shape: "Cation ordering doubles the repeat along one parent cubic direction. The resulting tetragonal c axis is typically close to twice a."
+introduction:
+  title: "Chalcopyrite"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Chalcopyrite#Structure"
+representative: CuFeS2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CuFeS2"
+    cif: CuFeS2.cif
+    lengths: [5.2363, 5.2363, 10.2339]
+    source: JVASP-15218
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15218.xml
+    gap: 0.000
+  - formula: "CuInSe2"
+    cif: CuInSe2.cif
+    lengths: [5.8524, 5.8524, 11.7813]
+    source: JVASP-8554
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8554.xml
+    gap: 0.006
+  - formula: "CuInS2"
+    cif: CuInS2.cif
+    lengths: [5.5659, 5.5659, 11.2202]
+    source: JVASP-8546
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8546.xml
+    gap: 0.019
+  - formula: "CuGaSe2"
+    cif: CuGaSe2.cif
+    lengths: [5.6601, 5.6601, 11.2171]
+    source: JVASP-8071
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8071.xml
+    gap: 0.087
+  - formula: "CuGaS2"
+    cif: CuGaS2.cif
+    lengths: [5.3685, 5.3685, 10.6052]
+    source: JVASP-2418
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2418.xml
+    gap: 0.761
+  - formula: "CuAlSe2"
+    cif: CuAlSe2.cif
+    lengths: [5.6406, 5.6406, 11.1217]
+    source: JVASP-2724
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2724.xml
+    gap: 1.069
+  - formula: "CuAlS2"
+    cif: CuAlS2.cif
+    lengths: [5.3309, 5.3309, 10.5306]
+    source: JVASP-2397
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2397.xml
+    gap: 1.897
+  - formula: "AgGaS2"
+    cif: AgGaS2.cif
+    lengths: [5.7618, 5.7618, 10.5199]
+    source: JVASP-2427
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2427.xml
+    gap: 0.937
+  - formula: "AgInSe2"
+    cif: AgInSe2.cif
+    lengths: [6.1625, 6.1625, 12.0040]
+    source: JVASP-8432
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8432.xml
+    gap: 0.084
+  - formula: "AgGaSe2"
+    cif: AgGaSe2.cif
+    lengths: [6.0277, 6.0277, 11.1583]
+    source: JVASP-2448
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2448.xml
+    gap: 0.210

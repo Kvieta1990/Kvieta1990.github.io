@@ -1,0 +1,73 @@
+name: "Layered α-NaFeO₂ (O3)"
+group: "Trigonal · R-3m (No. 166)"
+description: "Alkali ions and transition metals occupy alternating layers of octahedral sites."
+characteristics:
+  Connectivity: "In LiCoO₂, edge-sharing CoO₆ octahedra form sheets. Li occupies the octahedral gaps between them and also has six oxygen neighbors."
+  O3 stacking: "The O in O3 denotes octahedral alkali coordination. The 3 counts the transition-metal oxide sheets in the hexagonal repeat."
+introduction:
+  title: "O3 and P2 layered oxides (Fig. 3)"
+  source: "Science and Technology of Advanced Materials"
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5090682/"
+representative: NaFeO2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "NaFeO2"
+    cif: NaFeO2.cif
+    lengths: [2.9180, 2.9180, 15.6091]
+    source: JVASP-1873
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1873.xml
+    gap: 0.000
+  - formula: "LiCoO2"
+    cif: LiCoO2.cif
+    lengths: [2.8445, 2.8445, 13.8899]
+    source: JVASP-2017
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-2017.xml
+    gap: 1.005
+  - formula: "LiNiO2"
+    cif: LiNiO2.cif
+    lengths: [2.8861, 2.8861, 14.0601]
+    source: JVASP-18433
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18433.xml
+    gap: 0.000
+  - formula: "LiCrO2"
+    cif: LiCrO2.cif
+    lengths: [2.9367, 2.9367, 14.2563]
+    source: JVASP-1855
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1855.xml
+    gap: 0.992
+  - formula: "LiVO2"
+    cif: LiVO2.cif
+    lengths: [2.8938, 2.8938, 14.6599]
+    source: JVASP-1870
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1870.xml
+    gap: 0.000
+  - formula: "LiTiO2"
+    cif: LiTiO2.cif
+    lengths: [2.9117, 2.9117, 14.8640]
+    source: JVASP-18425
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-18425.xml
+    gap: 0.000
+  - formula: "NaCoO2"
+    cif: NaCoO2.cif
+    lengths: [2.9220, 2.9220, 15.4429]
+    source: JVASP-1858
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1858.xml
+    gap: 0.876
+  - formula: "NaNiO2"
+    cif: NaNiO2.cif
+    lengths: [2.9807, 2.9807, 15.5330]
+    source: JVASP-55133
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-55133.xml
+    gap: 0.000
+  - formula: "NaCrO2"
+    cif: NaCrO2.cif
+    lengths: [3.0083, 3.0083, 15.7893]
+    source: JVASP-119312
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-119312.xml
+    gap: 1.196
+  - formula: "NaVO2"
+    cif: NaVO2.cif
+    lengths: [3.0023, 3.0023, 16.1305]
+    source: JVASP-1879
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1879.xml
+    gap: 0.000

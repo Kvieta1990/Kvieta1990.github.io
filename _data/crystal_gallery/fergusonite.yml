@@ -1,0 +1,73 @@
+name: "Fergusonite (monoclinic)"
+group: "Monoclinic · C12/c1 (No. 15)"
+description: "A monoclinic distortion of the scheelite framework makes two oxygen sites crystallographically distinct."
+characteristics:
+  Coordination: "In YNbO₄, Y has eight nearby oxygen atoms. Around Nb, four short Nb–O distances stand out from longer contacts."
+  In the viewer: "Compare the different Nb–O distances and inspect the cell angle β. The monoclinic cell allows β to depart from 90°."
+introduction:
+  title: "Monoclinic and tetragonal YNbO₄"
+  source: "Ceramics"
+  url: "https://www.mdpi.com/2571-6131/6/3/92"
+representative: YNbO4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "YNbO4"
+    cif: YNbO4.cif
+    lengths: [7.1208, 11.0480, 5.1368]
+    source: JVASP-9714
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9714.xml
+    gap: 3.482
+  - formula: "LaNbO4"
+    cif: LaNbO4.cif
+    lengths: [7.3875, 11.5737, 5.2502]
+    source: JVASP-98385
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-98385.xml
+    gap: 3.590
+  - formula: "CeNbO4"
+    cif: CeNbO4.cif
+    lengths: [7.1200, 11.2947, 5.1955]
+    source: JVASP-87002
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-87002.xml
+    gap: 0.000
+  - formula: "PrNbO4"
+    cif: PrNbO4.cif
+    lengths: [7.3644, 11.4968, 5.2474]
+    source: JVASP-9677
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9677.xml
+    gap: 3.620
+  - formula: "NdNbO4"
+    cif: NdNbO4.cif
+    lengths: [7.3130, 11.4089, 5.2252]
+    source: JVASP-9445
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9445.xml
+    gap: 3.614
+  - formula: "SmNbO4"
+    cif: SmNbO4.cif
+    lengths: [7.2301, 11.2616, 5.1888]
+    source: JVASP-11168
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11168.xml
+    gap: 3.500
+  - formula: "TbNbO4"
+    cif: TbNbO4.cif
+    lengths: [7.1403, 11.0857, 5.1467]
+    source: JVASP-11002
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11002.xml
+    gap: 3.489
+  - formula: "HoNbO4"
+    cif: HoNbO4.cif
+    lengths: [7.1011, 10.9979, 5.1260]
+    source: JVASP-9384
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9384.xml
+    gap: 3.490
+  - formula: "ErNbO4"
+    cif: ErNbO4.cif
+    lengths: [7.0811, 10.9503, 5.1144]
+    source: JVASP-9712
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9712.xml
+    gap: 3.487
+  - formula: "YbNbO4"
+    cif: YbNbO4.cif
+    lengths: [7.4022, 10.8002, 5.2372]
+    source: JVASP-21059
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21059.xml
+    gap: 0.000

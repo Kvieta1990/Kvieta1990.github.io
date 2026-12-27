@@ -1,0 +1,73 @@
+name: "K₂NiF₄ (Ruddlesden–Popper n = 1)"
+group: "Tetragonal · I4/mmm (No. 139)"
+description: "Single layers of corner-sharing octahedra alternate with rock-salt-like layers along c."
+characteristics:
+  Connectivity: "Each NiF₆ octahedron in K₂NiF₄ shares its four equatorial corners within a sheet. The two axial fluorines terminate the sheet."
+  Stacking: "Successive octahedral sheets shift by half a cell along both a and b. This is the n = 1 member of the Ruddlesden–Popper series."
+introduction:
+  title: "Ruddlesden–Popper phases"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Ruddlesden-Popper_phase"
+representative: K2NiF4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "K2NiF4"
+    cif: K2NiF4.cif
+    lengths: [4.0172, 4.0172, 13.0481]
+    source: JVASP-25903
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-25903.xml
+    gap: 0.416
+  - formula: "Sr2RuO4"
+    cif: Sr2RuO4.cif
+    lengths: [3.8736, 3.8736, 12.8547]
+    source: JVASP-15416
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15416.xml
+    gap: 0.000
+  - formula: "La2CuO4"
+    cif: La2CuO4.cif
+    lengths: [3.7992, 3.7992, 13.2171]
+    source: JVASP-7907
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7907.xml
+    gap: 0.000
+  - formula: "Sr2TiO4"
+    cif: Sr2TiO4.cif
+    lengths: [3.9084, 3.9084, 12.6520]
+    source: JVASP-86515
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86515.xml
+    gap: 1.953
+  - formula: "Ba2SnO4"
+    cif: Ba2SnO4.cif
+    lengths: [4.1983, 4.1983, 13.4235]
+    source: JVASP-86410
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86410.xml
+    gap: 2.647
+  - formula: "Ba2ZrO4"
+    cif: Ba2ZrO4.cif
+    lengths: [4.2143, 4.2143, 13.5935]
+    source: JVASP-87050
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-87050.xml
+    gap: 3.212
+  - formula: "Sr2MnO4"
+    cif: Sr2MnO4.cif
+    lengths: [3.8183, 3.8183, 12.5095]
+    source: JVASP-7869
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-7869.xml
+    gap: 0.000
+  - formula: "Sr2VO4"
+    cif: Sr2VO4.cif
+    lengths: [3.8235, 3.8235, 12.7183]
+    source: JVASP-17461
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17461.xml
+    gap: 0.000
+  - formula: "Sr2FeO4"
+    cif: Sr2FeO4.cif
+    lengths: [3.8281, 3.8281, 12.4520]
+    source: JVASP-17466
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17466.xml
+    gap: 0.000
+  - formula: "La2NiO4"
+    cif: La2NiO4.cif
+    lengths: [3.7824, 3.7824, 13.0424]
+    source: JVASP-149461
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-149461.xml
+    gap: 0.000

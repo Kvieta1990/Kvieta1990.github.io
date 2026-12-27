@@ -1,0 +1,73 @@
+name: "Spinel"
+group: "Cubic · Fd-3m (No. 227)"
+description: "In normal spinel, A cations occupy tetrahedral sites and B cations occupy octahedral sites within a nearly close-packed anion array."
+characteristics:
+  Site occupancy: "In MgAl₂O₄, Mg fills one eighth of the tetrahedral holes and Al fills half of the octahedral holes."
+  Connectivity: "AlO₆ octahedra share edges. The Al centers form a network of corner-sharing tetrahedra, while the Mg centers form a diamond-like network."
+introduction:
+  title: "The spinel structure"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Spinel_group#The_spinel_structure"
+representative: MgAl2O4.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "MgAl2O4"
+    cif: MgAl2O4.cif
+    lengths: [8.1515, 8.1515, 8.1515]
+    source: JVASP-20892
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20892.xml
+    gap: 5.634
+  - formula: "ZnAl2O4"
+    cif: ZnAl2O4.cif
+    lengths: [8.1582, 8.1582, 8.1582]
+    source: JVASP-9145
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9145.xml
+    gap: 4.255
+  - formula: "MgCr2O4"
+    cif: MgCr2O4.cif
+    lengths: [8.3976, 8.3976, 8.3976]
+    source: JVASP-11808
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-11808.xml
+    gap: 0.887
+  - formula: "ZnCr2O4"
+    cif: ZnCr2O4.cif
+    lengths: [8.3923, 8.3923, 8.3923]
+    source: JVASP-12247
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12247.xml
+    gap: 0.922
+  - formula: "CoAl2O4"
+    cif: CoAl2O4.cif
+    lengths: [8.1538, 8.1538, 8.1538]
+    source: JVASP-13329
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13329.xml
+    gap: 0.743
+  - formula: "ZnGa2O4"
+    cif: ZnGa2O4.cif
+    lengths: [8.4294, 8.4294, 8.4294]
+    source: JVASP-9739
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9739.xml
+    gap: 2.617
+  - formula: "MgGa2O4"
+    cif: MgGa2O4.cif
+    lengths: [8.4288, 8.4288, 8.4288]
+    source: JVASP-9615
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9615.xml
+    gap: 3.410
+  - formula: "MnV2O4"
+    cif: MnV2O4.cif
+    lengths: [8.5204, 8.5204, 8.5204]
+    source: JVASP-85621
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-85621.xml
+    gap: 0.000
+  - formula: "ZnFe2O4"
+    cif: ZnFe2O4.cif
+    lengths: [8.1692, 8.1692, 8.1692]
+    source: JVASP-12217
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-12217.xml
+    gap: 0.000
+  - formula: "LiMn2O4"
+    cif: LiMn2O4.cif
+    lengths: [8.1192, 8.1192, 8.1192]
+    source: JVASP-34813
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-34813.xml
+    gap: 0.000

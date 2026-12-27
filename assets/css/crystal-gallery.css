@@ -1,0 +1,116 @@
+#cif-app.crystal-gallery {
+  --link: #006b81;
+  --gallery-font: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
+#cif-app.crystal-gallery header { padding-inline: 20px; }
+#gallery-search { flex: 1; max-width: 360px; }
+#gallery-search input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  padding: 8px 10px;
+  font: 14px var(--gallery-font);
+}
+#gallery-count {
+  font: 14px var(--gallery-font);
+  color: var(--muted);
+}
+#gallery-picker {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(160px, .8fr) minmax(220px, 1.65fr);
+  gap: 10px 20px;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font: 14px/1.5 var(--gallery-font);
+}
+#gallery-picker, #gallery-features, #gallery-table { scroll-margin-top: 90px; }
+#cif-app .gallery-field label { display: block; font-weight: 700; margin-bottom: 4px; }
+#cif-app .gallery-field select { height: 36px; font-size: 15px; }
+.gallery-nav { display: flex; gap: 5px; }
+#cif-app .gallery-nav button { font-size: 22px; height: 36px; padding: 0 10px 3px; }
+.gallery-summary { align-self: center; color: #445160; }
+#gallery-group { display: block; color: var(--ink); }
+#gallery-status { grid-column: 1 / -1; color: #8d4a0a; }
+#cif-app .gallery-summary a { display: inline-block; margin: 3px 12px 0 0; }
+#cif-app .gallery-summary a, #cif-app #gallery-introduction a,
+#cif-app #gallery-table a, #cif-app #gallery-table button {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 671px) {
+  #cif-app.crystal-gallery .viewport { height: clamp(360px, calc(100vh - 398px), 1050px); }
+}
+#gallery-table, #gallery-features { margin-top: 24px; font: 14px/1.5 var(--gallery-font); }
+#cif-app #gallery-table h2, #cif-app #gallery-features h2 { font-size: 21px; margin: 0; }
+#gallery-features { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+#cif-app #gallery-description {
+  margin: 10px 0 0;
+  border-left: 3px solid var(--link);
+  padding: 4px 0 4px 12px;
+  color: #005b6f;
+  font-size: 16px;
+  font-weight: 650;
+}
+#cif-app #gallery-characteristics, #cif-app #gallery-introduction:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(105px, 22%) 1fr;
+  gap: 8px 16px;
+  margin: 14px 0 0;
+}
+#cif-app #gallery-characteristics dt { font-weight: 700; }
+#cif-app #gallery-characteristics dd { margin: 0; }
+#cif-app #gallery-table p { color: var(--muted); margin: 8px 0 14px; }
+#gallery-table .gallery-scroll { overflow-x: auto; }
+#cif-app #gallery-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+}
+#cif-app #gallery-table tr { background: #fff; }
+#cif-app #gallery-table th, #cif-app #gallery-table td {
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+#cif-app #gallery-table th { background: #e9eff3; }
+#cif-app #gallery-table td:first-child { white-space: normal; }
+#cif-app #gallery-table :is(th, td):nth-child(3) { text-align: right; padding-right: 24px; }
+#cif-app #gallery-table button {
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  font-weight: 700;
+  background: transparent;
+}
+#cif-app #gallery-table tr:has([aria-pressed="true"]) {
+  background: #e1f4f6;
+  box-shadow: inset 3px 0 var(--link);
+}
+@media (min-width: 1200px) {
+  #gallery-picker, #gallery-features, #gallery-table { scroll-margin-top: 16px; }
+}
+@media (max-width: 920px) {
+  #gallery-picker { grid-template-columns: 1.25fr 1fr; }
+  .gallery-summary { grid-column: 1 / -1; }
+  #gallery-group { display: inline; margin-right: 6px; }
+  #cif-app #gallery-characteristics, #cif-app #gallery-introduction:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  #cif-app #gallery-characteristics dd + dt { margin-top: 8px; }
+  #gallery-count { display: none; }
+}
+@media (max-width: 670px) {
+  #cif-app.crystal-gallery header { padding-inline: 12px; }
+  #gallery-search { order: 1; flex-basis: 100%; max-width: none; }
+  #gallery-picker { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+}

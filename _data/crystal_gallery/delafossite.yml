@@ -1,0 +1,73 @@
+name: "Delafossite (3R)"
+group: "Trigonal · R-3m (No. 166)"
+description: "Straight O–A–O units link sheets of edge-sharing BO₆ octahedra."
+characteristics:
+  Coordination: "In CuFeO₂, Cu sits between just two O atoms on the c axis. Each Fe has six oxygen neighbors within an octahedral sheet."
+  Stacking: "The Fe sites form a triangular net. Three laterally offset sheets complete the 3R repeat in the conventional hexagonal cell."
+introduction:
+  title: "Delafossite"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Delafossite#Structure"
+representative: CuFeO2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "CuFeO2"
+    cif: CuFeO2.cif
+    lengths: [2.8339, 2.8339, 17.3670]
+    source: JVASP-26975
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-26975.xml
+    gap: 0.000
+  - formula: "CuAlO2"
+    cif: CuAlO2.cif
+    lengths: [2.8759, 2.8759, 17.0963]
+    source: JVASP-1453
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1453.xml
+    gap: 2.064
+  - formula: "CuCrO2"
+    cif: CuCrO2.cif
+    lengths: [2.9998, 2.9998, 17.1501]
+    source: JVASP-42470
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-42470.xml
+    gap: 1.036
+  - formula: "CuGaO2"
+    cif: CuGaO2.cif
+    lengths: [3.0059, 3.0059, 17.3309]
+    source: JVASP-1480
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1480.xml
+    gap: 1.010
+  - formula: "CuInO2"
+    cif: CuInO2.cif
+    lengths: [3.3387, 3.3387, 17.5302]
+    source: JVASP-8458
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8458.xml
+    gap: 0.464
+  - formula: "CuScO2"
+    cif: CuScO2.cif
+    lengths: [3.2284, 3.2284, 17.2138]
+    source: JVASP-8064
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8064.xml
+    gap: 2.399
+  - formula: "AgFeO2"
+    cif: AgFeO2.cif
+    lengths: [2.8629, 2.8629, 18.9451]
+    source: JVASP-1867
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1867.xml
+    gap: 0.000
+  - formula: "AgCrO2"
+    cif: AgCrO2.cif
+    lengths: [3.0036, 3.0036, 18.6422]
+    source: JVASP-1876
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1876.xml
+    gap: 0.466
+  - formula: "PdCoO2"
+    cif: PdCoO2.cif
+    lengths: [2.8537, 2.8537, 17.8530]
+    source: JVASP-17459
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17459.xml
+    gap: 0.000
+  - formula: "PtCoO2"
+    cif: PtCoO2.cif
+    lengths: [2.8500, 2.8500, 17.9192]
+    source: JVASP-17469
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17469.xml
+    gap: 0.000

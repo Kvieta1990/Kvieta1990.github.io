@@ -1,0 +1,73 @@
+name: "Pyrite"
+group: "Cubic · Pa-3 (No. 205)"
+description: "Pairs of anions point along different body diagonals of a cubic cell."
+characteristics:
+  Coordination: "In FeS₂, each Fe has six S neighbors in a distorted octahedron. Each S has three Fe neighbors and one partner in an S₂ pair."
+  In the viewer: "Find a short S–S contact and compare its direction with the next pair. The Fe sites form a face-centered cubic array."
+introduction:
+  title: "Pyrite crystallography"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Pyrite#Crystallography"
+representative: FeS2.cif
+note: "JARVIS-DFT calculated structures and optB88-vdW band gaps. These phases may differ from those observed at ambient conditions."
+materials:
+  - formula: "FeS2"
+    cif: FeS2.cif
+    lengths: [5.4216, 5.4216, 5.4216]
+    source: JVASP-9117
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9117.xml
+    gap: 0.433
+  - formula: "NiS2"
+    cif: NiS2.cif
+    lengths: [5.6336, 5.6336, 5.6336]
+    source: JVASP-85868
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-85868.xml
+    gap: 0.000
+  - formula: "CoS2"
+    cif: CoS2.cif
+    lengths: [5.5205, 5.5205, 5.5205]
+    source: JVASP-20380
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-20380.xml
+    gap: 0.000
+  - formula: "MnS2"
+    cif: MnS2.cif
+    lengths: [5.5211, 5.5211, 5.5211]
+    source: JVASP-57650
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57650.xml
+    gap: 0.000
+  - formula: "RuS2"
+    cif: RuS2.cif
+    lengths: [5.6662, 5.6662, 5.6662]
+    source: JVASP-9111
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9111.xml
+    gap: 0.597
+  - formula: "OsS2"
+    cif: OsS2.cif
+    lengths: [5.6896, 5.6896, 5.6896]
+    source: JVASP-23505
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23505.xml
+    gap: 0.000
+  - formula: "FeSe2"
+    cif: FeSe2.cif
+    lengths: [5.8031, 5.8031, 5.8031]
+    source: JVASP-152096
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-152096.xml
+    gap: 0.000
+  - formula: "CoSe2"
+    cif: CoSe2.cif
+    lengths: [5.8500, 5.8500, 5.8500]
+    source: JVASP-59761
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59761.xml
+    gap: 0.000
+  - formula: "NiSe2"
+    cif: NiSe2.cif
+    lengths: [5.9651, 5.9651, 5.9651]
+    source: JVASP-23504
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23504.xml
+    gap: 0.000
+  - formula: "MnSe2"
+    cif: MnSe2.cif
+    lengths: [5.8842, 5.8842, 5.8842]
+    source: JVASP-23560
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23560.xml
+    gap: 0.000
