@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Band crossings in altermagnets, step by step</title>
+        <description>
+          Mirror labels, the d-vector sphere, Chern numbers and why the edge must conduct - 
+          An altermagnet has two kinds of band crossing. The well-known kind is between a spin-up and a spin-down band, i.e. the nodes of the spin splitting [1]. The newer kind is between two bands of the same spin that live on opposite sublattices [2]. This post follows both kinds through...
+        </description>
+        <pubDate>Sun, 27 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:4000/2026-12-27-altermagnet-band-crossings/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-27-altermagnet-band-crossings/</guid>
+      </item>
+    
+      <item>
         <title>Seeing altermagnetic domains in MnTe -- XMLD, XMCD and how the film is prepared</title>
         <description>
           
@@ -218,17 +229,6 @@
         <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:4000/2026-09-24-fermi_dirac/</link>
         <guid isPermaLink="true">http://localhost:4000/2026-09-24-fermi_dirac/</guid>
-      </item>
-    
-      <item>
-        <title>Berry Physics and Anomalous Hall Effect</title>
-        <description>
-          
-          Recall the Bloch’s theorem Some basic results of the Bloch’s theorem is reproduced here. For more detailed discussion, refer to my earlier post here. The Bloch function, \[\psi_{n\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} u_{n\mathbf{k}}(\mathbf{r})\] where $u_{n\mathbf{k}}(\mathbf{r})$ is periodic with the lattice periodicity. Substituting into the full Schrödinger equation $H\psi_{n\mathbf{k}} = E_{n\mathbf{k}}\psi_{n\mathbf{k}}$ gives an...
-        </description>
-        <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:4000/2026-09-24-berry_ahe/</link>
-        <guid isPermaLink="true">http://localhost:4000/2026-09-24-berry_ahe/</guid>
       </item>
     
   </channel>

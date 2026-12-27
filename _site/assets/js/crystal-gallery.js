@@ -216,12 +216,6 @@
     type.onchange = () => chooseType();
     material.onchange = () => load(Number(material.value));
     type.disabled = material.disabled = false;
-    const example = byId("example");
-    example.disabled = !catalog.has("rock-salt");
-    example.onclick = () => {
-      type.value = "rock-salt";
-      chooseType("NaCl.cif");
-    };
     for (const [id, step] of [["gallery-prev", -1], ["gallery-next", 1]]) {
       byId(id).disabled = false;
       byId(id).onclick = () => {
