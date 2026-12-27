@@ -37,7 +37,7 @@ const Snow = (() => {
     const p = grid[id] = { id, px, pz, x0, z0, j0, ny, hs, gs, a, blk: null, mesh: null, enc: null }; patches.add(p); I.on = true; stale.add(p); for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const o = grid[id + b * GN + c]; if (o) stale.add(o); }
     for (let k = 0; k < PS; k++) for (let i = 0; i < PS; i++) { const t = (pz * PS + k) * 1024 + px * PS + i; if (L.dug[t] < 160) L.dug[t] = 160; } L.dugTex.needsUpdate = true; rootsOld = true; return p;
   }
-  const stale = new Set(); let rootsOld = false;
+  const stale = new Set(); let rootsOld = false, rev = 0; /* rev: goes up whenever the snow, or the skin on it, changes */
   /* one stored distance, in 1/423 m, at a whole grid point */
   const cell = (i, j, k) => { const p = grid[(k >> 4) * GN + (i >> 4)]; if (!p) return q8(j * h - L.h(OX + i * h, OZ + k * h)); j -= p.j0; return j < 0 ? -127 : j >= p.ny ? 127 : p.a[((j << 4) + (k & 15) << 4) + (i & 15)]; };
   function vox(x, y, z) {
@@ -147,7 +147,7 @@ const Snow = (() => {
     } }
     for (const c of list) if (!c.use.size && c.n < seq - 60) keep(c, false); /* long gone, and too old to undo */
     if (!p.mesh) { p.mesh = new THREE.Mesh(new THREE.BufferGeometry(), L.snowMat); p.mesh.castShadow = p.mesh.receiveShadow = true; L.scene.add(p.mesh); } else { p.mesh.geometry.dispose(); p.mesh.geometry = new THREE.BufferGeometry(); }
-    const g = p.mesh.geometry; g.setAttribute('position', new THREE.Float32BufferAttribute(P0, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('dg', new THREE.Float32BufferAttribute(Dg, 4)); g.setIndex(Ix); p.mesh.visible = any; if (any) g.computeBoundingSphere();
+    const g = p.mesh.geometry; g.setAttribute('position', new THREE.Float32BufferAttribute(P0, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('dg', new THREE.Float32BufferAttribute(Dg, 4)); g.setIndex(Ix); rev++; p.mesh.visible = any; if (any) g.computeBoundingSphere();
   }
 
   /* ---- drawing blocks ---- */
@@ -200,7 +200,7 @@ const Snow = (() => {
     each((o, i, j, k) => { const v = Math.round(far[o] * QV) * (sg[o] < 0 ? -1 : 1); if (Math.abs(v - sg[o]) < 13 || !v) return; const I1 = i0 + i - 1, K = k0 + k - 1, p = grid[(K >> 4) * GN + (I1 >> 4)]; if (!p) return; const J = j0 + j - 1 - p.j0; if (J < 1 || J > p.ny - 2) return; const q = ((J << 4) + (K & 15) << 4) + (I1 & 15); old(p, q); p.a[q] = clamp(v, -127, 127); });
   }
   /* this patch, and any neighbour whose edge looks at it, needs a new skin; patches a little further off only new light */
-  function touch(p, i0, i1, k0, k1) { p.enc = null; stale.add(p); for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) { const o = grid[p.id + b * GN + c]; if (!o || o === p) continue; const a0 = p.px + c << 4, b0 = p.pz + b << 4; if (i1 >= a0 - 3 && i0 <= a0 + 18 && k1 >= b0 - 3 && k0 <= b0 + 18) stale.add(o); else late.add(o); } }
+  function touch(p, i0, i1, k0, k1) { p.enc = null; stale.add(p); rev++; for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) { const o = grid[p.id + b * GN + c]; if (!o || o === p) continue; const a0 = p.px + c << 4, b0 = p.pz + b << 4; if (i1 >= a0 - 3 && i0 <= a0 + 18 && k1 >= b0 - 3 && k0 <= b0 + 18) stale.add(o); else late.add(o); } }
   /* what stood on the snow comes down with it, and is lifted if you pack some under it */
   function settle(x, z, r) {
     for (const o of [...bAround(x, z, r, false)]) { const T = THINGS[o.k]; if (T.s || T.hang || T.ceil || T.water || hyp(o.x - x, o.z - z) > r + .5 || P.ride && P.ride.o === o) continue; if (builtBelow(o)) continue; const y = I.floor(o.x, o.z, o.y); if (Math.abs(y - o.y) > .04 && y < o.y + .8) { unstand(o); o.y = y; stand(o); } }
@@ -219,7 +219,10 @@ const Snow = (() => {
   };
   /* the snow overhead, or y + max */
   I.ceil = (x, z, y, max = 3) => { let t = 0, a = 0; while (t < max) { const d = D(x, y + t, z); if (d <= 0) { for (let i = 0; i < 6; i++) { const m = (a + t) / 2; D(x, y + m, z) > 0 ? a = m : t = m; } return y + a; } a = t; t += Math.max(.05, d * .9); } return y + max; };
-  I.step = (o, x, z, y0, y) => { if (y - y0 > .58) return false; const need = o === P ? .84 : .5, free = b => { for (let t = .3; t <= need; t += .18) if (D(x, b + t, z) < .02) return false; return true; }; return free(y) || y < y0 && free(y0); }; /* going down a ledge, the ledge itself is not in the way */
+  /* the lowest snow over a body whose feet are at y: over its middle and all round, for a head is not a point. Looked for from the feet up, so that it is never missed by starting inside it */
+  const CROWN = [[0, 0], [.18, 0], [-.18, 0], [0, .18], [0, -.18], [.13, .13], [-.13, .13], [.13, -.13], [-.13, -.13]];
+  I.over = (x, z, y, max = 3.2) => { let c = y + max; for (const [a, b] of CROWN) for (const s of [.1, .25, .4, .55, .7]) if (D(x + a, y + s, z + b) > 0) { c = Math.min(c, I.ceil(x + a, z + b, y + s, max - s)); break; } return c; };
+  I.step = (o, x, z, y0, y) => { if (y - y0 > .58) return false; if (o === P && P.y > y + .1 && P.y - I.floor(P.x, P.z, P.y) > .12) { /* in the air: there must be room where you are, not only down on the floor */ for (let t = .1; t <= .84; t += .12) if (D(x, P.y + t, z) < .02) return false; return true; } const need = o === P ? .84 : .5, free = b => { for (let t = .3; t <= need; t += .18) if (D(x, b + t, z) < .02) return false; return true; }; return free(y) || y < y0 && free(y0); }; /* going down a ledge, the ledge itself is not in the way */
   /* keep a round body out of the walls */
   I.shove = (o, y, r) => { const d = D(o.x, y, o.z); if (d >= r) return; const e = .09, gx = D(o.x + e, y, o.z) - D(o.x - e, y, o.z), gz = D(o.x, y, o.z + e) - D(o.x, y, o.z - e), l = hyp(gx, gz); if (l < e * .7) return; const m = Math.min(.1, r - d) / l; o.x += gx * m; o.z += gz * m; };
   I.body = dt => {
@@ -240,7 +243,29 @@ const Snow = (() => {
   }
 
   /* ---- where you are aiming ---- */
-  function castSnow(e, d, max) { let t = .05, a = 0; for (let i = 0; i < 90 && t < max; i++) { const x = e.x + d.x * t, y = e.y + d.y * t, z = e.z + d.z * t, v = vox(x, y, z); if (v <= 0) { for (let j = 0; j < 7; j++) { const m = (a + t) / 2; vox(e.x + d.x * m, e.y + d.y * m, e.z + d.z * m) > 0 ? a = m : t = m; } const q = V3(e.x + d.x * t, e.y + d.y * t, e.z + d.z * t); return { t, p: q, n: grad(q) }; } a = t; t += Math.max(.035, v * .7); } return null; }
+  /* the first snow on a line, exactly as it is drawn: the skin of the dug places, triangle by triangle, and the plain ground elsewhere. The grid alone is up to a cell out at the edge of a square cut, so a line could slip past a corner you see and dig behind it */
+  const SEE = 6.5; let seen = null;
+  function castSnow(e, d, max) {
+    const k = [e.x, e.y, e.z, d.x, d.y, d.z]; if (!seen || seen.rev !== rev || k.some((v, i) => v !== seen.k[i])) seen = { rev, k, q: castNow(e, d) }; return seen.q && seen.q.t < max ? seen.q : null;
+  }
+  function castNow(e, d) {
+    const at = t => V3(e.x + d.x * t, e.y + d.y * t, e.z + d.z * t), drawn = p => p && p.mesh && !stale.has(p); let best = SEE, n = null;
+    if (vox(e.x, e.y, e.z) < -.03) { const p = at(.05); return { t: .05, p, n: grad(p) }; } /* your eyes are in the snow */
+    const cx = v => Math.floor((v - OX) / PS), cz = v => Math.floor((v - OZ) / PS), x1 = e.x + d.x * SEE, z1 = e.z + d.z * SEE;
+    for (let c = cz(Math.min(e.z, z1) - .3); c <= cz(Math.max(e.z, z1) + .3); c++) for (let b = cx(Math.min(e.x, x1) - .3); b <= cx(Math.max(e.x, x1) + .3); b++) {
+      const p = grid[c * GN + b]; if (!drawn(p) || !p.mesh.visible) continue; const g = p.mesh.geometry, o = g.boundingSphere, vx = o.center.x - e.x, vy = o.center.y - e.y, vz = o.center.z - e.z, m = vx * d.x + vy * d.y + vz * d.z; if (m - o.radius > best || vx * vx + vy * vy + vz * vz - m * m > o.radius * o.radius) continue;
+      const A = g.attributes.position.array, B = g.attributes.normal.array, I0 = g.index.array;
+      for (let i = 0; i < I0.length; i += 3) {
+        const q = I0[i] * 3, r = I0[i + 1] * 3, s = I0[i + 2] * 3, ax = A[q], ay = A[q + 1], az = A[q + 2], bx = A[r] - ax, by = A[r + 1] - ay, bz = A[r + 2] - az, ux = A[s] - ax, uy = A[s + 1] - ay, uz = A[s + 2] - az, px = d.y * uz - d.z * uy, py = d.z * ux - d.x * uz, pz = d.x * uy - d.y * ux, D1 = bx * px + by * py + bz * pz; if (D1 < 1e-12) continue; /* seen from behind */
+        const tx = e.x - ax, ty = e.y - ay, tz = e.z - az, u = (tx * px + ty * py + tz * pz) / D1; if (u < -1e-5 || u > 1.00001) continue; const qx = ty * bz - tz * by, qy = tz * bx - tx * bz, qz = tx * by - ty * bx, v = (d.x * qx + d.y * qy + d.z * qz) / D1; if (v < -1e-5 || u + v > 1.00001) continue; const t = (ux * qx + uy * qy + uz * qz) / D1; if (t < .08 || t >= best) continue; /* nearer than that is not drawn */
+        best = t; const w = 1 - u - v, f = V3(by * uz - bz * uy, bz * ux - bx * uz, bx * uy - by * ux).normalize(); n = V3(B[q] * w + B[r] * u + B[s] * v, B[q + 1] * w + B[r + 1] * u + B[s + 1] * v, B[q + 2] * w + B[r + 2] * u + B[s + 2] * v).normalize(); if (!(n.dot(f) > .7)) n = f;
+      }
+    }
+    /* where there is no skin, or it is about to change */
+    const gap = t => { const x = e.x + d.x * t, y = e.y + d.y * t, z = e.z + d.z * t; return drawn(patchAt(x, z)) ? 1 : vox(x, y, z); }; let a = 0;
+    for (let t = .05; t < best;) { const v = gap(t); if (v <= 0) { for (let j = 0; j < 9; j++) { const m = (a + t) / 2; gap(m) > 0 ? a = m : t = m; } best = t; n = grad(at(t)); break; } a = t; t += v === 1 ? .04 : Math.max(.03, v * .6); }
+    return n && { t: best, p: at(best), n };
+  }
   const grad = q => { const e = .13; return V3(vox(q.x + e, q.y, q.z) - vox(q.x - e, q.y, q.z), vox(q.x, q.y + e, q.z) - vox(q.x, q.y - e, q.z), vox(q.x, q.y, q.z + e) - vox(q.x, q.y, q.z - e)).normalize(); };
   function castBlock(e, d, max) {
     let best = null; for (const b of blocks) { if (hyp(b.x - e.x, b.z - e.z) > max + 1) continue; const o = toL(b.R, [e.x - b.x, e.y - b.y, e.z - b.z]), v = toL(b.R, [d.x, d.y, d.z]), pl = []; for (let i = 0; i < 3; i++) for (const s of [1, -1]) { const n = [0, 0, 0]; n[i] = s; pl.push([n, b.H[i]]); } if (b.k === 'wedge') { const l = hyp(b.H[1], b.H[2]); pl.push([[0, b.H[2] / l, b.H[1] / l], 0]); }
@@ -280,8 +305,10 @@ const Snow = (() => {
   /* the square cut hangs free in front of you, wherever you point it, in snow or out of it. It is level and moves in steps of 5 cm, like its size, so cuts line up; near a floor that was cut square it keeps to that floor. Its near side stays in front of the snow you look at, or it would hollow out a wall from within */
   let last = null; const P5 = v => Math.round(v * 20) / 20;
   function cubeAt() {
-    const s = I.size, r = s / 2, a = I.spin * Q15, R = basis(a, 0), [e, d] = aim(), near = castSnow(e, d, I.reach + .1), t = Math.max(0, Math.min(I.reach, near ? near.t - .06 : 9)) + r, was = last && last.s === s && last.a === a ? last.l : null, l = toL(R, [e.x + d.x * t, e.y + d.y * t, e.z + d.z * t]).map((v, i) => was && Math.abs(v - r - was[i]) < .034 ? was[i] : P5(v - r)); last = { s, a, l };
-    const f = P5(P.y); return mkBlock('cube', ...toW(R, l.map((v, i) => (i === 1 && Math.abs(P.y - f) < .012 && Math.abs(v - f) < .09 ? f : v) + r)), a, 0, [s, s, s]);
+    const s = I.size, r = s / 2, a = I.spin * Q15, R = basis(a, 0), [e, d] = aim(), near = look(I.reach + s), t = Math.max(0, Math.min(I.reach, near ? near.t - .06 : 9)) + r, was = last && last.s === s && last.a === a ? last.l : null, l = toL(R, [e.x + d.x * t, e.y + d.y * t, e.z + d.z * t]).map((v, i) => was && Math.abs(v - r - was[i]) < .034 ? was[i] : P5(v - r)); last = { s, a, l };
+    const f = P5(P.y), c = l.map((v, i) => i === 1 && Math.abs(P.y - f) < .012 && Math.abs(v - f) < .09 ? f : v);
+    if (near && near.t < I.reach + r) toL(R, [near.p.x + d.x * .02, near.p.y + d.y * .02, near.p.z + d.z * .02]).forEach((v, i) => { while (c[i] > v - .01) c[i] = P5(c[i] - .05); while (c[i] + s < v + .01) c[i] = P5(c[i] + .05); }); /* the spot under the crosshair is always inside */
+    return mkBlock('cube', ...toW(R, c.map(v => v + r)), a, 0, [s, s, s]);
   }
   /* every grid point near a box: does fn say yes to one? */
   const some = (b, m, fn) => { const lo = (v, i, o) => Math.ceil((v - b.e[i] - m - o) / h), hi = (v, i, o) => Math.floor((v + b.e[i] + m - o) / h); for (let k = lo(b.z, 2, OZ); k <= hi(b.z, 2, OZ); k++) for (let i = lo(b.x, 0, OX); i <= hi(b.x, 0, OX); i++) { const x = OX + i * h, z = OZ + k * h, dp = L.deep(x, z), G0 = L.h(x, z) - dp; if (dp < .1) continue; for (let j = Math.max(lo(b.y, 1, 0), Math.ceil(G0 / h)); j <= hi(b.y, 1, 0); j++) { const y = j * h; if (fn(cell(i, j, k) / QV, boxD(b, x, y, z), y - G0)) return true; } } return false; };
@@ -308,12 +335,18 @@ const Snow = (() => {
   }
   let told = 0; const tell = t => { if (G.t > told) { told = G.t + 2.5; toast(t); } G.hold = 0; };
 
-  /* the block the knife would take: level, square to you, and lined up with the last cuts */
+  /* the block the knife would take: level, square to you, and lined up with the last cuts. The spot you look at is always in it, and its near face is never behind that spot; if too little snow is in it there, it moves over a little, but never off the spot */
   function cutBox(q) {
-    const g = G.snow, d = SNOWB[I.shape].d, n = q.n, top = Math.abs(n.y) > .6, a = (top ? Math.round(P.yaw / QT) * QT : Math.round(Math.atan2(n.x, n.z) / Q15) * Q15) + g.turn * Q15, R = basis(a, 0), H = d.map(v => v / 2), l = toL(R, [q.p.x, q.p.y, q.p.z]); const s = (v, e) => Math.round((v - e - h / 2) / .25) * .25 + h / 2 + e; /* cuts run between grid points, so they come out flat */
-    let u = s(l[0], H[0]), v = top ? n.y > 0 ? Math.round((l[1] - h / 2) / .125) * .125 + h / 2 - H[1] : s(l[1] + H[1], H[1]) : s(l[1], H[1]), w = s(l[2] - (top ? 0 : H[2] * .8), H[2]); const c = toW(R, [u, v, w]), b = mkBlock(I.shape === 'wedge' ? 'block' : I.shape, ...c, a, 0); let on = 0, all = 0, earth = false;
-    for (const i of [-.8, -.27, .27, .8]) for (const j of [-.75, 0, .75]) for (const k of [-.7, 0, .7]) { const p = toW(R, [H[0] * i, H[1] * j, H[2] * k]), x = c[0] + p[0], y = c[1] + p[1], z = c[2] + p[2]; all++; if (vox(x, y, z) < 0) on++; if (y < L.h(x, z) - L.deep(x, z) + .05) earth = true; }
-    b.why = earth ? 'Only snow can be cut, and this is frozen ground' : on / all < .6 ? 'Not enough snow here for a whole block' : L.near(c[0], c[2]).some(t => t.up !== false && hyp(t.x - c[0], t.z - c[2]) < (t.rad || .3) + .3) ? 'Something is in the way' : null; return b;
+    const g = G.snow, d = SNOWB[I.shape].d, n = q.n, top = Math.abs(n.y) > .6, a = (top ? Math.round(P.yaw / QT) * QT : Math.round(Math.atan2(n.x, n.z) / Q15) * Q15) + g.turn * Q15, R = basis(a, 0), H = d.map(v => v / 2), v = aim()[1], l = toL(R, [q.p.x + v.x * .02, q.p.y + v.y * .02, q.p.z + v.z * .02]), o = toL(R, [n.x, n.y, n.z]), out = [0, 1, 2].reduce((m, i) => Math.abs(o[i]) > Math.abs(o[m]) ? i : m, 0);
+    /* the places it can stand along each side, best first: in steps of a grid cell, between grid points, so cuts come out flat */
+    const at = i => { const w = [], lo = l[i] - H[i] + .01, hi = l[i] + H[i] - .01, s = Math.sign(o[i]), want = i === out ? l[i] - s * (H[i] - .03) : l[i]; for (let c = Math.ceil((lo - H[i] - h / 2) / h) * h + h / 2 + H[i]; c <= hi; c += h) w.push([c, Math.abs(c - want) + (i === out && (c - want) * s < -.031 ? 1 : 0) + (i !== out && Math.abs((c - H[i] - h / 2) / .25 - Math.round((c - H[i] - h / 2) / .25)) > .01 ? .07 : 0)]); return w.sort((x, y) => x[1] - y[1]); };
+    const [U1, V1, W1] = [at(0), at(1), at(2)], k = I.shape === 'wedge' ? 'block' : I.shape, tries = []; for (const x of U1) for (const y of V1) for (const z of W1) tries.push([x[0], y[0], z[0], x[1] + y[1] + z[1]]); tries.sort((x, y) => x[3] - y[3]); let first = null;
+    for (const t of tries) { const c = toW(R, t), b = mkBlock(k, ...c, a, 0); b.why = whyNot(b); first ||= b; if (!b.why) return b; } return first;
+  }
+  function whyNot(b) {
+    const { R, H } = b, c = [b.x, b.y, b.z]; let on = 0, all = 0; if (L.near(c[0], c[2]).some(t => t.up !== false && hyp(t.x - c[0], t.z - c[2]) < (t.rad || .3) + .3)) return 'Something is in the way';
+    for (const i of [-.8, -.27, .27, .8]) for (const j of [-.75, 0, .75]) for (const k of [-.7, 0, .7]) { const p = toW(R, [H[0] * i, H[1] * j, H[2] * k]), x = c[0] + p[0], y = c[1] + p[1], z = c[2] + p[2]; all++; if (vox(x, y, z) < 0) on++; else if (all - on > 14) return 'Not enough snow here for a whole block'; if (y < L.h(x, z) - L.deep(x, z) + .05) return 'Only snow can be cut, and this is frozen ground'; }
+    return on / all < .6 ? 'Not enough snow here for a whole block' : null;
   }
   function cutOut(b) {
     if (b.why) return tell(b.why); const H = b.H, up = vox(b.x, b.y + H[1] + .3, b.z) > 0 ? .35 : 0; begin(); op.cut = null; carve(mkBlock('cube', b.x, b.y + up / 2, b.z, b.a, 0, [H[0] * 2, H[1] * 2 + up, H[2] * 2])); /* anything loose on top goes too */
@@ -390,7 +423,7 @@ const Snow = (() => {
     ring.visible = box.visible = back.visible = fill.visible = false; box.material.depthTest = false; for (const k in ghosts) ghosts[k].visible = false; const undo = undos.length ? [['Z', 'Undo', I.undo]] : [], off = G.touch ? [] : [['Q', 'Put away', () => { stopModes(); chips([]); drawBar(); }]]; /* on a phone the Snow tools button does it */
     if (t === 'dig' || t === 'pat') {
       const snow = q && !q.b, cube = t === 'dig' && I.form === 'cube'; if (cube) { const b = cubeAt(); box.material.depthTest = true; for (const o of [box, back, fill]) { o.matrix.copy(mat4(b)).scale(V3(...b.H.map(v => v * 2 - (o === fill ? .03 : 0)))); show(o); } } if (snow && !cube) { const r = I.size / 2 + (t === 'pat' ? .1 : 0); show(ring, q.p.clone().addScaledVector(q.n, .03)); ring.quaternion.setFromUnitVectors(FLAT, q.n); ring.scale.setScalar(r); } const thin = snow && !L.deep(q.p.x, q.p.z), earth = snow && !thin && q.p.y < L.h(q.p.x, q.p.z) - L.deep(q.p.x, q.p.z) + .09; ring.material.color.set(thin || earth ? '#ff9a9a' : '#ffffff'); if (cube) { box.material.color.set(P.cover > .5 ? '#bfe0ff' : '#2f6fd0'); back.material.color.copy(box.material.color); }
-      if (hold && cube) { if (G.t > g.next && !G.busy) { const cut = hold === 2 ? (heap(q), true) : scoop(q, g.once); g.next = G.t + (cut ? .5 : .1); if (!cut && g.once && q && q.b && boxD(cubeAt(), q.b.x, q.b.y, q.b.z) < .2) tell('That is a block. The snow knife lifts it out whole'); } } else if (hold && !(snow || q && hold === 2)) { if (q && q.b) tell('That is a block. The snow knife lifts it out whole'); } else if (hold && G.t > g.next && !G.busy) { g.next = G.t + (t === 'pat' ? .13 : hold === 2 ? .24 : .27); if (t === 'pat') rub(q); else hold === 2 ? heap(q) : scoop(q); } g.once = 0; if (!hold && op) endStroke();
+      if (hold && cube) { if (G.t > g.next && !G.busy) { if (hold === 1 && q && q.b && boxD(cubeAt(), q.p.x, q.p.y, q.p.z) < .01) { g.next = G.t + .1; if (g.once) tell('That is a block. The snow knife lifts it out whole'); } /* or it would dig behind the block */ else { const cut = hold === 2 ? (heap(q), true) : scoop(q, g.once); g.next = G.t + (cut ? .5 : .1); } } } else if (hold && !(snow || q && hold === 2)) { if (q && q.b) tell('That is a block. The snow knife lifts it out whole'); } else if (hold && G.t > g.next && !G.busy) { g.next = G.t + (t === 'pat' ? .13 : hold === 2 ? .24 : .27); if (t === 'pat') rub(q); else hold === 2 ? heap(q) : scoop(q); } g.once = 0; if (!hold && op) endStroke();
       const why = cube ? null : !q ? 'Look at the snow' : q.b ? 'A snow block' : thin ? 'Too little snow here' : earth ? 'Frozen ground, as deep as it goes' : null;
       chips([['Click', why || (t === 'dig' ? 'Dig (hold)' : 'Smooth the snow (hold)'), () => { I.act(1); G.hold = 0; }], ...(t === 'dig' ? [['F', 'Pack snow on (hold)', () => { I.act(2); G.hold = 0; }]] : []), ...(t === 'dig' ? [['C', `Shape: ${I.form}`, I.lean]] : []), ...(cube ? [['R', I.spin ? `Turn: ${I.spin * 15}°` : 'Turn', I.turn]] : []), ...(G.touch ? [] : [['Wheel', `Size: ${metres()}`, () => I.wheel(-1)], ...(cube ? [['Shift + wheel', `Reach: ${I.reach.toFixed(2)} m`, () => I.push(1)]] : [])]), ...undo, ...off]);
     } else if (t === 'cut') {

@@ -135,7 +135,7 @@ function blocked(T, x, z, y, r, u) {
   for (const t of L.near(x, z)) if (t.up !== false && (t.top == null || t.top > y - .2) && y < (t.y ?? y) + 7 && hyp(Math.max(0, Math.abs(t.x - x) - a), Math.max(0, Math.abs(t.z - z) - b)) < t.rad + .1) return t.k ? 'A tree is in the way' : 'A rock is in the way'; return null;
 }
 const rayBox = (o, d, x0, y0, z0, x1, y1, z1) => { let a = 0, b = 1e9; for (const [p, v, l, h] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) { if (Math.abs(v) < 1e-6) { if (p < l || p > h) return null; continue; } let t0 = (l - p) / v, t1 = (h - p) / v; if (t0 > t1) [t0, t1] = [t1, t0]; a = Math.max(a, t0); b = Math.min(b, t1); } return a <= b ? a : null; };
-const aim = () => { const c = Math.cos(P.pitch); return [V3(P.x, P.y + (P.eye ?? 1.62), P.z), V3(-Math.sin(P.yaw) * c, Math.sin(P.pitch), -Math.cos(P.yaw) * c)]; };
+const aim = () => { const c = Math.cos(P.pitch); return [V3(P.x, P.y + (P.eye ?? 1.62) + (P.lift || 0), P.z), V3(-Math.sin(P.yaw) * c, Math.sin(P.pitch), -Math.cos(P.yaw) * c)]; };
 /* look at every free spot nearby and take the one you are looking at */
 function findSlot(k, turn, u) {
   const T = THINGS[k], [e, d] = aim(), qy = Math.round(P.yaw / QT), q = qy + turn, R = 4, cx = Math.floor(P.x / 2) * 2 + 1, cz = Math.floor(P.z / 2) * 2 + 1, list = []; let best = null, bs = -1e9;
@@ -154,6 +154,14 @@ function makeGhost() { if (ghost) ghost.parent && ghost.parent.remove(ghost); co
 /* the flat face of a wall you built, near a point */
 function builtWall(q, y, u) { let b = null, m = 1.25; for (const o of bAt(q.x, q.z, u)) { const T = THINGS[o.k]; if (T.s !== 'edge' || T.low || T.gab || T.gap || o.y > y + 1 || o.y + T.up < y + 1.2) continue; const ax = alongX(o.r), d = ax ? q.z - o.z : q.x - o.x, al = ax ? q.x - o.x : q.z - o.z; if (Math.abs(al) > 1.05 || Math.abs(d) > m) continue; m = Math.abs(d); const sd = Math.sign(ax ? P.z - o.z : P.x - o.x) || 1; b = { nx: ax ? 0 : sd, nz: ax ? sd : 0, x: ax ? q.x : o.x + sd * .14, z: ax ? o.z + sd * .14 : q.z }; } return b; }
 function ceilingAt(x, z, y, u) { let c = u ? MZ.Y + Z.ceil(x, z) : 99; for (const o of bAt(x, z, u)) if (o.walk && Math.abs(x - o.x) <= o.half[0] && Math.abs(z - o.z) <= o.half[1] && THINGS[o.k].s !== 'stair') { const h = o.walk(x, z) - (THINGS[o.k].s === 'roof' ? .2 : .22); if (h > y + 1.9 && h < c) c = h; } if (!u && Snow.at(x, z)) { const h = Snow.ceil(x, z, y + .8, 5); if (h > y + 1.1 && h < y + 5.7) c = Math.min(c, h); } return c < 90 ? c : null; }
+/* the lowest thing over your head, when your feet are at y: snow, blocks, floors, roofs and stairs you built, bridges, and the ceilings of the halls */
+function overhead(x, z, y) {
+  const u = P.zone !== 'land'; let c = P.zone === 'stair' ? stairY(z) + 2.75 : u ? MZ.Y + Z.ceil(x, z) : 99; if (P.zone === 'stair') return c;
+  for (const o of bAt(x, z, u)) if (o.walk && Math.abs(x - o.x) <= o.half[0] + .15 && Math.abs(z - o.z) <= o.half[1] + .15) { const h = o.walk(x, z) - .22; if (h > y + 1 && h < c) c = h; }
+  for (const o of bAt(x, z, u)) for (const b of o.box) if (b.y0 > y + 1 && b.y0 + .15 < c && x > b.x0 - .3 && x < b.x1 + .3 && z > b.z0 - .3 && z < b.z1 + .3) c = b.y0 + .15; /* the low end of a sloping roof, before it pushes you aside */
+  if (u) return c; for (const p of L.plats) if (!p.r || Math.abs(p.x - x) < p.r && Math.abs(p.z - z) < p.r) for (const s of [1.4, 2.1, 2.8]) { const h = p(x, z, y + s) - .25; if (h > y + 1.1 && h < c) c = h; }
+  return Snow.on ? Math.min(c, Snow.over(x, z, y)) : c;
+}
 function updateGhost() {
   const p = G.place, T = THINGS[p.k], u = P.zone !== 'land', sc = u ? Z.scene : L.scene; if (ghost.parent !== sc) { ghost.parent && ghost.parent.remove(ghost); sc.add(ghost); } let why = P.zone === 'stair' ? 'Not on the stairs' : null, s = null;
   if (T.plan) s = planSpot(p, u); else if (T.s) { s = why ? null : findSlot(p.k, p.q, u) || { x: P.x, y: P.y, z: P.z, r: 0, why: 'Look at a wall or a floor to build on' }; if (s && T.s === 'roof' && s.why == null && s.g) s.why = 'A roof needs walls'; }
