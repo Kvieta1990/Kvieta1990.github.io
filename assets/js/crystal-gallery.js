@@ -159,6 +159,7 @@
   function prepareSearch() {
     const options = byId("gallery-options");
     const matches = new Map();
+    const normalizeName = name => name.toLowerCase().replace(/[–−]/g, "-");
     for (const [id, family] of catalog) {
       matches.set(family.name, {id});
       for (const entry of family.materials) {
@@ -177,15 +178,19 @@
     };
     search.onsubmit = event => {
       event.preventDefault();
-      const query = input.value.trim().toLowerCase();
+      const query = normalizeName(input.value.trim());
       if (!query) return;
-      const exact = Array.from(catalog).find(([, family]) => family.name.toLowerCase() === query);
+      const exact = Array.from(catalog).find(([, family]) => normalizeName(family.name) === query);
       if (exact) return open({id: exact[0]});
+      if (catalog.has(query)) return open({id: query});
       const found = Array.from(matches.values()).filter(({id, entry}) =>
-        entry ? entry.formula.toLowerCase() === query : catalog.get(id).name.toLowerCase().includes(query)
+        entry ? entry.formula.toLowerCase() === query : normalizeName(catalog.get(id).name).includes(query)
       );
       if (found.length === 1) open(found[0]);
-      else {
+      // A prototype and its parent series can list the same source structure.
+      else if (found[0]?.entry?.url && found.every(match => match.entry?.url === found[0].entry.url)) {
+        open(found.find(match => match.id === type.value) || found[0]);
+      } else {
         input.setCustomValidity(found.length ? "Choose a specific structure from the suggestions." : "No matching formula or structure.");
         input.reportValidity();
       }

@@ -1,0 +1,85 @@
+name: "Ruddlesden–Popper (RP phase)"
+group: "Tetragonal models · I4/mmm (No. 139)"
+description: "Rock-salt layers separate perovskite slabs. Count the layers of corner-sharing octahedra in one slab to find n."
+characteristics:
+  Series: "The general formula is Aₙ₊₁BₙX₃ₙ₊₁. In these oxides, X is oxygen and each B cation sits inside an O₆ octahedron."
+  Layer thickness: "Sr₂RuO₄ has single sheets of RuO₆ octahedra (n = 1). In Sr₃Ru₂O₇, two sheets share apical oxygen atoms to form a bilayer (n = 2)."
+  A sites: "In the ideal structure, an A cation at a slab boundary has nine oxygen neighbors. Inside thicker slabs, an A cation has twelve."
+  In the viewer: "Turn on polyhedra and look along a. Compare Sr₂TiO₄, Sr₃Ti₂O₇ and Sr₄Ti₃O₁₀ to see one, two and three TiO₆ layers between the gaps."
+introduction:
+  title: "Ruddlesden–Popper phase"
+  source: "Wikipedia"
+  url: "https://en.wikipedia.org/wiki/Ruddlesden-Popper_phase"
+representative: Sr3Ru2O7.cif
+note: "These JARVIS-DFT models use the tetragonal parent structure. Octahedral tilts and rotations can lower the symmetry in real crystals. Band gaps are optB88-vdW calculations."
+materials:
+  - formula: "Sr3Ru2O7"
+    name: "n = 2"
+    cif: Sr3Ru2O7.cif
+    lengths: [3.8928, 3.8928, 20.8880]
+    source: JVASP-57865
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-57865.xml
+    gap: 0.000
+  - formula: "Sr2RuO4"
+    name: "n = 1"
+    cif: Sr2RuO4.cif
+    lengths: [3.8736, 3.8736, 12.8547]
+    source: JVASP-15416
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15416.xml
+    gap: 0.000
+  - formula: "Sr2TiO4"
+    name: "n = 1"
+    cif: Sr2TiO4.cif
+    lengths: [3.9084, 3.9084, 12.6520]
+    source: JVASP-86515
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-86515.xml
+    gap: 1.953
+  - formula: "Sr3Ti2O7"
+    name: "n = 2"
+    cif: Sr3Ti2O7.cif
+    lengths: [3.9242, 3.9242, 20.4544]
+    source: JVASP-9402
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-9402.xml
+    gap: 1.885
+  - formula: "Sr4Ti3O10"
+    name: "n = 3"
+    cif: Sr4Ti3O10.cif
+    lengths: [3.9276, 3.9276, 28.3049]
+    source: JVASP-13148
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-13148.xml
+    gap: 1.843
+  - formula: "Sr2MoO4"
+    name: "n = 1"
+    cif: Sr2MoO4.cif
+    lengths: [3.9152, 3.9152, 12.9740]
+    source: JVASP-17470
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-17470.xml
+    gap: 0.000
+  - formula: "Sr2IrO4"
+    name: "n = 1"
+    cif: Sr2IrO4.cif
+    lengths: [3.9442, 3.9442, 12.7231]
+    source: JVASP-15942
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-15942.xml
+    gap: 0.000
+  - formula: "Sr3Fe2O7"
+    name: "n = 2"
+    cif: Sr3Fe2O7.cif
+    lengths: [3.8270, 3.8270, 20.0421]
+    source: JVASP-97343
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-97343.xml
+    gap: 0.000
+  - formula: "Sr3Mn2O7"
+    name: "n = 2"
+    cif: Sr3Mn2O7.cif
+    lengths: [3.8287, 3.8287, 20.1252]
+    source: JVASP-59576
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-59576.xml
+    gap: 0.000
+  - formula: "Ca3Mn2O7"
+    name: "n = 2"
+    cif: Ca3Mn2O7.cif
+    lengths: [3.7448, 3.7448, 19.2518]
+    source: JVASP-96980
+    url: https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-96980.xml
+    gap: 0.000
