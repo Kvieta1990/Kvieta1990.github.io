@@ -93,7 +93,7 @@ materials:
 
 Use `name` for the picker label, `group` for the crystal system and space group, and `description` for the summary. These fields and at least one material are required. The picker sorts types alphabetically by name. If you omit `representative`, the first material opens by default.
 
-To change the starting type, set `gallery-default: diamond` in the page's YAML front matter. A direct link such as `/crystal-gallery.html?type=perovskite&cif=BaTiO3.cif` opens a specific entry. The **Example** button targets `rock-salt/NaCl.cif` in [the gallery script](assets/js/crystal-gallery.js).
+To change the starting type, set `gallery-default: diamond` in the page's YAML front matter. A direct link such as `/crystal-gallery.html?type=perovskite&cif=BaTiO3.cif` opens a specific entry.
 
 ### Validate, preview and publish
 

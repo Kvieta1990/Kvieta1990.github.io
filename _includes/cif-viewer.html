@@ -11,14 +11,14 @@
   <datalist id="gallery-options"></datalist>
  </form>
  {% endif %}
+ {% unless include.gallery %}
  <div class="head-buttons">
-  <button class="button" id="example" type="button"{% if include.gallery %} disabled{% endif %}>Example</button>
-  {% unless include.gallery %}
+  <button class="button" id="example" type="button">Example</button>
   <button class="button primary" id="open" type="button">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Open CIF</button>
   <input type="file" id="file" accept=".cif,.mmcif,text/plain" hidden>
-  {% endunless %}
  </div>
+ {% endunless %}
 </header>
 {% if include.gallery %}{% include crystal-picker.html %}{% endif %}
 <main>
