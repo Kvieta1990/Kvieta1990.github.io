@@ -53,6 +53,15 @@ categories:
       - title: "World Wire"
         url: "https://info.iris-home.net/world"
         description: "Reuters world headlines from the past two days, from every region."
+      - title: "GitHub Wire"
+        url: "https://info.iris-home.net/github"
+        description: "The projects getting attention on GitHub now, ranked by stars."
+      - title: "AI Wire"
+        url: "https://info.iris-home.net/ai"
+        description: "Models, agents, harnesses and research from the past ten days. Newest first."
+      - title: "Science Wire"
+        url: "https://info.iris-home.net/science"
+        description: "Research news and new papers from the past ten days, with an eye on materials. Newest first."
 
   - id: weather
     name: "Weather"
