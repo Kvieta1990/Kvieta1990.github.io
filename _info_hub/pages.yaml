@@ -11,7 +11,7 @@
 # unless the page has `new_tab: true`.
 
 site:
-  title: "Information Hub"
+  title: "Exploration Hub"
   tagline: "Live information pages, tools and games in one place"
 
 categories:
