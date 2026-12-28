@@ -25,31 +25,15 @@ var BeautifulJekyllJS = {
       $(".navbar").removeClass("top-nav-expanded");
     });
 
-    // Ensure nested navbar menus are not longer than the menu header
-    var menus = $(".navlinks-container");
-    if (menus.length > 0) {
-      var navbar = $("#main-navbar ul");
-      var fakeMenuHtml = "<li class='fake-menu' style='display:none;'><a></a></li>";
-      navbar.append(fakeMenuHtml);
-      var fakeMenu = $(".fake-menu");
-
-      $.each(menus, function(i) {
-        var parent = $(menus[i]).find(".navlinks-parent");
-        var children = $(menus[i]).find(".navlinks-children a");
-        var words = [];
-        $.each(children, function(idx, el) { words = words.concat($(el).text().trim().split(/\s+/)); });
-        var maxwidth = 0;
-        $.each(words, function(id, word) {
-          fakeMenu.html("<a>" + word + "</a>");
-          var width =  fakeMenu.width();
-          if (width > maxwidth) {
-            maxwidth = width;
-          }
-        });
-        $(menus[i]).css('min-width', maxwidth + 'px')
+    // Keep the avatar clear of the links as labels and fonts change width.
+    const links = document.querySelector('#main-navbar .navbar-nav');
+    if (links && window.ResizeObserver) {
+      const navbar = links.closest('.navbar-custom');
+      const observer = new ResizeObserver(() => {
+        navbar.style.setProperty('--nav-links-left', links.getBoundingClientRect().left + 'px');
       });
-
-      fakeMenu.remove();
+      observer.observe(navbar);
+      observer.observe(links);
     }
 
     // show the big header image

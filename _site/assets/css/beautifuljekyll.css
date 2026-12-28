@@ -301,6 +301,8 @@ img {
   width: 100%;
 }
 .navbar-custom .nav-item.dropdown .dropdown-menu .dropdown-item {
+  text-align: center;
+  overflow-wrap: break-word;
   white-space: normal;
   padding: 0.625rem;
   background-color: #EAEAEA;
@@ -311,12 +313,30 @@ img {
 }
 
 @media (min-width: 1200px) {
-  .navbar-custom .nav-item.dropdown .dropdown-menu {
+  /* Keep the dropdown in layout for sizing, without adding to the bar's height. */
+  .navbar-custom .nav-item.dropdown {
+    display: grid;
+    grid-template-rows: auto 0;
     text-align: center;
   }
 
+  .navbar-custom .nav-item.dropdown .dropdown-menu {
+    display: block;
+    position: relative;
+    top: auto;
+    align-self: start;
+    /* Wrap at spaces and keep the menu at least as wide as its toggle. */
+    width: min-content;
+    min-width: 100%;
+  }
+
+  .navbar-custom .nav-item.dropdown .dropdown-menu:not(.show) {
+    visibility: hidden;
+    max-height: 0;
+    overflow: hidden;
+  }
+
   .navbar-custom .nav-item.dropdown .dropdown-menu .dropdown-item {
-    padding-left: 0.625rem;
     border: 1px solid #DDDDDD;
     border-width: 0 1px 1px;
   }
@@ -338,10 +358,6 @@ img {
 
   .navbar-custom .nav-item.dropdown.show {
     background: rgba(0, 0, 0, 0.2);
-  }
-
-  .navbar-custom .nav-item.dropdown .dropdown-menu .dropdown-item {
-    padding-left: 2rem;
   }
 }
 .navbar-custom .navbar-brand:hover,
@@ -398,6 +414,7 @@ img {
 
 @media (min-width: 1200px) {
   .navbar-custom.top-nav-regular .avatar-container {
+    left: min(50%, calc(var(--nav-links-left, 100%) - 4rem));
     width: 6.25rem;
   }
 
