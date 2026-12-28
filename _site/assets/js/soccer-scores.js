@@ -4,13 +4,15 @@
  *
  * Data: ESPN's public site API (CORS-open, no key). For every club we query
  * its domestic league, domestic cups and UEFA competitions, take every match
- * that is finished or in progress, de-duplicate (a Clásico is one match), and
- * keep the 4 most recent. They are laid out 2 | avatar | 2, newest first:
+ * that is finished or in progress. Every club gets exactly one row, with its latest
+ * result, laid out 2 | avatar | 2, newest first:
  *     [1]          [3]
  *     [2]  (icon)  [4]
- * On the outer side of each result sits the next scheduled match (any
- * competition) of the followed club that played in it.
- * Results are cached in localStorage so the ~35 requests run at most once per
+ * On the outer side of each result sits that club's next scheduled match (any
+ * competition). No match is shown twice: when two followed clubs met (or will
+ * meet), one row shows that match and the other club's row shows its own
+ * previous (or following) one.
+ * Results are cached in localStorage so the ~30 requests run at most once per
  * CACHE_MS (or LIVE_CACHE_MS while a match is being played).
  *
  * The block is mirrored around the page centre. If either column would touch
@@ -22,18 +24,16 @@
   "use strict";
 
   var API = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
-  var CACHE_KEY = "soccer-scores-v2";
+  var CACHE_KEY = "soccer-scores-v3";
   var CACHE_MS = 20 * 60 * 1000;
   var LIVE_CACHE_MS = 2 * 60 * 1000;
-  var SHOW = 4;
 
   var UEFA = ["uefa.champions", "uefa.europa", "fifa.cwc"];
   var CLUBS = [
     { id: "86",  leagues: ["esp.1", "esp.copa_del_rey", "esp.super_cup"].concat(UEFA) },  // Real Madrid
     { id: "83",  leagues: ["esp.1", "esp.copa_del_rey", "esp.super_cup"].concat(UEFA) },  // Barcelona
     { id: "359", leagues: ["eng.1", "eng.fa", "eng.league_cup"].concat(UEFA) },           // Arsenal
-    { id: "382", leagues: ["eng.1", "eng.fa", "eng.league_cup"].concat(UEFA) },           // Manchester City
-    { id: "132", leagues: ["ger.1", "ger.dfb_pokal", "ger.super_cup"].concat(UEFA) }      // Bayern Munich
+    { id: "382", leagues: ["eng.1", "eng.fa", "eng.league_cup"].concat(UEFA) }            // Manchester City
   ];
   var FOLLOWED = {};
   CLUBS.forEach(function (c) { FOLLOWED[c.id] = true; });
@@ -43,16 +43,16 @@
   function readCache() {
     try {
       var c = JSON.parse(localStorage.getItem(CACHE_KEY));
-      if (!c || !c.games) return null;
-      var live = c.games.some(function (g) { return g.live; });
+      if (!c || !c.rows) return null;
+      var live = c.rows.some(function (r) { return r.game && r.game.live; });
       if (Date.now() - c.t > (live ? LIVE_CACHE_MS : CACHE_MS)) return null;
-      return { games: c.games, next: c.next || {} };
+      return c.rows;
     } catch (e) { return null; }
   }
 
-  function writeCache(data) {
+  function writeCache(rows) {
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), games: data.games, next: data.next }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), rows: rows }));
     } catch (e) {}
   }
 
@@ -107,45 +107,53 @@
     });
   }
 
-  // Next scheduled match of every followed club: { clubId: game }.
-  function loadNext() {
-    var next = {};
-    return Promise.all(CLUBS.map(function (club) {
-      return fetchJSON(API + "all/teams/" + club.id + "/schedule?fixture=true").then(function (d) {
-        var games = (d.events || []).map(function (ev) { return parseEvent(ev, true); })
-          .filter(function (g) { return g && (g.timeTBD || new Date(g.date) > Date.now() - 60 * 60 * 1000); });
-        games.sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
-        if (games.length) next[club.id] = games[0];
-      }).catch(function () {});
-    })).then(function () { return next; });
+  // Upcoming matches of one club, soonest first.
+  function loadNext(club) {
+    return fetchJSON(API + "all/teams/" + club.id + "/schedule?fixture=true").then(function (d) {
+      return (d.events || []).map(function (ev) { return parseEvent(ev, true); })
+        .filter(function (g) { return g && (g.timeTBD || new Date(g.date) > Date.now() - 60 * 60 * 1000); })
+        .sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+    });
   }
 
-  function loadResults() {
-    var reqs = [];
-    CLUBS.forEach(function (club) {
-      club.leagues.forEach(function (lg) {
-        reqs.push(fetchJSON(API + lg + "/teams/" + club.id + "/schedule").catch(function () { return null; }));
-      });
-    });
-    return Promise.all(reqs).then(function (results) {
+  // Finished and live matches of one club, newest first.
+  function loadResults(club) {
+    return Promise.all(club.leagues.map(function (lg) {
+      return fetchJSON(API + lg + "/teams/" + club.id + "/schedule").catch(function () { return null; });
+    })).then(function (results) {
       var byId = {};
       results.forEach(function (d) {
-        if (!d || !d.events) return;
-        d.events.forEach(function (ev) {
+        ((d && d.events) || []).forEach(function (ev) {
           var g = parseEvent(ev);
           if (g) byId[g.id] = g;
         });
       });
-      var games = Object.keys(byId).map(function (k) { return byId[k]; });
-      games.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
-      return games.slice(0, SHOW);
+      return Object.keys(byId).map(function (k) { return byId[k]; })
+        .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
     });
   }
 
+  // One row per club; `used` keeps a match between two of them from appearing twice.
+  function pickRows(lists) {
+    var used = {};
+    function take(games) {
+      var g = games.filter(function (x) { return !used[x.id]; })[0] || null;
+      if (g) used[g.id] = true;
+      return g;
+    }
+    function time(r) { return r.game ? +new Date(r.game.date) : 0; }
+    return lists.map(function (l) { return { game: take(l.results), next: take(l.next) }; })
+      .filter(function (r) { return r.game || r.next; })
+      .sort(function (a, b) { return time(b) - time(a); });
+  }
+
   function load() {
-    return Promise.all([loadResults(), loadNext()]).then(function (r) {
-      return { games: r[0], next: r[1] };
-    });
+    return Promise.all(CLUBS.map(function (club) {
+      return Promise.all([
+        loadResults(club).catch(function () { return []; }),
+        loadNext(club).catch(function () { return []; })
+      ]).then(function (r) { return { results: r[0], next: r[1] }; });
+    })).then(pickRows);
   }
 
   // ---------- rendering ----------
@@ -199,16 +207,6 @@
     return a;
   }
 
-  // The followed club a result belongs to. When two of them met, prefer the one
-  // that no other shown result covers.
-  function clubOf(g, games) {
-    var ids = [g.home.id, g.away.id].filter(function (id) { return FOLLOWED[id]; });
-    var alone = ids.filter(function (id) {
-      return !games.some(function (o) { return o !== g && (o.home.id === id || o.away.id === id); });
-    });
-    return alone[0] || ids[0];
-  }
-
   // "Today 3:00 PM" / "Sun 3:00 PM" within the coming week, "Jan 9" after that.
   function kickoff(g) {
     var d = new Date(g.date), now = new Date();
@@ -237,21 +235,17 @@
 
   var root, left, right, nav;
 
-  function render(data) {
-    var games = data.games;
+  function render(rows) {
     left.textContent = "";
     right.textContent = "";
-    var n = games.length - (games.length % 2);   // keep the two sides balanced
-    var half = n / 2;
-    var shown = games.slice(0, n);
-    shown.forEach(function (g, i) {
+    var half = Math.ceil(rows.length / 2);
+    rows.forEach(function (r, i) {
       var row = el("div", "ss-row");             // the stylesheet mirrors the left side
-      row.appendChild(card(g));
-      var next = data.next[clubOf(g, shown)];
-      if (next && next.id !== g.id) row.appendChild(nextCard(next));
+      if (r.game) row.appendChild(card(r.game));
+      if (r.next) row.appendChild(nextCard(r.next));
       (i < half ? left : right).appendChild(row);
     });
-    root.classList.toggle("ss-empty", n === 0);
+    root.classList.toggle("ss-empty", !rows.length);
     fit();
   }
 
@@ -321,9 +315,10 @@
 
     var cached = readCache();
     if (cached) { render(cached); return; }
-    load().then(function (data) {
-      if (data.games.length) writeCache(data);
-      render(data);
+    load().then(function (rows) {
+      // keep it only if every club is there, so a failed request is retried on the next page
+      if (rows.length === CLUBS.length && rows.every(function (r) { return r.game; })) writeCache(rows);
+      render(rows);
     }).catch(function () { root.classList.add("ss-empty"); });
   }
 
