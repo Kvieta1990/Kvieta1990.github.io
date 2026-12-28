@@ -50,7 +50,7 @@ navbar-links:
     - Jupyter Binder: "https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master"
     - Structure Search: "structures"
   🎮Games:
-    - Plane Hunt Game: "plane_hunt"
+    - Plane Hunting: "plane_hunt"
     - Warm Maze: "maze"
   📍Contact: "contact"
 

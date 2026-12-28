@@ -273,8 +273,8 @@ img {
   }
 
   .navbar-expand-xl .navbar-nav .nav-link {
-    padding-left: 0.9375rem;
-    padding-right: 0.9375rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 
   .navbar-expand-xl .navbar-nav .nav-item:not(.dropdown):last-child .nav-link {
@@ -313,7 +313,7 @@ img {
 }
 
 @media (min-width: 1200px) {
-  /* Keep the dropdown in layout for sizing, without adding to the bar's height. */
+  /* Only an open dropdown contributes width, without adding to the bar's height. */
   .navbar-custom .nav-item.dropdown {
     display: grid;
     grid-template-rows: auto 0;
@@ -321,19 +321,12 @@ img {
   }
 
   .navbar-custom .nav-item.dropdown .dropdown-menu {
-    display: block;
     position: relative;
     top: auto;
     align-self: start;
     /* Wrap at spaces and keep the menu at least as wide as its toggle. */
     width: min-content;
     min-width: 100%;
-  }
-
-  .navbar-custom .nav-item.dropdown .dropdown-menu:not(.show) {
-    visibility: hidden;
-    max-height: 0;
-    overflow: hidden;
   }
 
   .navbar-custom .nav-item.dropdown .dropdown-menu .dropdown-item {

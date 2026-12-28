@@ -1,5 +1,5 @@
 /*
- * margin-bg.js — subtle ambient animation in the left/right page margins.
+ * margin-bg.js â€” subtle ambient animation in the left/right page margins.
  *
  * Theme: a small molecular dynamics simulation. Each margin is a 2D box of
  * atoms that starts as a square lattice with random velocities and then moves
@@ -58,10 +58,11 @@
   // energy: 0..1, rises with cursor speed inside a margin and decays when the
   // cursor is still. spin: +1/-1, which way the cursor's wake swirls.
   var mouse = { x: -1e4, y: -1e4, lt: 0, energy: 0, spin: 1 };
-  var STIR_R2 = 140 * 140;      // px²; reach of the cursor's disturbance
-  var MAX_SPEED = 160;          // px/s; only reached when the cursor stirs hard
+  var STIR_R2 = 175 * 175;      // pxÂ²; reach of the cursor's disturbance
+  var BURST_RADIUS = 225;       // px
+  var MAX_SPEED = 260;          // px/s
 
-  // Molecular dynamics. Atoms have mass 1, so energies are in px²/s².
+  // Molecular dynamics. Atoms have mass 1, so energies are in pxÂ²/sÂ².
   var EPS = 300;                // Lennard-Jones well depth
   var FRICTION = 0.5;           // 1/s; coupling to the thermostat
   var MAX_DT = 1 / 60;          // s; longest integration step
@@ -493,24 +494,47 @@
     }
   }
 
-  // Cursor: gentle push away, plus random kicks and a slight swirl that grow
-  // with how fast the cursor is moving through the margin.
+  function limitSpeed(n) {
+    var sp = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
+    if (sp > MAX_SPEED) { n.vx *= MAX_SPEED / sp; n.vy *= MAX_SPEED / sp; }
+  }
+
+  // A click sends nearby dots outward in a single impulse.
+  window.addEventListener("click", function (e) {
+    if (!running || e.detail === 0 || (e.target.closest &&
+        e.target.closest(".margin-temp, a, button, input, nav, footer"))) return;
+    var x = e.clientX, y = e.clientY;
+    zones.forEach(function (z) {
+      if (paused[z.side] || x < z.x0 || x > z.x1) return;
+      z.nodes.forEach(function (n) {
+        var dx = n.x - x, dy = n.y - y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d >= BURST_RADIUS) return;
+        var strength = 1 - d * d / (BURST_RADIUS * BURST_RADIUS);
+        var angle = d ? Math.atan2(dy, dx) : n.phase;
+        n.vx += Math.cos(angle) * strength * MAX_SPEED;
+        n.vy += Math.sin(angle) * strength * MAX_SPEED;
+        limitSpeed(n);
+      });
+    });
+  });
+
+  // A moving cursor pushes and swirls the lattice while a resting one stays gentle.
   function stir(dt) {
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i], dx = n.x - mouse.x, dy = n.y - mouse.y;
       if (paused[n.zone.side]) continue;
       var d2 = dx * dx + dy * dy;
       if (d2 >= STIR_R2) continue;
-      var near = 1 - d2 / STIR_R2, d = Math.sqrt(d2) || 1, push = near * 40;
+      var near = 1 - d2 / STIR_R2, d = Math.sqrt(d2) || 1;
+      var power = near * mouse.energy, push = near * 40 + power * 650;
       n.vx += (dx / d) * push * dt;
       n.vy += (dy / d) * push * dt;
       if (mouse.energy > 0.01) {
-        var kick = near * mouse.energy * 900, swirl = near * mouse.energy * 160 * mouse.spin;
+        var kick = power * 1450, swirl = power * 500 * mouse.spin;
         n.vx += (Math.random() - 0.5) * kick * dt - (dy / d) * swirl * dt;
         n.vy += (Math.random() - 0.5) * kick * dt + (dx / d) * swirl * dt;
       }
-      var sp = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-      if (sp > MAX_SPEED) { n.vx *= MAX_SPEED / sp; n.vy *= MAX_SPEED / sp; }
+      limitSpeed(n);
     }
   }
 
@@ -525,17 +549,7 @@
     }
     zones.forEach(function (z) { if (!paused[z.side]) z.t += dt; });
 
-    // Cursor energy fades out once the mouse stops; while it's moving fast in
-    // a margin it leaves small ripples behind.
     mouse.energy *= Math.exp(-dt * 2.5);
-    if (mouse.energy > 0.25 && !paused[mouse.x < W / 2 ? "L" : "R"] && rings.length < 8 && Math.random() < dt * 6 * mouse.energy) {
-      var rc = PALETTE[(Math.random() * PALETTE.length) | 0];
-      rings.push({
-        x: mouse.x + (Math.random() - 0.5) * 30,
-        y: mouse.y + (Math.random() - 0.5) * 30,
-        r: 0, life: 0.7, c: rc
-      });
-    }
 
     // Occasional "scattering" ring.
     if (nodes.length && rings.length < 3 && Math.random() < dt * 0.25) {
@@ -663,17 +677,18 @@
   window.addEventListener("mousemove", function (e) {
     var now = performance.now();
     var x = e.clientX, y = e.clientY;
-    // Using a slider shouldn't stir the dots around it.
-    if (e.target.closest && e.target.closest(".margin-temp")) {
-      mouse.x = mouse.y = -1e4; mouse.lt = 0;
+    var inMargin = zones.some(function (z) {
+      return !paused[z.side] && x >= z.x0 && x <= z.x1;
+    });
+    if (!inMargin || (e.target.closest && e.target.closest(".margin-temp"))) {
+      mouse.x = mouse.y = -1e4; mouse.lt = mouse.energy = 0;
       return;
     }
-    var inMargin = zones.some(function (z) { return x >= z.x0 && x <= z.x1; });
-    if (inMargin && mouse.lt) {
+    if (mouse.lt) {
       var dtm = Math.max(now - mouse.lt, 8) / 1000;
       var mx = x - mouse.x, my = y - mouse.y;
       var v = Math.sqrt(mx * mx + my * my) / dtm;          // px/s
-      mouse.energy = Math.min(1, Math.max(mouse.energy, v / 900));
+      mouse.energy = Math.min(1, Math.max(mouse.energy, v / 450));
       if (Math.random() < 0.05) mouse.spin = -mouse.spin;  // vary the swirl
     }
     mouse.x = x; mouse.y = y; mouse.lt = now;
@@ -681,6 +696,7 @@
   window.addEventListener("scroll", hideCovered, { passive: true });
   document.addEventListener("mouseleave", function () {
     mouse.x = mouse.y = -1e4;
+    mouse.lt = mouse.energy = 0;
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop(); else start();

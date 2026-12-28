@@ -304,6 +304,11 @@
     right = root.querySelector(".ss-right");
 
     window.addEventListener("resize", queueFit);
+    // Opening a dropdown can widen the links without resizing the window.
+    var links = nav.querySelector("#main-navbar .navbar-nav");
+    if (links && window.ResizeObserver) {
+      new ResizeObserver(queueFit).observe(links);
+    }
     // The navbar shrinks / expands via class changes; the column gap animates
     // with it, so re-check during and after the transition.
     new MutationObserver(function () {
