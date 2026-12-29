@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>What topological altermagnets could be used for</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="What topological altermagnets could be used for">
+  <meta property="og:description" content="Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses">
+
+  
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-29T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:4000/2026-12-29-top-am-applications/">
+  <link rel="canonical" href="http://localhost:4000/2026-12-29-top-am-applications/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="What topological altermagnets could be used for">
+  <meta property="twitter:description" content="Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses">
+
+  
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home.png"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  
+                    <a class="dropdown-item" href="/info">Exploration Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif">CIF Viewer</a>
+                    <a class="dropdown-item" href="/crystals">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/structures">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="/camp">Camping</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt">Plane Hunting</a><a target="_blank" class="dropdown-item" href="/maze">Warm Maze</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results and next matches">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js?v=4" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="post-heading">
+						<h1>What topological altermagnets could be used for</h1>
+          
+            
+              <h2 class="post-subheading">Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses</h2>
+            
+          
+
+          
+					<span class="post-meta">Posted on December 29, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 col-lg-9 col-12 post-col-with-toc ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>An altermagnet has zero net magnetization but still splits its bands by spin <a href="#ref-1">[1]</a>, and in two dimensions (2D), once spin-orbit coupling (SOC) is on, it can host the quantum spin Hall (QSH) effect: an insulating inside with spin-sorted lanes running along the physical edge <a href="#ref-2">[2]</a>. This post goes through seven families of proposed applications, from a clean spin-current source to artificial synapses, and explains for each one what is being controlled and what limits it. Several of these ideas start from ordinary, non-topological altermagnets, where the experiments are further along, so the magnetic version is introduced first wherever it helps.</p>
+
+<p>The model and the notation follow the <a href="https://iris2020.net/2026-12-27-altermagnet-band-crossings/">earlier post on band crossings</a>. For one spin \(s=\pm1\) (↑ or ↓) and the Néel vector \(\mathbf N\parallel z\),</p>
+
+\[H_s(\mathbf k)=\varepsilon_0+d_x\tau_x+d_y\tau_y+d_z^s\tau_z,\qquad d_z^s=-2t_d(\cos k_x-\cos k_y)+s\,JN\]
+
+\[\varepsilon_0=-2t_2(\cos k_x+\cos k_y),\quad d_x=-4t_1\cos\tfrac{k_x}{2}\cos\tfrac{k_y}{2},\quad d_y=s\lambda\sin\tfrac{k_x}{2}\sin\tfrac{k_y}{2}\]
+
+<p>Here \(\tau\) acts on the sublattice label (A or B), \(t_d\) is the anisotropic hopping, \(JN\) the exchange energy and \(\lambda\) the SOC strength. For \(JN\lt4t_d\) both spins are inverted, ↑ in a pocket at \(Y=(0,\pi)\) and ↓ in a pocket at \(X=(\pi,0)\), which gives \(C_\uparrow=+1\) and \(C_\downarrow=-1\). All the band structures below use \(t_2=0.5t_1\), \(t_d=2t_1\), \(\lambda=3t_1\) and \(JN=4t_1\), the parameter set of Ref. <a href="#ref-2">[2]</a>.</p>
+
+<p>:::info
+<strong>Two different “edges”.</strong> In this post “edge”, “side” and “lane” always refer to the physical boundary of the sample, i.e. the line where the atoms stop. The boundary of the Brillouin zone is always called the “zone edge”. The two have nothing to do with each other. In the figures, ↑ is solid purple and ↓ is dashed orange, and arrows on lanes show the motion of electrons, which is opposite to the direction of the electrical current.
+:::</p>
+
+<h2 id="1-spin-source">1. Spin source</h2>
+
+<p>The QSH edge sorts electrons by spin. On one edge ↑ runs to the right and ↓ to the left, and on the opposite edge it is the other way around. Push a charge current along the strip and opposite spins flow to the two sides, with a size fixed by constants of nature, not by the details of the sample. When the spin along \(z\) is conserved, the spin Hall conductivity is</p>
+
+\[\vert\sigma_{xy}^{\rm spin}\vert=\frac{e}{2\pi}.\]
+
+<p align="center"><a href="/assets/img/posts/am_app_spin_source.png"><img src="/assets/img/posts/am_app_spin_source.png" width="800" alt="Figure 1" /></a></p>
+
+<p><em>Figure 1.</em> The edge as a spin source. Left: each edge carries ↑ and ↓ in opposite directions. Right: spins of one kind flow into a neighboring magnet and exert a torque on it.</p>
+
+<p>Quantum transport simulations of an altermagnetic QSH phase found that the edges indeed give fully quantized spin conductance. It survives nonmagnetic disorder and long-range magnetic disorder, but short-range magnetic disorder does harm it <a href="#ref-3">[3]</a>. One natural use is spin-torque switching: the outgoing spins enter a neighboring magnet and turn its moment, i.e. write a bit. The other is spin–charge conversion, where a spin signal is turned into a voltage or back. That second part has been seen in ordinary, time-reversal-symmetric topological insulators: in HgTe quantum wells the helical edge was used both to inject and to detect spin <a href="#ref-4">[4]</a>. For the altermagnetic version there is so far only theory. The attraction would be that the source itself has no net moment and so hardly disturbs the magnet next to it.</p>
+
+<p><strong>The metallic version: spin sorted by direction</strong></p>
+
+<p>An altermagnet does not have to be topological to act as a spin source. In a metallic one the bands themselves are split by spin, and the sign of the splitting depends on the direction of motion. In the \(d\)-wave case, electrons moving along \(x\) are mostly of one spin and electrons moving along \(y\) mostly of the other. City traffic works as a comparison: the city holds equal numbers of purple and orange cars, but purple ones mostly use the east–west streets and orange ones the north–south streets. The total is balanced, while the traffic on any single street is not.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_spin_sorting.png"><img src="/assets/img/posts/am_app_spin_sorting.png" width="800" alt="Figure 2" /></a></p>
+
+<p><em>Figure 2.</em> Left: a city with balanced traffic but unbalanced streets. Right: the same altermagnet delivers mostly ↑ for transport along \(x\) and mostly ↓ along \(y\). Reversing \(\mathbf N\) swaps the two.</p>
+
+<p>With \(\sigma_s^{x}\) and \(\sigma_s^{y}\) the conductivities of spin \(s\) along the two axes, the crystal symmetry connects them in pairs, \(\sigma_\uparrow^{x}=\sigma_\downarrow^{y}\) and \(\sigma_\uparrow^{y}=\sigma_\downarrow^{x}\), so the polarization of the current is</p>
+
+\[P_x=\frac{\sigma_\uparrow^{x}-\sigma_\downarrow^{x}}{\sigma_\uparrow^{x}+\sigma_\downarrow^{x}}=-P_y .\]
+
+<p>A current along the diagonal carries equal amounts of both spins, but ↑ and ↓ then drift to opposite sides, which gives a pure sideways spin current. This is the electrical spin splitter proposed in Ref. <a href="#ref-5">[5]</a>. The simple \(x\)/\(y\) sorting belongs to \(d\)-wave altermagnets. In a \(g\)-wave one such as MnTe, the contributions of different directions cancel in the bulk, and strain or a tunnel junction is needed to get a net effect.</p>
+
+<p><strong>What this changes for memory.</strong> Memory cells need spin currents for both writing and reading, and those usually come from a ferromagnet. Reversing the magnetization of such a source is commonly described as requiring a very strong magnetic field, which is hard to fit into a compact chip <a href="#ref-6">[6]</a>. (Ferromagnetic <em>bits</em> can also be flipped by current-induced torques, so the field is not the only option there.) In an altermagnet, the spin current comes from the momentum-dependent splitting itself. No net magnetization has to be set by a field, and there is no stray field that acts on the neighboring bits.</p>
+
+<p><strong>A different route: the spin Hall effect</strong></p>
+
+<p>Spin currents can also be made without any magnetic order. In a heavy metal such as platinum, SOC deflects electrons with opposite spins to opposite surfaces. This is the spin Hall effect <a href="#ref-7">[7]</a>. For a charge current \(\mathbf J_c\) along \(x\), the spin current \(\mathbf J_s\) flows along \(z\) and the spins it carries point along \(\pm y\):</p>
+
+\[\mathbf J_s\propto\theta_{\rm SH}\,\mathbf J_c\times\hat{\boldsymbol\sigma},\]
+
+<p>where \(\hat{\boldsymbol\sigma}\) is the spin direction and the spin Hall angle \(\theta_{\rm SH}\) measures how strong the sorting is. The spins collected at the top surface enter the neighboring magnet and turn its moment \(\mathbf m\). The main part of this spin-orbit torque is</p>
+
+\[\boldsymbol\tau\propto\mathbf m\times(\hat{\boldsymbol\sigma}\times\mathbf m),\]
+
+<p>which always pulls \(\mathbf m\) toward \(\hat{\boldsymbol\sigma}\) and fades once the two are aligned.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}.amx .w3{position:relative;width:100%;height:420px;overflow:hidden;cursor:grab;touch-action:pan-y}.amx .w3:active{cursor:grabbing}.amx .w3 canvas{display:block}.amx .lb{position:absolute;transform:translate(-50%,-50%);font-size:16px;line-height:1.35;background:rgba(255,255,255,.88);border:1px solid #cfd3da;border-radius:5px;padding:1px 7px;white-space:nowrap;pointer-events:none}@media(max-width:560px){.amx .lb{font-size:14px;padding:0 5px}}.amx .lb.p{background:none;border:0;padding:0;font-weight:600}.amx .lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;color:#3f4550;font-size:16px}.amx .lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}.amx .eq{text-align:center;margin:8px 0 0}</style><style>.amx .bt{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}.amx button{font-family:inherit;font-size:16px;line-height:1.3;font-weight:500;padding:8px 14px;border:1px solid #b9bec8;border-radius:8px;background:#fff;color:#16181d;cursor:pointer}.amx button.on{background:#4b3fb3;border-color:#4b3fb3;color:#fff}.amx button:focus-visible{outline:3px solid #7f77dd;outline-offset:2px}</style><div class="bt"><button type="button" id="as_c">turn current off</button><button type="button" id="as_r">reset</button><label style="display:flex;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="as_lb" checked>labels</label></div><div class="st" id="as_st" aria-live="polite"></div><div class="w3" id="as_w" role="img" aria-label="3D view of the spin Hall effect in a heavy metal slab with a magnet on top"></div><div class="lg"><span><i style="background:#2B7BBF"></i><span data-t="spin along $+y$"></span></span><span><i style="background:#D98A00"></i><span data-t="spin along $-y$"></span></span><span><i style="background:#1D9E75"></i>torque</span><span>drag to rotate</span></div><div class="eq" id="as_eq"></div><script>!function(){const e="as_",t=t=>document.getElementById(e+t),n={},o=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;"),a=e=>e.split("$").map((e,t)=>{return t%2?(a=e,window.katex?n[a]||(n[a]=katex.renderToString(a,{throwOnError:!1,output:"html"})):a.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):o(e);var a}).join(""),r=(e,n)=>{t(e).innerHTML=a(n)},i="#7F77DD",s=([["p",i],["c","#D85A30"]].map(e=>'<marker id="as_a'+e[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+e[1]+'"/></marker>').join(""),t("w")),c=matchMedia("(prefers-reduced-motion: reduce)").matches;let l=!0,d=0;const m=()=>{r("eq","$\\mathbf J_s\\propto\\theta_{\\rm SH}\\,\\mathbf J_c\\times\\hat{\\boldsymbol\\sigma},\\qquad\\boldsymbol\\tau\\propto\\mathbf m\\times(\\hat{\\boldsymbol\\sigma}\\times\\mathbf m)$"),s.querySelectorAll(".lb").forEach(e=>{e.innerHTML=a(e.dataset.t)}),h.querySelectorAll(".lg span[data-t]").forEach(e=>{e.innerHTML=a(e.dataset.t)})},h=s.closest(".amx");function p(){if(d)return;d=1;const e=window.THREE,n=(t,n,o)=>new e.Vector3(t,n,o);let o;try{o=new e.WebGLRenderer({antialias:!0,alpha:!0})}catch(e){return void(s.innerHTML='<p style="padding:20px">This 3D view needs WebGL, which is switched off in this browser.</p>')}s.innerHTML="";let a=s.clientWidth||680,r=a<500?330:420;s.style.height=r+"px",o.setPixelRatio(Math.min(2,window.devicePixelRatio||1)),o.setSize(a,r),o.setClearColor(0,0),s.appendChild(o.domElement);const i=new e.Scene,h=new e.PerspectiveCamera(38,a/r,.1,100),p=()=>{const e=Math.max(.84,1.4*r/a);h.aspect=a/r,h.position.set(5*e,3.6*e,7.4*e),h.lookAt(0,-.05,0),h.updateProjectionMatrix()};p(),i.add(new e.AmbientLight(16777215,.85));const u=new e.DirectionalLight(16777215,.5);u.position.set(4,8,6),i.add(u);const w=new e.Group;i.add(w),w.rotation.set(0,-.35,0);const y=1447965,f=2849727,x=14256640,M=1941109,b=(t,n,o,a,r)=>{const i=new e.Mesh(new e.BoxGeometry(6,t,3),new e.MeshPhongMaterial({color:o,transparent:!0,opacity:r,depthWrite:!1}));i.position.y=n,w.add(i);const s=new e.LineSegments(new e.EdgesGeometry(i.geometry),new e.LineBasicMaterial({color:a}));s.position.y=n,w.add(s)},g=.795;b(1,0,14935788,5989490,.55),b(.35,g,12576470,M,.45);const $=(t,n,o,a,r,i)=>{const s=new e.ArrowHelper(t,n,o,a,r,i);return w.add(s),s},E=n(1,0,0),v=n(0,1,0),L=n(0,0,-1),k=n(0,0,1),j=(t,n,o,a)=>{const r=new e.Group,i=new e.MeshPhongMaterial({color:a}),s=new e.Mesh(new e.CylinderGeometry(o,o,1,14),i),c=new e.Mesh(new e.ConeGeometry(2.6*o,6*o,18),i);return r.add(s,c),r.set=(e,t)=>{const n=Math.min(6*o,.55*t);c.scale.setScalar(n/(6*o)),s.scale.y=t-n,s.position.y=(t-n)/2,c.position.y=t-n/2,r.quaternion.setFromUnitVectors(v,e)},r.set(t,n),w.add(r),r};j(E,5.2,.035,y).position.set(-2.6,-.15,1.85);const S=[],T=[];for(let e=0;e<7;e++)for(let t=0;t<3;t++){const o=.8*e-2.4,a=-1+t;S.push($(L,n(o,.56,a+.15),.3,f,.1,.07)),T.push($(k,n(o,-.56,a-.15),.3,x,.1,.07))}const C=[],H=new e.SphereGeometry(.07,12,12),z=e=>{const t=(3-e.x)/6,n=Math.max(-.43,Math.min(.43,e.y+e.s*t*.9));e.m.position.set(e.x,n,e.z),e.a.position.set(e.x,n,e.z)},q=(e,t)=>{e.s=Math.random()<.5?1:-1,e.x=t?6*Math.random()-3:3,e.y=.5*(Math.random()-.5),e.z=2.6*(Math.random()-.5);const n=e.s>0?f:x;e.m.material.color.setHex(n),e.a.setColor(n),e.a.setDirection(e.s>0?L:k),z(e)};for(let t=0;t<34;t++){const t=new e.Mesh(H,new e.MeshPhongMaterial({color:f}));w.add(t);const o={m:t,a:$(L,n(0,0,0),.26,f,.09,.07)};q(o,1),C.push(o)}const A=n(0,g,0),G=j(v,1.25,.045,y),P=j(L,.5,.035,M);G.position.copy(A);const W=n(3.7,-.5,-1.5);[E,v,L].forEach(e=>$(e,W,.6,y,.12,.08));let I=v.clone(),_=n(0,0,0);const D=[],B=(e,t,n,o,a)=>{const r=document.createElement("div");r.className="lb "+(n||""),r.dataset.t=e,s.appendChild(r),D.push([r,t,o||0,a||0])};B("heavy metal (e.g. Pt)",()=>n(3,-.05,.1)),B("magnet on top",()=>n(3,g,-1.5),"",62,-14),B("charge current $\\mathbf J_c$",()=>n(2.2,-.15,1.85),"",-84,14),B("top: spins along $+y$",()=>n(-2.6,.56,-1.2),"",-70,-44),B("bottom: spins along $-y$",()=>n(-2.6,-.56,1.5),"",0,46),B("$\\mathbf m$",()=>A.clone().add(I.clone().multiplyScalar(1.25)),"p",-18,-12),B("torque",()=>_,"p",36,4),B("$x$",()=>W.clone().add(n(.82,0,0)),"p"),B("$z$",()=>W.clone().add(n(0,.82,0)),"p"),B("$y$",()=>W.clone().add(n(0,0,-.9)),"p");let X=c?1:0,R=c?1.25:0,F=performance.now(),J=!0,O=!1;const Y=n(0,0,0),U=e=>{if(!J)return void(O=!1);const s=Math.min(.05,Math.max(0,(e-F)/1e3));F=e,X=l?Math.min(1,X+.7*s):Math.max(0,X-.9*s),l&&!c&&C.forEach(e=>{e.x-=1.6*s,e.x<-3?q(e,0):z(e)}),R+=(1.25*X-R)*Math.min(1,1.5*s),I=n(0,Math.cos(R),-Math.sin(R)),G.set(I,1.25);const d=L.clone().sub(I.clone().multiplyScalar(I.dot(L))),m=d.length()*X;if(P.visible=m>.03,P.visible){const e=A.clone().add(I.clone().multiplyScalar(1.25)),t=d.normalize(),n=.18+.6*m;P.position.copy(e),P.set(t,n),_=e.add(t.clone().multiplyScalar(n))}S.concat(T).forEach(e=>{e.visible=X>.03,((e,t,n,o)=>{e.setLength(t,Math.min(n,.5*t),o)})(e,.06+.32*X,.1,.08)}),w.updateMatrixWorld(),o.render(i,h),D.forEach((e,n)=>{Y.copy(e[1]()).applyMatrix4(w.matrixWorld).project(h);const o=e[0].style,i=e[0].offsetWidth/2+2;o.left=Math.max(i,Math.min(a-i,(Y.x+1)/2*a+e[2]*(a<500?.6:1)))+"px",o.top=(1-Y.y)/2*r+e[3]*(a<500?.7:1)+"px",o.display=!t("lb").checked||6===n&&!P.visible?"none":"block"}),requestAnimationFrame(U)},K=()=>{!O&&J&&(O=!0,F=performance.now(),requestAnimationFrame(U))};window.IntersectionObserver&&new IntersectionObserver(e=>{J=e[e.length-1].isIntersecting,K()}).observe(s),K();let N=0,V=0,Z=0;s.addEventListener("pointerdown",e=>{N=1,V=e.clientX,Z=e.clientY;try{s.setPointerCapture(e.pointerId)}catch(e){}}),s.addEventListener("pointermove",e=>{N&&(w.rotation.y+=.008*(e.clientX-V),w.rotation.x=Math.max(-.6,Math.min(.8,w.rotation.x+.006*(e.clientY-Z))),V=e.clientX,Z=e.clientY)}),["pointerup","pointercancel"].forEach(e=>s.addEventListener(e,()=>{N=0})),t("r").onclick=()=>{X=c?1:0,R=c?1.25:0,w.rotation.set(0,-.35,0),C.forEach(e=>q(e,1))},window.addEventListener("resize",()=>{a=s.clientWidth||680,r=a<500?330:420,s.style.height=r+"px",o.setSize(a,r),p()}),m()}const u=()=>r("st",l?"Electrons run opposite to $\\mathbf J_c$. Those with spin along $+y$ drift up, the others drift down, and the spins at the top turn $\\mathbf m$ toward $+y$.":"No current, no spin flow and no torque. In this drawing $\\mathbf m$ simply relaxes back to $+z$.");t("c").onclick=function(){l=!l,this.textContent=l?"turn current off":"turn current on",u()};const w=(e,t,n)=>{let o=document.getElementById(e);return o||(o=document.createElement("script"),o.id=e,o.src=t,document.head.appendChild(o)),o.addEventListener("load",n),o};if(u(),m(),!window.katex){if(!document.getElementById("amx-katex-js")){const e=document.createElement("link");e.rel="stylesheet",e.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(e)}w("amx-katex-js","https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",()=>{m(),u()})}window.THREE?p():w("amx-three-js","https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",p).addEventListener("error",()=>{s.innerHTML='<p style="padding:20px">The 3D library could not be loaded.</p>'})}();</script></div></p>
+
+<p><em>Figure 3.</em> Interactive. The spin Hall effect in a heavy metal and the torque on the magnet above it. Blue and amber stand for spins along \(\pm y\), which are different from the ↑ and ↓ along \(z\) used in the other figures.</p>
+
+<p>Both routes end in a spin-polarized flow, but the origin is not the same, and neither is the result.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Spin Hall effect</th>
+      <th>Altermagnetic splitting</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Origin</td>
+      <td>SOC</td>
+      <td>Exchange and crystal symmetry; no SOC needed</td>
+    </tr>
+    <tr>
+      <td>Spin direction</td>
+      <td>Fixed by geometry, at right angles to both \(\mathbf J_c\) and \(\mathbf J_s\)</td>
+      <td>Along \(\mathbf N\)</td>
+    </tr>
+    <tr>
+      <td>Reversing \(\mathbf N\)</td>
+      <td>Not applicable</td>
+      <td>Reverses the spin current</td>
+    </tr>
+    <tr>
+      <td>Dependence on current direction</td>
+      <td>The spins turn together with the current</td>
+      <td>Changes sign between \(x\) and \(y\) (\(d\)-wave)</td>
+    </tr>
+    <tr>
+      <td>Typical material</td>
+      <td>Heavy metals (Pt)</td>
+      <td>Light elements also possible</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The second row matters in practice. Spins along \(\pm y\) can tip an up/down magnet onto its side, but they cannot decide whether it ends up pointing up or down, so a small helper field is usually added. An altermagnetic source with a suitable \(\mathbf N\) can deliver spins with an up/down component, which removes this ambiguity. The two effects can also be present at the same time, since real altermagnets have some SOC as well.</p>
+
+<h2 id="2-topological-wires">2. Topological wires</h2>
+
+<p>A normal copper wire is like a crowded hallway. Electrons keep bumping into defects and vibrations, many get knocked backwards, and every bump turns electrical energy into heat. A QSH edge is more like a divided highway with one lane per spin. To turn around, an electron must also flip its spin, and an ordinary bump cannot do that.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_wire_vs_edge.png"><img src="/assets/img/posts/am_app_wire_vs_edge.png" width="800" alt="Figure 4" /></a></p>
+
+<p><em>Figure 4.</em> Top: in a normal wire a bump can send an electron back. Bottom: at a QSH edge the electron goes around a defect, because the only lane going back needs the opposite spin.</p>
+
+<p><strong>Why the U-turn is blocked.</strong> In an ordinary topological insulator such as HgTe, the two lanes on one edge, \(\vert k,\uparrow\rangle\) and \(\vert -k,\downarrow\rangle\), are time-reversed partners. Applying time reversal twice to an electron gives \(\mathcal T^2=-1\), and for any nonmagnetic defect \(V\) this forces</p>
+
+\[\langle -k,\downarrow\vert V\vert k,\uparrow\rangle=0 .\]
+
+<p>There are two ways to turn around a nonmagnetic defect, and their amplitudes cancel exactly. An altermagnet breaks time reversal, so it cannot borrow this argument. There, the two lanes are kept apart by the mirror \(M_z\), which gives ↑ and ↓ different labels, and by the large momentum separating the two valleys. Sections 3 and 5 come back to both.</p>
+
+<p><strong>What it means for resistance.</strong> The resistance of a normal wire grows with its length, while an ideal QSH edge has a fixed one:</p>
+
+\[R=\rho\,\frac LA,\qquad R_{\rm edge}=\frac{h}{e^2}\approx25.8\ \text{k}\Omega .\]
+
+<p>“Dissipationless” therefore needs some care. No heat is made <em>along</em> the channel, but the fixed 25.8 kΩ is still there, and its heat is released near the <em>contacts</em>, where electrons enter and leave. This is not a superconductor.</p>
+
+<p><strong>Drawing a wire with chemistry</strong></p>
+
+<p>Every insulator has an energy gap, a range of energies that electrons cannot have. In a topological insulator the two bands on either side of the gap are swapped compared with an ordinary one. Walking from an ordinary region into a topological one, the bands start in normal order and end up swapped, so somewhere in between they must cross. With a gap parameter \(m\) that is positive on one side and negative on the other,</p>
+
+\[E=\pm\sqrt{(\hbar vk)^2+m^2},\]
+
+<p>\(m\) has to pass through zero, and there \(E=\pm\hbar vk\) with no gap at all. That place is the boundary line, and that line is the wire.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_bands_cross_boundary.png"><img src="/assets/img/posts/am_app_bands_cross_boundary.png" width="800" alt="Figure 5" /></a></p>
+
+<p><em>Figure 5.</em> Walking across the boundary between an ordinary and a topological region. The orange dot is the wire seen end-on.</p>
+
+<p>In some 2D sheets, the atoms attached to the surface decide which type a region is. For a one-atom-thick tin sheet (stanene), calculations predict that fluorine makes it topological and hydrogen makes it trivial, and the authors suggested patterning the chemistry to draw “wires” for circuits <a href="#ref-8">[8]</a>. No metal is deposited: the boundary itself conducts.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_patterned_wire.png"><img src="/assets/img/posts/am_app_patterned_wire.png" width="800" alt="Figure 6" /></a></p>
+
+<p><em>Figure 6.</em> A topological strip between two trivial regions. Each boundary is one wire with two lanes. The ↑ lane points in opposite directions on the two boundaries because the topological region lies on opposite sides of them.</p>
+
+<p><strong>What an applied field does to the lanes</strong></p>
+
+<p>With a field \(\mathbf E\) pointing right, one might expect ↑ to gather on the edge where ↑ moves right. The opposite happens, because the force on an electron is \(\mathbf F=-e\mathbf E\). Electrons are pushed left, the left-moving lanes gain electrons and the right-moving ones lose some. On the top edge the left-moving lane is ↓, and on the bottom edge it is ↑.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_spin_imbalance.png"><img src="/assets/img/posts/am_app_spin_imbalance.png" width="800" alt="Figure 7" /></a></p>
+
+<p><em>Figure 7.</em> The same strip with the field on. The left-moving lanes are fuller, so there is extra ↓ on the top edge and extra ↑ on the bottom edge.</p>
+
+<p>For a voltage \(V\) between the contacts and an edge velocity \(v\), the imbalance per unit length is</p>
+
+\[n_{\rm left}-n_{\rm right}=\frac{eV}{hv},\qquad s_z^{\rm top}=-\frac\hbar2\,\frac{eV}{hv}=-s_z^{\rm bottom}.\]
+
+<p>“Accumulation” here is a steady imbalance, not a pile-up: the electrons keep flowing, and one lane is simply fuller than the other. Reverse the field and the spins swap edges; switch it off and the imbalance disappears. This is the source of Section 1 seen from a different angle. Which spin goes with which direction depends on the sign of the SOC, but the two edges always carry opposite spins.</p>
+
+<p><strong>What goes wrong in a real device</strong></p>
+
+<p>The protection covers defects that are nonmagnetic <em>and</em> elastic, i.e. no energy is exchanged. A small pocket of trapped charge next to the edge, a charge puddle, is different. A passing electron can wander in, jostle with the electrons living there, trade energy, and come out with its spin flipped, going backwards.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_bump_vs_puddle.png"><img src="/assets/img/posts/am_app_bump_vs_puddle.png" width="800" alt="Figure 8" /></a></p>
+
+<p><em>Figure 8.</em> A plain defect is harmless. A charge puddle lets the electron exchange energy, so the no-U-turn rule no longer fully protects it.</p>
+
+<p>This was seen in HgTe with a scanning gate, where a charged tip moves over the device while the resistance is recorded. The experiment found well-localized scattering sites, which likely limit the ideal nondissipative transport <a href="#ref-9">[9]</a>. If the whole edge scattered evenly, the signal would change everywhere; a change at one spot points to a local culprit.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_scanning_gate.png"><img src="/assets/img/posts/am_app_scanning_gate.png" width="800" alt="Figure 9" /></a></p>
+
+<p><em>Figure 9.</em> How a scanning tip finds the trouble spot. The trace is a sketch, not measured data.</p>
+
+<p>A simple way to include this is a mean free path \(\ell\), the average distance before a U-turn:</p>
+
+\[R_{\rm edge}\approx\frac h{e^2}\left(1+\frac L\ell\right).\]
+
+<p>For \(\ell=3\) µm, a 0.3 µm wire is almost perfect, while a 30 µm wire has 11 times the ideal resistance. <strong>Does it beat copper?</strong> As a rough estimate, a 10 nm × 10 nm copper line with \(\rho\sim10^{-7}\) Ω m has about 1 kΩ per µm, so even an ideal edge only wins beyond about 26 µm. A real edge also has to have \(\ell\) longer than about 26 µm; otherwise it gains resistance faster per micrometer than the copper does, and a longer wire never helps. In HgTe, \(\ell\) is typically a few micrometers, at low temperature. A useful interconnect would need many edges in parallel, a much longer \(\ell\), and operation at room temperature.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="ctl"><label for="ac_l">mean free path $\ell$</label><input type="range" id="ac_l" min="0" max="3" step="0.05" value="0.5"><b id="ac_lv"></b></div><div class="st" id="ac_st" aria-live="polite"></div><div class="fw"><svg id="ac_s" viewBox="0 0 680 370" role="img" aria-label="Resistance versus length for an ideal edge, a real edge and a copper line"></svg><div class="ov"></div></div><script>!function(){const e="ac_",t=t=>document.getElementById(e+t),r={},n=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;"),a=e=>e.split("$").map((e,t)=>{return t%2?(a=e,window.katex?r[a]||(r[a]=katex.renderToString(a,{throwOnError:!1,output:"html"})):a.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):n(e);var a}).join(""),s=(e,t,r,a,s)=>'<text class="'+(a||"t")+'" x="'+e+'" y="'+t+'" text-anchor="'+(s||"middle")+'">'+n(r)+"</text>",o=(e,t,r,n,a,s,o,l)=>'<line x1="'+e+'" y1="'+t+'" x2="'+r+'" y2="'+n+'" stroke="'+a+'" stroke-width="'+(s||3)+'"'+(o?' stroke-dasharray="'+o+'"':"")+(l?' marker-end="url(#ac_a'+(a===i?"p":"c")+')"':"")+"/>",l=(e,t,r,n)=>'<polyline points="'+e.map(e=>e[0].toFixed(1)+","+e[1].toFixed(1)).join(" ")+'" fill="none" stroke="'+t+'" stroke-width="'+(r||3)+'"'+(n?' stroke-dasharray="'+n+'"':"")+"/>",i="#7F77DD",d="<defs>"+[["p",i],["c","#D85A30"]].map(e=>'<marker id="ac_a'+e[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+e[1]+'"/></marker>').join("")+"</defs>",c=e=>80+(Math.log10(e)+1)/4*560,p=e=>310-(Math.log10(e)+1)/6*280;function m(){const e=Math.pow(10,+t("l").value),r=25.8;t("lv").textContent=(e<10?e.toFixed(1):Math.round(e))+" \xb5m";let n="";for(let e=-1;e<=3;e++)n+=o(c(10**e),30,c(10**e),310,"#e4e6ea",1)+s(c(10**e),332,String(10**e),"ts");for(let e=-1;e<=5;e++)n+=o(80,p(10**e),640,p(10**e),"#e4e6ea",1)+s(72,p(10**e)+5,e<3?String(10**e):3===e?"1,000":4===e?"10,000":"100,000","ts","end");const i=[];for(let e=0;e<=80;e++)i.push(10**(e/20-1));n+=l(i.map(e=>[c(e),p(r)]),"#1D9E75",3.5,"3 5")+l(i.map(e=>[c(e),p(e)]),"#C9A227",3.5,"12 6")+l(i.map(t=>[c(t),Math.max(30,p(r*(1+t/e)))]),"#4B3FB3",4),n+=s(360,360,"wire length (\xb5m)","ts")+s(80,20,"resistance (k\u03a9)","ts","start")+s(630,p(r)+22,"ideal edge","ts","end")+s(100,p(r)-26,"real edge","ts","start")+s(c(3),p(2)+26,"copper line","ts","start"),(e=>{const r=t("s");r.innerHTML=d+e;const n=r.nextElementSibling;n.innerHTML="";const s=()=>{n.style.transform="scale("+r.clientWidth/680+")"};s(),r.ro||(r.ro=1,window.ResizeObserver&&new ResizeObserver(s).observe(r)),r.querySelectorAll("text").forEach(e=>{const t=e.textContent;if(!t.includes("$"))return;const r=getComputedStyle(e),s=parseFloat(r.fontSize),o=e.getAttribute("text-anchor"),l=document.createElement("div");l.innerHTML='<span style="font-size:0">&#8203;</span>'+a(t),l.style.cssText="line-height:40px;height:40px;font-size:"+s+"px;font-weight:"+r.fontWeight+";color:"+r.fill+";left:"+e.getAttribute("x")+"px;top:"+(+e.getAttribute("y")-20-.35*s)+"px;transform:translateX("+("middle"===o?"-50%":"end"===o?"-100%":"0")+")",n.appendChild(l),e.style.visibility="hidden"})})(n);const m=e>r?r/(1-r/e):null;((e,r)=>{t(e).innerHTML=a(r)})("st",m&&m<=1e3?"A single real edge beats the copper line beyond about "+Math.round(m)+" \xb5m.":m?"A single real edge beats copper only beyond 1,000 \xb5m.":"At this $\\ell$ a single real edge never beats copper: its resistance grows faster per micrometer.")}const h=t("s").closest(".amx");h.querySelectorAll("input").forEach(e=>e.addEventListener("input",m));const u=()=>{h.querySelectorAll("label span,label:not(:has(input))").forEach(e=>{e.dataset.r||(e.dataset.r=e.textContent),e.innerHTML=a(e.dataset.r)}),m()};if(u(),!window.katex){let e=document.getElementById("amx-katex-js");if(!e){const t=document.createElement("link");t.rel="stylesheet",t.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(t),e=document.createElement("script"),e.id="amx-katex-js",e.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(e)}e.addEventListener("load",u)}}();</script></div></p>
+
+<p><em>Figure 10.</em> Interactive. Resistance against length for an ideal edge, a real edge and a rough estimate for a 10 nm copper line.</p>
+
+<h2 id="3-switches">3. Switches</h2>
+
+<p>This is where altermagnets add something new compared with ordinary topological insulators, since they come with two separate knobs. It helps to state upfront what each one decides.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Knob</th>
+      <th>What it decides</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Staggered potential \(U\)</td>
+      <td>Whether the bands of <em>each spin</em> are inverted, and hence which spin channel is active on the edge</td>
+    </tr>
+    <tr>
+      <td>Direction of \(\mathbf N\), through \(M_z\)</td>
+      <td>Whether the ↑ and ↓ lanes can cross without mixing, and hence whether the two-lane (mirror) topology is even defined</td>
+    </tr>
+    <tr>
+      <td>Direction of \(\mathbf N\), through the bulk bands</td>
+      <td>How large the bulk gap is, and hence whether the inside is an insulator or a conductor</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>First, three kinds of crossing</strong></p>
+
+<p>Before turning the knobs, one possible confusion has to be cleared up. The earlier post says that topology comes from the crossing of two bands of the <em>same</em> spin, and that opposite-spin crossings usually carry none. Yet the edge pictures that everyone draws show an ↑ lane crossing a ↓ lane. There is no contradiction, because these crossings live in different places.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_three_crossings.png"><img src="/assets/img/posts/am_app_three_crossings.png" width="800" alt="Figure 11" /></a></p>
+
+<p><em>Figure 11.</em> One model, four views. Panels 1 and 2: bulk bands of ↑ alone on the zone edge, colored by sublattice. Panels 3 and 4: states at one physical edge, colored by spin, with gray for bulk states and yellow for the bulk gap. The energy of the outermost atoms was lowered by \(4t_1\) in panels 3 and 4 to bring the lane crossing into view.</p>
+
+<p><strong>The same-spin crossing makes the lane.</strong> In panel 1 only ↑ is shown, and the two colors are sublattices. The A-like and B-like bands cross because their order flips, which is the band inversion. In panel 2, SOC opens that crossing and ↑ acquires \(C_\uparrow=+1\). The topology is created here, with one spin alone. Panel 3 shows the consequence at the physical edge: one ↑ lane runs all the way from the filled bulk states to the empty ones. There is no ↓ and no crossing of lanes, yet this is already topological. The sign of topology is a lane <em>spanning the gap</em>.</p>
+
+<p><strong>The ↑/↓ crossing decides whether the lanes mix.</strong> Spin ↓ does the same with the opposite Chern number, so its lane sinks where the ↑ lane climbs, and the two can meet (panel 4). This crossing does not create the topology. It decides whether the two finished lanes can scatter into each other, i.e. whether electrons can flow “frictionlessly”.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Crossing</th>
+      <th>Where</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Same spin, A with B</td>
+      <td>Bulk</td>
+      <td>Creates the topology, once SOC opens it</td>
+    </tr>
+    <tr>
+      <td>↑ with ↓</td>
+      <td>Bulk, on the diagonals \(k_y=\pm k_x\)</td>
+      <td>No topology of its own</td>
+    </tr>
+    <tr>
+      <td>↑ lane with ↓ lane</td>
+      <td>Physical edge</td>
+      <td>A result of the topology; decides whether the lanes can mix</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Knob 1: the staggered potential picks the spin</strong></p>
+
+<p><strong>What a valley is.</strong> A valley is a dip in the empty band, a spot in momentum space where added electrons collect like rainwater. X and Y are momenta, not places in the crystal. An electron at \(X=(\pi,0)\) is a wave whose sign flips from cell to cell along \(x\) but stays the same along \(y\), and one at Y does the reverse. The small gap at Y belongs to ↑ and the small gap at X to ↓, so knowing the valley means knowing the spin. This is called spin–valley locking.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_two_valleys.png"><img src="/assets/img/posts/am_app_two_valleys.png" width="800" alt="Figure 12" /></a></p>
+
+<p><em>Figure 12.</em> A schematic slice through the bands, with one valley at Y for ↑ and one at X for ↓.</p>
+
+<p><strong>Who sits on top.</strong> The exchange \(JN\) and the anisotropic hopping \(t_d\) compete over the order of A and B. At the two valleys,</p>
+
+\[d_z^\uparrow(Y)=JN-4t_d,\qquad d_z^\downarrow(X)=-(JN-4t_d).\]
+
+<p>The size is the same and the sign is opposite, because A and B carry opposite moments (which reverses the exchange push between ↑ and ↓) and going from Y to X reverses the hopping push. Both spins therefore invert at the same point, \(JN=4t_d\), but in opposite senses, and that is why their Chern numbers and the directions of their lanes are opposite.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_band_order.png"><img src="/assets/img/posts/am_app_band_order.png" width="800" alt="Figure 13" /></a></p>
+
+<p><em>Figure 13.</em> Which sublattice sits on top for each spin. Both spins flip at the same exchange, in opposite senses.</p>
+
+<p>With \(N\) or \(t_d\) as the only knobs, symmetry ties the two spins together, so the edge has either two lanes or none. A staggered potential \(U\), which raises sublattice A and lowers sublattice B, enters without any \(s\) in front:</p>
+
+\[d_z^s=-2t_d(\cos k_x-\cos k_y)+s\,JN+U .\]
+
+<p>It adds to the exchange for ↑ and works against it for ↓. Each spin now has its own signed gap, positive when inverted:</p>
+
+\[m_\uparrow=4t_d-JN-U,\qquad m_\downarrow=4t_d-JN+U .\]
+
+<p>So \(U\) decides from the very beginning whether each spin is inverted, and with that, which spin channel is active on the edge. For \(U\gt0\), ↑ reaches its limit first, at</p>
+
+\[U_c=4t_d-JN .\]
+
+<p>There its gap closes at Y and reopens in the ordinary way, while the ↓ gap at X stays open all along. “A staggered potential gaps one valley”, as the literature puts it, really means this closing and reopening in the non-topological way. What remains is a single one-way ↓ lane with \(C=C_\uparrow+C_\downarrow=-1\), i.e. a chiral quantum anomalous Hall (QAH) edge with Hall conductance of size \(e^2/h\). Reversing the sign of \(U\) keeps ↑ instead.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_staggered_bands.png"><img src="/assets/img/posts/am_app_staggered_bands.png" width="800" alt="Figure 14" /></a></p>
+
+<p><em>Figure 14.</em> States at one physical edge as \(U\) grows, with \(U_c=4t_1\). Both lanes survive until the ↑ gap closes at \(U_c\). Beyond it only the ↓ lane crosses the gap.</p>
+
+<p>The one-lane window is finite. ↑ is inverted when \(\vert JN+U\vert\lt4t_d\) and ↓ when \(\vert JN-U\vert\lt4t_d\), so exactly one lane exists for \(\vert4t_d-JN\vert\lt\vert U\vert\lt4t_d+JN\). For an even larger potential, A and B are simply pulled apart for both spins and nothing topological is left.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="ctl"><label for="au_j">exchange $JN/4t_d$</label><input type="range" id="au_j" min="0" max="2" step="0.05" value="0.5"><b id="au_jv"></b></div><div class="ctl"><label for="au_u">staggered $U/4t_d$</label><input type="range" id="au_u" min="-2" max="2" step="0.05" value="0"><b id="au_uv"></b></div><div class="st" id="au_st" aria-live="polite"></div><div class="fw"><svg id="au_s" viewBox="0 0 680 350" role="img" aria-label="Map of which spin is inverted against exchange and staggered potential"></svg><div class="ov"></div></div><script>!function(){const e="au_",t=t=>document.getElementById(e+t),n={},a=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;"),r=e=>e.split("$").map((e,t)=>{return t%2?(r=e,window.katex?n[r]||(n[r]=katex.renderToString(r,{throwOnError:!1,output:"html"})):r.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):a(e);var r}).join(""),o=(e,t,n,r,o)=>'<text class="'+(r||"t")+'" x="'+e+'" y="'+t+'" text-anchor="'+(o||"middle")+'">'+a(n)+"</text>",s=(e,t,n,a,r,o,s,i)=>'<line x1="'+e+'" y1="'+t+'" x2="'+n+'" y2="'+a+'" stroke="'+r+'" stroke-width="'+(o||3)+'"'+(s?' stroke-dasharray="'+s+'"':"")+(i?' marker-end="url(#au_a'+(r===l?"p":"c")+')"':"")+"/>",i=(e,t,n,a,r,o,s)=>'<rect x="'+e+'" y="'+t+'" width="'+n+'" height="'+a+'" fill="'+r+'" stroke="'+(o||"none")+'" '+(s||"")+"/>",l="#7F77DD",d="#D85A30",c="<defs>"+[["p",l],["c",d]].map(e=>'<marker id="au_a'+e[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+e[1]+'"/></marker>').join("")+"</defs>",p=e=>+t(e).value;function u(){const e=p("j"),n=p("u");t("jv").textContent=e.toFixed(2),t("uv").textContent=(n<0?"\u2212":"")+Math.abs(n).toFixed(2);const a=e=>70+130*e,u=e=>170-65*e;let h="";const m=(e,t)=>'<polygon points="'+e.map(e=>a(e[0])+","+u(e[1])).join(" ")+'" fill="'+t+'"/>';var x,f;h+=i(70,40,260,260,"#F1F2F5")+m([[0,1],[2,-1],[2,-2],[1,-2],[0,-1]],"#DAD6F7")+m([[0,-1],[2,1],[2,2],[1,2],[0,1]],"#F8D9CD")+m([[0,1],[1,0],[0,-1]],"#BFE6D6")+i(70,40,260,260,"none","#6b7280"),h+=o(104,175,"both","t")+o(225,262,"only \u2191","t")+o(225,88,"only \u2193","t")+o(290,175,"none","t")+o(200,338,"$JN/4t_d$","ts")+o(70,320,"0","ts")+o(200,320,"1","ts")+o(330,320,"2","ts")+o(60,175,"0","ts","end")+o(60,110,"1","ts","end")+o(60,240,"\u22121","ts","end")+o(70,28,"$U/4t_d$","ts"),h+=(x=a(e),f=u(n),'<circle cx="'+x+'" cy="'+f+'" r="'+8+'" fill="'+"#111"+'" stroke="'+("#fff"||"none")+'" stroke-width="2.5"/>');const g=Math.abs(e+n),y=Math.abs(e-n),w=g<1-1e-9,k=y<1-1e-9,b=Math.abs(g-1)<1e-6,v=Math.abs(y-1)<1e-6;h+=o(520,40,"top physical edge","th")+i(400,92,240,110,"#F1F2F5","#9aa0aa")+o(520,152,"bulk","ts"),w&&(h+=s(404,66,634,66,l,4,"",1)),k&&(h+=s(636,82,408,82,d,4,"9 5",1)),w||k||(h+=o(520,78,"no lane","ts")),h+=o(520,238,"$C_\\uparrow="+(b?"?":w?"+1":"0")+",\\quad C_\\downarrow="+(v?"?":k?"-1":"0")+"$","t")+o(520,272,"$C=C_\\uparrow+C_\\downarrow="+(b||v?"?":(w?1:0)-(k?1:0)>0?"+1":(w?1:0)-(k?1:0)<0?"-1":"0")+"$","t"),(e=>{const n=t("s");n.innerHTML=c+e;const a=n.nextElementSibling;a.innerHTML="";const o=()=>{a.style.transform="scale("+n.clientWidth/680+")"};o(),n.ro||(n.ro=1,window.ResizeObserver&&new ResizeObserver(o).observe(n)),n.querySelectorAll("text").forEach(e=>{const t=e.textContent;if(!t.includes("$"))return;const n=getComputedStyle(e),o=parseFloat(n.fontSize),s=e.getAttribute("text-anchor"),i=document.createElement("div");i.innerHTML='<span style="font-size:0">&#8203;</span>'+r(t),i.style.cssText="line-height:40px;height:40px;font-size:"+o+"px;font-weight:"+n.fontWeight+";color:"+n.fill+";left:"+e.getAttribute("x")+"px;top:"+(+e.getAttribute("y")-20-.35*o)+"px;transform:translateX("+("middle"===s?"-50%":"end"===s?"-100%":"0")+")",a.appendChild(i),e.style.visibility="hidden"})})(h),((e,n)=>{t(e).innerHTML=r(n)})("st",b||v?"Right on a transition: the "+(b&&v?"\u2191 and \u2193 gaps are":b?"\u2191 gap is":"\u2193 gap is")+" closed.":w&&k?"Both spins are inverted: two counter-running lanes (helical edge).":w?"Only \u2191 is inverted: one one-way lane, a quantum anomalous Hall edge.":k?"Only \u2193 is inverted: one one-way lane, a quantum anomalous Hall edge.":"Neither spin is inverted: ordinary insulator, no lane is guaranteed.")}const h=t("s").closest(".amx");h.querySelectorAll("input").forEach(e=>e.addEventListener("input",u));const m=()=>{h.querySelectorAll("label span,label:not(:has(input))").forEach(e=>{e.dataset.r||(e.dataset.r=e.textContent),e.innerHTML=r(e.dataset.r)}),u()};if(m(),!window.katex){let e=document.getElementById("amx-katex-js");if(!e){const t=document.createElement("link");t.rel="stylesheet",t.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(t),e=document.createElement("script"),e.id="amx-katex-js",e.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(e)}e.addEventListener("load",m)}}();</script></div></p>
+
+<p><em>Figure 15.</em> Interactive. Which spins are inverted for a given exchange and staggered potential, and the lanes that follow.</p>
+
+<p>This helical-to-chiral switch is what Ref. <a href="#ref-3">[3]</a> proposes, with the potential controlled by a gate and monolayer V₂STeO and VO as candidate materials. A related Lieb-lattice study reaches similar phases by strain: uneven strain along \(x\) and \(y\) breaks the symmetry between the sublattices, so one spin can cross its transition before the other <a href="#ref-10">[10]</a>.</p>
+
+<p>:::info
+<strong>A cross-check with a second published model.</strong> Ref. <a href="#ref-10">[10]</a> uses the same kind of Hamiltonian with extra spin-dependent hoppings. In the present symbols its parameters are \(t_1=-1\), \(t_2=-0.25\), \(t_d=0.5\), \(\lambda=0.5\), plus \(0.5(\cos k_x-\cos k_y)\sigma_z\) and \((\cos k_x+\cos k_y)\tau_z\sigma_z\). With \(JN=-1.6\) the calculation gives two lanes at \(U=0\), a gap closing at \(U=0.4\) and one lane at \(U=0.6\), i.e. the same sequence with a different set of numbers.
+:::</p>
+
+<p><strong>Knob 2: the Néel vector decides whether the lanes may cross</strong></p>
+
+<p>The mirror \(M_z\) reflects through the plane of the sheet. A spin behaves like a tiny current loop, so this mirror keeps the out-of-plane part and flips the in-plane part:</p>
+
+\[M_z:\ (N_x,N_y,N_z)\to(-N_x,-N_y,N_z).\]
+
+<p>For \(\mathbf N\parallel z\) the mirror survives. ↑ and ↓ carry different mirror labels, they cannot mix, and the lanes pass straight through each other. For a tilted \(\mathbf N\) the mirror is broken, the labels are gone and the lanes can mix. Close to the crossing, with \(k\) the momentum <em>along the physical edge</em> measured from the crossing point,</p>
+
+\[H_{\rm edge}=\begin{pmatrix}\hbar vk&amp;\delta\\ \delta&amp;-\hbar vk\end{pmatrix}\quad\Rightarrow\quad E=\pm\sqrt{(\hbar vk)^2+\delta^2}.\]
+
+<p>The diagonal entries are the two lanes running in opposite directions. The off-diagonal \(\delta\) is zero as long as \(M_z\) protects them and nonzero once \(\mathbf N\) tilts, which splits the crossing by \(2\vert\delta\vert\).</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_edge_crossing.png"><img src="/assets/img/posts/am_app_edge_crossing.png" width="800" alt="Figure 16" /></a></p>
+
+<p><em>Figure 16.</em> Left: lanes at one physical edge for \(\mathbf N\parallel z\), with the outermost atoms lowered by \(4t_1\). Middle: zoom on the crossing. Right: the same zoom for \(\mathbf N\) tilted by 45°. The crossing opens by about \(0.14t_1\) and each branch changes its spin smoothly.</p>
+
+<p>:::info
+<strong>What is the “edge potential” here?</strong> It is only the energy cost for an electron to sit on the outermost atoms. In a real sample those atoms miss neighbors or have something attached, so their energy differs from the inside anyway. Bulk states, spread over the whole strip, barely notice. Edge states sit right on those atoms, so their curves bend and move. With a plain edge, the two lanes meet just above the bulk gap, and shifting the outer atoms brings the crossing down into view. The value \(4t_1\) is a choice for visibility, not a measured number.
+:::</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_strip_real_space.png"><img src="/assets/img/posts/am_app_strip_real_space.png" width="800" alt="Figure 17" /></a></p>
+
+<p><em>Figure 17.</em> The strip used in the calculation, in real space. The two lanes are drawn apart for clarity; in reality they overlap at the edge.</p>
+
+<p><strong>Why it matters.</strong> The two lanes share one physical edge and run in opposite directions, so an electron that switches lanes turns around and goes back. As long as a defect respects \(M_z\), it cannot change the mirror label and the electron carries on. Once \(\mathbf N\) tilts, each lane is a mixture of ↑ and ↓, and an ordinary defect can push an electron from one into the other.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_protected_lanes.png"><img src="/assets/img/posts/am_app_protected_lanes.png" width="800" alt="Figure 18" /></a></p>
+
+<p><em>Figure 18.</em> Topology provides the lanes. Protection keeps electrons from making U-turns between them.</p>
+
+<p>With the same mean free path as in Section 2, the conductance of one edge is</p>
+
+\[G_{\rm edge}\approx\frac{e^2}{h}\,\frac1{1+L/\ell},\]
+
+<p>i.e. the full \(e^2/h\) at any length when protected (\(\ell\to\infty\)), half of it at \(L=\ell\), and about 9% of it at \(L=10\ell\). An unprotected but short edge can still conduct almost perfectly; a long one gets steadily worse, warmer, and different from device to device. Two limits apply. The protection only covers defects that respect \(M_z\), so a magnetic impurity with a sideways moment or a substrate that breaks the mirror can still cause U-turns. And the single chiral lane created by \(U\) is sturdier than the pair: there is no opposite lane on that edge, hence nowhere to turn back to, and no mirror is needed.</p>
+
+<p><strong>Is the topology lost when \(\mathbf N\) tilts?</strong> For the two-lane phase, the invariant is the mirror Chern number, and that number is only defined while \(M_z\) is a symmetry. Upright, each spin has its own exact Chern number and the lanes are guaranteed. Tilted, the bulk can still be inverted and the total \(C\) is still zero, but \(C_\uparrow\) and \(C_\downarrow\) are no longer strictly defined, and nothing guarantees the lanes any more. An approximate version, sorting the filled states into “mostly ↑” and “mostly ↓”, still gives \(\pm1\) at 89° in this model, which is why the lanes remain visible for a while. The bulk remembers, but nothing enforces it.</p>
+
+<p>A knotted rope is a useful comparison. With both ends held, the knot cannot come out unless the rope is cut, and cutting the rope is closing the bulk gap. Tilting \(\mathbf N\) is letting go of the ends. The knot does not vanish at once, but it <em>can</em> now be untied without cutting anything. The one-lane phase is different: its total \(C=\pm1\) needs no symmetry, so a tilt cannot remove it while the bulk gap stays open.</p>
+
+<p><strong>The Néel vector also sets the bulk gap</strong></p>
+
+<p>An edge channel is only useful if the inside does not conduct, and the direction of \(\mathbf N\) matters here as well. For the in-plane directions the calculation includes the small induced moment of Ref. <a href="#ref-2">[2]</a>, \(\lambda_{\rm FM}(\hat N_x\sigma_x-\hat N_y\sigma_y)\) with \(\lambda_{\rm FM}=0.7t_1\).</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_neel_bands.png"><img src="/assets/img/posts/am_app_neel_bands.png" width="800" alt="Figure 19" /></a></p>
+
+<p><em>Figure 19.</em> States at one physical edge for four directions of \(\mathbf N\). The bulk gap shrinks with the tilt and is gone for both in-plane directions.</p>
+
+<p>Upright, the bulk gap is \(2.93t_1\). At 45° it has shrunk to \(1.62t_1\) and the lanes still cross it. In the plane there is none left. The bulk conducts even a bit earlier: beyond a tilt of about 75°, the top of the filled bands rises above the bottom of the empty ones, although at each single \(\mathbf k\) a gap survives until 90°.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_gap_vs_tilt.png"><img src="/assets/img/posts/am_app_gap_vs_tilt.png" width="800" alt="Figure 20" /></a></p>
+
+<p><em>Figure 20.</em> The bulk gap against the tilt angle. Where the dashed curve is negative, filled and empty bulk bands overlap in energy and the whole sheet conducts.</p>
+
+<p>The touching points for in-plane \(\mathbf N\) are not an accident. The combination \(C_{2z}\mathcal T\), a 180° rotation about \(z\) followed by time reversal, survives for <em>any</em> in-plane \(\mathbf N\): the rotation flips the moments and time reversal flips them back. In 2D this symmetry keeps Dirac points stable, so they can move but not simply disappear.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_gap_map.png"><img src="/assets/img/posts/am_app_gap_map.png" width="800" alt="Figure 21" /></a></p>
+
+<p><em>Figure 21.</em> The gap at every \(\mathbf k\). Circles mark the points where filled and empty bands touch, and dashed lines are the zone edge. For \(\mathbf N\) along \(x\) the Dirac points sit on the zone edge; for the diagonal they have moved slightly off it.</p>
+
+<p>:::info
+<strong>A correction to the earlier post.</strong> That post listed the diagonal \(\mathbf N\) as gapped, with a smallest gap of \(0.78t_1\). That number is right <em>along the zone edge</em>, where the crossing is indeed removed. A scan of the whole zone shows that the Dirac points have only moved off that line, for example to \((0.536\pi,1.093\pi)\), where the gap is zero to numerical precision. In this model, \(\mathbf N\) along the diagonal is therefore a semimetal as well.
+:::</p>
+
+<p><strong>Can the Néel vector switch the edge off?</strong></p>
+
+<p>One fact is enough here: electrons conduct only at the Fermi level \(E_F\). If \(E_F\) hits a lane, the edge conducts. If it hits bulk states, the inside conducts. Only if it hits nothing is the device really off.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_fermi_level_cases.png"><img src="/assets/img/posts/am_app_fermi_level_cases.png" width="800" alt="Figure 22" /></a></p>
+
+<p><em>Figure 22.</em> Four cases. Tilting opens the lane crossing, but the edge is off only if the Fermi level sits inside the opening (B), and only while the bulk is still gapped (not D).</p>
+
+<p>Turning \(\mathbf N\) thus makes “off” <em>possible</em> but does not guarantee it. In the model above, the lanes at 45° still cover the whole bulk gap, because opening one crossing merely reconnects them (case C), and in the plane the bulk takes over (case D). Case B would need extra help, such as an edge potential that pushes the leftover pieces out of the gap. That can work only once the protection is gone: with \(M_z\) intact, the lanes must cross the gap whatever is done to the edge.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="ctl"><label for="at_t">tilt of $\mathbf N$ from $z$</label><input type="range" id="at_t" min="0" max="90" step="5" value="0"><b id="at_tv"></b></div><div class="ctl"><label for="at_f">Fermi level $E_F/t_1$</label><input type="range" id="at_f" min="-1" max="2.2" step="0.05" value="0.6"><b id="at_fv"></b></div><div class="st" id="at_st" aria-live="polite"></div><div class="fw"><svg id="at_s" viewBox="0 0 680 350" role="img" aria-label="Bulk gap, edge lanes and Fermi level as the Neel vector tilts"></svg><div class="ov"></div></div><script>!function(){const t="at_",e=e=>document.getElementById(t+e),n={},s=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;"),a=t=>t.split("$").map((t,e)=>{return e%2?(a=t,window.katex?n[a]||(n[a]=katex.renderToString(a,{throwOnError:!1,output:"html"})):a.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):s(t);var a}).join(""),r=(t,e,n,a,r)=>'<text class="'+(a||"t")+'" x="'+t+'" y="'+e+'" text-anchor="'+(r||"middle")+'">'+s(n)+"</text>",o=(t,e,n,s)=>'<polyline points="'+t.map(t=>t[0].toFixed(1)+","+t[1].toFixed(1)).join(" ")+'" fill="none" stroke="'+e+'" stroke-width="'+(n||3)+'"'+(s?' stroke-dasharray="'+s+'"':"")+"/>",i=(t,e,n,s,a,r,o)=>'<rect x="'+t+'" y="'+e+'" width="'+n+'" height="'+s+'" fill="'+a+'" stroke="'+(r||"none")+'" '+(o||"")+"/>",l="#7F77DD",d="#D85A30",c="<defs>"+[["p",l],["c",d]].map(t=>'<marker id="at_a'+t[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+t[1]+'"/></marker>').join("")+"</defs>",h=t=>+e(t).value,u=[[-1.121,1.812],[-1.108,1.806],[-1.068,1.789],[-1.003,1.762],[-.915,1.725],[-.802,1.68],[-.669,1.629],[-.518,1.573],[-.35,1.513],[-.168,1.452],[.028,1.392],[.232,1.334],[.446,1.28],[.665,1.232],[.888,1.189],[1.111,1.147],[1.332,.981],[1.549,.804],[1.749,.641]];function p(){const t=h("t"),n=h("f"),[s,p]=u[t/5];e("tv").textContent=t+"\xb0",e("fv").textContent=(n<0?"\u2212":"")+Math.abs(n).toFixed(2);const f=t=>240-62*t,m=p<=s;let x=i(70,30,300,300,"#fff","#6b7280");const b=(Math.max(s,-1.12)+Math.min(p,1.81))/2,k=.55*Math.sin(t*Math.PI/180);if(m)x+=i(70,30,300,300,"#d3d3d6","#6b7280")+r(220,70,"bulk states overlap","t");else{x+=i(70,30,300,f(p)-30,"#d3d3d6")+i(70,f(s),300,330-f(s),"#d3d3d6")+i(70,f(p),300,f(s)-f(p),"#FFF1C9");const e=(p-s)/2,n=(t,n)=>{const s=[];for(let a=-50;a<=50;a++){const r=a/50*1.15*e,o=n?t*Math.sqrt(r*r+k*k):t*r;Math.abs(o)<=e&&s.push([220+2.2*a,f(b+o)])}return s};x+=0===t?o(n(1),l,4)+o(n(-1),d,4,"9 5"):o(n(1,1),"#9A6FA8",4)+o(n(-1,1),"#9A6FA8",4),x+=r(220,f(p)-12,"empty bulk states","ts")+r(220,Math.min(f(s)+26,325),"filled bulk states","ts")}x+=((t,e,n,s,a,r,o,i)=>'<line x1="'+t+'" y1="'+e+'" x2="'+n+'" y2="'+s+'" stroke="'+a+'" stroke-width="'+(r||3)+'"'+(o?' stroke-dasharray="'+o+'"':"")+(i?' marker-end="url(#at_a'+(a===l?"p":"c")+')"':"")+"/>")(62,f(n),378,f(n),"#111",2.5,"7 4")+r(384,f(n)+6,"$E_F$","t","start")+r(58,f(0)+5,"0","ts","end")+r(58,f(1)+5,"1","ts","end")+r(58,f(2)+5,"2","ts","end")+r(70,20,"energy (units of $t_1$)","ts","start");const g=m||n>=p||n<=s,y=!g&&(0===t||Math.abs(n-b)>=k),F=(t,e,n,s)=>i(440,t,220,62,s,"#9aa0aa",'rx="6"')+r(550,t+25,e,"th")+r(550,t+48,n,"ts");var w;x+=F(60,"Bulk",g?"conducts":"insulates",g?"#FBE6DE":"#DDF3EB")+F(140,"Edge lanes",g?"hidden by the bulk":y?0===t?"on, protected":"on, not protected":"off",y?0===t?"#DDF3EB":"#FAEBCF":"#F1F2F5")+F(220,"Mirror Chern number",0===t?"defined, size 1":"not defined","#F1F2F5"),(t=>{const n=e("s");n.innerHTML=c+t;const s=n.nextElementSibling;s.innerHTML="";const r=()=>{s.style.transform="scale("+n.clientWidth/680+")"};r(),n.ro||(n.ro=1,window.ResizeObserver&&new ResizeObserver(r).observe(n)),n.querySelectorAll("text").forEach(t=>{const e=t.textContent;if(!e.includes("$"))return;const n=getComputedStyle(t),r=parseFloat(n.fontSize),o=t.getAttribute("text-anchor"),i=document.createElement("div");i.innerHTML='<span style="font-size:0">&#8203;</span>'+a(e),i.style.cssText="line-height:40px;height:40px;font-size:"+r+"px;font-weight:"+n.fontWeight+";color:"+n.fill+";left:"+t.getAttribute("x")+"px;top:"+(+t.getAttribute("y")-20-.35*r)+"px;transform:translateX("+("middle"===o?"-50%":"end"===o?"-100%":"0")+")",s.appendChild(i),t.style.visibility="hidden"})})(x),w=m?"Past about 75\xb0 the filled and empty bulk bands overlap in energy: the whole sheet conducts, so this is not an off state.":g?"$E_F$ sits in the bulk bands: the inside conducts.":y?0===t?"Upright $\\mathbf N$: $M_z$ keeps \u2191 and \u2193 apart, the lanes cross and run without U-turns.":"Tilted $\\mathbf N$: the lanes have mixed. The edge still conducts here, but U-turns are now allowed.":"$E_F$ lies in the opening and the bulk is still insulating: this is what a clean off state needs.",e("st").innerHTML=a(w)}const f=e("s").closest(".amx");f.querySelectorAll("input").forEach(t=>t.addEventListener("input",p));const m=()=>{f.querySelectorAll("label span,label:not(:has(input))").forEach(t=>{t.dataset.r||(t.dataset.r=t.textContent),t.innerHTML=a(t.dataset.r)}),p()};if(m(),!window.katex){let t=document.getElementById("amx-katex-js");if(!t){const e=document.createElement("link");e.rel="stylesheet",e.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(e),t=document.createElement("script"),t.id="amx-katex-js",t.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(t)}t.addEventListener("load",m)}}();</script></div></p>
+
+<p><em>Figure 23.</em> Interactive. The bulk gap is taken from the calculation above; the lanes and their opening are schematic, with the opening exaggerated.</p>
+
+<p><strong>How this could become a device</strong></p>
+
+<p>The general recipe has two steps. A current pulse turns \(\mathbf N\) (write), and the new direction changes how the material conducts (read). \(\mathbf N\) stays put when the power is off, so the state is remembered. The recipe applies to ordinary, non-topological altermagnets as well, which can take on three separate jobs in a memory cell: hold the bit, be written, and supply the spins that write another magnet.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_read_write_source.png"><img src="/assets/img/posts/am_app_read_write_source.png" width="800" alt="Figure 24" /></a></p>
+
+<p><em>Figure 24.</em> Three jobs for an altermagnet. Left: opposite \(\mathbf N\) gives a readout signal of opposite sign. Middle: a current pulse turns the moments, shown halfway. Right: the altermagnet is the spin source for a magnet on top.</p>
+
+<p><strong>What writing changes.</strong> The atoms stay where they are and so do their surroundings, i.e. the flat and tall shapes in the figure below. Only the moments turn. The exchange coupling holds the two sublattices opposite to each other, so they rotate together, and after half a turn A and B have exchanged their directions. An electron moving along \(x\) still sees mostly the same surroundings, but the spin attached to them is now the opposite one, and the readout changes sign.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_bit_writing.png"><img src="/assets/img/posts/am_app_bit_writing.png" width="800" alt="Figure 25" /></a></p>
+
+<p><em>Figure 25.</em> Top: the full writing sequence from bit 0 to bit 1. Bottom: the halfway state, which is the middle panel of the previous figure. The spins come from the spin Hall effect of the write line.</p>
+
+<p>The two end states are equally stable, so the pulse alone may push the moments over the barrier or let them fall back. The Mn₅Si₃ experiment below used a small magnetic field during the pulse to make one direction easier. Doing the same with current only is still an open task.</p>
+
+<p><strong>What has been measured.</strong> The writing part is no longer only theory. Current pulses have switched the Néel vector in RuO₂ films by spin-orbit torque <a href="#ref-11">[11]</a>, though whether RuO₂ is magnetic at all is disputed <a href="#ref-12">[12]</a>. In Mn₅Si₃, current pulses flipped \(\mathbf N\) by 180° and a Hall voltage read out “1” and “0” over 500 pulses at 180 K <a href="#ref-13">[13]</a>, and the altermagnetic order of CrSb has been manipulated as well <a href="#ref-14">[14]</a>. None of these used topological edge states.</p>
+
+<p><strong>Logic and memory in one material.</strong> Some altermagnets are semiconductors and stay magnetic at high temperature. In principle, the same material could then serve as a transistor channel and as a memory. The concept below has two blocks of one altermagnetic semiconductor, separated by a nonmagnetic insulator a few atoms thick. The left block carries a gate and keeps its magnetic pattern. The pattern of the right block can be reversed by the write line.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_logic_memory.png"><img src="/assets/img/posts/am_app_logic_memory.png" width="800" alt="Figure 26" /></a></p>
+
+<p><em>Figure 26.</em> A concept for logic with built-in memory. Equal patterns let the ↑ electrons through, opposite patterns block them.</p>
+
+<p>Because the spin of a moving electron is tied to its direction, electrons that cross the logic block toward the drain are mostly ↑. The memory block accepts them only if its own \(\mathbf N\) also favors ↑ in that direction. Reversing its \(\mathbf N\) breaks the connection between source and drain:</p>
+
+\[\text{output}=\text{gate}\ \text{AND}\ \text{stored bit}.\]
+
+<p>The gate input is lost when the power goes off and the stored bit is not. “Blocked” is an idealization, since the polarization is never 100% and some current always leaks through. No such device has been built. The open problems are to pin one block while flipping the other, to grow the crystal continuously across the barrier, and to get a large enough difference between 1 and 0.</p>
+
+<p><strong>The topological version.</strong> A first-principles study of a bilayer of the antiferromagnet MnBi₂Te₄ finds that spin-orbit torque can reverse the Néel order and with it a layer-resolved Chern marker <a href="#ref-15">[15]</a>. That is a “+/−” switch, not an “on/off” one, since \(\mathbf N\) is reversed and not laid in the plane. A true on/off candidate is CuMnAs, where turning \(\mathbf N\) is predicted to drive a topological metal–insulator transition <a href="#ref-16">[16]</a>. In layered V₂Te₂O, calculations give no anomalous Hall response for \(\mathbf N\parallel z\), because of the horizontal mirror, and a sharp one once \(\mathbf N\) tilts <a href="#ref-17">[17]</a>: the same mirror-breaking idea, read out as a Hall voltage.</p>
+
+<p><strong>Steering the current to different sides.</strong> One proposal does give a clean “off”, using a stack of an altermagnet on a 2D topological insulator <a href="#ref-18">[18]</a>. The direction of \(\mathbf N\) then decides <em>which sides</em> of a flake conduct.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_steering_flake.png"><img src="/assets/img/posts/am_app_steering_flake.png" width="800" alt="Figure 27" /></a></p>
+
+<p><em>Figure 27.</em> Above a critical altermagnet strength, only the sides parallel to \(\mathbf N\) conduct. Turning \(\mathbf N\) by 90° reroutes the current.</p>
+
+<p>:::info
+<strong>Symbols for the stack.</strong> This is a different model, so its symbols are kept separate. \(\sigma\) is still the real spin, \(\rho\) acts on the two orbitals of the topological insulator, and \(t_{\rm TI}\), \(m_{\rm TI}\) and \(\lambda_{\rm TI}\) are its hopping, mass and SOC. \(J_{\rm p}\) is the exchange that leaks in from the altermagnet by proximity.
+:::</p>
+
+\[H=M(\mathbf k)\,\rho_z+\lambda_{\rm TI}(\sin k_x\,\sigma_x+\sin k_y\,\sigma_y)\rho_x+J_{\rm p}(\cos k_x-\cos k_y)(\hat{\mathbf N}\cdot\boldsymbol\sigma)\rho_x\]
+
+<p>with \(M(\mathbf k)=m_{\rm TI}-t_{\rm TI}(\cos k_x+\cos k_y)\). The first term sets which orbital is lower, the next one mixes the orbitals for motion along \(x\) or \(y\), tied to the spin along the same axis, and the last one is the altermagnet, with its signature sign change between \(x\) and \(y\).</p>
+
+<p><strong>Why the direction matters.</strong> For \(\mathbf N\parallel x\), \(\hat{\mathbf N}\cdot\boldsymbol\sigma\) is just \(\sigma_x\), so the altermagnet term carries exactly the same matrix, \(\sigma_x\rho_x\), as the \(k_x\) term. The two numbers in front simply add:</p>
+
+\[\left[\lambda_{\rm TI}\sin k_x+J_{\rm p}(\cos k_x-\cos k_y)\right]\sigma_x\rho_x .\]
+
+<p>Numbers that add can also cancel. For \(\mathbf N\parallel z\) the matrix is different, \(\sigma_z\rho_x\), and the two parts combine like perpendicular arrows, which can only get longer.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_same_matrix.png"><img src="/assets/img/posts/am_app_same_matrix.png" width="800" alt="Figure 28" /></a></p>
+
+<p><em>Figure 28.</em> Two terms with the same matrix can cancel and close the gap. Two terms with different (anticommuting) matrices never can.</p>
+
+<p>At \(k_x=\pi/2\), \(k_y=0\) with \(m_{\rm TI}=t_{\rm TI}\), for instance, \(M=0\) and the energies are</p>
+
+\[\mathbf N\parallel x:\ \vert E\vert=\vert\lambda_{\rm TI}-J_{\rm p}\vert,\qquad \mathbf N\parallel z:\ \vert E\vert=\sqrt{\lambda_{\rm TI}^2+J_{\rm p}^2}.\]
+
+<p>For \(\mathbf N\parallel x\) the gap closes at \(J_{\rm p}=\lambda_{\rm TI}\) and reopens beyond. The altermagnet has then overwhelmed the \(k_x\) coupling, which is what binds electrons to the sides running along \(y\), and those sides stop conducting. The sides along \(x\) are bound by the \(k_y\) term. Its matrix, \(\sigma_y\rho_x\), is untouched, so they keep conducting. For \(\mathbf N\parallel y\) the roles swap.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_edge_steering_bands.png"><img src="/assets/img/posts/am_app_edge_steering_bands.png" width="800" alt="Figure 29" /></a></p>
+
+<p><em>Figure 29.</em> Calculated bands of a strip for \(\lambda_{\rm TI}=0.5t_{\rm TI}\), \(m_{\rm TI}=J_{\rm p}=t_{\rm TI}\). Green: states at one physical side. Only the sides parallel to \(\mathbf N\) have states crossing the bulk gap (yellow).</p>
+
+<p>A more recent paper turns this into switching devices that send the current to a chosen output through the Néel vectors, like a railway switch <a href="#ref-19">[19]</a>. Here “off” really is off, since the bulk gap is open at the start and at the end. The surviving lanes are not topological in the usual sense, though. The authors call the state a trivial insulator with valley-protected edge states, so “steering edge channels” describes it better than “switching topology”.</p>
+
+<p><strong>Writing with a field instead of a current</strong></p>
+
+<p>Writing with a current costs heat for as long as the pulse lasts. With current density \(j\), resistivity \(\rho_{\rm m}\), metal volume \(\mathcal V\) and pulse time \(t_{\rm p}\), the cost is</p>
+
+\[Q_{\rm current}=j^2\rho_{\rm m}\mathcal V\,t_{\rm p}.\]
+
+<p>An altermagnet can already help here, because its spin current (Section 1) does not need heavy elements, so a smaller current might do <a href="#ref-20">[20]</a>. The heat is reduced but not removed. A voltage across an insulating layer works more like charging a small capacitor, and is paid once per write:</p>
+
+\[E_{\rm field}\approx\tfrac12CV^2 .\]
+
+<p align="center"><a href="/assets/img/posts/am_app_current_vs_field.png"><img src="/assets/img/posts/am_app_current_vs_field.png" width="800" alt="Figure 30" /></a></p>
+
+<p><em>Figure 30.</em> Left: a current through a metallic altermagnet sends spins into the bit and heats the metal. Right: a voltage across an insulator acts on the bit with almost no current.</p>
+
+<p>Two routes exist. Boron-doped Cr₂O₃, an antiferromagnet, has shown voltage-controlled, nonvolatile rotation of \(\mathbf N\) by 90° without a magnetic field <a href="#ref-21">[21]</a>. And in ferroelectric altermagnets, theory predicts that reversing the electric polarization also reverses the spin splitting <a href="#ref-22">[22]</a>. Lower heat is not automatic: it needs a low voltage, a thin layer and little leakage, and the field must act on an insulator or a very thin film, because a thick metal screens it out.</p>
+
+<p><strong>A field can also select the spin of the current directly.</strong> In a bilayer of CrS, a predicted altermagnet, the two layers favor opposite spins. This is called layer–spin locking. Without a field both layers conduct equally and the current is unpolarized. A field across the bilayer lowers the energy of one layer and raises the other, so one layer carries most of the current and passes on its spin. Reversing the field selects the other layer. First-principles calculations predict a polarization of up to 87% at room temperature <a href="#ref-23">[23]</a>.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><style>.amx .bt{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}.amx button{font-family:inherit;font-size:16px;line-height:1.3;font-weight:500;padding:8px 14px;border:1px solid #b9bec8;border-radius:8px;background:#fff;color:#16181d;cursor:pointer}.amx button.on{background:#4b3fb3;border-color:#4b3fb3;color:#fff}.amx button:focus-visible{outline:3px solid #7f77dd;outline-offset:2px}</style><div class="bt" role="group" aria-label="electric field"><button type="button" id="ab_b0">no field</button><button type="button" id="ab_b1">field pointing down</button><button type="button" id="ab_b2">field pointing up</button></div><div class="st" id="ab_st" aria-live="polite"></div><div class="fw"><svg id="ab_s" viewBox="0 0 680 300" role="img" aria-label="Bilayer between two gates; an electric field selects which layer, and so which spin, carries the current"></svg><div class="ov"></div></div><script>!function(){const e="ab_",t=t=>document.getElementById(e+t),r={},a=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;"),n=e=>e.split("$").map((e,t)=>{return t%2?(n=e,window.katex?r[n]||(r[n]=katex.renderToString(n,{throwOnError:!1,output:"html"})):n.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):a(e);var n}).join(""),s=(e,t,r,n,s)=>'<text class="'+(n||"t")+'" x="'+e+'" y="'+t+'" text-anchor="'+(s||"middle")+'">'+a(r)+"</text>",i=(e,t,r,a,n,s,i,o)=>'<line x1="'+e+'" y1="'+t+'" x2="'+r+'" y2="'+a+'" stroke="'+n+'" stroke-width="'+(s||3)+'"'+(i?' stroke-dasharray="'+i+'"':"")+(o?' marker-end="url(#ab_a'+(n===l?"p":"c")+')"':"")+"/>",o=(e,t,r,a,n,s,i)=>'<rect x="'+e+'" y="'+t+'" width="'+r+'" height="'+a+'" fill="'+n+'" stroke="'+(s||"none")+'" '+(i||"")+"/>",l="#7F77DD",d="#D85A30",c="<defs>"+[["p",l],["c",d]].map(e=>'<marker id="ab_a'+e[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+e[1]+'"/></marker>').join("")+"</defs>";let h=0;const m=matchMedia("(prefers-reduced-motion: reduce)").matches,p=(t,r,a,n)=>'<line x1="'+t+'" y1="'+r+'" x2="'+t+'" y2="'+a+'" stroke="'+n+'" stroke-width="3.5" marker-end="url(#'+e+'k)"/>',f=(e,t,r,a,n,i,l)=>'<g opacity="'+(l?1:.28)+'">'+o(40,e,300,62,t,r,'stroke-width="1.5" rx="6"')+s(54,e+26,a,"th","start")+s(54,e+48,n,"ts","start")+[190,245,300].map(t=>i?p(t,e+42,e+10,"#16181d"):p(t,e+20,e+52,"#16181d")).join("")+(l?((e,t)=>[0,1,2].map(r=>'<circle cx="'+(m?185+62*r:165)+'" cy="'+e+'" r="5.5" fill="#fff" stroke="'+t+'" stroke-width="2.5">'+(m?"":'<animate attributeName="cx" values="165;325" dur="2.4s" begin="-'+.8*r+'s" repeatCount="indefinite"/>')+"</circle>").join(""))(i?e+52:e+10,r):"")+"</g>";function u(){[0,1,2].forEach(e=>{const r=t("b"+e),a=0===h&&0===e||1===h&&1===e||-1===h&&2===e;r.className=a?"on":"",r.setAttribute("aria-pressed",a)});const r=(e,t,r)=>o(40,e,300,32,"#5B6472","none",'rx="5"')+'<text x="190" y="'+(e+22)+'" text-anchor="middle" style="font-size:17px;font-weight:600;fill:#fff">'+t+(r>0?" (+)":r<0?" (\u2212)":"")+"</text>";let a='<defs><marker id="ab_k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16181d"/></marker></defs>';a+=r(40,"top gate",h)+o(40,74,300,8,"#F1F2F5","#9aa0aa")+f(84,"#E9E6FB",l,"layer 1","spin \u2191",1,-1!==h)+f(150,"#FBE6DD",d,"layer 2","spin \u2193",0,1!==h)+o(40,214,300,8,"#F1F2F5","#9aa0aa")+r(224,"bottom gate",-h),a+=s(190,28,"CrS bilayer, side view","th")+s(190,284,"thin gray lines: insulator","ts"),h&&(a+='<line x1="366" x2="366" y1="'+(h>0?92:206)+'" y2="'+(h>0?206:92)+'" stroke="#16181d" stroke-width="3" marker-end="url(#'+e+'k)"/>'+s(380,155,"$\\mathbf E$","t","start"));const m=0===h?186:h>0?226:112,p=0===h?186:h>0?112:226,u=150;var x;a+=s(540,28,"energy levels","th")+'<line x1="432" x2="432" y1="250" y2="62" stroke="#878787" stroke-width="2" marker-end="url(#'+e+'k)"/>'+s(432,48,"energy","ts"),[[m,l,"#DAD6F7",460],[p,d,"#F8D9CD",562]].forEach(e=>{e[0]>u&&(a+=o(e[3],u,84,e[0]-u,e[2])),a+=i(e[3],e[0],e[3]+84,e[0],e[1],4)}),a+=i(442,u,656,u,"#5B6472",2,"6 5")+s(662,156,"$E_F$","t","start")+s(502,284,"layer 1 (\u2191)","ts")+s(604,284,"layer 2 (\u2193)","ts"),(e=>{const r=t("s");r.innerHTML=c+e;const a=r.nextElementSibling;a.innerHTML="";const s=()=>{a.style.transform="scale("+r.clientWidth/680+")"};s(),r.ro||(r.ro=1,window.ResizeObserver&&new ResizeObserver(s).observe(r)),r.querySelectorAll("text").forEach(e=>{const t=e.textContent;if(!t.includes("$"))return;const r=getComputedStyle(e),s=parseFloat(r.fontSize),i=e.getAttribute("text-anchor"),o=document.createElement("div");o.innerHTML='<span style="font-size:0">&#8203;</span>'+n(t),o.style.cssText="line-height:40px;height:40px;font-size:"+s+"px;font-weight:"+r.fontWeight+";color:"+r.fill+";left:"+e.getAttribute("x")+"px;top:"+(+e.getAttribute("y")-20-.35*s)+"px;transform:translateX("+("middle"===i?"-50%":"end"===i?"-100%":"0")+")",a.appendChild(o),e.style.visibility="hidden"})})(a),x=0===h?"Both layers sit at the same energy and carry the same current. \u2191 and \u2193 cancel, so the current is unpolarized.":h>0?"The top gate is positive. Layer 1 drops in energy and fills with mobile electrons, while layer 2 is pushed above $E_F$. The current is mostly \u2191.":"The field is reversed. Layer 2 is now the active one, and the current is mostly \u2193.",t("st").innerHTML=n(x)}[0,1,-1].forEach((e,r)=>{t("b"+r).onclick=()=>{h=e,u()}});const x=t("s").closest(".amx");x.querySelectorAll("input").forEach(e=>e.addEventListener("input",u));const y=()=>{x.querySelectorAll("label span,label:not(:has(input))").forEach(e=>{e.dataset.r||(e.dataset.r=e.textContent),e.innerHTML=n(e.dataset.r)}),u()};if(y(),!window.katex){let e=document.getElementById("amx-katex-js");if(!e){const t=document.createElement("link");t.rel="stylesheet",t.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(t),e=document.createElement("script"),e.id="amx-katex-js",e.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(e)}e.addEventListener("load",y)}}();</script></div></p>
+
+<p><em>Figure 31.</em> Interactive. A field across a CrS bilayer selects the layer, and with it the spin of the current. The size of the energy shifts is schematic.</p>
+
+<p>This resembles the staggered potential of Knob 1, with the two layers in the role of the two sublattices: a potential difference picks a spin and \(\mathbf N\) is never touched. For the same reason it is not a memory by itself, since the polarization disappears together with the field. The prediction still has to be tested in the laboratory, and the authors also plan to add a ferroelectric layer to make the control nonvolatile <a href="#ref-6">[6]</a>.</p>
+
+<h2 id="4-majorana-modes">4. Majorana modes</h2>
+
+<p>Pair an altermagnetic topological phase with a superconductor and, on paper, Majorana modes appear. The advantage of the altermagnet is its zero net moment: the splitting between ↑ and ↓ is there, while the stray field that would hurt the superconductor is almost absent <a href="#ref-24">[24]</a>.</p>
+
+<p><strong>Half of an electron state.</strong> Any ordinary electron state \(c\) can be rewritten as two halves,</p>
+
+\[c=\tfrac12(\gamma_1+i\gamma_2),\qquad\gamma_1=c+c^\dagger,\quad\gamma_2=-i(c-c^\dagger),\qquad\gamma_j=\gamma_j^\dagger .\]
+
+<p>Usually this is just bookkeeping, meaning that the way of writing something has changed but nothing about the physical thing has. It works for any electron, even in plain copper, much like splitting a complex number into real and imaginary parts, and no experiment could tell the two descriptions apart. It stops being bookkeeping when the two halves end up in different places. In a topological superconductor, one unpaired half sits at each end of the sample, and one can be poked without touching the other.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_majorana_halves.png"><img src="/assets/img/posts/am_app_majorana_halves.png" width="800" alt="Figure 32" /></a></p>
+
+<p><em>Figure 32.</em> Each box is one electron site and each dot is a Majorana half. In the topological arrangement every half pairs with its neighbor on the next site, which leaves one unpaired half at each end.</p>
+
+<p>The two distant halves together store one bit, i.e. whether the shared state is empty or filled. Local noise touches only one end and cannot easily read or flip that bit, and moving the modes around each other performs operations. Magnetism is needed because electrons come in ↑ and ↓ copies. With time reversal intact and singlet pairing, each end would get two Majoranas, which can merge back into an ordinary state. Something has to unbalance ↑ and ↓ so that one is left.</p>
+
+<p><strong>Why a stray field hurts a superconductor</strong></p>
+
+<p>A conventional Cooper pair consists of two electrons in time-reversed states, \((\mathbf k\uparrow,-\mathbf k\downarrow)\), with opposite momenta and, for a singlet, opposite spins. A magnetic field can disrupt the pairing in two distinct ways. The <strong>orbital effect</strong> acts on the motion. The pair has charge \(2e\), so a field makes it circulate, and circulation costs kinetic energy. The superconductor first screens the field with surface currents. When that gets too expensive, the field either destroys superconductivity or, in type-II materials, enters as vortices with normal cores, which merge at about</p>
+
+\[B_{c2}=\frac{\Phi_0}{2\pi\xi^2},\qquad\Phi_0=\frac h{2e},\]
+
+<p>where \(\xi\) is the pair size. Bigger pairs are more fragile. The <strong>Pauli (Zeeman) effect</strong> acts on the spin. A field lowers one spin and raises the other while a singlet needs one of each, and the pair breaks once aligning the spins saves more energy than pairing does <a href="#ref-25">[25]</a>:</p>
+
+\[B_P=\frac{\Delta_0}{\sqrt2\,\mu_B}\approx1.86\ \text{T/K}\times T_c .\]
+
+<p>Neither is limited to conventional superconductors. The orbital effect hits everyone, since every pair is charged, although a small \(\xi\) makes \(B_{c2}\) huge in the cuprates. The Pauli effect hits all singlets and is weak or absent for spin-triplet pairs in suitable field directions. It matters here because hybrid devices tend to use conventional superconductors such as Al, whose bulk critical field is only about 10 mT.</p>
+
+<p>:::info
+<strong>If the momenta cancel, how can a pair carry current?</strong> The form \((\mathbf k\uparrow,-\mathbf k\downarrow)\) describes the pair without a supercurrent. When a current flows, both electrons shift by the same \(\mathbf q\) and the pair moves with total momentum \(\hbar(\mathbf k+\mathbf q)+\hbar(-\mathbf k+\mathbf q)=2\hbar\mathbf q\).
+:::</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_pair_momentum.png"><img src="/assets/img/posts/am_app_pair_momentum.png" width="800" alt="Figure 33" /></a></p>
+
+<p><em>Figure 33.</em> The relative momenta stay opposite while the pair as a whole moves.</p>
+
+<p><strong>Why is that current so hard to stop?</strong> In a normal metal, scattering relaxes the shifted electron distribution and the current decays as \(e^{-t/\tau_{\rm r}}\), which gives a resistivity \(m_e/ne^2\tau_{\rm r}\) with the relaxation time \(\tau_{\rm r}\). In a superconductor, a gap opens (breaking a pair costs \(2\Delta\)) and, more fundamentally, all pairs share one collective wavefunction \(\Psi=\vert\Psi\vert e^{i\phi}\). A supercurrent is a slope of the phase \(\phi\). Leaving out the vector potential,</p>
+
+\[\mathbf v_s=\frac{\hbar}{2m_e}\nabla\phi .\]
+
+<p>Scattering one electron cannot erase a slope shared by the whole condensate. In a ring, the wavefunction must return to itself after one loop, so</p>
+
+\[\oint\nabla\phi\cdot d\mathbf l=2\pi n,\qquad n\in\mathbb Z,\]
+
+<p>and the current can only decay by changing the integer \(n\). That requires a phase slip, in which \(\vert\Psi\vert\) locally drops to zero, and this costs energy. Pairing alone is therefore not enough for zero resistance; the pairs also have to be phase-coherent.</p>
+
+<p>The loop in this integral is arbitrary as long as \(\vert\Psi\vert\neq0\) everywhere along it. Only what it encloses matters. If it can shrink to a point, \(n=0\); if it encloses a hole or a vortex core, \(n\) can be nonzero. For \(\phi=n\theta\) around a vortex, the gradient is \(n/r\) and a circle of radius \(R\) gives \(\int_0^{2\pi}\frac nR\,R\,d\theta=2\pi n\), independent of \(R\). This is the same kind of winding number that the earlier post used for band topology.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_winding_paths.png"><img src="/assets/img/posts/am_app_winding_paths.png" width="800" alt="Figure 34" /></a></p>
+
+<p><em>Figure 34.</em> The phase winding depends on the vortices inside the loop, not on the shape of the loop.</p>
+
+<p><strong>What the altermagnet fixes, and what it does not.</strong> Zero net moment removes the stray field and with it the orbital damage. The spin splitting, however, is still there and can still hurt singlet pairs by direct contact. Pairing wants \(E_\uparrow(\mathbf k)=E_\downarrow(-\mathbf k)\), and with a \(d\)-wave splitting \(\propto k_x^2-k_y^2\) this holds only on the diagonals. “No stray field” does not mean “harmless”.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_fermi_mismatch.png"><img src="/assets/img/posts/am_app_fermi_mismatch.png" width="800" alt="Figure 35" /></a></p>
+
+<p><em>Figure 35.</em> Fermi surfaces of ↑ and ↓. Green dots mark where an ↑ electron at \(\mathbf k\) finds a ↓ partner of the same energy at \(-\mathbf k\).</p>
+
+<p><strong>One- and two-dimensional topological superconductors</strong></p>
+
+<p>The one-dimensional recipe stacks a semiconductor wire, an altermagnet and an \(s\)-wave superconductor <a href="#ref-24">[24]</a>. SOC ties the spin to the momentum, so that singlet pairing can still act within a single spin-split band. The altermagnet splits the spins, so that only one copy takes part. The superconductor supplies the pairs.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_majorana_wire.png"><img src="/assets/img/posts/am_app_majorana_wire.png" width="800" alt="Figure 36" /></a></p>
+
+<p><em>Figure 36.</em> The three ingredients of the wire and the two Majorana end modes.</p>
+
+<p>With a wire energy \(t_w\cos k-\mu\) and an altermagnetic term \(J_A\cos k\,\sigma_z\), the wire is topological when</p>
+
+\[\sqrt{\Delta^2+(t_w-\mu)^2}\;\lt\;J_A\;\lt\;\sqrt{\Delta^2+(t_w+\mu)^2}.\]
+
+<p>The left-hand value is where the gap closes at \(k=0\) and the right-hand value where it closes at \(k=\pi\). In between, exactly <em>one</em> of the two gaps has flipped, and that is what “topological” means here. In the usual recipe a uniform field \(V_Z\) does this job and needs \(V_Z\gt\sqrt{\Delta^2+\mu^2}\). Here \(\cos k\) is \(+1\) at \(k=0\) and \(-1\) at \(k=\pi\), so the splitting averages to zero but is strong where it counts. One catch is that \(J_A\) depends on how the wire is oriented on the altermagnet and vanishes along a nodal direction. In a 2D sheet, the Majorana runs around the rim in one direction. Altermagnetism with plain \(s\)-wave pairing gives only a weak phase with two counter-running edge modes, and some added anisotropy or a mixed \(s+d\) pairing is needed for the one-way state. A related proposal in a nanowire and in vortices of an altermagnetic topological insulator uses the altermagnetic order to switch between two types of Majorana modes <a href="#ref-26">[26]</a>.</p>
+
+<p><strong>One idea for the other two: follow the sign of the mass</strong></p>
+
+<p>Edge and surface electrons of a topological insulator behave like massless Dirac particles. Pairing or magnetism gives them a mass \(m\), i.e. a gap, \(E=\pm\sqrt{(\hbar vk)^2+m^2}\), which looks the same for either sign of \(m\). But if \(m\gt0\) on one stretch of the boundary and \(m\lt0\) on the next, it has to pass through zero in between, and a zero-energy state is trapped there. The mass can be pictured as ground height: positive is land, negative is sea, and a Majorana sits on the shoreline. All land or all sea means no shoreline. (Negative is not “less” of anything; only the <em>change</em> of sign counts.) Both devices below are ways to put part of the rim under water.</p>
+
+<p><strong>Corner modes.</strong> Take a flat square of a 2D topological insulator with a superconductor and an altermagnet <a href="#ref-27">[27]</a>. Pairing gives every edge the same mass \(\Delta_0\). The altermagnet adds a mass that follows its \(d\)-wave shape, \(M\cos2\alpha\) for an edge at angle \(\alpha\), so it lifts two opposite edges and lowers the other two:</p>
+
+\[m_{\rm top,\,bottom}=\Delta_0+M,\qquad m_{\rm left,\,right}=\Delta_0-M .\]
+
+<p>With \(\Delta_0=1\) and \(M=0.5\) the masses are \(+1.5\) and \(+0.5\), so nothing happens. With \(M=2\) they are \(+3\) and \(-1\), land meets sea exactly at the corners, and that is where the Majoranas sit.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="ctl"><label for="am_m">altermagnet mass $M/\Delta_0$</label><input type="range" id="am_m" min="0" max="2" step="0.05" value="0.5"><b id="am_mv"></b></div><div class="st" id="am_st" aria-live="polite"></div><div class="fw"><svg id="am_s" viewBox="0 0 680 340" role="img" aria-label="Edge masses and corner Majorana modes"></svg><div class="ov"></div></div><script>!function(){const e="am_",t=t=>document.getElementById(e+t),a={},n=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;"),r=e=>e.split("$").map((e,t)=>{return t%2?(r=e,window.katex?a[r]||(a[r]=katex.renderToString(r,{throwOnError:!1,output:"html"})):r.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):n(e);var r}).join(""),s=(e,t,a,r,s)=>'<text class="'+(r||"t")+'" x="'+e+'" y="'+t+'" text-anchor="'+(s||"middle")+'">'+n(a)+"</text>",o=(e,t,a,n,r,s,o,i)=>'<line x1="'+e+'" y1="'+t+'" x2="'+a+'" y2="'+n+'" stroke="'+r+'" stroke-width="'+(s||3)+'"'+(o?' stroke-dasharray="'+o+'"':"")+(i?' marker-end="url(#am_a'+(r===l?"p":"c")+')"':"")+"/>",i=(e,t,a,n,r)=>'<circle cx="'+e+'" cy="'+t+'" r="'+a+'" fill="'+n+'" stroke="'+(r||"none")+'" stroke-width="2.5"/>',l="#7F77DD",c="#D85A30",d="#1D9E75",h="<defs>"+[["p",l],["c",c]].map(e=>'<marker id="am_a'+e[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+e[1]+'"/></marker>').join("")+"</defs>",p=e=>Math.abs(e)<.005?0:Math.sign(e),m=e=>0===p(e)?"0":(e>0?"+":"\u2212")+Math.abs(e).toFixed(2),x=(e,t)=>o(...e,0===p(t)?"#878787":t>0?l:c,9,t<0&&p(t)?"14 8":""),f=o(110,318,150,318,l,9)+s(160,323,"$m>0$","ts","start")+o(270,318,310,318,c,9,"14 8")+s(320,323,"$m<0$","ts","start")+i(440,318,9,d)+s(458,323,"Majorana","ts","start");function u(){const e=+t("m").value,a=1+e,n=1-e;t("mv").textContent=e.toFixed(2);let o=x([250,60,430,60],a)+x([250,240,430,240],a)+x([250,60,250,240],n)+x([430,60,430,240],n);p(n)<0&&[[250,60],[430,60],[250,240],[430,240]].forEach(e=>o+=i(e[0],e[1],13,d,"#fff")),o+=s(340,38,"top "+m(a),"th")+s(340,272,"bottom "+m(a),"th")+s(228,156,"left "+m(n),"th","end")+s(452,156,"right "+m(n),"th","start")+s(340,156,"2D sample, top view","ts")+f,(e=>{const a=t("s");a.innerHTML=h+e;const n=a.nextElementSibling;n.innerHTML="";const s=()=>{n.style.transform="scale("+a.clientWidth/680+")"};s(),a.ro||(a.ro=1,window.ResizeObserver&&new ResizeObserver(s).observe(a)),a.querySelectorAll("text").forEach(e=>{const t=e.textContent;if(!t.includes("$"))return;const a=getComputedStyle(e),s=parseFloat(a.fontSize),o=e.getAttribute("text-anchor"),i=document.createElement("div");i.innerHTML='<span style="font-size:0">&#8203;</span>'+r(t),i.style.cssText="line-height:40px;height:40px;font-size:"+s+"px;font-weight:"+a.fontWeight+";color:"+a.fill+";left:"+e.getAttribute("x")+"px;top:"+(+e.getAttribute("y")-20-.35*s)+"px;transform:translateX("+("middle"===o?"-50%":"end"===o?"-100%":"0")+")",n.appendChild(i),e.style.visibility="hidden"})})(o),((e,a)=>{t(e).innerHTML=r(a)})("st",p(n)<0?"The mass changes sign at all four corners, so each corner traps a Majorana mode.":p(n)>0?"All four edges have the same sign: nothing is trapped.":"Tipping point: the left and right edges have no gap.")}const g=t("s").closest(".amx");g.querySelectorAll("input").forEach(e=>e.addEventListener("input",u));const k=()=>{g.querySelectorAll("label span,label:not(:has(input))").forEach(e=>{e.dataset.r||(e.dataset.r=e.textContent),e.innerHTML=r(e.dataset.r)}),u()};if(k(),!window.katex){let e=document.getElementById("amx-katex-js");if(!e){const t=document.createElement("link");t.rel="stylesheet",t.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(t),e=document.createElement("script"),e.id="amx-katex-js",e.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(e)}e.addEventListener("load",k)}}();</script></div></p>
+
+<p><em>Figure 37.</em> Interactive. Once the altermagnet beats the pairing, two edges change sign and all four corners trap a mode.</p>
+
+<p>Two practical details follow. The full theory contains a second copy of this picture with the two edge pairs swapped, so at chemical potential \(\mu=0\) each corner holds two Majoranas, and useful modes have to be separated onto different corners. And \(\mathbf N\) must have an out-of-plane part, since the in-plane components give no edge mass.</p>
+
+<p><strong>Hinge modes in a Josephson junction.</strong> The second device is a bar of a three-dimensional (3D) altermagnetic topological insulator clamped between two superconductors <a href="#ref-28">[28]</a>.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_junction_3d.png"><img src="/assets/img/posts/am_app_junction_3d.png" width="800" alt="Figure 38" /></a></p>
+
+<p><em>Figure 38.</em> The junction. From this angle only the top and front faces of the bar are visible.</p>
+
+<p>The bar has four long faces. The two ends are glued to the superconductors and do not count. A <em>hinge</em> is a long edge where two faces meet, like the edge of a box.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_junction_faces.png"><img src="/assets/img/posts/am_app_junction_faces.png" width="800" alt="Figure 39" /></a></p>
+
+<p><em>Figure 39.</em> The same bar drawn see-through, with one face filled in each time.</p>
+
+<p>What sets the mass this time is the phase of the superconductors. Each superconductor has a phase, which can be drawn as an arrow. Every face touches both superconductors, an electron on it bounces between the two, and the two influences add like arrows. For a phase difference \(\varphi\),</p>
+
+\[\tfrac12\left(e^{i\varphi/2}+e^{-i\varphi/2}\right)=\cos\frac\varphi2\quad\Rightarrow\quad m\propto\cos\frac\varphi2 .\]
+
+<p align="center"><a href="/assets/img/posts/am_app_phase_arrows.png"><img src="/assets/img/posts/am_app_phase_arrows.png" width="800" alt="Figure 40" /></a></p>
+
+<p><em>Figure 40.</em> Adding the phase arrows of the two superconductors. The sum shrinks, vanishes at 180° and then points the other way.</p>
+
+<p>So \(\varphi\) works as a water level. Without the altermagnet all four faces go under water together at 180°, neighboring faces never disagree, and nothing is trapped. The altermagnet shifts the Dirac cones of the front and back faces in opposite momentum directions, while its effect cancels on the top and bottom. Crossing a junction of length \(L_x\), this becomes an extra phase \(\delta\varphi=\delta k_x\,L_x\):</p>
+
+\[m_{\rm front/back}\propto\cos\frac{\varphi\pm\delta\varphi}2 .\]
+
+<p>With a made-up shift of 40°, the front flips at \(\varphi=140^\circ\), the top and bottom at 180° and the back at 220°. At 160° only the front is under water, so its two hinges are shorelines. At 200° only the back is still land, and the Majoranas have moved to the back hinges.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_hinge_modes_3d.png"><img src="/assets/img/posts/am_app_hinge_modes_3d.png" width="800" alt="Figure 41" /></a></p>
+
+<p><em>Figure 41.</em> Purple faces have positive mass and orange faces negative mass. A hinge holds a Majorana when its two faces disagree.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="ctl"><label for="ah_p">phase difference $\varphi$</label><input type="range" id="ah_p" min="0" max="360" step="5" value="160"><b id="ah_pv"></b></div><div class="ctl"><label><input type="checkbox" id="ah_a" checked><span>altermagnet on (shift $40^\circ$)</span></label></div><div class="st" id="ah_st" aria-live="polite"></div><div class="fw"><svg id="ah_s" viewBox="0 0 680 340" role="img" aria-label="Face masses and hinge Majorana modes"></svg><div class="ov"></div></div><script>!function(){const t="ah_",e=e=>document.getElementById(t+e),a={},n=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;"),r=t=>t.split("$").map((t,e)=>{return e%2?(r=t,window.katex?a[r]||(a[r]=katex.renderToString(r,{throwOnError:!1,output:"html"})):r.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):n(t);var r}).join(""),s=(t,e,a,r,s)=>'<text class="'+(r||"t")+'" x="'+t+'" y="'+e+'" text-anchor="'+(s||"middle")+'">'+n(a)+"</text>",o=(t,e,a,n,r,s,o,i)=>'<line x1="'+t+'" y1="'+e+'" x2="'+a+'" y2="'+n+'" stroke="'+r+'" stroke-width="'+(s||3)+'"'+(o?' stroke-dasharray="'+o+'"':"")+(i?' marker-end="url(#ah_a'+(r===l?"p":"c")+')"':"")+"/>",i=(t,e,a,n,r)=>'<circle cx="'+t+'" cy="'+e+'" r="'+a+'" fill="'+n+'" stroke="'+(r||"none")+'" stroke-width="2.5"/>',l="#7F77DD",c="#D85A30",d="#1D9E75",h="<defs>"+[["p",l],["c",c]].map(t=>'<marker id="ah_a'+t[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+t[1]+'"/></marker>').join("")+"</defs>",p=t=>Math.abs(t)<.005?0:Math.sign(t),f=t=>0===p(t)?"0":(t>0?"+":"\u2212")+Math.abs(t).toFixed(2),m=(t,e)=>o(...t,0===p(e)?"#878787":e>0?l:c,9,e<0&&p(e)?"14 8":""),u=o(110,318,150,318,l,9)+s(160,323,"$m>0$","ts","start")+o(270,318,310,318,c,9,"14 8")+s(320,323,"$m<0$","ts","start")+i(440,318,9,d)+s(458,323,"Majorana","ts","start");function x(){const t=+e("p").value,a=e("a").checked?40:0,n=t=>Math.cos(t*Math.PI/360),o=n(t),l=n(t+a),c=n(t-a);e("pv").textContent=t+"\xb0";let x=m([250,60,430,60],o)+m([250,240,430,240],o)+m([250,60,250,240],l)+m([430,60,430,240],c);const g=p(o)*p(l)<0,k=p(o)*p(c)<0;g&&(x+=i(250,60,13,d,"#fff")+i(250,240,13,d,"#fff")),k&&(x+=i(430,60,13,d,"#fff")+i(430,240,13,d,"#fff")),x+=s(340,38,"top "+f(o),"th")+s(340,272,"bottom "+f(o),"th")+s(228,156,"front "+f(l),"th","end")+s(452,156,"back "+f(c),"th","start")+s(340,156,"cut through the bar","ts")+u,(t=>{const a=e("s");a.innerHTML=h+t;const n=a.nextElementSibling;n.innerHTML="";const s=()=>{n.style.transform="scale("+a.clientWidth/680+")"};s(),a.ro||(a.ro=1,window.ResizeObserver&&new ResizeObserver(s).observe(a)),a.querySelectorAll("text").forEach(t=>{const e=t.textContent;if(!e.includes("$"))return;const a=getComputedStyle(t),s=parseFloat(a.fontSize),o=t.getAttribute("text-anchor"),i=document.createElement("div");i.innerHTML='<span style="font-size:0">&#8203;</span>'+r(e),i.style.cssText="line-height:40px;height:40px;font-size:"+s+"px;font-weight:"+a.fontWeight+";color:"+a.fill+";left:"+t.getAttribute("x")+"px;top:"+(+t.getAttribute("y")-20-.35*s)+"px;transform:translateX("+("middle"===o?"-50%":"end"===o?"-100%":"0")+")",n.appendChild(i),t.style.visibility="hidden"})})(x),((t,a)=>{e(t).innerHTML=r(a)})("st",g&&k?"Front and back both disagree with top and bottom: all four hinges trap a mode.":g?"Only the front disagrees: Majoranas sit on the two front hinges.":k?"The back disagrees with the rest: Majoranas sit on the two back hinges.":[o,l,c].some(t=>0===p(t))?"Tipping point: at least one face has zero mass.":"All four faces have the same sign: nothing is trapped.")}const g=e("s").closest(".amx");g.querySelectorAll("input").forEach(t=>t.addEventListener("input",x));const k=()=>{g.querySelectorAll("label span,label:not(:has(input))").forEach(t=>{t.dataset.r||(t.dataset.r=t.textContent),t.innerHTML=r(t.dataset.r)}),x()};if(k(),!window.katex){let t=document.getElementById("amx-katex-js");if(!t){const e=document.createElement("link");e.rel="stylesheet",e.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(e),t=document.createElement("script"),t.id="amx-katex-js",t.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(t)}t.addEventListener("load",k)}}();</script></div></p>
+
+<p><em>Figure 42.</em> Interactive. The cross-section of the same bar: the four sides are the faces and the corners are the hinges seen end-on.</p>
+
+<p>The difference between the two devices is who does the flipping. In the corner device the altermagnet itself must beat the pairing. In the junction the phase does the flipping and the altermagnet only knocks the faces out of step, opening a window from \(180^\circ-\delta\varphi\) to \(180^\circ+\delta\varphi\) (except 180° itself). For materials, the authors suggest Bi₂Se₃ or Bi₂Te₃ with an added altermagnetic layer.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Device</th>
+      <th>What changes sign</th>
+      <th>Where the Majorana sits</th>
+      <th>Main knob</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Wire</td>
+      <td>The gap at one of \(k=0,\pi\)</td>
+      <td>Two ends</td>
+      <td>\(\mu\), wire direction</td>
+    </tr>
+    <tr>
+      <td>2D sheet</td>
+      <td>The bulk gap</td>
+      <td>Runs along the rim</td>
+      <td>Anisotropy, pairing type</td>
+    </tr>
+    <tr>
+      <td>Corner device</td>
+      <td>The mass of two opposite edges</td>
+      <td>Corners</td>
+      <td>\(M\) against \(\Delta_0\), strain</td>
+    </tr>
+    <tr>
+      <td>Junction</td>
+      <td>The mass of one side face</td>
+      <td>Two hinges</td>
+      <td>Phase \(\varphi\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All of these are theory proposals. None of the papers reports a measured Majorana mode.</p>
+
+<h2 id="5-valley-logic">5. Valley logic</h2>
+
+<p>In these materials the valley of an electron tells its spin, and at the edge it also tells its direction of travel. Controlling one therefore controls all three. “Which valley is the electron in?” can serve as a 0 or 1, just as ↑ or ↓ can.</p>
+
+<p><strong>Why the spin locks to the valley.</strong> A crystal rotation or mirror that swaps the two sublattices also swaps the two valleys, so if Y holds ↑, X must hold ↓ at the same energy <a href="#ref-29">[29]</a>:</p>
+
+\[E_\uparrow(Y)=E_\downarrow(X).\]
+
+<p>In MoS₂ the valleys are instead tied together by time reversal. The difference is practical. Breaking a <em>crystal</em> symmetry is enough to get access to both spin and valley, and strain or a gate can do that without a magnet.</p>
+
+<p><strong>Where the “2” comes from.</strong> Each valley acts like a small topological system with its own Chern number. The charge and the spin–valley combinations are</p>
+
+\[C=C_\uparrow+C_\downarrow=0,\qquad C_{sv}=C_\uparrow-C_\downarrow=2 .\]
+
+<p>So there is no net charge Hall effect, but there are two channels running in opposite directions. This is the composite spin–valley Chern number of Ref. <a href="#ref-3">[3]</a>. To turn around, an electron must flip its spin <em>and</em> jump to the other valley. Smooth disorder cannot supply such a large momentum change and nonmagnetic disorder does not flip the spin, while sharp magnetic defects could do both and remain the main danger.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_gate_valley_lanes.png"><img src="/assets/img/posts/am_app_gate_valley_lanes.png" width="800" alt="Figure 43" /></a></p>
+
+<p><em>Figure 43.</em> The staggered potential of Section 3 seen as a valley switch. Dashed gray means that a valley has become ordinary.</p>
+
+<p><strong>Why a lane needs an inverted valley</strong></p>
+
+<p>The signed gaps are those of Section 3, \(m_\uparrow=4t_d-JN-U\) at Y and \(m_\downarrow=4t_d-JN+U\) at X. A valley keeps its lane only while its \(m\) is positive, i.e. inverted. The plus sign is a convention; what matters is being <em>opposite to the vacuum outside</em>, which counts as normal, \(m\lt0\). Walking out of an inverted material, \(m\) goes from positive to negative and must pass through zero at the edge, where electrons can then live. Walking out of a normal one, it goes from negative to negative and nothing forces a state to exist.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_mass_domain_wall.png"><img src="/assets/img/posts/am_app_mass_domain_wall.png" width="800" alt="Figure 44" /></a></p>
+
+<p><em>Figure 44.</em> An edge state appears only where the signed gap crosses zero.</p>
+
+<p>The math says the same. Near an edge with the material at \(y\lt0\) and vacuum at \(y\gt0\), one valley is described by</p>
+
+\[H=\hbar v\left(k_x\tau_x-i\tau_y\partial_y\right)+m(y)\,\tau_z ,\]
+
+<p>and at \(k_x=0\) the zero-energy solution is</p>
+
+\[\psi(y)\propto\exp\left(\frac1{\hbar v}\int_0^y m(y_1)\,dy_1\right).\]
+
+<p>It fades away on both sides only if \(m\gt0\) inside and \(m\lt0\) outside. Otherwise it blows up on one side and is not a real state. When it exists, its energy is \(E=\hbar vk_x\), a single slope, so it moves only one way.</p>
+
+<p><strong>A three-state element</strong></p>
+
+<p>Checking the signs of \(m_\uparrow\) and \(m_\downarrow\) gives three plateaus. For \(U\lt-U_c\) only ↑ is left, for \(\vert U\vert\lt U_c\) both lanes run and their charge Hall signals cancel, and for \(U\gt U_c\) only ↓ is left.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_hall_steps.png"><img src="/assets/img/posts/am_app_hall_steps.png" width="800" alt="Figure 45" /></a></p>
+
+<p><em>Figure 45.</em> The total Chern number against the staggered potential. Which sign of \(U\) keeps which spin depends on the convention for A and B.</p>
+
+<p>“Hall conductance” here means the <em>charge</em> one, i.e. a charge current along the sample and the ordinary sideways voltage. The spin version uses the same two channels with the opposite sign:</p>
+
+\[\sigma_{xy}^{\rm charge}=\sigma_\uparrow+\sigma_\downarrow,\qquad\sigma_{xy}^{\rm spin}\propto\sigma_\uparrow-\sigma_\downarrow .\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Gate</th>
+      <th>\(\sigma_\uparrow\)</th>
+      <th>\(\sigma_\downarrow\)</th>
+      <th>Charge Hall (sum)</th>
+      <th>Spin Hall (difference)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(U\lt-U_c\)</td>
+      <td>\(+1\)</td>
+      <td>\(0\)</td>
+      <td>\(+1\)</td>
+      <td>\(1\)</td>
+    </tr>
+    <tr>
+      <td>\(\vert U\vert\lt U_c\)</td>
+      <td>\(+1\)</td>
+      <td>\(-1\)</td>
+      <td>\(0\)</td>
+      <td>\(2\)</td>
+    </tr>
+    <tr>
+      <td>\(U\gt U_c\)</td>
+      <td>\(0\)</td>
+      <td>\(-1\)</td>
+      <td>\(-1\)</td>
+      <td>\(1\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(Units of \(e^2/h\); multiplying the last column by \(e/4\pi\) instead gives spin-current units, and the middle row then becomes the quantized \(e/2\pi\) of Section 1.) The middle state is not “off”: its charge signal is zero while its spin signal is at its largest. The charge signal is the better readout, with three distinct values and only a voltmeter needed. The flat steps are the useful part, since a slightly wrong gate voltage still gives exactly the same output. Going from the left step to the right one also turns the outgoing spin from ↑ to ↓, so the same element is a spin switch. The three phases come from the simulations of Ref. <a href="#ref-3">[3]</a>; using them as a three-level logic element is an inference made here.</p>
+
+<p><strong>Wires drawn by gates</strong></p>
+
+<p>Start with two separate sheets, one with only the ↑ lane and one with only the ↓ lane. In the first the traffic runs clockwise around the rim, in the second counterclockwise. Push them together, and on the side where they touch both run down. Two meshing gears behave the same way: they turn in opposite directions, yet their teeth move together where they touch.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_two_sheets_wire.png"><img src="/assets/img/posts/am_app_two_sheets_wire.png" width="800" alt="Figure 46" /></a></p>
+
+<p><em>Figure 46.</em> Two regions with opposite Chern numbers share a boundary with two lanes in the same direction.</p>
+
+<p>In reality there is one sheet, and nothing is cut or glued. The gates above it decide which part is which, the wire appears where the two parts meet, and moving the dividing line moves the wire. The number of lanes at a boundary is the difference of the Chern numbers, \(1-(-1)=2\). In terms of the signed gaps, \(m_\uparrow\) and \(m_\downarrow\) both pass through zero on the way across, and each zero gives one lane.</p>
+
+<p><strong>A switch</strong> is the simplest use. Opposite gates create the wire and equal gates remove it. An ordinary transistor turns a fixed channel on and off; here the gates create the channel itself. The grounded side contacts matter, because the outer edges of the sheet conduct too and would otherwise leak current around to the drain.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_gate_switch.png"><img src="/assets/img/posts/am_app_gate_switch.png" width="800" alt="Figure 47" /></a></p>
+
+<p><em>Figure 47.</em> On: the wire connects source and drain. Off: no wire, and the current on the outer edge is caught by a grounded contact.</p>
+
+<p><strong>A router</strong> needs four gates in a square. One rule covers all cases: traffic keeps the ↑ region on its right-hand side and the ↓ region on its left. The upper two gates bring the current to the center and the lower two decide where it goes from there.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_router.png"><img src="/assets/img/posts/am_app_router.png" width="800" alt="Figure 48" /></a></p>
+
+<p><em>Figure 48.</em> Three patterns of the lower gates, three exits. The outer edges are left out of the drawing.</p>
+
+<p><strong>A splitter</strong> is the same chip with a checkerboard pattern. All four boundaries exist at once, each lane hugs its own region, and in the ideal case the current is split in half <em>and</em> sorted by spin. Real lanes come very close at the center, so an electron can hop across. If a fraction \(T\) does,</p>
+
+\[I_{\uparrow,\rm left}=(1-T)\,I_\uparrow,\qquad I_{\uparrow,\rm right}=T\,I_\uparrow ,\]
+
+<p>which makes it an electron version of a half-silvered mirror. Two in a row would let the paths recombine and interfere.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_splitter.png"><img src="/assets/img/posts/am_app_splitter.png" width="800" alt="Figure 49" /></a></p>
+
+<p><em>Figure 49.</em> The checkerboard. The dotted lanes belong to the unused second input.</p>
+
+<p><div class="amx tex2jax_ignore mathjax_ignore"><style>.amx{background:#fff;color:#16181d;border:1px solid #dfe2e7;border-radius:12px;padding:14px;margin:18px auto;max-width:800px;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}.amx *{box-sizing:border-box}.amx .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.amx .ctl label{margin:0;font-weight:400;font-size:17px;min-width:190px;color:#3f4550}.amx .ctl input[type=range]{flex:1;min-width:150px;height:28px;accent-color:#4b3fb3;margin:0;padding:0;width:auto}.amx .ctl b{min-width:78px;text-align:right;font-weight:500}.amx input[type=checkbox]{width:20px;height:20px;accent-color:#4b3fb3;vertical-align:middle;margin:0 6px 0 0}.amx .st{font-size:17px;min-height:3em;margin:2px 0 6px}.amx .fw{position:relative}.amx .fw>svg{display:block;width:100%;height:auto}.amx .ov{position:absolute;left:0;top:0;width:680px;height:0;transform-origin:0 0;pointer-events:none}.amx .ov div{position:absolute;white-space:nowrap}.amx svg .t{font-size:17px;fill:#16181d}.amx svg .ts{font-size:16px;fill:#3f4550}.amx svg .th{font-size:17px;font-weight:600;fill:#16181d}.amx .katex{font-size:1.08em;line-height:1.2;white-space:nowrap}.amx [data-c]{cursor:pointer}.amx [data-c]:focus{outline:3px solid #4b3fb3}</style><div class="st" id="ar_st" aria-live="polite"></div><div class="fw"><svg id="ar_s" viewBox="0 0 680 330" role="img" aria-label="Four gates that route or split the lanes"></svg><div class="ov"></div></div><script>!function(){const t="ar_",e=e=>document.getElementById(t+e),n={},r=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;"),o=t=>t.split("$").map((t,e)=>{return e%2?(o=t,window.katex?n[o]||(n[o]=katex.renderToString(o,{throwOnError:!1,output:"html"})):o.replace(/\\(uparrow)/g,"\u2191").replace(/\\(downarrow)/g,"\u2193").replace(/\\([a-zA-Z]+)/g,"$1").replace(/[{}_^\\]/g,"")):r(t);var o}).join(""),l=(t,e,n,o,l)=>'<text class="'+(o||"t")+'" x="'+t+'" y="'+e+'" text-anchor="'+(l||"middle")+'">'+r(n)+"</text>",a="#7F77DD",s="#D85A30",i="<defs>"+[["p",a],["c",s]].map(t=>'<marker id="ar_a'+t[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+t[1]+'"/></marker>').join("")+"</defs>";let c=[1,0,1,0];function h(){const n=220,r=44,d=120;let p=l(340,28,"current in","t");c.forEach((t,e)=>{p+=((t,e,n,r,o,l,a)=>'<rect x="'+t+'" y="'+e+'" width="'+n+'" height="'+r+'" fill="'+o+'" stroke="'+(l||"none")+'" '+(a||"")+"/>")(n+e%2*d,r+(e>>1)*d,d,d,t?"#E9E7FB":"#FBE6DE",t?a:s,'data-c="'+e+'" tabindex="0" role="button" aria-label="gate '+(e+1)+'"')+l(n+(e%2?194.4:45.6),r+(e>>1)*d+67.2,t?"\u2191":"\u2193","th")});const u=[],f=(e,n)=>{p+='<polyline pointer-events="none" points="'+e.map(t=>t.join(",")).join(" ")+'" fill="none" stroke="'+(n?a:s)+'" stroke-width="4"'+(n?"":' stroke-dasharray="9 5"')+' marker-end="url(#'+t+"a"+(n?"p":"c")+')"/>'},m={l:"left",r:"right",b:"bottom",t:"top"};c.forEach((t,e)=>{const n=e%2?1:-1,r=e>>1?1:-1,o=2^e,l=c[1^e]!==t,a=c[o]!==t,s=340+9*n,i=164+9*r,h=[s,r<0?48:280],d=[n<0?224:456,i];if(!l&&!a)return;const p=n<0?t:!t,m=r<0?"t":"b",g=n<0?"l":"r";if(l&&a){const e=r<0?p:!p;f(e?[h,[s,i],d]:[d,[s,i],h],t),u.push([e?m:g,e?g:m,t])}else l?u.push([null,m,t,n,r,p,s]):u.push([null,g,t,n,r,null,i])});const g=u.filter(t=>null===t[0]);[-1,1].forEach(t=>{const e=g.filter(e=>e[3]===t&&null!==e[5]);if(2===e.length){const n=e[0][5],r=340+9*t;f(n?[[r,48],[r,280]]:[[r,280],[r,48]],e[0][2]),u.push([n?"t":"b",n?"b":"t",e[0][2]])}const n=g.filter(e=>e[4]===t&&null===e[5]);if(2===n.length){const e=n[0][2],r=t<0?!e:e,o=164+9*t;f(r?[[224,o],[456,o]]:[[456,o],[224,o]],e),u.push([r?"l":"r",r?"r":"l",e])}});const x=g.filter(t=>null!==t[5]),k=g.filter(t=>null===t[5]);if(1===x.length&&1===k.length){const t=x[0],e=k[0],n=t[4]<0?t[5]:!t[5],r=[[t[6],t[4]<0?48:280],[t[6],e[6]],[e[3]<0?224:456,e[6]]];n||r.reverse(),f(r,t[2]);const o=t[4]<0?"t":"b",l=e[3]<0?"l":"r";u.push(n?[o,l,t[2]]:[l,o,t[2]])}const b=u.filter(t=>"t"===t[0]);(t=>{const n=e("s");n.innerHTML=i+t;const r=n.nextElementSibling;r.innerHTML="";const l=()=>{r.style.transform="scale("+n.clientWidth/680+")"};l(),n.ro||(n.ro=1,window.ResizeObserver&&new ResizeObserver(l).observe(n)),n.querySelectorAll("text").forEach(t=>{const e=t.textContent;if(!e.includes("$"))return;const n=getComputedStyle(t),l=parseFloat(n.fontSize),a=t.getAttribute("text-anchor"),s=document.createElement("div");s.innerHTML='<span style="font-size:0">&#8203;</span>'+o(e),s.style.cssText="line-height:40px;height:40px;font-size:"+l+"px;font-weight:"+n.fontWeight+";color:"+n.fill+";left:"+t.getAttribute("x")+"px;top:"+(+t.getAttribute("y")-20-.35*l)+"px;transform:translateX("+("middle"===a?"-50%":"end"===a?"-100%":"0")+")",r.appendChild(s),t.style.visibility="hidden"})})(p+l(340,318,"click or tap a gate to flip it","ts")),document.querySelectorAll("#ar_s [data-c]").forEach(t=>{const e=()=>{c[+t.dataset.c]^=1,h()};t.onclick=e,t.onkeydown=t=>{"Enter"!==t.key&&" "!==t.key||(t.preventDefault(),e())}}),((t,n)=>{e(t).innerHTML=o(n)})("st",b.length?"From the top: "+b.map(t=>(t[2]?"\u2191":"\u2193")+" leaves at the "+m[t[1]]).join(", ")+"."+(2===b.length&&b[0][1]!==b[1][1]?" The junction works as a splitter that sorts by spin.":" The junction works as a router."):c[0]===c[1]?"The two upper gates are equal, so no wire starts at the top.":"With \u2193 on the left and \u2191 on the right, the top wire runs upward, so nothing enters from the top.")}const d=e("s").closest(".amx");d.querySelectorAll("input").forEach(t=>t.addEventListener("input",h));const p=()=>{d.querySelectorAll("label span,label:not(:has(input))").forEach(t=>{t.dataset.r||(t.dataset.r=t.textContent),t.innerHTML=o(t.dataset.r)}),h()};if(p(),!window.katex){let t=document.getElementById("amx-katex-js");if(!t){const e=document.createElement("link");e.rel="stylesheet",e.href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css",document.head.appendChild(e),t=document.createElement("script"),t.id="amx-katex-js",t.src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js",document.head.appendChild(t)}t.addEventListener("load",p)}}();</script></div></p>
+
+<p><em>Figure 50.</em> Interactive. The four gates as a router or a splitter, with the outer edges left out.</p>
+
+<p><strong>Direction control</strong> just swaps the two gates of the switch. The wire is still there but now runs from drain to source, so the current from the source leaves along the outer edges to ground:</p>
+
+\[G_{\rm source\to drain}=\frac{2e^2}h\ (\uparrow\vert\downarrow),\qquad G_{\rm source\to drain}=0\ (\downarrow\vert\uparrow).\]
+
+<p>An ordinary diode has its direction fixed when it is made. This one can be flipped by the gates.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_direction_control.png"><img src="/assets/img/posts/am_app_direction_control.png" width="800" alt="Figure 51" /></a></p>
+
+<p><em>Figure 51.</em> Swapping the two regions reverses the one-way traffic.</p>
+
+<p>These four are ideal cases worked out from the edge rule, not published altermagnet devices. Two close relatives do work. In bilayer graphene, a gate-defined four-channel device was operated as a waveguide, a valve with an on/off ratio of 8, and a tunable beam splitter in a magnetic field <a href="#ref-30">[30]</a>. Its channels run both ways, with the direction tied to the valley, so they are less protected than one-way lanes. In a magnetic topological insulator, domains written with a magnetic tip showed one-way conduction along their walls <a href="#ref-31">[31]</a>, which is the closest match, since the Chern number also jumps from \(+1\) to \(-1\). An altermagnet could combine the two: one-way lanes, controlled by gates alone, with almost no stray field.</p>
+
+<p><strong>What limits them.</strong> The two lanes still have a contact resistance of \(h/2e^2\approx12.9\) kΩ. The gap must be well above \(k_BT\), about 26 meV at room temperature. The gates must push \(U\) past \(\pm U_c\), and a larger gap protects the two-lane state but makes switching harder. An on/off ratio of 8 is far below the \(10^4\) or so that digital logic wants. The first realistic uses are more likely in low-temperature circuits, routing signals in quantum experiments and electron interferometers.</p>
+
+<p><strong>A strain sensor</strong></p>
+
+<p>This one needs no edge channel at all. Without strain, crystal symmetry keeps the two valleys at the same energy and the spins balance. Stretching along one axis moves one valley down and the other up. If the material is doped, the extra electrons collect in the lower valley, which holds only one spin, and a net magnetization appears, \(M\propto n_\uparrow-n_\downarrow\). This piezomagnetism was predicted for monolayer V₂Se₂O <a href="#ref-29">[29]</a>. Without doping there is nothing to shift and \(M\) stays at about zero.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_strain_valleys.png"><img src="/assets/img/posts/am_app_strain_valleys.png" width="800" alt="Figure 52" /></a></p>
+
+<p><em>Figure 52.</em> Strain moves the valleys apart in energy, and doping turns that into a net spin.</p>
+
+<p><strong>Where things stand.</strong> Valley devices exist, but not in altermagnets: a MoS₂-based transistor has generated, moved, detected and manipulated valley signals at room temperature <a href="#ref-32">[32]</a>. Layered altermagnets of the right family exist too. RbV₂Te₂O and KV₂Se₂O have been identified in experiments as \(d\)-wave altermagnets <a href="#ref-33">[33]</a>, but KV₂Se₂O is a metal <a href="#ref-34">[34]</a>, while the devices above need an insulating gap. The gate-switched edge is still a simulation. Quantum computing is the weakest claim in this section. Two valleys do form a natural two-level system, but a qubit also needs long-lived superpositions and controlled gates, and robust edge transport provides neither by itself.</p>
+
+<h2 id="6-readout">6. Readout</h2>
+
+<p>Zero net magnetization makes the state hard to disturb and, for the same reason, hard to see. One proposal is to put the altermagnet on the surface of a topological insulator (TI) <a href="#ref-35">[35]</a>. The surface hosts massless Dirac electrons. The altermagnet breaks time reversal and gives them a mass \(m\) set by its local spin polarization in momentum space at the Dirac point, and a massive Dirac cone contributes a half-quantized Hall response with the sign of the mass:</p>
+
+\[E=\pm\sqrt{(\hbar vk)^2+m^2},\qquad\sigma_{xy}=\frac{e^2}{2h}\,\mathrm{sgn}(m).\]
+
+<p align="center"><a href="/assets/img/posts/am_app_ti_readout.png"><img src="/assets/img/posts/am_app_ti_readout.png" width="800" alt="Figure 53" /></a></p>
+
+<p><em>Figure 53.</em> The surface electrons act as the sensor. Flipping \(\mathbf N\) flips the mass, and with it the sign of the Hall voltage.</p>
+
+<p>The Hall voltage thus translates the invisible spin pattern into something a voltmeter can see. More generally, many altermagnets show an anomalous Hall effect of their own once SOC is included, with a sign that follows \(\mathbf N\) <a href="#ref-36">[36]</a>, and this is how the Mn₅Si₃ memory of Section 3 was read. It is not automatic, though. Symmetry has to allow it, and in the 2D model used here it is forbidden for \(\mathbf N\parallel z\) <a href="#ref-2">[2]</a>. The TI sensor and the staggered potential are two ways around that.</p>
+
+<p><strong>A Hall-bar memory.</strong> Where the symmetry does allow it, the readout is simple. A small current \(I\) runs along a cross-shaped bar, and the sideways voltage is</p>
+
+\[V_H=R_{xy}I,\qquad R_{xy}(-\mathbf N)=-R_{xy}(\mathbf N).\]
+
+<p>The sign of \(V_H\) is the stored bit. The reading current is far too weak to turn \(\mathbf N\), so the bit can be read many times.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_hall_bar.png"><img src="/assets/img/posts/am_app_hall_bar.png" width="800" alt="Figure 54" /></a></p>
+
+<p><em>Figure 54.</em> A Hall-bar memory. The current is the same in both bars, and the direction of \(\mathbf N\) decides the sign of the Hall voltage.</p>
+
+<p><strong>Sensing a magnetic field.</strong> The same effect could be used to detect a field. In a field \(B\) along \(z\), the Hall resistivity has two parts,</p>
+
+\[\rho_{xy}(B)=R_0B+\rho_{xy}^{A}(B),\]
+
+<p>the ordinary one, caused by the force of the field on moving charges, and the anomalous one, caused by the magnetic order. The anomalous part can be much larger than the ordinary one, so if a weak field changes it noticeably, a small field becomes a large voltage. The sensitivity is the slope \(d\rho_{xy}/dB\), and here the zero net moment works against the altermagnet. A field has very little to hold on to, so \(\rho_{xy}^{A}\) may stay almost constant until the field is strong enough to turn or reverse \(\mathbf N\). A useful sensor would need a material in which \(\mathbf N\) follows a weak field, for example through a small canted moment.</p>
+
+<h2 id="7-synapses">7. Synapses</h2>
+
+<p>A neural network mostly computes weighted sums, \(y=\sum_iw_ix_i\). Ordinary chips fetch every weight from memory, which can cost far more time and energy than the arithmetic. Neuromorphic hardware avoids this in two ways.</p>
+
+<p><strong>Crossbar: let the circuit do the sum.</strong> Each weight is stored as a conductance \(G\). Ohm’s law multiplies, \(I=GV\), and Kirchhoff’s law adds the currents meeting on one wire. Conductance cannot be negative, so each weight uses two devices:</p>
+
+\[I=\sum_i\left(G_i^+-G_i^-\right)V_i .\]
+
+<p>In the figure the weights are \(50-10=40\) and \(10-30=-20\) µS, so \(I=40(0.2)-20(0.1)=6\) µA.</p>
+
+<p><strong>Spiking neuron: compute only when something happens.</strong> The usual picture is a leaky bucket. Each input pulse adds water and the leak slowly drains it, with a time constant \(\tau_{\rm n}\):</p>
+
+\[\tau_{\rm n}\frac{dV}{dt}=-(V-V_{\rm rest})+R\,I(t),\qquad V\ge V_{\rm th}\ \Rightarrow\ \text{spike, then reset}.\]
+
+<p>A lone pulse leaks away, while a quick burst reaches the threshold.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_crossbar_neuron.png"><img src="/assets/img/posts/am_app_crossbar_neuron.png" width="800" alt="Figure 55" /></a></p>
+
+<p><em>Figure 55.</em> Top: a crossbar with signed weights. Bottom: a spiking neuron ignores a lone pulse and fires on a burst.</p>
+
+<p>In practice the network is usually trained on normal processors, with noise added so that it tolerates imperfect devices. Each weight is then programmed as a conductance by pulsing, reading and correcting. Converters turn inputs into voltages and currents back into numbers, and they often use much of the energy, so the whole system gains less than the crossbar alone. Resistive-memory chips have already run real tasks this way <a href="#ref-37">[37]</a>.</p>
+
+<p><strong>The altermagnet version.</strong> Put a MnTe layer on a piezoelectric crystal. A voltage strains the piezoelectric lead magnesium niobate–lead titanate (PMN-PT), which in turn strains the MnTe <a href="#ref-38">[38]</a>. This moves the Néel temperature from 310 to 328 K, so near the transition the altermagnetic splitting is switched on and off and the resistance changes by up to 9.7%.</p>
+
+<p align="center"><a href="/assets/img/posts/am_app_mnte_synapse.png"><img src="/assets/img/posts/am_app_mnte_synapse.png" width="800" alt="Figure 56" /></a></p>
+
+<p><em>Figure 56.</em> A voltage strains the MnTe layer, and several stable resistance levels can stand for synaptic weights. The levels are drawn schematically.</p>
+
+<p>The measured resistance states were used as weights in a simulated Hopfield network, which recalls a stored pattern from a damaged copy, and recall was perfect with up to 40% noise. The network used measured device values, which is different from building a full MnTe crossbar. A 9.7% change is also small, so neighboring levels blur easily, and the effect is strongest near the transition, so the temperature has to be controlled. None of this is topological by itself. The connection to the rest of the post is that a topological transition would add something a gradual resistance change cannot: sharp, quantized levels such as the three plateaus of Section 5.</p>
+
+<h2 id="8-reality-check">8. Reality check</h2>
+
+<p>Almost all of the <em>topological</em> applications above are theoretical proposals. What has been shown in experiments is the magnetic part (writing and reading \(\mathbf N\), layered \(d\)-wave altermagnets, resistance states in MnTe) and the topological part in <em>other</em> materials (HgTe, bilayer graphene, magnetic topological insulators). The practical hurdles are easy to list. The bulk gap has to be much larger than \(k_BT\) at the working temperature. The protecting mirror has to stay intact, and substrates and tilted moments break it. The Fermi level has to sit inside the gap; in Cr₇Se₈, recently reported as a Weyl-semimetal altermagnet, the crossings lie close to the Fermi level but not exactly at it <a href="#ref-39">[39]</a>. And backscattering at the edge has to be kept low. Local structure enters here as well. Spin–valley locking relies on the symmetry connecting the two sublattices, and local distortions could break it in places even when the average structure looks perfect.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Application</th>
+      <th>What the altermagnet adds</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Spin-current source</td>
+      <td>Quantized spin output at the edge, or spin sorted by direction in a metal; no net moment</td>
+      <td>Edge version: simulation, with spin–charge conversion shown in HgTe</td>
+    </tr>
+    <tr>
+      <td>2. Topological wires</td>
+      <td>Lanes protected by \(M_z\) and valley</td>
+      <td>Edge transport and its limits shown in HgTe</td>
+    </tr>
+    <tr>
+      <td>3. Switches and memory</td>
+      <td>\(U\) picks the spin; \(\mathbf N\) stores the bit and sets protection and bulk gap</td>
+      <td>Writing \(\mathbf N\) shown; logic with memory is a concept; CrS bilayer and topological switching are theory</td>
+    </tr>
+    <tr>
+      <td>4. Majorana modes</td>
+      <td>Spin splitting without a stray field</td>
+      <td>Theory</td>
+    </tr>
+    <tr>
+      <td>5. Spin–valley logic</td>
+      <td>Charge, spin and valley locked together</td>
+      <td>Simulation; relatives shown in graphene and magnetic TIs</td>
+    </tr>
+    <tr>
+      <td>6. Readout</td>
+      <td>An unseen spin pattern becomes a Hall voltage</td>
+      <td>Anomalous Hall readout shown; TI readout is theory; field sensing is an idea</td>
+    </tr>
+    <tr>
+      <td>7. Synapses</td>
+      <td>Several resistance levels, set by voltage</td>
+      <td>Single device shown, network simulated</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Three points are worth keeping from Section 3, since most of the devices rest on them. The same-spin crossing in the bulk makes the lanes, and the staggered potential chooses for which spin it is inverted. The ↑/↓ crossing at the physical edge decides whether two lanes can pass each other without friction, and the direction of \(\mathbf N\) controls that through the mirror. And the same direction sets the bulk gap, without which no edge channel is worth much.</p>
+
+<h2 id="references">References</h2>
+
+<p><a name="ref-1"></a>[1] L. Šmejkal, J. Sinova, and T. Jungwirth, <a href="https://doi.org/10.1103/PhysRevX.12.031042"><em>Beyond conventional ferromagnetism and antiferromagnetism: A phase with nonrelativistic spin and crystal rotation symmetry</em></a>, Phys. Rev. X <strong>12</strong>, 031042 (2022).</p>
+
+<p><a name="ref-2"></a>[2] D. S. Antonenko, R. M. Fernandes, and J. W. F. Venderbos, <a href="https://arxiv.org/abs/2402.10201"><em>Mirror Chern bands and Weyl nodal loops in altermagnets</em></a>, Phys. Rev. Lett. <strong>134</strong>, 096703 (2025).</p>
+
+<p><a name="ref-3"></a>[3] X. Chen <em>et al.</em>, <a href="https://arxiv.org/abs/2603.06487"><em>Altermagnets enable gate-switchable helical and chiral topological transport with spin-valley-momentum-locked dual protection</em></a>, arXiv:2603.06487 (2026).</p>
+
+<p><a name="ref-4"></a>[4] C. Brüne <em>et al.</em>, <a href="https://arxiv.org/abs/1107.0585"><em>Spin polarization of the quantum spin Hall edge states</em></a>, Nat. Phys. <strong>8</strong>, 485 (2012).</p>
+
+<p><a name="ref-5"></a>[5] R. González-Hernández <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevLett.126.127701"><em>Efficient electrical spin splitter based on nonrelativistic collinear antiferromagnetism</em></a>, Phys. Rev. Lett. <strong>126</strong>, 127701 (2021).</p>
+
+<p><a name="ref-6"></a>[6] <a href="https://physicsworld.com/a/layer-spintronics-makes-its-debut/"><em>Layer-spintronics makes its debut</em></a>, Physics World.</p>
+
+<p><a name="ref-7"></a>[7] J. Sinova, S. O. Valenzuela, J. Wunderlich, C. H. Back, and T. Jungwirth, <a href="https://doi.org/10.1103/RevModPhys.87.1213"><em>Spin Hall effects</em></a>, Rev. Mod. Phys. <strong>87</strong>, 1213 (2015).</p>
+
+<p><a name="ref-8"></a>[8] Y. Xu <em>et al.</em>, <a href="https://arxiv.org/abs/1306.3008"><em>Large-gap quantum spin Hall insulators in tin films</em></a>, Phys. Rev. Lett. <strong>111</strong>, 136804 (2013).</p>
+
+<p><a name="ref-9"></a>[9] M. König <em>et al.</em>, <a href="https://doi.org/10.1103/PhysRevX.3.021003"><em>Spatially resolved study of backscattering in the quantum spin Hall state</em></a>, Phys. Rev. X <strong>3</strong>, 021003 (2013).</p>
+
+<p><a name="ref-10"></a>[10] Z. Fu, M. Hu, A. Li, H. Duan, J. Liu, and F. Ouyang, <a href="https://arxiv.org/abs/2507.22474"><em>Multiple topological phases controlled via strain in two-dimensional altermagnets</em></a>, arXiv:2507.22474 (2025).</p>
+
+<p><a name="ref-11"></a>[11] Y. Zhang <em>et al.</em>, <a href="https://arxiv.org/abs/2412.17013"><em>Electrical manipulation of spin splitting torque in altermagnetic RuO₂</em></a>, Nat. Commun. <strong>16</strong>, 5646 (2025).</p>
+
+<p><a name="ref-12"></a>[12] P. Keßler <em>et al.</em>, <a href="https://arxiv.org/abs/2405.10820"><em>Absence of magnetic order in RuO₂: insights from μSR spectroscopy and neutron diffraction</em></a>, npj Spintronics <strong>2</strong>, 50 (2024).</p>
+
+<p><a name="ref-13"></a>[13] L. Han <em>et al.</em>, <a href="https://doi.org/10.1126/sciadv.adn0479"><em>Electrical 180° switching of Néel vector in spin-splitting antiferromagnet</em></a>, Sci. Adv. <strong>10</strong>, eadn0479 (2024).</p>
+
+<p><a name="ref-14"></a>[14] Z. Zhou <em>et al.</em>, <a href="https://doi.org/10.1038/s41586-024-08436-3"><em>Manipulation of the altermagnetic order in CrSb via crystal symmetry</em></a>, Nature <strong>638</strong>, 645 (2025).</p>
+
+<p><a name="ref-15"></a>[15] R. Islam, S. Ahmad, and F. Xue, <a href="https://arxiv.org/abs/2509.01810"><em>Spin-orbit torque switching of Néel order in band-inverted antiferromagnetic bilayer MnBi₂Te₄</em></a>, arXiv:2509.01810 (2025).</p>
+
+<p><a name="ref-16"></a>[16] L. Šmejkal, J. Železný, J. Sinova, and T. Jungwirth, <a href="https://doi.org/10.1103/PhysRevLett.118.106402"><em>Electric control of Dirac quasiparticles by spin-orbit torque in an antiferromagnet</em></a>, Phys. Rev. Lett. <strong>118</strong>, 106402 (2017).</p>
+
+<p><a name="ref-17"></a>[17] <a href="https://arxiv.org/abs/2609.05085"><em>Cross-layer anomalous Hall transport driven by Néel-vector rotating in the altermagnet candidate V₂Te₂O</em></a>, arXiv:2609.05085 (2026).</p>
+
+<p><a name="ref-18"></a>[18] M. Ezawa, <a href="https://doi.org/10.1103/PhysRevB.109.245306"><em>Detecting the Néel vector of altermagnets in heterostructures with a topological insulator and a crystalline valley-edge insulator</em></a>, Phys. Rev. B <strong>109</strong>, 245306 (2024).</p>
+
+<p><a name="ref-19"></a>[19] <a href="https://doi.org/10.1103/bjdf-rtk2"><em>Néel-vector-controlled edge-channel switching in altermagnet–topological insulator heterostructures</em></a>, Phys. Rev. B (2026).</p>
+
+<p><a name="ref-20"></a>[20] C.-C. Wei, E. Lawrence, A. Tran, and H. Ji, <a href="https://doi.org/10.1021/acsorginorgau.4c00064"><em>Crystal chemistry and design principles of altermagnets</em></a>, ACS Org. Inorg. Au <strong>4</strong>, 604 (2024).</p>
+
+<p><a name="ref-21"></a>[21] A. Mahmood <em>et al.</em>, <a href="https://doi.org/10.1038/s41467-021-21872-3"><em>Voltage controlled Néel vector rotation in zero magnetic field</em></a>, Nat. Commun. <strong>12</strong>, 1674 (2021).</p>
+
+<p><a name="ref-22"></a>[22] <a href="https://arxiv.org/abs/2504.06258"><em>Two-dimensional ferroelectric altermagnets: From model to material realization</em></a>, arXiv:2504.06258 (2025).</p>
+
+<p><a name="ref-23"></a>[23] R. Peng <em>et al.</em>, <a href="https://doi.org/10.1039/d4mh01509f"><em>All-electrical layer-spintronics in altermagnetic bilayers</em></a>, Mater. Horiz. <strong>12</strong>, 2197 (2025).</p>
+
+<p><a name="ref-24"></a>[24] S. A. A. Ghorashi, T. L. Hughes, and J. Cano, <a href="https://arxiv.org/abs/2306.09413"><em>Altermagnetic routes to Majorana modes in zero net magnetization</em></a>, Phys. Rev. Lett. <strong>133</strong>, 106601 (2024).</p>
+
+<p><a name="ref-25"></a>[25] A. M. Clogston, <a href="https://doi.org/10.1103/PhysRevLett.9.266"><em>Upper limit for the critical field in hard superconductors</em></a>, Phys. Rev. Lett. <strong>9</strong>, 266 (1962).</p>
+
+<p><a name="ref-26"></a>[26] B. Fu, C.-A. Li, and B. Trauzettel, <a href="https://arxiv.org/abs/2512.20049"><em>Altermagnetism induced Bogoliubov Fermi surfaces form topological superconductivity</em></a>, arXiv:2512.20049 (2025).</p>
+
+<p><a name="ref-27"></a>[27] Y.-X. Li and C.-C. Liu, <a href="https://doi.org/10.1103/PhysRevB.108.205410"><em>Majorana corner modes and tunable patterns in an altermagnet heterostructure</em></a>, Phys. Rev. B <strong>108</strong>, 205410 (2023).</p>
+
+<p><a name="ref-28"></a>[28] H. Dong, X.-J. Luo, X.-H. Pan, and X. Liu, <a href="https://arxiv.org/abs/2609.11633"><em>Phase-controlled Majorana zero modes in altermagnetic topological-insulator Josephson junctions</em></a>, arXiv:2609.11633 (2026).</p>
+
+<p><a name="ref-29"></a>[29] H.-Y. Ma <em>et al.</em>, <a href="https://doi.org/10.1038/s41467-021-23127-7"><em>Multifunctional antiferromagnetic materials with giant piezomagnetism and noncollinear spin current</em></a>, Nat. Commun. <strong>12</strong>, 2846 (2021).</p>
+
+<p><a name="ref-30"></a>[30] J. Li <em>et al.</em>, <a href="https://arxiv.org/abs/1708.02311"><em>A valley valve and electron beam splitter</em></a>, Science <strong>362</strong>, 1149 (2018).</p>
+
+<p><a name="ref-31"></a>[31] K. Yasuda <em>et al.</em>, <a href="https://doi.org/10.1126/science.aan5991"><em>Quantized chiral edge conduction on domain walls of a magnetic topological insulator</em></a>, Science <strong>358</strong>, 1311 (2017).</p>
+
+<p><a name="ref-32"></a>[32] L. Li <em>et al.</em>, <a href="https://doi.org/10.1038/s41565-020-0727-0"><em>Room-temperature valleytronic transistor</em></a>, Nat. Nanotechnol. <strong>15</strong>, 743 (2020).</p>
+
+<p><a name="ref-33"></a>[33] <a href="https://arxiv.org/abs/2602.09465"><em>Realistic tight-binding model for V₂Se₂O-family altermagnets</em></a>, arXiv:2602.09465 (2026).</p>
+
+<p><a name="ref-34"></a>[34] B. Jiang <em>et al.</em>, <a href="https://doi.org/10.1038/s41567-025-02822-y"><em>A metallic room-temperature d-wave altermagnet</em></a>, Nat. Phys. <strong>21</strong>, 754 (2025).</p>
+
+<p><a name="ref-35"></a>[35] R. Chen, Z.-M. Wang, H.-P. Sun, B. Zhou, and D.-H. Xu, <a href="https://arxiv.org/abs/2501.14217"><em>Probing k-space alternating spin polarization via the anomalous Hall effect</em></a>, arXiv:2501.14217 (2025).</p>
+
+<p><a name="ref-36"></a>[36] L. Šmejkal, R. González-Hernández, T. Jungwirth, and J. Sinova, <a href="https://doi.org/10.1126/sciadv.aaz8809"><em>Crystal time-reversal symmetry breaking and spontaneous Hall effect in collinear antiferromagnets</em></a>, Sci. Adv. <strong>6</strong>, eaaz8809 (2020).</p>
+
+<p><a name="ref-37"></a>[37] W. Wan <em>et al.</em>, <a href="https://doi.org/10.1038/s41586-022-04992-8"><em>A compute-in-memory chip based on resistive random-access memory</em></a>, Nature <strong>608</strong>, 504 (2022).</p>
+
+<p><a name="ref-38"></a>[38] Z. Duan <em>et al.</em>, <a href="https://arxiv.org/abs/2512.10405"><em>Electric-field-controlled altermagnetic transition for neuromorphic computing</em></a>, arXiv:2512.10405 (2025).</p>
+
+<p><a name="ref-39"></a>[39] <a href="https://arxiv.org/abs/2606.02527"><em>Symmetry-protected Weyl band crossings in a triangular altermagnet</em></a>, arXiv:2606.02527 (2026).</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#physics">physics</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=What+topological+altermagnets+could+be+used+for&url=http%3A%2F%2Flocalhost%3A4000%2F2026-12-29-top-am-applications%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A4000%2F2026-12-29-top-am-applications%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A4000%2F2026-12-29-top-am-applications%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-27-altermagnet-band-crossings/" data-toggle="tooltip" data-placement="top" title="Band crossings in altermagnets, step by step">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block order-first toc-col">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/margin-bg.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/footer-snow.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

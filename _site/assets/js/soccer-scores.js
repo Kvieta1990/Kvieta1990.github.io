@@ -13,7 +13,8 @@
  * meet), one row shows that match and the other club's row shows its own
  * previous (or following) one.
  * Results are cached in localStorage so the ~30 requests run at most once per
- * CACHE_MS (or LIVE_CACHE_MS while a match is being played).
+ * CACHE_MS. While a shown match is being played (or is due to have kicked off),
+ * that one match is fetched again every LIVE_MS and its score updated in place.
  *
  * The block is mirrored around the page centre. If either column would touch
  * the site title or the nav links (narrow windows), the next matches are
@@ -24,9 +25,10 @@
   "use strict";
 
   var API = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
-  var CACHE_KEY = "soccer-scores-v3";
+  var CACHE_KEY = "soccer-scores-v4";
   var CACHE_MS = 20 * 60 * 1000;
-  var LIVE_CACHE_MS = 2 * 60 * 1000;
+  var LIVE_MS = 30 * 1000;
+  var RELOAD_MS = 2 * 60 * 1000;   // at least this long between full reloads at kick-off
 
   var UEFA = ["uefa.champions", "uefa.europa", "fifa.cwc"];
   var CLUBS = [
@@ -44,15 +46,14 @@
     try {
       var c = JSON.parse(localStorage.getItem(CACHE_KEY));
       if (!c || !c.rows) return null;
-      var live = c.rows.some(function (r) { return r.game && r.game.live; });
-      if (Date.now() - c.t > (live ? LIVE_CACHE_MS : CACHE_MS)) return null;
-      return c.rows;
+      return Date.now() - c.t > CACHE_MS ? null : c;
     } catch (e) { return null; }
   }
 
-  function writeCache(rows) {
+  // `t` is when the full set was loaded; live updates keep it, so the rest still expires.
+  function writeCache(rows, t) {
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), rows: rows }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ t: t, rows: rows }));
     } catch (e) {}
   }
 
@@ -63,9 +64,9 @@
       id: String(t.id),
       abbr: t.abbreviation || "",
       name: t.displayName || t.shortDisplayName || "",
-      logo: (t.logos && t.logos[0] && t.logos[0].href) || "",
+      logo: (t.logos && t.logos[0] && t.logos[0].href) || t.logo || "",
       score: s.displayValue != null ? s.displayValue : (typeof comp.score === "string" ? comp.score : ""),
-      so: s.shootoutScore != null ? s.shootoutScore : null
+      so: s.shootoutScore != null ? s.shootoutScore : (comp.shootoutScore != null ? comp.shootoutScore : null)
     };
   }
 
@@ -107,12 +108,17 @@
     });
   }
 
-  // Upcoming matches of one club, soonest first.
+  // Upcoming matches of one club, soonest first, plus any match being played:
+  // ESPN keeps those in the fixture list, not among the results.
   function loadNext(club) {
     return fetchJSON(API + "all/teams/" + club.id + "/schedule?fixture=true").then(function (d) {
-      return (d.events || []).map(function (ev) { return parseEvent(ev, true); })
-        .filter(function (g) { return g && (g.timeTBD || new Date(g.date) > Date.now() - 60 * 60 * 1000); })
-        .sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+      var events = d.events || [];
+      return {
+        started: events.map(function (ev) { return parseEvent(ev); }).filter(Boolean),
+        next: events.map(function (ev) { return parseEvent(ev, true); })
+          .filter(function (g) { return g && (g.timeTBD || new Date(g.date) > Date.now() - 60 * 60 * 1000); })
+          .sort(function (a, b) { return new Date(a.date) - new Date(b.date); })
+      };
     });
   }
 
@@ -151,8 +157,15 @@
     return Promise.all(CLUBS.map(function (club) {
       return Promise.all([
         loadResults(club).catch(function () { return []; }),
-        loadNext(club).catch(function () { return []; })
-      ]).then(function (r) { return { results: r[0], next: r[1] }; });
+        loadNext(club).catch(function () { return { started: [], next: [] }; })
+      ]).then(function (r) {
+        var ids = {};
+        var results = r[1].started.concat(r[0]).filter(function (g) {
+          if (ids[g.id]) return false;
+          return (ids[g.id] = true);
+        }).sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+        return { results: results, next: r[1].next };
+      });
     })).then(pickRows);
   }
 
@@ -196,14 +209,24 @@
     return s + "\n" + [g.comp, g.live ? "LIVE " + g.detail : g.detail, when].filter(Boolean).join(" · ");
   }
 
-  function card(g) {
-    var a = el(g.link ? "a" : "span", "ss-card ss-" + outcome(g) + (g.live ? " ss-live" : ""));
-    if (g.link) { a.href = g.link; a.target = "_blank"; a.rel = "noopener"; }
+  var cards = {};   // match id -> its card on the page
+
+  // Everything on a card that changes during a match.
+  function updateCard(a, g) {
+    a.className = "ss-card ss-" + outcome(g) + (g.live ? " ss-live" : "");
     a.title = tooltip(g);
     a.setAttribute("aria-label", tooltip(g).replace("\n", ", "));
+    a.querySelector(".ss-score").textContent = g.home.score + "\u2013" + g.away.score;
+  }
+
+  function card(g) {
+    var a = el(g.link ? "a" : "span");
+    if (g.link) { a.href = g.link; a.target = "_blank"; a.rel = "noopener"; }
     a.appendChild(crest(g.home));
-    a.appendChild(el("span", "ss-score", g.home.score + "\u2013" + g.away.score));
+    a.appendChild(el("span", "ss-score"));
     a.appendChild(crest(g.away));
+    updateCard(a, g);
+    cards[g.id] = a;
     return a;
   }
 
@@ -236,6 +259,7 @@
   var root, left, right, nav;
 
   function render(rows) {
+    cards = {};
     left.textContent = "";
     right.textContent = "";
     var half = Math.ceil(rows.length / 2);
@@ -247,6 +271,70 @@
     });
     root.classList.toggle("ss-empty", !rows.length);
     fit();
+  }
+
+  // ---------- live updates ----------
+
+  var shown = [], loadedAt = 0, lastReload = 0, polling = false;
+
+  function show(rows, t) {
+    shown = rows;
+    loadedAt = t;
+    render(rows);
+  }
+
+  function reload() {
+    lastReload = Date.now();
+    return load().then(function (rows) {
+      var t = Date.now();
+      // keep it only if every club is there, so a failed request is retried on the next page
+      var complete = rows.length === CLUBS.length && rows.every(function (r) { return r.game; });
+      if (complete) writeCache(rows, t);
+      if (complete || !shown.length) show(rows, t);
+    });
+  }
+
+  function fetchMatch(id) {
+    return fetchJSON(API + "all/scoreboard/" + id).catch(function () { return null; });
+  }
+
+  // Refresh the matches in progress; when a next match has kicked off, reload
+  // everything so that it moves into the result column.
+  function poll() {
+    if (polling || document.hidden) return;
+    var live = [], due = [];
+    shown.forEach(function (r) {
+      if (r.game && r.game.live) live.push(r.game);
+      if (r.next && !r.next.timeTBD && new Date(r.next.date) <= Date.now()) due.push(r.next);
+    });
+    if (Date.now() - lastReload < RELOAD_MS) due = [];
+    if (!live.length && !due.length) return;
+    polling = true;
+
+    Promise.all([
+      Promise.all(live.map(function (g) {
+        return fetchMatch(g.id).then(function (ev) {
+          var now = ev && parseEvent(ev);
+          if (!now) return;
+          g.live = now.live;
+          g.detail = now.detail;
+          ["home", "away"].forEach(function (k) {
+            g[k].score = now[k].score;
+            g[k].so = now[k].so;
+          });
+          if (cards[g.id]) updateCard(cards[g.id], g);
+        });
+      })),
+      Promise.all(due.map(function (g) {
+        return fetchMatch(g.id).then(function (ev) { return !!(ev && parseEvent(ev)); });
+      }))
+    ]).then(function (r) {
+      if (live.length) {
+        if (shown.length === CLUBS.length && shown.every(function (x) { return x.game; })) writeCache(shown, loadedAt);
+        fit();
+      }
+      if (r[1].some(Boolean)) return reload();
+    }).catch(function () {}).then(function () { polling = false; });
   }
 
   // ---------- layout guard ----------
@@ -318,13 +406,12 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener("load", fit);
 
+    setInterval(poll, LIVE_MS);
+    document.addEventListener("visibilitychange", poll);   // catch up when the tab is shown again
+
     var cached = readCache();
-    if (cached) { render(cached); return; }
-    load().then(function (rows) {
-      // keep it only if every club is there, so a failed request is retried on the next page
-      if (rows.length === CLUBS.length && rows.every(function (r) { return r.game; })) writeCache(rows);
-      render(rows);
-    }).catch(function () { root.classList.add("ss-empty"); });
+    if (cached) { show(cached.rows, cached.t); poll(); return; }
+    reload().catch(function () { root.classList.add("ss-empty"); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
