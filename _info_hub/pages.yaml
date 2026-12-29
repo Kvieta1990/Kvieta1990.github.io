@@ -126,6 +126,10 @@ categories:
     icon: "games"
     description: "Small games to play in the browser."
     pages:
+      - title: "Camping"
+        url: "camp"
+        new_tab: true
+        description: "A real life simulation game with the camping fun."
       - title: "Plane Hunting"
         url: "plane_hunt"
         description: "Find the four hidden planes in as few shots as possible."
