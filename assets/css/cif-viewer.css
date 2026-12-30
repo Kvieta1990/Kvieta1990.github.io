@@ -25,7 +25,7 @@
 #cif-app .workspace{padding:16px clamp(12px,2.6vw,34px) 20px;display:flex;flex-direction:column;min-width:0}#cif-app .tools{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap}#cif-app .toolset{display:flex;gap:6px}#cif-app .toolset .button{height:34px}#cif-app .axis{min-width:33px;padding:0 8px;font-family:ui-monospace,monospace}#cif-app .counts{display:flex;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}#cif-app .counts b{color:var(--ink);font-variant-numeric:tabular-nums}
 #cif-app .viewport{height:clamp(480px,calc(100vh - 178px),1100px);position:relative;border:1px solid #ccdbe6;border-radius:12px;background:var(--ground);overflow:hidden;isolation:isolate}
 #cif-app .viewport canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cif-app .viewport canvas:active{cursor:grabbing}
-#cif-app .drop-label{display:none}#cif-app .viewport.drop::after{content:"Drop CIF to open";position:absolute;inset:0;display:grid;place-items:center;background:#e5f7fae8;border:2px dashed #29888a;color:#145963;font-weight:750;font-size:24px;pointer-events:none}
+#cif-app .drop-label{display:none}#cif-app .viewport.drop::after{content:"Drop CIF or mCIF to open";position:absolute;inset:0;display:grid;place-items:center;background:#e5f7fae8;border:2px dashed #29888a;color:#145963;font-weight:750;font-size:24px;pointer-events:none}
 #cif-app .under-view{display:flex;gap:8px 14px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:10px 2px 0}#cif-app .error{color:#ab3428;font-weight:650}#cif-app .selection{position:absolute;left:13px;bottom:13px;background:#ffffffec;border:1px solid #ccdbe6;border-radius:8px;padding:10px 36px 10px 12px;box-shadow:0 4px 15px #253a5513;font-size:14px;max-width:calc(100% - 26px - min(160px,34%))}#cif-app .selection p{margin:4px 0;color:var(--muted);overflow-wrap:anywhere}#cif-app .selection button{position:absolute;right:6px;top:6px;border:0;background:transparent;color:var(--muted);font-size:21px;line-height:1}
 
 /* The offline fonts are embedded below. */
@@ -337,6 +337,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #cif-app .projection{width:auto;height:34px;font-size:14px}
 #cif-app .range-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #cif-app .range-heading output{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Match the per-field reset controls in the data plotter. */
+#cif-app .reset-pair { display:flex; align-items:center; min-width:0; gap:3px }
+#cif-app .reset-pair > label, #cif-app .reset-pair > input[type=range] { flex:1; min-width:0 }
+#cif-app .reset-pair:has(.block-row, .color-row), #cif-app .repeats .reset-pair { align-items:flex-end }
+#cif-app .field-reset {
+  flex:0 0 24px; width:24px; height:26px; padding:0; border:0; border-radius:4px;
+  background:transparent; color:#476877; font:20px/1 Arial,sans-serif;
+}
+#cif-app .field-reset:enabled:is(:hover,:focus-visible) { background:#e6f3f6; color:#006b80 }
+#cif-app .field-reset:disabled { color:#aaa; cursor:default }
+#cif-app .reset-pair:has(.check) { margin-top:8px }
+#cif-app .reset-pair .check, #cif-app .bond-heading .reset-pair { margin-top:0 }
+#cif-app .check:has(input[checked]:checked, input:not([checked]):not(:checked)) + .field-reset { display:none }
+#cif-app .element-control .reset-pair { display:contents }
+#cif-app .element-control .field-reset { order:1 }
+#cif-app .repeats input { padding-inline:3px }
 #cif-app .pair-form{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;padding:14px 18px 10px;font:14px "Open Sans",Arial,sans-serif}
 #cif-app .pair-form label{display:grid;gap:4px;flex:1 1 112px}
 #cif-app .pair-form input,#cif-app .pair-form select{width:100%;min-width:0;height:34px;padding:4px 6px;border:1px solid #ccc;background:#fff;color:var(--ink)}
@@ -423,6 +439,44 @@ footer{display:none!important}
   .navbar-custom .navbar-brand-logo{margin-bottom:22px}
 }
 
+/* Keep the camera and measurement toolbars at full width. */
+#cif-app:not(.crystal-gallery) .workspace { container-type:inline-size }
+#cif-app .structure-view { display:grid; grid-template-columns:minmax(0,1fr) 206px; gap:12px; align-items:start }
+#cif-app .moment-panel {
+  font:14px/1.4 "Open Sans",Arial,sans-serif;
+  padding:14px; background:white; border:1px solid var(--line);
+  max-height:clamp(480px,calc(100vh - 280px),1100px); overflow:auto;
+}
+#cif-app .moment-panel h2 { font-size:15px; margin:0 0 10px }
+#cif-app #moment-controls { min-width:0; border:0; padding:0; margin:0 }
+#cif-app #moment-controls input[type=range] { width:100%; min-width:0 }
+#cif-app #moment-controls .range-heading { font-size:13px; flex-wrap:wrap; gap:4px }
+#cif-app #moment-controls .range-heading label { white-space:nowrap }
+#cif-app #moment-controls input[type=number] {
+  width:60px; padding:3px; border:1px solid #ccc; border-radius:2px;
+  font-variant-numeric:tabular-nums; color:var(--ink); text-align:right;
+}
+#cif-app #moment-controls input[type=number]:disabled { color:#777 }
+#cif-app #moment-controls input[type=color] { cursor:pointer; flex:none }
+#cif-app #moment-controls .color-row { overflow-wrap:anywhere }
+#cif-app .moment-panel:has(:disabled) { background:#f7f7f7; color:#777 }
+#cif-app #moment-controls:disabled .range { color:#777 }
+#cif-app #moment-colors:not(:empty), #cif-app #moment-waves:not(:empty) {
+  margin-top:14px; padding-top:10px; border-top:1px solid var(--line);
+}
+#cif-app #moment-waves { font-size:13px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+#cif-app #moment-waves div { margin-top:4px }
+#cif-app .group { overflow-wrap:anywhere }
+@container (max-width:580px) {
+  #cif-app .structure-view { grid-template-columns:minmax(0,1fr) }
+  #cif-app #moment-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px }
+  #cif-app #moment-controls .reset-pair:has(.check), #cif-app #moment-colors { grid-column:1/-1; margin:0 }
+  #cif-app #moment-controls .range { margin:0; align-self:end }
+  #cif-app #moment-colors { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px }
+}
+@container (max-width:380px) {
+  #cif-app #moment-controls .range-heading { flex-direction:column }
+}
 @media (max-width: 670px) {
   #cif-app header { height: auto; min-height: 62px; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
   #cif-app .brand h1 { font-size: 17px; }
@@ -433,7 +487,8 @@ footer{display:none!important}
   #cif-app .workspace { order: -1; padding-top: 12px; }
   #cif-app aside { border-right: 0; border-top: 1px solid var(--line); }
   #cif-app .structure { font-size: 21px; }
-  #cif-app .viewport { order: -2; height: 43vh; min-height: 310px; }
+  #cif-app .structure-view, #cif-app .viewport { order:-2 }
+  #cif-app .viewport { height: 43vh; min-height: 310px; }
   #cif-app .under-view { order: -1; margin-bottom: 10px; }
   #cif-app .under-view #message { order: 1; flex-basis: 100%; text-align: left; }
   #cif-app .toolset { max-width: 100%; gap: 4px; }

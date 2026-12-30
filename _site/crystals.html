@@ -399,10 +399,10 @@ if (chromeAgent) {
     </div>
     <div class="bond-actions">
      <button class="button primary" id="bond-save" type="submit">Update pair</button>
-     <button class="button" id="bond-reset" type="button">Reset</button>
+     <button class="button" id="bond-reset" type="button">Reset pairs</button>
     </div>
    </form>
-   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset restores automatic ranges for all pairs.</p>
+   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset pairs restores automatic ranges for all pairs.</p>
   </details>
   <div class="range">
    <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
@@ -479,12 +479,12 @@ if (chromeAgent) {
     </div>
     <p class="footnote">Mixed sites combine available ADPs by occupancy.</p>
    </div>
-   <label class="range">Normal sphere size <input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></label>
+   <div class="range"><label for="radius">Normal sphere size</label><input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></div>
   </section>
  </aside>
  <div class="workspace">
   <div class="tools">
-   <div class="toolset" aria-label="Camera controls"><button class="button" id="reset" type="button">Reset view</button>
+   <div class="toolset" aria-label="Camera controls"><button class="button" id="reset" type="button" title="Reset the camera and all visualization settings for this structure">Reset</button>
    <button class="button axis" data-axis="0" type="button" title="Look along the a axis">a</button>
    <button class="button axis" data-axis="1" type="button" title="Look along the b axis">b</button>
    <button class="button axis" data-axis="2" type="button" title="Look along the c axis">c</button>
@@ -509,13 +509,15 @@ if (chromeAgent) {
       <label title="Show at least two lattice planes to measure their angle"><input type="radio" name="pick-mode" value="plane" id="plane-mode" disabled>Plane</label>
     </fieldset>
     <output id="measure-result" aria-live="polite"></output>
-    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Reset</button>
+    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Clear</button>
   </div>
+  
   <div class="viewport" id="viewport">
    <div id="selection-box" hidden></div>
    <div id="hover-tip" class="hover-tip" hidden></div>
    <div id="selection" class="selection" hidden><button id="close-detail" type="button" aria-label="Clear selection">×</button><strong id="selected-label"></strong><p id="selected-mix"></p><p id="selected-coordinates">Fractional <span id="selected-frac"></span></p><p id="selected-plane" hidden></p></div>
   </div>
+  
   <div class="under-view"><span>Crystal viewer</span><span id="message" role="status"></span><span id="viewer-gestures">Drag to rotate · Scroll to zoom · Middle-drag to pan</span></div>
   <section id="gallery-features" tabindex="-1" aria-labelledby="gallery-feature-heading" hidden>
   <h2 id="gallery-feature-heading">Structural characteristics</h2>

@@ -26,7 +26,7 @@
   <meta name="author" content="Yuanpeng Zhang">
   
 
-  <meta name="description" content="View crystal structures in 3D, measure distances and angles, and compute g(r)">
+  <meta name="description" content="View CIF and mCIF crystal and magnetic structures in 3D, measure distances and angles, and compute g(r)">
 
   
 
@@ -99,7 +99,7 @@
   
   <meta property="og:site_name" content="Yuanpeng's Blog">
   <meta property="og:title" content="CIF Crystal Viewer">
-  <meta property="og:description" content="View crystal structures in 3D, measure distances and angles, and compute g(r)">
+  <meta property="og:description" content="View CIF and mCIF crystal and magnetic structures in 3D, measure distances and angles, and compute g(r)">
 
   
   <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
@@ -118,7 +118,7 @@
   <meta name="twitter:creator" content="@">
 
   <meta property="twitter:title" content="CIF Crystal Viewer">
-  <meta property="twitter:description" content="View crystal structures in 3D, measure distances and angles, and compute g(r)">
+  <meta property="twitter:description" content="View CIF and mCIF crystal and magnetic structures in 3D, measure distances and angles, and compute g(r)">
 
   
   <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
@@ -305,7 +305,7 @@ if (chromeAgent) {
           
             
               <hr class="small">
-              <span class="page-subheading">View crystal structures in 3D, measure distances and angles, and compute g(r)</span>
+              <span class="page-subheading">View CIF and mCIF crystal and magnetic structures in 3D, measure distances and angles, and compute g(r)</span>
             
           
 
@@ -338,8 +338,8 @@ if (chromeAgent) {
  <div class="head-buttons">
   <button class="button" id="example" type="button">Example</button>
   <button class="button primary" id="open" type="button">
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Open CIF</button>
-  <input type="file" id="file" accept=".cif,.mmcif,text/plain" hidden>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Open CIF / mCIF</button>
+  <input type="file" id="file" accept=".cif,.mcif,.mmcif,text/plain" hidden>
  </div>
  
 </header>
@@ -379,10 +379,10 @@ if (chromeAgent) {
     </div>
     <div class="bond-actions">
      <button class="button primary" id="bond-save" type="submit">Update pair</button>
-     <button class="button" id="bond-reset" type="button">Reset</button>
+     <button class="button" id="bond-reset" type="button">Reset pairs</button>
     </div>
    </form>
-   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset restores automatic ranges for all pairs.</p>
+   <p class="footnote" id="bond-help">Set both limits to 0 to hide this pair. Reset pairs restores automatic ranges for all pairs.</p>
   </details>
   <div class="range">
    <div class="range-heading"><label for="bond-thickness">Bond thickness</label><output id="bond-thickness-value" for="bond-thickness">0.134 Å</output></div>
@@ -459,12 +459,12 @@ if (chromeAgent) {
     </div>
     <p class="footnote">Mixed sites combine available ADPs by occupancy.</p>
    </div>
-   <label class="range">Normal sphere size <input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></label>
+   <div class="range"><label for="radius">Normal sphere size</label><input type="range" id="radius" min=".4" max="1.7" step=".05" value="0.8"></div>
   </section>
  </aside>
  <div class="workspace">
   <div class="tools">
-   <div class="toolset" aria-label="Camera controls"><button class="button" id="reset" type="button">Reset view</button>
+   <div class="toolset" aria-label="Camera controls"><button class="button" id="reset" type="button" title="Reset the camera and all visualization settings for this structure">Reset</button>
    <button class="button axis" data-axis="0" type="button" title="Look along the a axis">a</button>
    <button class="button axis" data-axis="1" type="button" title="Look along the b axis">b</button>
    <button class="button axis" data-axis="2" type="button" title="Look along the c axis">c</button>
@@ -489,13 +489,40 @@ if (chromeAgent) {
       <label title="Show at least two lattice planes to measure their angle"><input type="radio" name="pick-mode" value="plane" id="plane-mode" disabled>Plane</label>
     </fieldset>
     <output id="measure-result" aria-live="polite"></output>
-    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Reset</button>
+    <button class="button" type="button" id="clear-measure" title="Clear selections and measurements, restore hidden atoms and bonds, and undo manual bonds">Clear</button>
   </div>
+  <div class="structure-view">
   <div class="viewport" id="viewport">
    <div id="selection-box" hidden></div>
    <div id="hover-tip" class="hover-tip" hidden></div>
    <div id="selection" class="selection" hidden><button id="close-detail" type="button" aria-label="Clear selection">×</button><strong id="selected-label"></strong><p id="selected-mix"></p><p id="selected-coordinates">Fractional <span id="selected-frac"></span></p><p id="selected-plane" hidden></p></div>
   </div>
+  
+  <section class="moment-panel" aria-labelledby="moment-title">
+   <h2 id="moment-title">Magnetic moments</h2>
+   <fieldset id="moment-controls" aria-labelledby="moment-title" disabled>
+    <label class="check"><input type="checkbox" id="show-moments">Show arrows</label>
+    <div class="range">
+     <div class="range-heading" title="Arrow length from the atom surface to the tip per Bohr magneton">
+      <label for="moment-length">Unit length</label>
+      <label><input id="moment-length-value" type="number" aria-label="Unit length in ångströms per Bohr magneton" min=".01" max="6" step=".01" value="1.00"> Å/μB</label>
+     </div>
+     <input type="range" id="moment-length" min=".01" max="6" step=".01" value="1">
+    </div>
+    <div class="range">
+     <div class="range-heading" title="Shaft radius for all magnetic arrows">
+      <label for="moment-radius">Radius</label>
+      <label><input id="moment-radius-value" type="number" aria-label="Arrow radius in ångströms" min=".01" max=".30" step=".005" value=".085"> Å</label>
+     </div>
+     <input type="range" id="moment-radius" min=".01" max=".30" step=".005" value=".085">
+    </div>
+    <div id="moment-colors"></div>
+   </fieldset>
+   <p class="footnote" id="moment-status" role="status"></p>
+   <div id="moment-waves"></div>
+  </section>
+  </div>
+  
   <div class="under-view"><span>Crystal viewer</span><span id="message" role="status"></span><span id="viewer-gestures">Drag to rotate · Scroll to zoom · Middle-drag to pan</span></div>
   
  </div>
@@ -848,6 +875,8 @@ if (chromeAgent) {
 
   
     <script src="/assets/js/cif-viewer/plotly.min.js"></script>
+  
+    <script src="/assets/js/cif-viewer/magnetic.js"></script>
   
     <script src="/assets/js/cif-viewer/app.js"></script>
   
