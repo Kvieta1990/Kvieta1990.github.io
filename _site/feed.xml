@@ -12,6 +12,17 @@
     
     
       <item>
+        <title>Magnetic Symmetry, Superconductivity and Energy Gaps</title>
+        <description>
+          From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode - 
+          This post collects a series of notes that started from three simple questions – what are the different types of magnetic space groups, antiferromagnetic orderings, and superconductors? One question led to another, and the discussion went through how superconductivity is verified in experiment (and how it can be faked), why...
+        </description>
+        <pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate>
+        <link>http://localhost:4000/2026-12-30-magnetism_superconductivity/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026-12-30-magnetism_superconductivity/</guid>
+      </item>
+    
+      <item>
         <title>What topological altermagnets could be used for</title>
         <description>
           Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses - 
@@ -218,17 +229,6 @@
         <pubDate>Sat, 26 Sep 2026 00:00:00 -0500</pubDate>
         <link>http://localhost:4000/2026-09-26-notes_qhe/</link>
         <guid isPermaLink="true">http://localhost:4000/2026-09-26-notes_qhe/</guid>
-      </item>
-    
-      <item>
-        <title>Systematic Absences (Crystallography)</title>
-        <description>
-          
-          In reciprocal space, some certain combinations of \(hkl\) indices are not observable for certain types of structures. When the missing pattern of \(hkl\) is systematic, we call it systematic absence. For example, for body centered Bravais lattices (oI, tI and cI), only those \((hkl)\) reflections that satisfy the condition \(h...
-        </description>
-        <pubDate>Thu, 24 Sep 2026 00:00:00 -0500</pubDate>
-        <link>http://localhost:4000/2026-09-24-systematic_absences/</link>
-        <guid isPermaLink="true">http://localhost:4000/2026-09-24-systematic_absences/</guid>
       </item>
     
   </channel>

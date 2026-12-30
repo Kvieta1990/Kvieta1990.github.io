@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Magnetic Symmetry, Superconductivity and Energy Gaps</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Magnetic Symmetry, Superconductivity and Energy Gaps">
+  <meta property="og:description" content="From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode">
+
+  
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:author" content="Yuanpeng Zhang">
+  <meta property="og:article:published_time" content="2026-12-30T00:00:00-05:00">
+  <meta property="og:url" content="http://localhost:4000/2026-12-30-magnetism_superconductivity/">
+  <link rel="canonical" href="http://localhost:4000/2026-12-30-magnetism_superconductivity/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Magnetic Symmetry, Superconductivity and Energy Gaps">
+  <meta property="twitter:description" content="From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode">
+
+  
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home-crystal.svg"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  
+                    <a class="dropdown-item" href="/info">Exploration Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif">CIF Viewer</a>
+                    <a class="dropdown-item" href="/plotter">Data Plotter</a>
+                    <a class="dropdown-item" href="/crystals">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/structures">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="/camp">Camping</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt">Plane Hunting</a><a target="_blank" class="dropdown-item" href="/maze">Warm Maze</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results and next matches">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js?v=4" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="post-heading">
+						<h1>Magnetic Symmetry, Superconductivity and Energy Gaps</h1>
+          
+            
+              <h2 class="post-subheading">From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode</h2>
+            
+          
+
+          
+					<span class="post-meta">Posted on December 30, 2026, by Yuanpeng Zhang</span>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+
+<div class=" container-md ">
+  <div class="row">
+    <div class=" col-xl-8 col-lg-9 col-12 post-col-with-toc ">
+
+      
+
+      
+
+      <article role="main" class="blog-post">
+        <p>This post collects a series of notes that started from three simple questions – what are the different types of magnetic space groups, antiferromagnetic orderings, and superconductors? One question led to another, and the discussion went through how superconductivity is verified in experiment (and how it can be faked), why things levitate, where diamagnetism comes from, and finally what an energy gap really does to electrons.</p>
+
+<p>A single idea connects the first few topics: time reversal, \(\mathcal{T}\). A magnetic moment behaves like a tiny current loop, so running time backwards reverses the current and flips the moment, i.e., \(\mathcal{T}\mathbf{m} = -\mathbf{m}\). Magnetic space groups classify crystals by how they combine \(\mathcal{T}\) with ordinary symmetry. Antiferromagnets are among the spin patterns those groups describe. Superconductors are classified partly by whether their electron pairs keep or break \(\mathcal{T}\).</p>
+
+<h2 id="magnetic-space-groups">Magnetic space groups</h2>
+
+<p>Start from an ordinary space group \(G\) and ask how the “flip all spins” operation \(\mathcal{T}\) can enter. There are only four answers, giving 1651 groups in total [1].</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Construction</th>
+      <th>Count</th>
+      <th>Plain meaning</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>I (colorless)</td>
+      <td>\(M = G\)</td>
+      <td>230</td>
+      <td>The flip never appears, not even combined with something else</td>
+      <td>Hematite (\(\alpha\)-Fe<sub>2</sub>O<sub>3</sub>) at low temperature</td>
+    </tr>
+    <tr>
+      <td>II (grey)</td>
+      <td>\(M = G + \mathcal{T}G\)</td>
+      <td>230</td>
+      <td>The flip alone is a symmetry, so no moment can be ordered</td>
+      <td>Any nonmagnetic or paramagnetic crystal</td>
+    </tr>
+    <tr>
+      <td>III (black-white)</td>
+      <td>\(M = H + \mathcal{T}(G \setminus H)\)</td>
+      <td>674</td>
+      <td>The flip works only when paired with a rotation, a mirror or similar</td>
+      <td>MnF<sub>2</sub>, Cr<sub>2</sub>O<sub>3</sub></td>
+    </tr>
+    <tr>
+      <td>IV (black-white lattice)</td>
+      <td>\(M = G + \mathcal{T}\{E \vert \mathbf{t}_0\}G\)</td>
+      <td>517</td>
+      <td>The flip works when paired with a pure shift \(\mathbf{t}_0\)</td>
+      <td>NiO</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In type III, \(H\) is the half of \(G\) that works without a flip, and it keeps all the lattice translations. The figure below shows the idea for each type. In type III, neighboring atoms sit in differently oriented surroundings, so a shift alone cannot match them. In type IV, they are identical, so it can.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_01_msg_types.png"><img src="/assets/img/posts/sc_01_msg_types.png" width="800" /></a></p>
+
+<p>The type matters for physical properties. For types II and IV, the magnetic point group contains \(\mathcal{T}\) itself, which forbids a net moment and a spontaneous anomalous Hall effect. Types I and III can allow both, depending on the remaining symmetry.</p>
+
+<p><strong>Hematite’s type I magnetic space group</strong></p>
+
+<p>It may sound strange that a group without any spin flip can describe an antiferromagnet. Hematite is a clean example. Below the Morin transition at around 250–265 K, the Fe moments point along the \(c\) axis [2], and the magnetic space group is \(R\bar{3}c\) (No. 167.103 in the Belov–Neronova–Smirnova notation), the same as the crystal space group.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_02_hematite.png"><img src="/assets/img/posts/sc_02_hematite.png" width="800" /></a></p>
+
+<p>The key is that a moment is an axial vector (again, like a current loop), so it transforms differently from an ordinary arrow. For a moment \(m_z\) along \(c\),</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operation in \(R\bar{3}c\)</th>
+      <th>Atom goes from \(z\) to</th>
+      <th>Effect on \(m_z\)</th>
+      <th>Spin found there</th>
+      <th>Match?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Threefold axis along \(c\)</td>
+      <td>\(z\)</td>
+      <td>Unchanged</td>
+      <td>Same</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Inversion \(\bar{1}\)</td>
+      <td>\(-z\) (0.355 → 0.645)</td>
+      <td>Unchanged</td>
+      <td>Same</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>\(c\)-glide</td>
+      <td>\(z + \tfrac12\) (0.355 → 0.855)</td>
+      <td>Reversed</td>
+      <td>Opposite</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Twofold axis perpendicular to \(c\)</td>
+      <td>\(\tfrac12 - z\) (0.355 → 0.145)</td>
+      <td>Reversed</td>
+      <td>Opposite</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>So, the glide and the twofold axis flip the moment by themselves, creating the up/down pattern without needing \(\mathcal{T}\).</p>
+
+<p>Cr<sub>2</sub>O<sub>3</sub> has the same crystal structure but a different order, down-up-down-up along \(c\). Atoms related by inversion now carry opposite spins. Inversion leaves \(m_z\) unchanged, so it fails alone and must be paired with \(\mathcal{T}\). The same happens with the glide, giving the type III group \(R\bar{3}^{\prime}c^{\prime}\). That broken inversion is what allows the linear magnetoelectric effect in Cr<sub>2</sub>O<sub>3</sub>, which \(R\bar{3}c\) forbids for hematite.</p>
+
+<p>Two things to note. First, the group depends on the moment direction. Above the Morin transition, the moments of hematite turn into the basal plane, which breaks the threefold axis, lowers the symmetry to monoclinic, and allows the small canting behind its weak ferromagnetism. Second, type I does not guarantee a net moment. In the low-temperature phase, the twofold axes cancel any net moment along \(c\) and the threefold axis cancels any in the plane. The same symmetry rules out a spontaneous anomalous Hall effect.</p>
+
+<h2 id="antiferromagnetic-ordering">Antiferromagnetic ordering</h2>
+
+<p>In an antiferromagnet, neighboring moments prefer to point opposite ways, so they cancel overall. With the convention</p>
+
+\[\mathcal{H} = \sum_{\langle ij \rangle} J_{ij}\, \mathbf{S}_i \cdot \mathbf{S}_j,\]
+
+<p>a positive \(J\) favors antiparallel neighbors. The pattern is labeled by a propagation vector \(\mathbf{k}\), which tells how the moment changes from cell to cell. For simple up/down patterns,</p>
+
+\[\mathbf{m}(\mathbf{R}) = \mathbf{m}_0 \cos(2\pi\, \mathbf{k} \cdot \mathbf{R}).\]
+
+<p>On a simple cubic lattice, the most common collinear patterns are,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Within a plane</th>
+      <th>Between planes</th>
+      <th>\(\mathbf{k}\)</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>Parallel</td>
+      <td>Antiparallel</td>
+      <td>\((0, 0, \tfrac12)\)</td>
+      <td>LaMnO<sub>3</sub></td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>Antiparallel</td>
+      <td>Parallel (chains)</td>
+      <td>\((\tfrac12, \tfrac12, 0)\)</td>
+      <td>LaVO<sub>3</sub></td>
+    </tr>
+    <tr>
+      <td>G</td>
+      <td>Antiparallel</td>
+      <td>Antiparallel</td>
+      <td>\((\tfrac12, \tfrac12, \tfrac12)\)</td>
+      <td>LaFeO<sub>3</sub></td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center"><a href="/assets/img/posts/sc_03_afm_patterns.png"><img src="/assets/img/posts/sc_03_afm_patterns.png" width="800" /></a></p>
+
+<p>:::info
+Why the names A, C and G? The letters are just catalog labels and do not stand for any words. In 1955, Wollan and Koehler at Oak Ridge used neutron diffraction to study the La<sub>1-x</sub>Ca<sub>x</sub>MnO<sub>3</sub> series and labeled the possible spin arrangements alphabetically, A through G [3]. B is the ferromagnetic one, usually just called FM (or F-type) today. E is a zigzag pattern, seen in HoMnO<sub>3</sub>, and CE is a mix of C and E blocks, seen in half-doped manganites such as La<sub>0.5</sub>Ca<sub>0.5</sub>MnO<sub>3</sub>. One way to remember the main three is to count how many of the six nearest neighbors are antiparallel – A has 2, C has 4 and G has 6. The later the letter, the more antiferromagnetic the pattern.
+:::</p>
+
+<p>Beyond these, there are a few other families. In <strong>noncollinear</strong> order, e.g., on triangles, three spins cannot all be antiparallel (frustration), so they often settle at 120° to each other, as in Mn<sub>3</sub>Sn. In <strong>spiral or incommensurate</strong> order, the moments rotate, or change size, with a period that does not fit the lattice. The spin-density wave in chromium is a classic case. <strong>Altermagnets</strong> are collinear with zero net moment (without spin–orbit coupling), but the opposite sublattices are linked by a rotation or a mirror, not by a shift or inversion. The electron bands are therefore spin-split, as in MnTe and CrSb [4].</p>
+
+<p><strong>Cell choice and the propagation vector</strong></p>
+
+<p>The \(\mathbf{k}\) values in the table above refer to the simple (pseudo)cubic cell. In the real LaMnO<sub>3</sub> and LaFeO<sub>3</sub>, the very same A- and G-type orders have \(\mathbf{k} = 0\). The spins are the same in both descriptions. What changes is the size of the box they are measured against, since \(\mathbf{k}\) only tells how the spin changes in stepping from one cell to the next.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_04_k_cell_choice.png"><img src="/assets/img/posts/sc_04_k_cell_choice.png" width="800" /></a></p>
+
+<p>In the ideal cubic case (top row), all the atoms are equivalent and the cell holds one magnetic atom. Step one cell over and the spin flips, so two steps are needed to get back to the start, meaning \(k = \tfrac12\). In the real perovskite (bottom row), the oxygen octahedra tilt in alternating directions, so neighboring atoms are no longer equivalent. The crystal itself needs a bigger cell, even before considering spins. That cell already holds both an up and a down spin, so stepping one cell over changes nothing, and \(k = 0\).</p>
+
+<p>The same thing happens in three dimensions. The real cell axes are combinations of the simple cubic ones,</p>
+
+\[\mathbf{a} = \mathbf{a}_1 + \mathbf{a}_2, \qquad \mathbf{b} = -\mathbf{a}_1 + \mathbf{a}_2, \qquad \mathbf{c} = 2\mathbf{a}_3.\]
+
+<p>For G-type order with \(\mathbf{k} = (\tfrac12, \tfrac12, \tfrac12)\), the components along the new axes are</p>
+
+\[k_a = \tfrac12 + \tfrac12 = 1, \qquad k_b = -\tfrac12 + \tfrac12 = 0, \qquad k_c = 2 \times \tfrac12 = 1.\]
+
+<p>All are whole numbers, meaning a whole number of spin cycles per cell, which is the same as \(\mathbf{k} = (0,0,0)\). In the same way, the A-type \((0,0,\tfrac12)\) becomes \((0,0,1)\), also equivalent to 0. So, \(\mathbf{k} = 0\) does not mean “ferromagnetic”. It means that every crystal cell has the same spin arrangement, and that arrangement can be up/down inside the cell.</p>
+
+<p>This also links back to the magnetic space groups. For a simple up/down antiferromagnet with a nonzero \(\mathbf{k}\) (e.g., \(\tfrac12\)), the magnetic cell is larger than the crystal cell and a lattice shift can undo the flip. This gives type IV, and new magnetic Bragg peaks appear in neutron diffraction. When \(\mathbf{k} = 0\), no such shift exists. The group is type I or III, and the magnetic intensity falls on reciprocal-lattice points of the original cell. Mn<sub>3</sub>Sn is an example of the latter. It has \(\mathbf{k} = 0\) and a type III group. Its moments almost completely cancel, yet the symmetry allows a large anomalous Hall effect [5].</p>
+
+<p>:::info
+Magnetic space groups rotate spin and lattice together, as spin–orbit coupling requires. Altermagnets are usually classified with spin space groups instead, which let the two rotate separately.
+:::</p>
+
+<h2 id="types-of-superconductors">Types of superconductors</h2>
+
+<p>In a superconductor, electrons bind into Cooper pairs that move together without resistance and push magnetic field out (the Meissner effect). There are three common ways to sort them [6].</p>
+
+<p><strong>By response to a magnetic field.</strong> Compare how far a field leaks in (the penetration depth \(\lambda\)) with the length over which the superconducting state can change (the coherence length \(\xi\)),</p>
+
+\[\kappa = \frac{\lambda}{\xi}, \qquad \text{type I: } \kappa &lt; \frac{1}{\sqrt{2}}, \qquad \text{type II: } \kappa &gt; \frac{1}{\sqrt{2}}.\]
+
+<p>Type I (Pb, Al, Sn) expels the field completely, then loses superconductivity abruptly at the critical field \(H_c\). Type II (Nb, Nb<sub>3</sub>Sn, cuprates) lets the field in gradually between \(H_{c1}\) and \(H_{c2}\), as thin tubes called vortices, each carrying one flux quantum, \(\Phi_0 = h/2e\).</p>
+
+<p align="center"><a href="/assets/img/posts/sc_05_type_i_ii_phase.png"><img src="/assets/img/posts/sc_05_type_i_ii_phase.png" width="800" /></a></p>
+
+<p><strong>By pair symmetry.</strong> The total wavefunction of the two electrons must be antisymmetric, so in the simplest case the spin and the orbital shape are linked,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pairing</th>
+      <th>Spin</th>
+      <th>Energy gap</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(s\)-wave</td>
+      <td>Singlet</td>
+      <td>Nonzero everywhere</td>
+      <td>Al, Nb</td>
+    </tr>
+    <tr>
+      <td>\(d\)-wave</td>
+      <td>Singlet</td>
+      <td>\(\Delta_{\mathbf{k}} \propto \cos k_x a - \cos k_y a\), zero along lines</td>
+      <td>Cuprates</td>
+    </tr>
+    <tr>
+      <td>\(p\)-wave or \(f\)-wave</td>
+      <td>Triplet</td>
+      <td>Often has zeros</td>
+      <td>UTe<sub>2</sub> (candidate)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>By what glues the pairs.</strong> In conventional superconductors, it is lattice vibrations (Nb, MgB<sub>2</sub> at 39 K, high-pressure hydrides). In unconventional ones, such as the cuprates, iron-based and heavy-fermion materials, it is widely thought to be linked to spin fluctuations, though this is not settled. Many of these sit right next to an antiferromagnetic phase. The undoped parent compound of a cuprate, for example, is an antiferromagnetic insulator. Adding charge carriers suppresses that order, and superconductivity then appears.</p>
+
+<h2 id="superconductivity-and-magnetic-order">Superconductivity and magnetic order</h2>
+
+<p>It is tempting to say that superconductivity is incompatible with magnetic order, and that only the unconventional ones are the exception. This is only partly right.</p>
+
+<p>A conventional pair joins two electrons that are time-reversed partners, \((\mathbf{k}\uparrow, -\mathbf{k}\downarrow)\). Magnetism can break the pair in three ways. A uniform field or a ferromagnetic exchange favors one spin direction, while a singlet pair needs one of each. For a simple weak-coupling superconductor, the pair breaks above roughly \(\mu_0 H_P\,[\mathrm{T}] \approx 1.84\, T_c\,[\mathrm{K}]\), and exchange fields in ferromagnets can be far larger than this. A field also bends the paths of the two electrons in opposite directions. Finally, scattered magnetic impurities flip one electron and not the other, and about 1% of them can be enough to kill superconductivity.</p>
+
+<p>Antiferromagnetism is gentler because a Cooper pair is large. The pair size \(\xi\) is often tens to hundreds of ångströms, so the up and down moments average out.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_06_pair_averaging.png"><img src="/assets/img/posts/sc_06_pair_averaging.png" width="800" /></a></p>
+
+<p>Symmetry says the same thing. In a type IV antiferromagnet, time reversal plus a lattice shift is still a symmetry, so each electron still has an equal-energy partner to pair with. In practice, coexistence is found on both sides [7, 8],</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Superconductor</th>
+      <th>With antiferromagnetism</th>
+      <th>With ferromagnetism</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Conventional</td>
+      <td>Yes: ErNi<sub>2</sub>B<sub>2</sub>C, some RRh<sub>4</sub>B<sub>4</sub> and RMo<sub>6</sub>S<sub>8</sub> compounds (R = rare earth)</td>
+      <td>Rarely. In ErRh<sub>4</sub>B<sub>4</sub>, ferromagnetism destroys superconductivity on cooling</td>
+    </tr>
+    <tr>
+      <td>Unconventional</td>
+      <td>Yes: UPd<sub>2</sub>Al<sub>3</sub>, CeRhIn<sub>5</sub> under pressure, some doped BaFe<sub>2</sub>As<sub>2</sub></td>
+      <td>Yes: UGe<sub>2</sub>, URhGe, UCoGe</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In the conventional cases, the magnetism comes from localized rare-earth \(4f\) electrons while other electrons form the pairs, so the two barely disturb each other. In the uranium ferromagnets, the pairs are thought to be spin-triplet (\(\uparrow\uparrow\)), which exchange does not pull apart.</p>
+
+<p>What is special about unconventional superconductors is that magnetism is not just tolerated. Its <em>fluctuations</em> are widely thought to help form the pairs. Static order still often competes, because both want the same electrons, which is why superconductivity is typically strongest where the magnetic order has been weakened by doping or pressure. So, a better rule is that uniform magnetism is usually incompatible with spin-singlet pairs, while antiferromagnetism can coexist with either kind of superconductor.</p>
+
+<h2 id="experimental-signatures">Experimental signatures</h2>
+
+<p><strong>Resistance.</strong> Below \(T_c\), the resistance drops sharply to zero within the noise, not just to a small value. It is measured with four contacts, two carrying the current and two reading the voltage, so the contact resistance drops out. Applying a magnetic field should shift the drop to lower temperature.</p>
+
+<p><strong>Meissner effect.</strong> The sample pushes the magnetic field out of its interior,</p>
+
+\[\mathbf{B} = \mu_0(\mathbf{H} + \mathbf{M}) = 0 \;\Rightarrow\; \chi = \frac{M}{H} = -1 \ \text{(SI, by volume)}.\]
+
+<p>This value is enormous. Pyrolytic graphite, one of the strongest ordinary diamagnets, reaches only about \(-4 \times 10^{-4}\).</p>
+
+<p>The susceptibility is measured in two ways. For zero-field cooled (ZFC), cool first, then apply the field. This shows <em>shielding</em>, meaning the field is kept out. For field cooled (FC), apply the field, then cool. This shows <em>expulsion</em>, which is the true Meissner effect. The FC signal is often weaker because some vortices get stuck (pinned) inside. The sketch below shows both signatures for a typical type II sample.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_07_signatures.png"><img src="/assets/img/posts/sc_07_signatures.png" width="800" /></a></p>
+
+<p><strong>Why zero resistance isn’t enough</strong></p>
+
+<p>Say, there is a “perfect conductor”, a metal with zero resistance but no superconductivity. Faraday’s law says the field inside it cannot change,</p>
+
+\[\mathbf{E} = 0 \;\Rightarrow\; \frac{\partial \mathbf{B}}{\partial t} = -\nabla \times \mathbf{E} = 0.\]
+
+<p>It would keep out a field applied after cooling, but it would trap a field that was already there. A superconductor actively throws it out. So, field expulsion on cooling is the more telling test.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_08_perfect_conductor.png"><img src="/assets/img/posts/sc_08_perfect_conductor.png" width="800" /></a></p>
+
+<p><strong>Type I and type II phase diagrams</strong></p>
+
+<p>For resistance, both types drop to zero. In a type II material, the resistance is also zero in the vortex region, as long as the vortices are held in place. If the current pushes them so that they move, a small resistance returns.</p>
+
+<p>For susceptibility, \(\chi = -1\) belongs to the Meissner region only. In the vortex region, some field gets inside, so the signal is weaker and shrinks to zero at \(H_{c2}\). This is why the test is done in a tiny field (around 1 mT), which keeps the sample in the Meissner region. One catch is that \(H_{c1}\) shrinks to zero at \(T_c\). A type II sample cooled in a field therefore passes through the vortex region first and some vortices get stuck, which is what weakens the FC curve. In a clean type I sample, ZFC and FC are nearly the same.</p>
+
+<p>To tell the two types apart, one can sweep the field at a fixed temperature below \(T_c\). In this case it is common to plot \(-M\), i.e., how strongly the sample pushes back, instead of \(\chi\). The two are directly linked through \(\chi = M/H\), with \(\chi\) being the response per unit of applied field.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_10_field_sweep.png"><img src="/assets/img/posts/sc_10_field_sweep.png" width="800" /></a></p>
+
+<p>Type I rises in a straight line and jumps to normal at \(H_c\). Type II follows the same line up to \(H_{c1}\) and then weakens gradually up to \(H_{c2}\). The right panel shows the same type II data plotted as \(\chi\). Take some made-up numbers with \(H_{c1} = 10\) and \(H_{c2} = 50\),</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Applied field \(H\)</th>
+      <th>Response \(M\)</th>
+      <th>\(\chi = M/H\)</th>
+      <th>What is happening</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5</td>
+      <td>\(-5\)</td>
+      <td>\(-1\)</td>
+      <td>Meissner: all the field is expelled</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>\(-10\)</td>
+      <td>\(-1\)</td>
+      <td>Meissner: still all of it, just more to push back</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>\(-4\)</td>
+      <td>\(-0.2\)</td>
+      <td>Vortex state: most of the field gets in</td>
+    </tr>
+    <tr>
+      <td>50</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Normal: no expulsion</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In the Meissner region, \(M\) keeps growing because there is more field to push out, but the fraction pushed out stays at 100%. That is why \(-M\) is a sloped line while \(\chi\) is a flat line at \(-1\).</p>
+
+<p>:::info
+The temperature sweep and the field sweep answer different questions. In the former, the field is fixed at a tiny value, so \(\chi\) and \(M\) have the same shape, and \(\chi\) is handy because it can be compared directly with \(-1\). It tells whether the sample is superconducting and what \(T_c\) is. In the latter, the temperature is fixed and \(M\) is the usual choice, since it is what the instrument measures and the type I and type II curves look clearly different.
+:::</p>
+
+<h2 id="false-positives">False positives</h2>
+
+<p><strong>Resistance</strong></p>
+
+<p><strong>A sharp drop that is not zero.</strong> A structural or electronic transition can cut the resistance by orders of magnitude. LK-99 in 2023 is the well-known example. Its sharp drop was traced to an impurity, Cu<sub>2</sub>S, which goes through a first-order structural transition at around 400 K with a resistivity drop of its own [9].</p>
+
+<p><strong>Bad contacts or uneven current flow.</strong> In a cracked, mixed or strongly anisotropic sample, the current may bypass the voltage contacts. They then read zero, or even negative, while the sample is still resistive.</p>
+
+<p><strong>Below the noise floor.</strong> With 1 mA and 10 nV of noise, anything under \(10\ \text{nV}/1\ \text{mA} = 10\ \mu\Omega\) looks like zero. A thick piece of ordinary copper would pass. The upper limit on the resistivity should always be quoted and compared with a good metal.</p>
+
+<p><strong>A thin superconducting thread.</strong> One continuous filament of an impurity can short the whole sample. The zero is real, but it does not belong to the main phase.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_09_lookalikes.png"><img src="/assets/img/posts/sc_09_lookalikes.png" width="800" /></a></p>
+
+<p><strong>Magnetization</strong></p>
+
+<p><strong>A negative but tiny signal.</strong> Ordinary diamagnetism is negative too. The signal needs to be converted to volume susceptibility and compared with \(-1\).</p>
+
+<p><strong>Trapped field in the magnet.</strong> The “magnet” here is the coil of the measuring instrument, not the sample. After running at high field, the coil keeps a little leftover field even when the display says 0. Say, the true field is \(-0.2\) mT when the sample is cooled in what is believed to be zero field. A bit of ferromagnetic impurity orders on cooling, and its moment locks downward along that hidden field. Then a field of \(+1\) mT is applied upward for the measurement. If that is too weak to flip the impurity, its moment stays down, and</p>
+
+\[\chi = \frac{M}{H} = \frac{\text{negative}}{\text{positive}} = \text{negative}.\]
+
+<p>It looks like a superconductor, but it is a ferromagnet pointing the wrong way.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_14_trapped_field.png"><img src="/assets/img/posts/sc_14_trapped_field.png" width="800" /></a></p>
+
+<p>A superconductor would give the same picture as the right panel, but for a different reason. Its moment is a response to the applied field, while the moment of the impurity is left over from cooling. The simple check is to measure again with the field reversed. The superconductor always opposes the field, so its moment reverses too and \(\chi\) stays negative. The locked impurity stays put, now pointing along the field, and \(\chi\) becomes positive, which exposes the fake.</p>
+
+<p><strong>Small impurities.</strong> The sample may contain a little of a different, already known superconductor. For example, crystals are often grown in molten tin, and some tin stays stuck to them. Tin superconducts below 3.7 K, so a drop at 3.7 K may only be the leftover tin. A transition sitting right on a known one is suspicious – Sn (3.7 K), Pb (7.2 K), Nb (9.3 K) or NbN (about 16 K). The size helps too. If tin fills 1% of the volume, the signal is roughly \(\chi \approx -0.01\), not \(-1\) (more if the tin coats the crystal and shields what is inside). Oxygen is a different case. It is not a superconductor, but if air leaks into the sample chamber, the oxygen freezes at about 54 K. It is magnetic, so it makes a bump or a step near 50 K that can be mistaken for a transition in the sample.</p>
+
+<p><strong>Background subtraction.</strong> A diamond anvil cell squeezes a sample between two diamonds to reach enormous pressure. The sample is a speck thinner than a hair, while the cell around it weighs grams. The instrument measures both together,</p>
+
+\[M_{\text{measured}} = M_{\text{cell}} + M_{\text{sample}}.\]
+
+<p>It is like finding the weight of a captain by weighing the ship with and without the captain. With made-up units,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Above \(T_c\)</th>
+      <th>Below \(T_c\)</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Real superconductor: total signal</td>
+      <td>1000</td>
+      <td>999</td>
+      <td>\(-1\) from the sample</td>
+    </tr>
+    <tr>
+      <td>No superconductor, but the cell drifts by 0.1%</td>
+      <td>1000</td>
+      <td>999</td>
+      <td>\(-1\), fake</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The two look identical, and the answer depends entirely on what is assumed for the cell. The 2020 room-temperature claim in a carbon–sulfur–hydrogen compound was retracted in 2022 over this issue, since the background had been subtracted with a non-standard procedure that the paper did not explain [10]. The good practice is to measure the empty cell separately and to publish the raw data as well as the subtracted data.</p>
+
+<p><strong>Sample shape.</strong> A superconductor pushes field lines out, and they have to go around it. They bunch up at its sides, so the field there is stronger than the applied one. The sample responds to that stronger field, but the result is divided by the weaker applied one, so the answer comes out too big. The demagnetization factor \(N\) (from 0 to 1) says how much the shape gets in the way of the field. For a perfect superconductor,</p>
+
+\[H_{\text{actual}} = \frac{H_{\text{applied}}}{1 - N}, \qquad \chi_{\text{meas}} = \frac{-1}{1 - N}.\]
+
+<p align="center"><a href="/assets/img/posts/sc_15_sample_shape.png"><img src="/assets/img/posts/sc_15_sample_shape.png" width="800" /></a></p>
+
+<p>All three samples in the figure are equally perfect superconductors. The correction simply undoes the effect,</p>
+
+\[\chi = \frac{\chi_{\text{meas}}}{1 - N\chi_{\text{meas}}}.\]
+
+<p>For the sphere, a measured \(-1.5\) is really \(-1\), and for the plate, \(-10/(1 + 0.9 \times 10) = -1\). Without the correction, one can report a “shielding fraction” of 150%. Or, if only 10% of the sample is superconducting, in the form of thin plates lying across the field, each plate reads about \(-10\) and the average over the whole sample looks like full shielding. An easy way to reduce the problem is to lay flat samples parallel to the field so that \(N\) is close to 0.</p>
+
+<p><strong>Reading the volume fraction.</strong> ZFC can overestimate it, because a thin superconducting shell shields everything inside. FC can underestimate it, because of pinned vortices. So, a small FC signal alone does not rule out bulk superconductivity.</p>
+
+<p><strong>Checklist</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>What to look for</th>
+      <th>What it rules out</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Four-probe resistance</td>
+      <td>Zero within a stated limit, in several contact layouts</td>
+      <td>Bad contacts, structural transitions</td>
+    </tr>
+    <tr>
+      <td>Applied field and current</td>
+      <td>\(T_c\) falls as either one increases</td>
+      <td>Most non-superconducting transitions</td>
+    </tr>
+    <tr>
+      <td>ZFC and FC susceptibility</td>
+      <td>Both diamagnetic below the same \(T_c\), with a large shielding fraction</td>
+      <td>Filaments, tiny impurities</td>
+    </tr>
+    <tr>
+      <td>Heat capacity</td>
+      <td>A jump at \(T_c\), about \(\Delta C / \gamma T_c = 1.43\) in the weak-coupling Bardeen–Cooper–Schrieffer (BCS) theory</td>
+      <td>Filaments and surface layers</td>
+    </tr>
+    <tr>
+      <td>Diffraction vs. temperature</td>
+      <td>Known phases, no structural change that explains the drop</td>
+      <td>Mistakes of the LK-99 kind</td>
+    </tr>
+    <tr>
+      <td>Reproducibility</td>
+      <td>Several samples, other labs, raw data shared</td>
+      <td>Processing errors, one-off artifacts</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Heat capacity is especially valuable because it counts the whole sample. A 1% impurity gives only about 1% of the jump. It is hard to measure in high-pressure cells, which is one reason those claims are so often debated. In short, zero resistance shows that <em>some</em> continuous path superconducts. A large Meissner signal together with a heat-capacity jump shows that <em>the material itself</em> does.</p>
+
+<h2 id="levitation">Levitation</h2>
+
+<p>A superconductor can levitate in two different ways. In <strong>Meissner repulsion</strong>, it refuses to let the field of the magnet in, so the field lines are squeezed between them and push the two apart. Over a flat surface this is slippery, and the magnet tends to slide off sideways. In <strong>flux pinning</strong> (type II only), some field passes through as vortices, which get stuck on defects, and the superconductor is locked in place.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_11_levitation.png"><img src="/assets/img/posts/sc_11_levitation.png" width="800" /></a></p>
+
+<p><strong>Hanging below a magnet</strong></p>
+
+<p>With flux pinning, a superconductor can even hang <em>below</em> a magnet, with an air gap and nothing touching. Inside a vortex, superconductivity is destroyed, which costs energy. A defect is a spot where the material is already non-superconducting, so a vortex sitting there destroys nothing extra. It is like a ball resting in a dip. The field of the magnet gets weaker with distance, so if the superconductor moves closer or farther, the amount of field through it has to change and vortices must climb out of their dips. That costs energy, and the superconductor resists the move in either direction.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_12_pinning_forces.png"><img src="/assets/img/posts/sc_12_pinning_forces.png" width="800" /></a></p>
+
+<p>It behaves as if held by an invisible spring. Push it closer and it pushes back, pull it away and it pulls back. That pull is what holds it up against gravity. Meissner repulsion alone could never do this, because it can only push. In practice, the superconductor is held near the magnet while being cooled. The vortices freeze in for that position, which becomes its resting height.</p>
+
+<p><strong>Partial levitation and graphite</strong></p>
+
+<p>The LK-99 videos showed something else, a flake with one edge up and one edge still touching the magnet. This was reproduced and explained by soft ferromagnetism together with the flat shape of the fragments [11]. A flat ferromagnetic flake prefers to be magnetized along its length, while the field above the magnet points up. So, the flake tries to stand up like a compass needle, and gravity pulls the raised end back down. It is a balance of torques (turning effects) rather than of upward and downward forces,</p>
+
+\[\underbrace{mB\sin\phi}_{\text{magnetic: turns it upright}} = \underbrace{Mg\,\frac{L}{2}\cos\theta}_{\text{gravity: turns it flat}},\]
+
+<p>where \(m\) is the magnetic moment of the flake, \(\phi\) the angle between \(m\) and the field \(B\), \(M\) the mass, \(L\) the length, and \(\theta\) the tilt above the surface. Overall, the magnet is actually attracting the flake. The touching edge is pressed against the magnet and acts as a hinge. That is why it matters that one edge always touched – the flake was tilted, not floated.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_13_flake_graphite.png"><img src="/assets/img/posts/sc_13_flake_graphite.png" width="800" /></a></p>
+
+<p>Even full floating is not a proof, since a thin piece of graphite floats over strong magnets at room temperature. Graphite is diamagnetic, so it is pushed toward weaker field, which means up and away from the magnet. It floats where the push equals its weight [12],</p>
+
+\[\frac{\vert\chi\vert}{\mu_0}\, B\,\frac{dB}{dz} = \rho g.\]
+
+<p>For graphite (\(\vert\chi\vert \approx 4.5 \times 10^{-4}\), \(\rho \approx 2200\ \text{kg/m}^3\)), this needs \(B\,dB/dz \approx 60\ \text{T}^2/\text{m}\). Small neodymium magnets reach that very close to their surface, so the piece must be thin to sit entirely in that zone, and it floats only about a millimeter up.</p>
+
+<h2 id="origins-of-diamagnetism">Origins of diamagnetism</h2>
+
+<p><strong>Weak magnetic repulsion</strong></p>
+
+<p>Is a diamagnet pushed away by the same mechanism as a superconductor? Yes, only far weaker. In both cases, the field of the magnet sets up currents in the material, and those currents make their own field pointing the opposite way. The difference is how much of the field they cancel,</p>
+
+\[B_{\text{inside}} = \mu_0 (1 + \chi) H.\]
+
+<p>For a superconductor (\(\chi = -1\)), all the field is pushed out. For graphite, about 99.95% of the field still goes through. So, the lines are pushed out and crowd together outside in both cases, only very slightly for graphite. The figure below exaggerates the graphite effect hugely.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_16_diamagnet_expulsion.png"><img src="/assets/img/posts/sc_16_diamagnet_expulsion.png" width="800" /></a></p>
+
+<p>For a small, weakly diamagnetic piece of volume \(V\), the force is</p>
+
+\[F = \frac{\chi V}{\mu_0}\, B\, \frac{dB}{dz}.\]
+
+<p>Because \(\chi\) is negative, the force points away from the magnet. Because it is tiny, graphite needs a strong, rapidly changing field and a thin, light piece to float.</p>
+
+<p>As for where the currents are, a superconductor has one large current running around the surface. In an ordinary diamagnet, one can picture many tiny loops throughout the material. Neighboring loops cancel where they meet, because their currents run in opposite directions there. Only the outer edges are left over, which adds up to a weak surface current, just like that of the superconductor.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_17_current_loops.png"><img src="/assets/img/posts/sc_17_current_loops.png" width="800" /></a></p>
+
+<p>:::info
+The arrows show the conventional current, i.e., the direction in which positive charge would flow. Electrons are negative, so they move the opposite way, counterclockwise in the figure. The figure is viewed <em>facing</em> the field, with the applied field coming out of the screen toward the viewer. Looking along the field instead, the same current would appear counterclockwise, just as the hands of a glass clock seem to turn backwards when watched from behind.
+:::</p>
+
+<p>The direction can be checked with the right-hand rule. Curl the right-hand fingers along the clockwise current and the thumb points into the screen, opposite to the applied field.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_18_opposing_field.png"><img src="/assets/img/posts/sc_18_opposing_field.png" width="800" /></a></p>
+
+<p>In a diamagnet, this cancels only a tiny part of the applied field. In a superconductor, the current grows until the cancellation is complete inside, apart from a thin surface layer (the penetration depth \(\lambda\), often around 100 nm). Just outside, the field gets stronger. Magnetic field lines always form closed loops, so the field of the current that goes into the screen inside the sample has to come back out around it, where it adds to the applied field. That is the crowding of field lines that pushes against the magnet. If the current ran the other way, its field would add to the applied one inside. This is what happens in a paramagnet or a ferromagnet, which are pulled toward a magnet instead.</p>
+
+<p><strong>Quantum origins</strong></p>
+
+<p>Diamagnetism is a quantum effect. Classically, one might imagine the field simply bending electrons into small loops. But a magnetic force always acts sideways to the motion, so it does no work and does not change the energy of the electrons. In thermal equilibrium, classical physics then predicts that the bulk loops are exactly cancelled by electrons bouncing along the edges. This is the Bohr–van Leeuwen theorem – classically, there is no equilibrium magnetism of any kind [13].</p>
+
+<p>In quantum mechanics, an electron in an atom is a spread-out wave with a fixed lowest-energy shape. A weak field barely changes that shape, but it does set up a small circulating current. How can there be a current if the shape does not change? The answer is that the cloud starts to rotate. A perfectly round, smooth wheel looks the same whether it is still or spinning, and the electron cloud is similar.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_19_rotating_cloud.png"><img src="/assets/img/posts/sc_19_rotating_cloud.png" width="800" /></a></p>
+
+<p>While the magnetic field is being switched on, it is changing, and a changing magnetic field creates a circular electric field (Faraday’s law). That gives the electron a sideways kick around the circle. At distance \(r\) from the center, it gains the speed</p>
+
+\[v = \frac{eB}{2m}\, r,\]
+
+<p>so the whole cloud turns together like a solid wheel. By Lenz’s law, the resulting current opposes the field that caused it. Once the field is steady the kick stops, but the atom is already in its lowest-energy state for that field and there is no friction to slow the rotation. In ordinary copper, by contrast, induced currents quickly fade because of resistance. When the field is switched off, the reverse kick stops the rotation.</p>
+
+<p>The rotation is extremely slow by atomic standards. For hydrogen in a 1 T field, the extra speed is about 5 m/s, compared with about 2,000,000 m/s for the typical electron speed in the atom. This is far too gentle to distort the cloud noticeably, and it is also why ordinary diamagnetism is so weak.</p>
+
+<p>:::info
+In quantum language, the velocity of the electron in a magnetic field is not just its momentum \(\mathbf{p}\) divided by the mass. The field adds an extra piece through the vector potential \(\mathbf{A}\) (with \(\mathbf{B} = \nabla \times \mathbf{A}\)), giving \(\mathbf{v} = (\mathbf{p} + e\mathbf{A})/m\). The shape of the wave stays the same, so the average \(\mathbf{p}\) stays at zero. But \(\mathbf{A}\) is no longer zero, so \(\mathbf{v} = e\mathbf{A}/m\) is not either. For a uniform field, \(A = Br/2\) around the circle, which gives exactly the speed above.
+:::</p>
+
+<p>The current raises the energy of the atom by</p>
+
+\[\Delta E = \frac{e^2 B^2}{8m}\,\langle x^2 + y^2 \rangle.\]
+
+<p>The energy grows with \(B^2\), so the atom “prefers” weaker field, and that is diamagnetism. Two consequences follow. Every material has some diamagnetism, often hidden by stronger paramagnetism or ferromagnetism. And, bigger electron orbits give a bigger effect through \(\langle x^2 + y^2 \rangle\). In graphite, electrons moving through the carbon layers respond far more strongly than those bound to single atoms, although the full explanation needs its band structure.</p>
+
+<p>The current has the same form in an atom and in a superconductor,</p>
+
+\[\mathbf{j} = -\frac{n e^2}{m}\,\mathbf{A}.\]
+
+<p>In an atom, this holds only across the tiny width of the atom. In a superconductor, the paired electrons share one quantum wave across the whole sample, so the same response acts over centimeters and can cancel the field completely. In that sense, a superconductor behaves like one giant diamagnetic atom.</p>
+
+<h2 id="gap-and-pseudogap">Gap and pseudogap</h2>
+
+<p><strong>The superconducting gap</strong></p>
+
+<p>A superconducting gap means that low-energy electron levels are cleared out, i.e., there are no allowed levels left there for electrons to sit in. The levels are not destroyed. They are pushed up and down in energy, leaving an empty window in the middle. Think of a bookcase with closely spaced shelves. In a normal metal, there are shelves at every height, so a book (an electron) can always move up a tiny step. In a superconductor, the shelves near one special height, the Fermi level, have been moved away and piled up just above and below it. Pairing causes this. An electron that had energy \(\xi\) measured from the Fermi level (not to be confused with the coherence length earlier) now has</p>
+
+\[E = \pm\sqrt{\xi^2 + \Delta^2}.\]
+
+<p>Even when \(\xi = 0\), the energy is \(\pm\Delta\), so nothing is left between \(-\Delta\) and \(+\Delta\).</p>
+
+<p align="center"><a href="/assets/img/posts/sc_22_available_states.png"><img src="/assets/img/posts/sc_22_available_states.png" width="800" /></a></p>
+
+<p>In a normal metal, an electron can pick up a tiny amount of energy from a bump or a vibration because there is always a free level just above it. With a full gap, the smallest allowed step is \(2\Delta\) (breaking one pair). At low temperature, small disturbances cannot supply that, so the paired state is left undisturbed.</p>
+
+<p>The size of the gap can depend on the direction in which the electron is moving. For \(s\)-wave, the gap is open in every direction. For \(d\)-wave,</p>
+
+\[\Delta_{\mathbf{k}} \propto \cos k_x a - \cos k_y a,\]
+
+<p>which is largest along \(x\) and \(y\) and exactly zero along the diagonals, where \(k_x = \pm k_y\) and the two cosines cancel. On the Fermi surface, this happens at four points called nodes. Electrons moving in those directions feel no gap, so low-energy levels survive there.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_23_gap_directions.png"><img src="/assets/img/posts/sc_23_gap_directions.png" width="800" /></a></p>
+
+<p>Why does a \(d\)-wave superconductor still have zero resistance, even with nodes? The paired electrons carry the current as one shared wave, and that wave shorts out the few unpaired electrons near the nodes.</p>
+
+<p><strong>The pseudogap above \(T_c\)</strong></p>
+
+<p>The pseudogap is a state found <em>above</em> \(T_c\), mainly in the cuprates. It shows one sign of superconductivity, part of an energy gap, but the resistance is not zero and there is no full Meissner effect. Its cause is still not settled [14, 15]. To see where it fits, note that superconductivity needs two things,</p>
+
+\[\Delta = \underbrace{\vert\Delta\vert}_{\text{1. electrons pair up}} \; \underbrace{e^{i\theta}}_{\text{2. all pairs share one phase}}.\]
+
+<p>Pairing opens an energy gap, because breaking a pair costs energy. The shared phase makes all the pairs move as one wave, and that gives zero resistance and the Meissner effect. In conventional superconductors, both happen together at \(T_c\). One idea is that in the cuprates, pairs form first and lock together only at a lower temperature.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_20_pairs_and_phase.png"><img src="/assets/img/posts/sc_20_pairs_and_phase.png" width="800" /></a></p>
+
+<p>It is called “pseudo” because the low-energy states are only partly cleared out. Some directions of electron motion are gapped, while others still behave like a metal. What is left are disconnected pieces of the Fermi surface called Fermi arcs. Compared with the \(d\)-wave picture above, it is as if each of the four nodes had been smeared out into a short arc. An \(s\)-wave superconductor has no gapless place, a \(d\)-wave one has four points, and the pseudogap state has four arcs. It appears below a temperature called \(T^{\ast}\), which can be far above \(T_c\).</p>
+
+<p align="center"><a href="/assets/img/posts/sc_21_cuprate_diagram.png"><img src="/assets/img/posts/sc_21_cuprate_diagram.png" width="800" /></a></p>
+
+<p>The main ideas about its origin are,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Idea</th>
+      <th>What it says</th>
+      <th>Points for</th>
+      <th>Points against</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Preformed pairs</td>
+      <td>Electrons pair at higher temperature, then lock phases at \(T_c\)</td>
+      <td>The gap has a similar \(d\)-wave-like pattern, and weak diamagnetism is seen above \(T_c\)</td>
+      <td>Signs of pairing usually fade well below \(T^{\ast}\)</td>
+    </tr>
+    <tr>
+      <td>Competing order</td>
+      <td>A different order opens the gap and competes for the same electrons</td>
+      <td>Charge-density waves and other broken symmetries are seen in this region</td>
+      <td>No single order clearly explains it in every cuprate</td>
+    </tr>
+    <tr>
+      <td>Leftover antiferromagnetism</td>
+      <td>Strong electron repulsion and short-range spin correlations remove states</td>
+      <td>It lies next to the antiferromagnetic insulator</td>
+      <td>Hard to calculate and prove directly</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These may not exclude each other. A common view is that pairing fluctuations matter in a narrower band just above \(T_c\), while something else sets in at \(T^{\ast}\).</p>
+
+<p>The pseudogap is also a good example of why one signature is not enough to claim superconductivity,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Signature</th>
+      <th>Pseudogap</th>
+      <th>Superconductor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Energy gap</td>
+      <td>Partial</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Zero resistance</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Diamagnetism</td>
+      <td>Weak at most, nearer \(T_c\)</td>
+      <td>Full Meissner effect at low field</td>
+    </tr>
+    <tr>
+      <td>Sharp heat-capacity jump</td>
+      <td>No</td>
+      <td>Yes, though smeared in underdoped samples</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A gap by itself does not prove superconductivity, as charge-density waves and ordinary insulators have gaps too. In short, the pseudogap is either superconductivity that is half-formed, a rival state that takes electrons away from it, or some mix of both.</p>
+
+<h2 id="why-gapped-superconductors-conduct">Why gapped superconductors conduct</h2>
+
+<p>An insulator has a gap and does not conduct. A superconductor has a gap and conducts perfectly. The two gaps are of different kinds.</p>
+
+<p>To have a current, more electrons need to move one way than the other, so the whole group of electrons has to shift sideways in momentum. In an insulator, the gap comes from the crystal lattice, so it is fixed in place. Below it, every level is full. For each electron moving right, another moves left, and there are no free levels nearby to change that. In a superconductor, the gap comes from the electrons themselves pairing up. When the pairs start to drift, the gap moves along with them, and nobody has to jump across it.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_24_fixed_vs_moving_gap.png"><img src="/assets/img/posts/sc_24_fixed_vs_moving_gap.png" width="800" /></a></p>
+
+<p>Say, there is a ballroom full of couples. In the insulator, every spot on the floor is taken and nailed down. Nobody can move unless they jump to the balcony, and that jump is the gap. In the superconductor, all the couples glide across the floor together. The gap is the energy needed to split up a couple, and gliding does not require splitting anyone. In equation form, each electron gets the same small extra momentum \(\hbar\mathbf{q}\),</p>
+
+\[(\mathbf{k}, -\mathbf{k}) \;\rightarrow\; (\mathbf{k}+\mathbf{q},\, -\mathbf{k}+\mathbf{q}),\]
+
+<p>so every pair carries momentum \(2\hbar\mathbf{q}\) in the same direction and no pair has been broken.</p>
+
+<p><strong>Current direction</strong></p>
+
+<p>In the right panel of the figure above, more dots are on the right side, so the electrons move right. Counting the seven dots in steps from the dashed line, the sum is \(-3-2-1+0+1+2+3 = 0\) at rest and \(-2-1+0+1+2+3+4 = +7\) when flowing. The conventional current points left, but only because electrons are negatively charged, \(\mathbf{j} = -en\mathbf{v}\). It has nothing to do with the left side being lower in energy. The curve is not a hill in real space that electrons roll down. It shows how much energy an electron has at each momentum, and the direction of motion comes from the slope of the curve, not its height,</p>
+
+\[v = \frac{1}{\hbar}\frac{dE}{dk}.\]
+
+<p><strong>Persistent supercurrents</strong></p>
+
+<p>The lower energy on the left does matter for another question, whether the flow lasts. The electrons on the higher right side would “like” to drop into the empty, lower levels on the left.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_25_relax_or_persist.png"><img src="/assets/img/posts/sc_25_relax_or_persist.png" width="800" /></a></p>
+
+<p>In a normal metal, a bump from a defect or a vibration knocks electrons across. The dots even out, the net flow drops to zero and the lost energy becomes heat. That is resistance, and a battery has to keep pushing to maintain the current. In a superconductor, the flowing state does have slightly more energy than the state at rest. But electrons cannot drop across one at a time, because that means breaking pairs, which costs more energy than the drop gives back. All the pairs would have to slow down together, which is extremely unlikely at small currents. So, the gap actually <em>helps</em>, and together with all the pairs sharing one wave, the current can persist for years.</p>
+
+<p>There is a limit. If the pairs move too fast, the tilt between the two sides becomes big enough to pay for breaking pairs. That happens at roughly</p>
+
+\[v_c \approx \frac{\Delta}{\hbar k_F},\]
+
+<p>which is one reason why superconductors have a maximum current.</p>
+
+<p>The pseudogap state conducts for a more ordinary reason. The gap covers only part of the Fermi surface, and electrons on the ungapped arcs move as in a normal metal, bumping into things as they go. So, it conducts, but with resistance.</p>
+
+<h2 id="why-currents-cancel-in-a-full-band">Why currents cancel in a full band</h2>
+
+<p>For a completely full band, the cancellation is exact, guaranteed by three facts working together [13].</p>
+
+<p>First, every right-mover has a matching left-mover. Normally the energy curve is symmetric, \(E(k) = E(-k)\), so the slope, and therefore the velocity, is opposite at \(k\) and \(-k\). Second, the two ends of the band, \(k = \pi/a\) and \(k = -\pi/a\), describe the same electron wave, so the axis is really a loop, like a clock face where 12 follows 11. Third, each level holds only one electron per spin (the Pauli principle), so electrons cannot pile up on one side.</p>
+
+<p>When an electric field is switched on, it does push every electron along the axis. But as one leaves at one edge, it reappears at the other, and the band is still completely full. Everything moved, yet nothing changed.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_26_full_vs_partial_band.png"><img src="/assets/img/posts/sc_26_full_vs_partial_band.png" width="800" /></a></p>
+
+<p>Jumping across the gap does not make a current by itself. It creates room to move. The upper band then has a few electrons and the lower band a few empty spots (holes). Neither is full any more, so an electric field can make both lopsided, and then a net current flows. At any temperature above zero, a few electrons do jump thanks to heat, with the number roughly proportional to \(e^{-E_g/2k_BT}\). With \(2k_BT \approx 0.05\) eV at room temperature, the factor is about \(10^{-9}\) for silicon (\(E_g = 1.1\) eV) and about \(10^{-46}\) for diamond (\(5.5\) eV). So, “no current” is exact only at zero temperature. A strong enough field can also force electrons across the gap, which is called breakdown.</p>
+
+<p>:::info
+The guarantee has its limits. Each band holds two electrons per unit cell (spin up and down), so an odd number per cell leaves a band partly full, and this picture predicts a metal. Mott insulators break that rule. The undoped cuprates have an odd number, yet they insulate, because strong repulsion between electrons stops them from hopping. Topological bands add another twist. The cancellation is for current <em>along</em> the electric field. In a Chern insulator, a full band can still carry a current <em>sideways</em>, because the Berry curvature adds a velocity that is not in the slope \(dE/dk\). This is the quantized anomalous Hall effect.
+:::</p>
+
+<p>The superconductor also has a gap, but its levels were never a full band. They come from a partly full metal band, so there is always room to shift.</p>
+
+<p><strong>Asymmetric bands</strong></p>
+
+<p>The energy curve is “normally” symmetric because either one of two symmetries is enough to keep it even. Inversion gives \(E_\uparrow(k) = E_\uparrow(-k)\), and time reversal gives \(E_\uparrow(k) = E_\downarrow(-k)\).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Broken</th>
+      <th>Is the total still balanced?</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Neither</td>
+      <td>Yes</td>
+      <td>Silicon, copper</td>
+    </tr>
+    <tr>
+      <td>Inversion only</td>
+      <td>Yes. With spin–orbit coupling, the curve of each spin can be lopsided, but up and down are mirror images</td>
+      <td>GaAs, BiTeI</td>
+    </tr>
+    <tr>
+      <td>Time reversal only</td>
+      <td>Yes</td>
+      <td>Iron</td>
+    </tr>
+    <tr>
+      <td>Both</td>
+      <td>Can be truly lopsided</td>
+      <td>CuMnAs, and Cr<sub>2</sub>O<sub>3</sub> by symmetry</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Even with both broken, another symmetry, such as a suitable rotation, can still force the balance along some directions. Cr<sub>2</sub>O<sub>3</sub> appeared earlier. Its group \(R\bar{3}^{\prime}c^{\prime}\) breaks inversion alone and time reversal alone, and keeps only the two combined. That combination does not link \(k\) to \(-k\), so lopsided bands are allowed. And yet, Cr<sub>2</sub>O<sub>3</sub> is still a good insulator. The full-band cancellation never needed the symmetry in the first place.</p>
+
+<p>To see this, recall that the speed of an electron is the steepness of the curve at its dot. Going down, the electron moves left (negative). Going up, it moves right (positive). Steeper means faster. The figure below shows a simplified band made of straight lines, with 6 electrons filling it completely, and the number next to each dot is its speed.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_27_six_electrons.png"><img src="/assets/img/posts/sc_27_six_electrons.png" width="800" /></a></p>
+
+<p>In the lopsided band, the left part is narrow, so only 2 electrons fit, but it is steep, so each is fast (\(-6\)). The right part is wide, so 4 electrons fit, but it is gentle, so each is slow (\(+3\)). The total is \(2 \times (-6) + 4 \times (+3) = 0\). It is like 2 people pulling a rope hard to the left and 4 people pulling gently to the right – the rope does not move.</p>
+
+<p>This is not luck. In each part, the number of electrons times the speed is simply the total height dropped or climbed, 12 in both cases. The two ends of the band are the same state, so the curve must finish at the height where it started, and the total drop equals the total climb whatever the shape. It is like walking a loop trail that ends where it began. In equation form,</p>
+
+\[\sum v \;\propto\; \int_{-\pi/a}^{\pi/a} \frac{dE}{dk}\, dk = E\!\left(\tfrac{\pi}{a}\right) - E\!\left(-\tfrac{\pi}{a}\right) = 0.\]
+
+<p>So, the symmetry gives an easy one-to-one pairing, but the loop is the real guarantee.</p>
+
+<p><strong>Directional transport</strong></p>
+
+<p>A lopsided curve matters once electrons can flow. <strong>In a metal</strong>, the resistance can differ slightly depending on whether the current runs left or right, which is called nonreciprocal transport [16]. The trail rule makes this easy to see for a partly filled band. Adding up the speeds of the electrons in the filled part, the middle heights cancel, and what is left is the height at the right end minus the height at the left end.</p>
+
+<p align="center"><a href="/assets/img/posts/sc_28_heights_and_speeds.png"><img src="/assets/img/posts/sc_28_heights_and_speeds.png" width="800" /></a></p>
+
+<p>In the figure, the orange numbers are heights, i.e., energy in made-up units. The blue numbers are the speeds, i.e., the change of height over each step. For “Pushed right”, the heights go \(0 \to 1 \to 4 \to 7\), so the three speeds are \(+1\), \(+3\) and \(+3\), and</p>
+
+\[(1 - 0) + (4 - 1) + (7 - 4) = 7 - 0 = +7.\]
+
+<p>With no push, both ends sit at the same height and there is no current, even though the curve is lopsided. With the same strength of push, the flow is 7 to the right and 9 to the left. More flow for the same push means lower resistance in that direction. In a symmetric curve, the two numbers would be equal. The numbers here are exaggerated, and in real metals the difference is usually tiny. Also, since electrons are negative, the conventional current points opposite to the sign shown.</p>
+
+<p><strong>In a superconductor</strong>, the lopsidedness changes how much current it can carry before superconductivity breaks. This is the superconducting diode effect, reported in 2020 for a Nb/V/Ta superlattice without an inversion center [17].</p>
+
+<p align="center"><a href="/assets/img/posts/sc_29_diode.png"><img src="/assets/img/posts/sc_29_diode.png" width="800" /></a></p>
+
+<p>The two green dots are the same size of current sent in opposite directions. To the right, the dot is still within the limit, so the voltage is zero and there is no resistance. To the left, the same current is past the smaller limit. Superconductivity has broken, a voltage appears, and there is resistance. An ordinary diode works in a similar spirit, letting current through easily one way and blocking it the other way. Here, one way is perfect and the other way is an ordinary resistive metal.</p>
+
+<p>As before, both inversion and time reversal need to be broken. In practice, inversion is often broken by the crystal or by stacking different layers, and time reversal by a magnetic field or a magnetic material. Vortices and uneven sample edges can also make the two limits differ, so seeing a diode effect does not by itself prove that the bands are lopsided.</p>
+
+<p>To sum up what a gap does in the different cases,</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>What the gap does</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Insulator</td>
+      <td>Fixed to the lattice, blocks all shifting</td>
+      <td>No current at low temperature</td>
+    </tr>
+    <tr>
+      <td>Pseudogap</td>
+      <td>Blocks only some directions</td>
+      <td>Current with resistance</td>
+    </tr>
+    <tr>
+      <td>Superconductor</td>
+      <td>Moves with the pairs and protects them</td>
+      <td>Current without resistance</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>N.B. All the curves in the figures are schematic and not measured data.</p>
+
+<h2 id="references">References</h2>
+
+<p>[1] C. J. Bradley and A. P. Cracknell, <em>The Mathematical Theory of Symmetry in Solids</em>, Oxford University Press (1972).</p>
+
+<p>[2] A. Rodríguez-Fernández et al., Chiral properties of hematite (\(\alpha\)-Fe<sub>2</sub>O<sub>3</sub>) inferred from resonant Bragg diffraction using circularly polarized x-rays, <a href="https://arxiv.org/abs/1306.4923">arXiv:1306.4923</a>.</p>
+
+<p>[3] E. O. Wollan and W. C. Koehler, <a href="https://doi.org/10.1103/PhysRev.100.545">Phys. Rev. 100, 545 (1955)</a>.</p>
+
+<p>[4] L. Šmejkal, J. Sinova and T. Jungwirth, <a href="https://doi.org/10.1103/PhysRevX.12.031042">Phys. Rev. X 12, 031042 (2022)</a>.</p>
+
+<p>[5] S. Nakatsuji, N. Kiyohara and T. Higo, <a href="https://doi.org/10.1038/nature15723">Nature 527, 212 (2015)</a>.</p>
+
+<p>[6] M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd edition, Dover (2004).</p>
+
+<p>[7] K.-H. Müller and V. N. Narozhnyi, <a href="https://doi.org/10.1088/0034-4885/64/8/202">Rep. Prog. Phys. 64, 943 (2001)</a>.</p>
+
+<p>[8] D. Aoki, K. Ishida and J. Flouquet, J. Phys. Soc. Jpn. 88, 022001 (2019), <a href="https://arxiv.org/abs/1901.00684">arXiv:1901.00684</a>.</p>
+
+<p>[9] S. Zhu, W. Wu, Z. Li and J. Luo, First-order transition in LK-99 containing Cu<sub>2</sub>S, <a href="https://doi.org/10.1016/j.matt.2023.11.001">Matter (2023)</a>.</p>
+
+<p>[10] E. Snider et al., Retraction Note: Room-temperature superconductivity in a carbonaceous sulfur hydride, <a href="https://doi.org/10.1038/s41586-022-05294-9">Nature 610, 804 (2022)</a>.</p>
+
+<p>[11] K. Guo, Y. Li and S. Jia, Ferromagnetic half levitation of LK-99-like synthetic samples, Sci. China Phys. Mech. Astron. 66, 107411 (2023), <a href="https://arxiv.org/abs/2308.03110">arXiv:2308.03110</a>.</p>
+
+<p>[12] M. V. Berry and A. K. Geim, Of flying frogs and levitrons, Eur. J. Phys. 18, 307 (1997).</p>
+
+<p>[13] N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Saunders College Publishing (1976).</p>
+
+<p>[14] B. Keimer, S. A. Kivelson, M. R. Norman, S. Uchida and J. Zaanen, <a href="https://doi.org/10.1038/nature14165">Nature 518, 179 (2015)</a>.</p>
+
+<p>[15] M. R. Norman, D. Pines and C. Kallin, <a href="https://doi.org/10.1080/00018730500459906">Adv. Phys. 54, 715 (2005)</a>.</p>
+
+<p>[16] Y. Tokura and N. Nagaosa, <a href="https://doi.org/10.1038/s41467-018-05759-4">Nat. Commun. 9, 3740 (2018)</a>.</p>
+
+<p>[17] F. Ando et al., <a href="https://doi.org/10.1038/s41586-020-2590-4">Nature 584, 373 (2020)</a>.</p>
+
+      </article>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#physics">physics</a>
+          
+        </div>
+      
+
+      
+
+      
+        <!-- Check if any share-links are active -->
+
+
+
+
+<section id = "social-share-section">
+  <span class="sr-only">Share: </span>
+
+  
+    <a target="_blank" href="https://twitter.com/intent/tweet?text=Magnetic+Symmetry%2C+Superconductivity+and+Energy+Gaps&url=http%3A%2F%2Flocalhost%3A4000%2F2026-12-30-magnetism_superconductivity%2F"
+      class="btn btn-social-icon btn-twitter" title="Share on Twitter">
+      <span class="fab fa-fw fa-twitter" aria-hidden="true"></span>
+      <span class="sr-only">Twitter</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A4000%2F2026-12-30-magnetism_superconductivity%2F"
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
+      <span class="sr-only">Facebook</span>
+    </a>
+  
+
+  
+    <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=http%3A%2F%2Flocalhost%3A4000%2F2026-12-30-magnetism_superconductivity%2F"
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
+      <span class="sr-only">LinkedIn</span>
+    </a>
+  
+
+  
+
+</section>
+
+
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/2026-12-29-top-am-applications/" data-toggle="tooltip" data-placement="top" title="What topological altermagnets could be used for">&larr; Previous Post</a>
+        </li>
+        
+        
+      </ul>
+      
+  <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_shortname = &quot;rmcprofile&quot;;
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://rmcprofile.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+
+    </div>
+
+    
+    <div class="col-xl-3 col-lg-3 d-none d-lg-block order-first toc-col">
+      <nav id="toc-container" class="toc-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul id="toc-list"></ul>
+      </nav>
+    </div>
+    
+  </div>
+</div>
+
+
+  <script src="/assets/js/toc.js" defer></script>
+
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/margin-bg.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/footer-snow.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/back-to-top.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>
