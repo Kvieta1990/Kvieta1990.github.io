@@ -29,8 +29,7 @@ sitemap:
     </url>
     {% endunless %}
   {% endfor %}
-  {% assign all_pages = site.pages | concat: site.games %}
-  {% for page in all_pages %}
+  {% for page in site.pages %}
     {% unless page.sitemap.exclude == "yes" or page.name == "feed.xml" %}
     <url>
       <loc>{{ site.url }}{{ page.url | remove: "index.html" }}</loc>
