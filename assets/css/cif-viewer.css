@@ -384,6 +384,7 @@ footer{display:none!important}
    The CIF viewer and Crystal Gallery share these layout rules.
    ------------------------------------------------------------------------ */
 #cif-app{max-width:1440px;margin:0 auto}
+#cif-app:not(.crystal-gallery){max-width:1584px}
 [role="main"].container-fluid{padding-left:clamp(16px,4vw,72px);padding-right:clamp(16px,4vw,72px)}
 
 @media (min-width:1200px){

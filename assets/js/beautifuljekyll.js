@@ -17,6 +17,13 @@ var BeautifulJekyllJS = {
         }
     });
 
+    // Keep new-tab clicks from reaching Bootstrap's document click handler.
+    $('#main-navbar').on('click', 'a.dropdown-item', function (event) {
+      if (event.ctrlKey || event.metaKey) {
+        event.stopPropagation();
+      }
+    });
+
     // On mobile, hide the avatar when expanding the navbar menu
     $('#main-navbar').on('show.bs.collapse', function () {
       $(".navbar").addClass("top-nav-expanded");
