@@ -212,13 +212,23 @@ So $$U$$ decides from the very beginning whether each spin is inverted, and with
 
 $$U_c=4t_d-JN .$$
 
-There its gap closes at Y and reopens in the ordinary way, while the ↓ gap at X stays open all along. "A staggered potential gaps one valley", as the literature puts it, really means this closing and reopening in the non-topological way. What remains is a single one-way ↓ lane with $$C=C_\uparrow+C_\downarrow=-1$$, i.e. a chiral quantum anomalous Hall (QAH) edge with Hall conductance of size $$e^2/h$$. Reversing the sign of $$U$$ keeps ↑ instead.
+There its gap closes at Y and reopens in the ordinary way, while the ↓ gap at X stays open all along. The literature often says that a staggered potential "gaps one valley". This does not mean that the valley had no gap before. The ↑ gap at Y exists from the start, but it is an inverted one, which comes with an edge lane. Increasing $$U$$ closes this gap and opens it again as an ordinary one, without a lane. What is "gapped" is therefore the edge: ↑ no longer has any states inside the bulk gap.
 
 <p align='center'><a href="/assets/img/posts/am_app_staggered_bands.png"><img src="/assets/img/posts/am_app_staggered_bands.png" width="800" alt="Figure 14"/></a></p>
 
 *Figure 14.* States at one physical edge as $$U$$ grows, with $$U_c=4t_1$$. Both lanes survive until the ↑ gap closes at $$U_c$$. Beyond it only the ↓ lane crosses the gap.
 
 The one-lane window is finite. ↑ is inverted when $$\vert JN+U\vert\lt4t_d$$ and ↓ when $$\vert JN-U\vert\lt4t_d$$, so exactly one lane exists for $$\vert4t_d-JN\vert\lt\vert U\vert\lt4t_d+JN$$. For an even larger potential, A and B are simply pulled apart for both spins and nothing topological is left.
+
+:::info
+**What separates the bottom two panels?** The ↓ lane looks almost the same in both, so the difference is easy to miss. It lies in the bulk gap of ↑, at $$k_x=0$$, where the valley Y sits. The two bulk levels of ↑ there are
+
+$$E=\pm(4t_d-JN-U)=\pm(4t_1-U).$$
+
+At $$U=U_c=4t_1$$ both are at zero. The gap is closed, the inside conducts, and $$C_\uparrow$$ is not defined. This is the transition point itself, not a phase, and there is no yellow band because no energy is free of bulk states. At $$U=6t_1$$ the levels have moved apart again to $$\pm2t_1$$, but with A and B in swapped order. The ↑ bands are now in the normal order, so $$C_\uparrow=0$$ and the ↑ lane is gone. The inside is insulating again and only the one-way ↓ lane is left, with $$C=-1$$.
+
+The gap has to close in between because a lane cannot disappear while the gap stays open. The ↓ lane is not affected, since its own gap is set by $$4t_d-JN+U$$, which only grows with $$U$$.
+:::
 
 {::nomarkdown}{% include am_app_u_map.html %}{:/nomarkdown}
 
