@@ -118,7 +118,7 @@ In some 2D sheets, the atoms attached to the surface decide which type a region 
 
 **What an applied field does to the lanes**
 
-With a field $$\mathbf E$$ pointing right, one might expect ↑ to gather on the edge where ↑ moves right. The opposite happens, because the force on an electron is $$\mathbf F=-e\mathbf E$$. Electrons are pushed left, the left-moving lanes gain electrons and the right-moving ones lose some. On the top edge the left-moving lane is ↓, and on the bottom edge it is ↑.
+With a field $$\mathbf E$$ pointing right, electrons are pushed left, the left-moving lanes gain electrons and the right-moving ones lose some. On the top edge the left-moving lane is ↓, and on the bottom edge it is ↑.
 
 <p align='center'><a href="/assets/img/posts/am_app_spin_imbalance.png"><img src="/assets/img/posts/am_app_spin_imbalance.png" width="800" alt="Figure 7"/></a></p>
 
