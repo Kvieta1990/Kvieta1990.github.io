@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Home">
+  <!-- A house drawn as a small ball-and-stick crystal: atoms on the corners, bonds as walls and roof. -->
+  <!-- A house as a small ball-and-stick crystal, in the colours of the margin atoms. -->
+  <defs>
+    <linearGradient id="bond" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="58">
+      <stop offset="0" stop-color="#008AFF"/>
+      <stop offset="1" stop-color="#0085A1"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#6CBDFF"/>
+      <stop offset=".55" stop-color="#008AFF"/>
+      <stop offset="1" stop-color="#0068C4"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#5CC6D8"/>
+      <stop offset=".55" stop-color="#0085A1"/>
+      <stop offset="1" stop-color="#00647A"/>
+    </radialGradient>
+    <radialGradient id="indigo" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#A9B5F6"/>
+      <stop offset=".55" stop-color="#5E72E4"/>
+      <stop offset="1" stop-color="#4052BC"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 9 54 29 54 55 10 55 10 29Z" fill="#fff" stroke="url(#bond)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M25 55V42.500a7 7 0 0 1 14 0V55Z" fill="url(#indigo)"/>
+  <circle cx="32" cy="9" r="7" fill="url(#blue)"/>
+  <circle cx="54" cy="29" r="7" fill="url(#teal)"/>
+  <circle cx="54" cy="55" r="7" fill="url(#blue)"/>
+  <circle cx="10" cy="55" r="7" fill="url(#blue)"/>
+  <circle cx="10" cy="29" r="7" fill="url(#teal)"/>
+</svg>

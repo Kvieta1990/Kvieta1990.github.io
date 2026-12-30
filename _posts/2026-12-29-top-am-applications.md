@@ -392,7 +392,7 @@ Writing with a current costs heat for as long as the pulse lasts. With current d
 
 $$Q_{\rm current}=j^2\rho_{\rm m}\mathcal V\,t_{\rm p}.$$
 
-An altermagnet can already help here, because its spin current (Section 1) does not need heavy elements, so a smaller current might do [[20]](#ref-20). The heat is reduced but not removed. A voltage across an insulating layer works more like charging a small capacitor, and is paid once per write:
+An altermagnet can already help here, because its spin current (Section 1) does not need heavy elements, so a smaller current might do [[20]](#ref-20). This is the left panel of Figure 30: the current runs through the altermagnet, which sends spins into the bit but still heats up. The heat is reduced but not removed. A voltage across an insulating layer (right panel of Figure 30) works more like charging a small capacitor, and is paid once per write:
 
 $$E_{\rm field}\approx\tfrac12CV^2 .$$
 
@@ -402,7 +402,7 @@ $$E_{\rm field}\approx\tfrac12CV^2 .$$
 
 Two routes exist. Boron-doped Cr₂O₃, an antiferromagnet, has shown voltage-controlled, nonvolatile rotation of $$\mathbf N$$ by 90° without a magnetic field [[21]](#ref-21). And in ferroelectric altermagnets, theory predicts that reversing the electric polarization also reverses the spin splitting [[22]](#ref-22). Lower heat is not automatic: it needs a low voltage, a thin layer and little leakage, and the field must act on an insulator or a very thin film, because a thick metal screens it out.
 
-**A field can also select the spin of the current directly.** In a bilayer of CrS, a predicted altermagnet, the two layers favor opposite spins. This is called layer–spin locking. Without a field both layers conduct equally and the current is unpolarized. A field across the bilayer lowers the energy of one layer and raises the other, so one layer carries most of the current and passes on its spin. Reversing the field selects the other layer. First-principles calculations predict a polarization of up to 87% at room temperature [[23]](#ref-23).
+**A field can also select the spin of the current directly.** In a bilayer of CrS, a predicted altermagnet, the two layers favor opposite spins. This is called layer–spin locking. Without a field both layers conduct equally and the current is unpolarized. A field across the bilayer lowers the energy of one layer and raises the other, so one layer carries most of the current and passes on its spin. Reversing the field selects the other layer, which can be tried out in Figure 31. First-principles calculations predict a polarization of up to 87% at room temperature [[23]](#ref-23).
 
 {::nomarkdown}{% include am_app_crs_bilayer.html %}{:/nomarkdown}
 

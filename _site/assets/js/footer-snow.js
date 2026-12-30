@@ -2,11 +2,12 @@
 (() => {
   "use strict";
   const footer = document.querySelector("body > footer");
+  const header = document.querySelector(".navbar-custom");
   const column = document.querySelector(".page_body, article.blog-post") ||
     document.querySelector('[role="main"]');
   if (!footer || !column || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const SKY = 300;
+  const SKY = 300; // flakes start this far above the snow surface, however deep it is
   const FAST_SWEEP = 800; // horizontal CSS pixels per second
   const canvas = document.createElement("canvas");
   canvas.id = "footer-snow";
@@ -20,6 +21,7 @@
   const random = (lo, hi) => lo + Math.random() * (hi - lo);
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi));
   let width = 0, left = 0, depth = new Float32Array(0);
+  let limit = 0; // deepest snow allowed: from the footer up to the page header
   let last = performance.now(), frame, pointer, visible = false;
 
   function measure() {
@@ -40,7 +42,8 @@
     width = w;
     flakes.length = Math.min(flakes.length, Math.ceil(width / 14));
     while (flakes.length < Math.ceil(width / 14)) {
-      flakes.push({ x: random(0, width), y: random(-SKY, 0), r: random(1, 2.2),
+      const x = random(0, width);
+      flakes.push({ x, y: -surface(x) - random(0, SKY), r: random(1, 2.2),
         speed: random(44, 84), phase: random(0, 6.28) });
     }
     pointer = null;
@@ -51,12 +54,17 @@
     return t * t * (3 - 2 * t);
   }
 
+  // Height of the snow surface above the footer.
+  function surface(x) {
+    return (depth[Math.floor(x / 3)] || 0) * edgeFade(x);
+  }
+
   function deposit(i) {
     // Spread the same amount of snow over a broad, gently rounded drift.
     const spread = 32;
     for (let j = Math.max(0, i - spread); j <= Math.min(depth.length - 1, i + spread); j++) {
       const weight = 1 + Math.cos((i - j) * Math.PI / spread);
-      depth[j] = Math.min(SKY, depth[j] + 4.4 * weight / spread);
+      depth[j] = Math.min(limit, depth[j] + 4.4 * weight / spread);
     }
   }
 
@@ -248,25 +256,28 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     if (!width) return;
+    limit = Math.max(0, ground + scrollY - (header ? header.offsetHeight : 0));
     // Account for time spent reading above the snow without animating offscreen.
     if (elapsed > 1) {
       const count = Math.min(elapsed, 900) * flakes.length * 64 / SKY;
       for (let i = 0; i < count; i++) deposit(Math.floor(Math.random() * depth.length));
+      for (const f of flakes) f.y = -surface(f.x) - random(0, SKY);
     }
     ctx.translate(left, ground);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, -SKY, width, SKY);
+    ctx.rect(0, -limit, width, limit);
     ctx.clip();
     for (const f of flakes) {
       f.phase += dt * 1.6;
       f.x = (f.x + Math.sin(f.phase) * 18 * dt + width) % width;
       f.y += f.speed * dt;
-      const i = Math.floor(f.x / 3);
-      if (f.y >= -depth[i] * edgeFade(f.x)) {
-        deposit(i);
+      const above = -f.y - surface(f.x);
+      if (above <= 0) deposit(Math.floor(f.x / 3));
+      // Start again from the sky on landing, or when deep snow below was cleared.
+      if (above <= 0 || above > 2 * SKY) {
         f.x = random(0, width);
-        f.y = -SKY;
+        f.y = -surface(f.x) - SKY;
       }
       ctx.globalAlpha = edgeFade(f.x);
       ctx.fillStyle = "rgba(123,174,224,.65)";
@@ -325,9 +336,19 @@
   new ResizeObserver(measure).observe(column);
   window.addEventListener("resize", measure);
   document.addEventListener("visibilitychange", update);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  // Run while any of the snow or the sky above it is on screen. Deep snow can
+  // be in view long before the footer is.
+  function checkVisible() {
+    let top = 0;
+    for (const d of depth) if (d > top) top = d;
+    const now = footer.getBoundingClientRect().top - top - SKY < innerHeight;
+    if (now === visible) return;
+    visible = now;
     update();
-  }, { rootMargin: "0px 0px " + SKY + "px 0px" }).observe(footer);
+  }
+  window.addEventListener("scroll", checkVisible, { passive: true });
+  window.addEventListener("resize", checkVisible);
+  new ResizeObserver(checkVisible).observe(document.body);
   measure();
+  checkVisible();
 })();
