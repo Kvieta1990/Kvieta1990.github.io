@@ -118,7 +118,7 @@
   <meta property="og:image" content="{{ img | absolute_url }}">
   {% endif %}
 
-  {% if page.id %}
+  {% if page.id and page.collection != "games" %}
   <meta property="og:type" content="article">
   <meta property="og:article:author" content="{{ site.author }}">
   <meta property="og:article:published_time" content="{{ page.date | date_to_xmlschema }}">

@@ -10,7 +10,7 @@ Each structure type has **one YAML file** for its text and material table, and *
 | --- | --- | --- |
 | Type name, symmetry, structural characteristics, introduction link and materials | `_data/crystal_gallery/<id>.yml` | [cd-i2.yml](_data/crystal_gallery/cd-i2.yml) |
 | Structure displayed in 3D and offered for download | `assets/crystal-gallery/<id>/<filename>.cif` | [CdI2.cif](assets/crystal-gallery/cd-i2/CdI2.cif) |
-| Type selected when the page opens | `gallery-default` in [crystal-gallery.html](crystal-gallery.html) | `perovskite` |
+| Type selected when the page opens | `gallery-default` in [tools/crystals.html](tools/crystals.html) | `perovskite` |
 
 The ID is the YAML filename without `.yml`. Use lowercase letters, digits and hyphens. The ID must match the folder name exactly. You can change the displayed `name` without renaming the file or breaking links.
 
@@ -93,7 +93,7 @@ materials:
 
 Use `name` for the picker label, `group` for the crystal system and space group, and `description` for the summary. These fields and at least one material are required. The picker sorts types alphabetically by name. If you omit `representative`, the first material opens by default.
 
-To change the starting type, set `gallery-default: diamond` in the page's YAML front matter. A direct link such as `/crystal-gallery.html?type=perovskite&cif=BaTiO3.cif` opens a specific entry.
+To change the starting type, set `gallery-default: diamond` in the page's YAML front matter. A direct link such as `/crystals.html?type=perovskite&cif=BaTiO3.cif` opens a specific entry.
 
 ### Validate, preview and publish
 
@@ -104,7 +104,7 @@ ruby _scripts/check-crystal-gallery.rb
 bundle exec jekyll serve
 ```
 
-The [checker](_scripts/check-crystal-gallery.rb) validates required fields, characteristic labels and text, filenames and capitalization, duplicate file references, and representative entries. For each introduction it checks the title, source and HTTP or HTTPS URL format offline. Open the [local gallery](http://localhost:4000/crystal-gallery.html) to inspect the model, site count, descriptions, introduction link and download. Opening the HTML directly from disk skips Jekyll.
+The [checker](_scripts/check-crystal-gallery.rb) validates required fields, characteristic labels and text, filenames and capitalization, duplicate file references, and representative entries. For each introduction it checks the title, source and HTTP or HTTPS URL format offline. Open the [local gallery](http://localhost:4000/crystals.html) to inspect the model, site count, descriptions, introduction link and download. Opening the HTML directly from disk skips Jekyll.
 
 Commit the YAML and corresponding CIFs together and push through the usual site workflow. Jekyll renders [the catalog template](assets/crystal-gallery/catalog.json) from the YAML files. Leave the template and generated `_site` files alone when adding entries.
 

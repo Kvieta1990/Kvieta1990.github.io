@@ -230,6 +230,14 @@ kramdown:
   input: GFM
   parse_block_html: true
 
+# Games live in _games/ but are published at the site root, so _games/maze.html is
+# served at /maze.html and _games/js/ at /js/. Files are copied as they are and need
+# no front matter. Tool pages live in tools/ and set their own `permalink`.
+collections:
+  games:
+    output: true
+    permalink: /:path
+
 # Default YAML values (more information on Jekyll's site)
 defaults:
   -
