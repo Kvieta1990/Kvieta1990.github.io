@@ -412,7 +412,7 @@ This resembles the staggered potential of Knob 1, with the two layers in the rol
 
 ## 4. Majorana modes
 
-Pair an altermagnetic topological phase with a superconductor and, on paper, Majorana modes appear. The advantage of the altermagnet is its zero net moment: the splitting between ↑ and ↓ is there, while the stray field that would hurt the superconductor is almost absent [[24]](#ref-24).
+Place an altermagnet in direct contact with a superconductor, and Cooper pairs leak a short distance into it. This is the proximity effect. Combined with SOC or with topological edge states, the borrowed pairing can, on paper, produce Majorana modes. The advantage of the altermagnet is its zero net moment: the splitting between ↑ and ↓ is there, while the stray field that would hurt the superconductor is almost absent [[24]](#ref-24).
 
 **Half of an electron state.** Any ordinary electron state $$c$$ can be rewritten as two halves,
 
