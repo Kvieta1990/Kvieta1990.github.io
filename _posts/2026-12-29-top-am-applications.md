@@ -172,9 +172,9 @@ Before turning the knobs, one possible confusion has to be cleared up. The earli
 
 *Figure 11.* One model, four views. Panels 1 and 2: bulk bands of ↑ alone on the zone edge, colored by sublattice. Panels 3 and 4: states at one physical edge, colored by spin, with gray for bulk states and yellow for the bulk gap. The energy of the outermost atoms was lowered by $$4t_1$$ in panels 3 and 4 to bring the lane crossing into view.
 
-**The same-spin crossing makes the lane.** In panel 1 only ↑ is shown, and the two colors are sublattices. The A-like and B-like bands cross because their order flips, which is the band inversion. In panel 2, SOC opens that crossing and ↑ acquires $$C_\uparrow=+1$$. The topology is created here, with one spin alone. Panel 3 shows the consequence at the physical edge: one ↑ lane runs all the way from the filled bulk states to the empty ones. There is no ↓ and no crossing of lanes, yet this is already topological. The sign of topology is a lane *spanning the gap*.
+**The same-spin crossing makes the lane.** In panel 1 only ↑ is shown, and the two colors are sublattices. The A-like and B-like bands cross because their order flips, which is the band inversion. In panel 2, SOC opens that crossing and ↑ acquires $$C_\uparrow=+1$$. The `topology is created here`, with one spin alone. Panel 3 shows the consequence at the physical edge: one ↑ lane runs all the way from the filled bulk states to the empty ones. There is no ↓ and no crossing of lanes, yet this is already topological. The sign of topology is a lane *spanning the gap*.
 
-**The ↑/↓ crossing decides whether the lanes mix.** Spin ↓ does the same with the opposite Chern number, so its lane sinks where the ↑ lane climbs, and the two can meet (panel 4). This crossing does not create the topology. It decides whether the two finished lanes can scatter into each other, i.e. whether electrons can flow "frictionlessly".
+**The ↑/↓ crossing decides whether the lanes mix.** Spin ↓ does the same with the opposite Chern number, so its lane sinks where the ↑ lane climbs, and the two can meet (panel 4). `This crossing does not create the topology. It decides whether the two finished lanes can scatter into each other, i.e. whether electrons can flow "frictionlessly"`.
 
 | Crossing | Where | Role |
 |---|---|---|
@@ -184,7 +184,7 @@ Before turning the knobs, one possible confusion has to be cleared up. The earli
 
 **Knob 1: the staggered potential picks the spin**
 
-**What a valley is.** A valley is a dip in the empty band, a spot in momentum space where added electrons collect like rainwater. X and Y are momenta, not places in the crystal. An electron at $$X=(\pi,0)$$ is a wave whose sign flips from cell to cell along $$x$$ but stays the same along $$y$$, and one at Y does the reverse. The small gap at Y belongs to ↑ and the small gap at X to ↓, so knowing the valley means knowing the spin. This is called spin–valley locking.
+**What a valley is.** A valley is a dip in the empty band, a spot in momentum space where added electrons collect like rainwater. An electron at $$X=(\pi,0)$$ is a wave whose sign flips from cell to cell along $$x$$ but stays the same along $$y$$, and one at Y does the reverse. The small gap at Y belongs to ↑ and the small gap at X to ↓, so knowing the valley means knowing the spin. This is called spin–valley locking.
 
 <p align='center'><a href="/assets/img/posts/am_app_two_valleys.png"><img src="/assets/img/posts/am_app_two_valleys.png" width="800" alt="Figure 12"/></a></p>
 
