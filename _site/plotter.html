@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Data Plotter</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Explore columns from one or more local text files">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/cif-viewer.css">
+    
+      <link rel="stylesheet" href="/assets/css/plotter.css">
+    
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Data Plotter">
+  <meta property="og:description" content="Explore columns from one or more local text files">
+
+  
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:4000/plotter.html">
+  <link rel="canonical" href="http://localhost:4000/plotter.html">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Data Plotter">
+  <meta property="twitter:description" content="Explore columns from one or more local text files">
+
+  
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home-crystal.svg"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="/search">🔍Search</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  
+                    <a class="dropdown-item" href="/info">Exploration Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif">CIF Viewer</a>
+                    <a class="dropdown-item" href="/plotter">Data Plotter</a>
+                    <a class="dropdown-item" href="/crystals">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/structures">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="/camp">Camping</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt">Plane Hunting</a><a target="_blank" class="dropdown-item" href="/maze">Warm Maze</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results and next matches">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js?v=4" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="page-heading">
+						<h1>Data Plotter</h1>
+          
+            
+              <hr class="small">
+              <span class="page-subheading">Explore columns from one or more local text files</span>
+            
+          
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+<div class=" container-fluid " role="main">
+  <div class="row">
+    <div class=" col ">
+      
+
+      <div id="cif-app" class="plotter">
+<div class="slab">
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 3v25h25M7 22c6 0 5-15 10-15s4 15 12 15"/>
+        <path d="M7 17c7 0 11-1 15-5l7-7" stroke="#dc6048"/>
+      </svg>
+      <h1>Data Plotter</h1>
+    </div>
+    <div class="head-buttons">
+      <button class="button" id="reset-settings">Reset settings</button>
+      <button class="button" id="sample">Example</button>
+      <button class="button primary" id="browse">Open file</button>
+      <input type="file" id="source-files" hidden>
+    </div>
+  </header>
+  <main>
+    <aside aria-label="Data and axes">
+      <div class="modes" role="group" aria-label="File mode">
+        <button aria-pressed="true">Single file</button>
+        <button aria-pressed="false">Multiple files</button>
+      </div>
+      <section class="section">
+        <h2><label for="column">Y column</label></h2>
+        <div class="choose">
+          <input type="number" id="column" min="2" step="1" placeholder="All" aria-describedby="column-help">
+          <button class="button" id="all-columns">Show all</button>
+        </div>
+        <p class="hint" id="column-help">Column 1 is X. Enter 2 or higher, or leave blank to plot every Y column.</p>
+        <div id="choices"></div>
+      </section>
+      <section class="section">
+        <div class="file-heading"><h2>Files</h2><button id="clear" hidden>Clear</button></div>
+        <div id="sources"></div>
+        <p class="hint" id="file-help">Open a text file or drop it on the plot.</p>
+      </section>
+      <details class="section figure-controls" id="plot-settings" open>
+        <summary>Axes</summary>
+        <div class="settings-row">
+          <strong>Plot range</strong>
+        </div>
+        
+        <div class="limits">
+          <span></span><span>Minimum</span><span>Maximum</span>
+          
+          <strong>X</strong>
+          <input type="number" step="any" id="x-min" placeholder="Auto" aria-label="X minimum">
+          <input type="number" step="any" id="x-max" placeholder="Auto" aria-label="X maximum">
+          
+          <strong>Y</strong>
+          <input type="number" step="any" id="y-min" placeholder="Auto" aria-label="Y minimum">
+          <input type="number" step="any" id="y-max" placeholder="Auto" aria-label="Y maximum">
+          
+        </div>
+        <div id="range-error" role="alert"></div>
+        
+        <div class="settings-row">
+          <label for="x-title">X title</label>
+          <input type="text" id="x-title" placeholder="Auto">
+        </div>
+        
+        <div class="settings-row">
+          <label for="y-title">Y title</label>
+          <input type="text" id="y-title" placeholder="Auto">
+        </div>
+        
+        <details class="plot-options">
+          <summary>Axis title positions</summary>
+          <p class="hint">Offsets in pixels. Positive values move right or up.</p>
+          
+          
+          <strong>X title</strong>
+          
+          
+          <label for="x-horizontal">Horizontal</label>
+          <div class="settings-row">
+            <input id="x-horizontal-slider" type="range" aria-label="X title Horizontal offset" min="-200" max="200" value="0">
+            <input id="x-horizontal" type="number" min="-200" max="200" value="0" step="any" required>
+          </div>
+          
+          
+          <label for="x-vertical">Vertical</label>
+          <div class="settings-row">
+            <input id="x-vertical-slider" type="range" aria-label="X title Vertical offset" min="-200" max="200" value="0">
+            <input id="x-vertical" type="number" min="-200" max="200" value="0" step="any" required>
+          </div>
+          
+          
+          <strong>Y title</strong>
+          
+          
+          <label for="y-horizontal">Horizontal</label>
+          <div class="settings-row">
+            <input id="y-horizontal-slider" type="range" aria-label="Y title Horizontal offset" min="-200" max="200" value="0">
+            <input id="y-horizontal" type="number" min="-200" max="200" value="0" step="any" required>
+          </div>
+          
+          
+          <label for="y-vertical">Vertical</label>
+          <div class="settings-row">
+            <input id="y-vertical-slider" type="range" aria-label="Y title Vertical offset" min="-200" max="200" value="0">
+            <input id="y-vertical" type="number" min="-200" max="200" value="0" step="any" required>
+          </div>
+          
+          
+        </details>
+        <div class="settings-row"><label for="axis-width">Axis width (px)</label>
+          <input id="axis-width" type="number" min="1" step="1" value="1" required title="Width of the axes and tick marks"></div>
+        <div class="settings-row"><label for="tick-length">Tick length (px)</label>
+          <input id="tick-length" type="number" min="0" value="12" required></div>
+        <div class="settings-row"><label for="tick-size">Tick labels (px)</label>
+          <input id="tick-size" type="number" min="1" value="21" required></div>
+        <div class="settings-row"><label for="axis-size">Axis labels (px)</label>
+          <input id="axis-size" type="number" min="1" value="26" required></div>
+      </details>
+    </aside>
+    <div class="figure">
+      <div class="figure-bar">
+        <span id="summary" role="status">No data loaded</span>
+        <div class="exports">
+          <label for="png-dpi">DPI</label>
+          <input id="png-dpi" type="number" min="1" step="1" value="300" required>
+          <button class="button" id="export-png" disabled>Save PNG</button>
+          <button class="button" id="export-svg" disabled>Save SVG</button>
+        </div>
+      </div>
+      <div id="export-error" role="alert"></div>
+      <div id="drop-area">
+        <button id="empty-plot">
+          <svg width="180" height="78" viewBox="0 0 180 78" fill="none" stroke-width="2.5" aria-hidden="true">
+            <path d="M2 68C35 68 43 65 55 51S68 6 83 6s17 32 31 48 47 14 64 14" stroke="#3c5488"/>
+            <path d="M2 68C60 68 71 68 88 54S103 22 119 22s20 30 31 38 19 8 28 8" stroke="#e64b35"/>
+            <path d="M2 68C17 68 22 62 33 47S49 28 60 42s12 26 55 26" stroke="#00a087"/>
+          </svg>
+          <strong>Drop data here or browse files</strong>
+          <span>Separate columns with spaces, tabs, commas or semicolons.</span>
+          <span>Header lines are detected automatically.</span>
+        </button>
+        <div id="chart" hidden></div>
+      </div>
+      <div id="warnings" role="alert"></div>
+      <p class="hint" id="plot-help">Files stay in your browser.</p>
+    </div>
+    <aside class="figure-controls appearance" aria-label="Series and legend">
+      <details open>
+        <summary>Legend</summary>
+        <div class="settings-row"><label for="legend-location">Location</label>
+          <select id="legend-location">
+            <option value="top">Above plot</option>
+            <option value="inside" selected>Inside plot</option>
+          </select>
+        </div>
+        <div id="legend-position">
+          
+          <div class="settings-row">
+            <label for="legend-x">X (%)</label>
+            <input id="legend-x-slider" aria-label="Legend X position" type="range" min="0" max="100" step="any" value="98">
+            <input id="legend-x" type="number" min="0" max="100" step="any" value="98" required>
+          </div>
+          
+          <div class="settings-row">
+            <label for="legend-y">Y (%)</label>
+            <input id="legend-y-slider" aria-label="Legend Y position" type="range" min="0" max="100" step="any" value="98">
+            <input id="legend-y" type="number" min="0" max="100" step="any" value="98" required>
+          </div>
+          
+          <p class="hint">X moves left to right. Y moves bottom to top. Use 50% on both to center the legend.</p>
+        </div>
+        <div id="legend-editor" hidden>
+          <strong>Legend names</strong>
+          <div id="legend-names"></div>
+          <p class="hint">Clear a title or name to restore its default.</p>
+        </div>
+      </details>
+      <details class="plot-options" id="series-options" open>
+        <summary>Lines and markers</summary>
+        <label for="style-target">Apply to</label>
+        <select id="style-target"><option value="">All series</option></select>
+        <p class="hint">Changing a setting for all series replaces individual choices for that setting.</p>
+        <div class="settings-row"><label for="plot-mode">Plot type</label>
+          <select id="plot-mode">
+            <option value="">Auto</option><option value="lines">Lines</option>
+            <option value="markers">Markers</option><option value="lines+markers">Both</option>
+          </select>
+        </div>
+        <strong>Lines</strong>
+        <div class="settings-row"><label for="line-dash">Style</label>
+          <select id="line-dash">
+            <option value="">Auto</option><option value="solid">Solid</option><option value="dash">Dashed</option>
+            <option value="dot">Dotted</option><option value="dashdot">Dash-dot</option>
+            <option value="longdash">Long dash</option><option value="longdashdot">Long dash-dot</option>
+          </select>
+        </div>
+        <div class="settings-row"><label for="line-width">Width (px)</label>
+          <input type="number" id="line-width" min="0" step="0.1" value="2.2" required>
+        </div>
+        <strong>Markers</strong>
+        <div class="settings-row"><label for="marker-symbol">Shape</label>
+          <select id="marker-symbol">
+            
+            
+            <option value="circle">Circle</option>
+            
+            <option value="square">Square</option>
+            
+            <option value="diamond">Diamond</option>
+            
+            <option value="triangle-up">Triangle up</option>
+            
+            <option value="triangle-down">Triangle down</option>
+            
+            <option value="triangle-left">Triangle left</option>
+            
+            <option value="triangle-right">Triangle right</option>
+            
+            <option value="cross">Cross</option>
+            
+            <option value="x">X</option>
+            
+            <option value="star">Star</option>
+            
+            <option value="hexagon">Hexagon</option>
+            
+            <option value="pentagon">Pentagon</option>
+            
+            <option value="circle-open">Circle open</option>
+            
+            <option value="square-open">Square open</option>
+            
+            <option value="diamond-open">Diamond open</option>
+            
+          </select>
+        </div>
+        <div class="settings-row"><label for="marker-size">Size (px)</label>
+          <input type="number" id="marker-size" min="1" step="0.5" value="6" required>
+        </div>
+        <div class="settings-row"><label for="marker-width">Outline (px)</label>
+          <input type="number" id="marker-width" min="0" step="0.1" value="0" required>
+        </div>
+        <strong>Colors</strong>
+        
+        
+        <div class="settings-row">
+          <label for="line-color">Line</label>
+          <input type="color" id="line-color" value="#3c5488">
+          <button class="button" id="line-auto" aria-label="Automatic line color">Auto</button>
+        </div>
+        
+        <div class="settings-row">
+          <label for="marker-color">Marker</label>
+          <input type="color" id="marker-color" value="#4f6493">
+          <button class="button" id="marker-auto" aria-label="Automatic marker color">Auto</button>
+        </div>
+        
+        <button class="button" id="inherit-style" hidden>Use global settings</button>
+      </details>
+    </aside>
+  </main>
+</div>
+</div>
+<script>
+// The title banner is hidden on this page, so push the app below the fixed navbar.
+(function () {
+  var page = document.querySelector('[role="main"]');
+  var nav = document.querySelector(".navbar-custom");
+  if (!page || !nav) return;
+  function pad() { page.style.paddingTop = nav.offsetHeight + 12 + "px"; }
+  pad();
+  window.addEventListener("load", pad);
+  window.addEventListener("resize", pad);
+})();
+</script>
+
+<script>
+// Wide screens: the navbar is a left sidebar here (see cif-viewer.css) and its
+// dropdowns fly out to the right. Lift a flyout that would run off the bottom.
+(function () {
+  var nav = document.querySelector(".navbar-custom");
+  if (!nav) return;
+  nav.addEventListener("click", function (e) {
+    var li = e.target.closest && e.target.closest(".nav-item.dropdown");
+    if (!li) return;
+    setTimeout(function () {
+      var menu = li.querySelector(".dropdown-menu");
+      if (!menu) return;
+      menu.style.top = "";
+      if (!window.matchMedia("(min-width: 1200px)").matches || !li.classList.contains("show")) return;
+      var over = menu.getBoundingClientRect().bottom - (window.innerHeight - 8);
+      if (over > 0) {
+        var maxUp = li.getBoundingClientRect().top - 8;   // keep the menu's top on screen
+        menu.style.top = (-1 - Math.min(over, maxUp)) + "px";
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+
+      
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/footer-snow.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/back-to-top.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+  
+    <script src="/assets/js/cif-viewer/plotly.min.js"></script>
+  
+    <script src="/assets/js/plotter.js"></script>
+  
+
+
+
+</body>
+</html>

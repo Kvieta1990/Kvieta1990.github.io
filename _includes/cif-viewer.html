@@ -234,39 +234,4 @@
 </div>
 
 
-<script>
-// The title banner is hidden on this page, so push the app below the fixed navbar.
-(function () {
-  var page = document.querySelector('[role="main"]');
-  var nav = document.querySelector(".navbar-custom");
-  if (!page || !nav) return;
-  function pad() { page.style.paddingTop = nav.offsetHeight + 12 + "px"; }
-  pad();
-  window.addEventListener("load", pad);
-  window.addEventListener("resize", pad);
-})();
-</script>
-
-<script>
-// Wide screens: the navbar is a left sidebar here (see cif-viewer.css) and its
-// dropdowns fly out to the right. Lift a flyout that would run off the bottom.
-(function () {
-  var nav = document.querySelector(".navbar-custom");
-  if (!nav) return;
-  nav.addEventListener("click", function (e) {
-    var li = e.target.closest && e.target.closest(".nav-item.dropdown");
-    if (!li) return;
-    setTimeout(function () {
-      var menu = li.querySelector(".dropdown-menu");
-      if (!menu) return;
-      menu.style.top = "";
-      if (!window.matchMedia("(min-width: 1200px)").matches || !li.classList.contains("show")) return;
-      var over = menu.getBoundingClientRect().bottom - (window.innerHeight - 8);
-      if (over > 0) {
-        var maxUp = li.getBoundingClientRect().top - 8;   // keep the menu's top on screen
-        menu.style.top = (-1 - Math.min(over, maxUp)) + "px";
-      }
-    }, 0);
-  });
-})();
-</script>
+{% include app-navbar.html %}

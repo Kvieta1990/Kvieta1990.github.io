@@ -1,0 +1,205 @@
+---
+layout: page
+title: Data Plotter
+subtitle: Explore columns from one or more local text files
+full-width: true
+permalink: /plotter.html
+comments: false
+margin-bg: false
+css:
+  - "/assets/css/cif-viewer.css"
+  - "/assets/css/plotter.css"
+js:
+  - "/assets/js/cif-viewer/plotly.min.js"
+  - "/assets/js/plotter.js"
+---
+
+<div id="cif-app" class="plotter">
+<div class="slab">
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 3v25h25M7 22c6 0 5-15 10-15s4 15 12 15"/>
+        <path d="M7 17c7 0 11-1 15-5l7-7" stroke="#dc6048"/>
+      </svg>
+      <h1>{{ page.title }}</h1>
+    </div>
+    <div class="head-buttons">
+      <button class="button" id="reset-settings">Reset settings</button>
+      <button class="button" id="sample">Example</button>
+      <button class="button primary" id="browse">Open file</button>
+      <input type="file" id="source-files" hidden>
+    </div>
+  </header>
+  <main>
+    <aside aria-label="Data and axes">
+      <div class="modes" role="group" aria-label="File mode">
+        <button aria-pressed="true">Single file</button>
+        <button aria-pressed="false">Multiple files</button>
+      </div>
+      <section class="section">
+        <h2><label for="column">Y column</label></h2>
+        <div class="choose">
+          <input type="number" id="column" min="2" step="1" placeholder="All" aria-describedby="column-help">
+          <button class="button" id="all-columns">Show all</button>
+        </div>
+        <p class="hint" id="column-help">Column 1 is X. Enter 2 or higher, or leave blank to plot every Y column.</p>
+        <div id="choices"></div>
+      </section>
+      <section class="section">
+        <div class="file-heading"><h2>Files</h2><button id="clear" hidden>Clear</button></div>
+        <div id="sources"></div>
+        <p class="hint" id="file-help">Open a text file or drop it on the plot.</p>
+      </section>
+      <details class="section figure-controls" id="plot-settings" open>
+        <summary>Axes</summary>
+        <div class="settings-row">
+          <strong>Plot range</strong>
+        </div>
+        {% assign plot_axes = "x,y" | split: "," %}
+        <div class="limits">
+          <span></span><span>Minimum</span><span>Maximum</span>
+          {% for axis in plot_axes %}
+          <strong>{{ axis | upcase }}</strong>
+          <input type="number" step="any" id="{{ axis }}-min" placeholder="Auto" aria-label="{{ axis | upcase }} minimum">
+          <input type="number" step="any" id="{{ axis }}-max" placeholder="Auto" aria-label="{{ axis | upcase }} maximum">
+          {% endfor %}
+        </div>
+        <div id="range-error" role="alert"></div>
+        {% for axis in plot_axes %}
+        <div class="settings-row">
+          <label for="{{ axis }}-title">{{ axis | upcase }} title</label>
+          <input type="text" id="{{ axis }}-title" placeholder="Auto">
+        </div>
+        {% endfor %}
+        <details class="plot-options">
+          <summary>Axis title positions</summary>
+          <p class="hint">Offsets in pixels. Positive values move right or up.</p>
+          {% assign directions = "Horizontal,Vertical" | split: "," %}
+          {% for axis in plot_axes %}
+          <strong>{{ axis | upcase }} title</strong>
+          {% for direction in directions %}
+          {% capture offset %}{{ axis }}-{{ direction | downcase }}{% endcapture %}
+          <label for="{{ offset }}">{{ direction }}</label>
+          <div class="settings-row">
+            <input id="{{ offset }}-slider" type="range" aria-label="{{ axis | upcase }} title {{ direction }} offset" min="-200" max="200" value="0">
+            <input id="{{ offset }}" type="number" min="-200" max="200" value="0" step="any" required>
+          </div>
+          {% endfor %}
+          {% endfor %}
+        </details>
+        <div class="settings-row"><label for="axis-width">Axis width (px)</label>
+          <input id="axis-width" type="number" min="1" step="1" value="1" required title="Width of the axes and tick marks"></div>
+        <div class="settings-row"><label for="tick-length">Tick length (px)</label>
+          <input id="tick-length" type="number" min="0" value="12" required></div>
+        <div class="settings-row"><label for="tick-size">Tick labels (px)</label>
+          <input id="tick-size" type="number" min="1" value="21" required></div>
+        <div class="settings-row"><label for="axis-size">Axis labels (px)</label>
+          <input id="axis-size" type="number" min="1" value="26" required></div>
+      </details>
+    </aside>
+    <div class="figure">
+      <div class="figure-bar">
+        <span id="summary" role="status">No data loaded</span>
+        <div class="exports">
+          <label for="png-dpi">DPI</label>
+          <input id="png-dpi" type="number" min="1" step="1" value="300" required>
+          <button class="button" id="export-png" disabled>Save PNG</button>
+          <button class="button" id="export-svg" disabled>Save SVG</button>
+        </div>
+      </div>
+      <div id="export-error" role="alert"></div>
+      <div id="drop-area">
+        <button id="empty-plot">
+          <svg width="180" height="78" viewBox="0 0 180 78" fill="none" stroke-width="2.5" aria-hidden="true">
+            <path d="M2 68C35 68 43 65 55 51S68 6 83 6s17 32 31 48 47 14 64 14" stroke="#3c5488"/>
+            <path d="M2 68C60 68 71 68 88 54S103 22 119 22s20 30 31 38 19 8 28 8" stroke="#e64b35"/>
+            <path d="M2 68C17 68 22 62 33 47S49 28 60 42s12 26 55 26" stroke="#00a087"/>
+          </svg>
+          <strong>Drop data here or browse files</strong>
+          <span>Separate columns with spaces, tabs, commas or semicolons.</span>
+          <span>Header lines are detected automatically.</span>
+        </button>
+        <div id="chart" hidden></div>
+      </div>
+      <div id="warnings" role="alert"></div>
+      <p class="hint" id="plot-help">Files stay in your browser.</p>
+    </div>
+    <aside class="figure-controls appearance" aria-label="Series and legend">
+      <details open>
+        <summary>Legend</summary>
+        <div class="settings-row"><label for="legend-location">Location</label>
+          <select id="legend-location">
+            <option value="top">Above plot</option>
+            <option value="inside" selected>Inside plot</option>
+          </select>
+        </div>
+        <div id="legend-position">
+          {% for axis in plot_axes %}
+          <div class="settings-row">
+            <label for="legend-{{ axis }}">{{ axis | upcase }} (%)</label>
+            <input id="legend-{{ axis }}-slider" aria-label="Legend {{ axis | upcase }} position" type="range" min="0" max="100" step="any" value="98">
+            <input id="legend-{{ axis }}" type="number" min="0" max="100" step="any" value="98" required>
+          </div>
+          {% endfor %}
+          <p class="hint">X moves left to right. Y moves bottom to top. Use 50% on both to center the legend.</p>
+        </div>
+        <div id="legend-editor" hidden>
+          <strong>Legend names</strong>
+          <div id="legend-names"></div>
+          <p class="hint">Clear a title or name to restore its default.</p>
+        </div>
+      </details>
+      <details class="plot-options" id="series-options" open>
+        <summary>Lines and markers</summary>
+        <label for="style-target">Apply to</label>
+        <select id="style-target"><option value="">All series</option></select>
+        <p class="hint">Changing a setting for all series replaces individual choices for that setting.</p>
+        <div class="settings-row"><label for="plot-mode">Plot type</label>
+          <select id="plot-mode">
+            <option value="">Auto</option><option value="lines">Lines</option>
+            <option value="markers">Markers</option><option value="lines+markers">Both</option>
+          </select>
+        </div>
+        <strong>Lines</strong>
+        <div class="settings-row"><label for="line-dash">Style</label>
+          <select id="line-dash">
+            <option value="">Auto</option><option value="solid">Solid</option><option value="dash">Dashed</option>
+            <option value="dot">Dotted</option><option value="dashdot">Dash-dot</option>
+            <option value="longdash">Long dash</option><option value="longdashdot">Long dash-dot</option>
+          </select>
+        </div>
+        <div class="settings-row"><label for="line-width">Width (px)</label>
+          <input type="number" id="line-width" min="0" step="0.1" value="2.2" required>
+        </div>
+        <strong>Markers</strong>
+        <div class="settings-row"><label for="marker-symbol">Shape</label>
+          <select id="marker-symbol">
+            {% assign symbols = "circle,square,diamond,triangle-up,triangle-down,triangle-left,triangle-right,cross,x,star,hexagon,pentagon,circle-open,square-open,diamond-open" | split: "," %}
+            {% for symbol in symbols %}
+            <option value="{{ symbol }}">{{ symbol | replace: "-", " " | capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="settings-row"><label for="marker-size">Size (px)</label>
+          <input type="number" id="marker-size" min="1" step="0.5" value="6" required>
+        </div>
+        <div class="settings-row"><label for="marker-width">Outline (px)</label>
+          <input type="number" id="marker-width" min="0" step="0.1" value="0" required>
+        </div>
+        <strong>Colors</strong>
+        {% assign parts = "line,marker" | split: "," %}
+        {% for part in parts %}
+        <div class="settings-row">
+          <label for="{{ part }}-color">{{ part | capitalize }}</label>
+          <input type="color" id="{{ part }}-color" value="{% if part == 'line' %}#3c5488{% else %}#4f6493{% endif %}">
+          <button class="button" id="{{ part }}-auto" aria-label="Automatic {{ part }} color">Auto</button>
+        </div>
+        {% endfor %}
+        <button class="button" id="inherit-style" hidden>Use global settings</button>
+      </details>
+    </aside>
+  </main>
+</div>
+</div>
+{% include app-navbar.html %}

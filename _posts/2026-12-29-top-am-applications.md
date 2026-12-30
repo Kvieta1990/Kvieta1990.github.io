@@ -482,6 +482,63 @@ $$\sqrt{\Delta^2+(t_w-\mu)^2}\;\lt\;J_A\;\lt\;\sqrt{\Delta^2+(t_w+\mu)^2}.$$
 
 The left-hand value is where the gap closes at $$k=0$$ and the right-hand value where it closes at $$k=\pi$$. In between, exactly *one* of the two gaps has flipped, and that is what "topological" means here. In the usual recipe a uniform field $$V_Z$$ does this job and needs $$V_Z\gt\sqrt{\Delta^2+\mu^2}$$. Here $$\cos k$$ is $$+1$$ at $$k=0$$ and $$-1$$ at $$k=\pi$$, so the splitting averages to zero but is strong where it counts. One catch is that $$J_A$$ depends on how the wire is oriented on the altermagnet and vanishes along a nodal direction. In a 2D sheet, the Majorana runs around the rim in one direction. Altermagnetism with plain $$s$$-wave pairing gives only a weak phase with two counter-running edge modes, and some added anisotropy or a mixed $$s+d$$ pairing is needed for the one-way state. A related proposal in a nanowire and in vortices of an altermagnetic topological insulator uses the altermagnetic order to switch between two types of Majorana modes [[26]](#ref-26).
 
+:::info
+**Side note: what are all the layers for?** They are not needed for superconductivity. An ordinary superconductor such as Al forms Cooper pairs by itself, from the attraction between its own electrons. The stack is a recipe for *Majorana modes*, which ask for something more: a superconducting wire in which only **one kind** of electron takes part.
+
+| | Ordinary superconductor | Majorana wire |
+|---|---|---|
+| Goal | Zero resistance | One unpaired Majorana at each end |
+| Electrons that pair | ↑ with ↓, both kinds present | One kind, pairing with itself |
+| Source of the pairing | The material itself | Borrowed from a superconductor in contact |
+| Layers needed | No | In this recipe, yes |
+
+**Building the wire step by step.** The electrons that matter are those at the Fermi level, the energy up to which states are filled. A singlet Cooper pair needs one electron at $$+k$$ and one at $$-k$$ with opposite spins. The figure follows these electrons as the ingredients are added. It uses the energies
+
+$$E_\pm(k)=t_w\cos k\pm\sqrt{(\lambda_w\sin k)^2+(J_A\cos k)^2},$$
+
+where $$\lambda_w$$ is the SOC strength of the wire.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_wire_steps.png"><img src="/assets/img/posts/am_app_note_wire_steps.png" width="800" alt="Side note figure 1"/></a></p>
+
+*Side note figure 1.* The wire without pairing, for $$\mu=0.8t_w$$. Altermagnet: $$J_A=0.4t_w$$. SOC: $$\lambda_w=0.5t_w$$. Arrows show the spins of the electrons at the Fermi level.
+
+1. **Plain wire.** ↑ and ↓ have the same energy, so both sit at each point. Borrowed pairs fit in easily, but there are two kinds of electrons.
+2. **Add the altermagnet.** It raises ↑ and lowers ↓ around $$k=0$$. The ↓ band is now entirely below the Fermi level, i.e. filled and out of the game. One kind is left, but both electrons are ↑, so a singlet pair no longer fits.
+3. **Add SOC.** It acts like a sideways magnetic field that reverses with the direction of motion, and tilts the spins at $$+k$$ and $$-k$$ in opposite directions. Still only one band is at the Fermi level, but its two electrons can pair again.
+4. **Add the superconductor.** Its Cooper pairs leak into the wire through the contact (the proximity effect) and pair these electrons.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_spin_tilt.png"><img src="/assets/img/posts/am_app_note_spin_tilt.png" width="800" alt="Side note figure 2"/></a></p>
+
+*Side note figure 2.* Why SOC is needed once a single band is left.
+
+The question "can they pair?" is thus about the *wire* accepting borrowed pairs. The superconductor next to it works normally all along. The part of the pairing that the single band can use is
+
+$$\Delta_{\rm band}(k)=\Delta\,\frac{\lambda_w\sin k}{\sqrt{(\lambda_w\sin k)^2+(J_A\cos k)^2}}.$$
+
+It vanishes without SOC, and it has opposite signs at $$+k$$ and $$-k$$.
+
+**Why this puts a Majorana at each end.** An electron reaching the end of the wire is reflected from $$+k_F$$ to $$-k_F$$, where $$\pm k_F$$ are the points at which its band meets the Fermi level. On the way it feels the pairing change sign. A gap that changes sign traps a zero-energy state, and here that state is a Majorana.
+
+**Counting the Fermi points.** A band that meets the Fermi level at $$+k_F$$ also meets it at $$-k_F$$. These two points belong together, because their electrons pair with each other. They form one *set*, and each set gives one Majorana per end. The rule is therefore to count sets, not single points, whose number is always even.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_fermi_points.png"><img src="/assets/img/posts/am_app_note_fermi_points.png" width="800" alt="Side note figure 3"/></a></p>
+
+*Side note figure 3.* Left: both bands meet the Fermi level, which gives two sets (four points). Right: the altermagnet has pushed band 2 below it, which leaves one set (two points).
+
+| Sets of $$\pm k_F$$ | Majoranas per end | Wire |
+|---|---|---|
+| Odd (one band here) | One is left over | Topological |
+| Even (two bands here) | They merge into ordinary states | Ordinary |
+
+<p align='center'><a href="/assets/img/posts/am_app_note_majorana_count.png"><img src="/assets/img/posts/am_app_note_majorana_count.png" width="800" alt="Side note figure 4"/></a></p>
+
+*Side note figure 4.* One Majorana per end has no partner to merge with. Two per end do not survive.
+
+The exact shape of the bands does not matter, only whether the number of sets is odd. The count holds for weak pairing. The condition with the two square roots in the main text covers stronger pairing too. For $$\mu=0.8t_w$$ and $$\Delta=0.2t_w$$ it gives $$0.28t_w\lt J_A\lt1.81t_w$$. A calculation for a finite wire agrees: a zero-energy pair of end modes is present at $$J_A=0.4t_w$$ and absent at $$0.2t_w$$ and $$2.2t_w$$.
+
+Finally, a Majorana is not a Cooper pair. Cooper pairs fill the whole wire. The two Majoranas are the two halves of *one* electron state, shared between the two ends.
+:::
+
 **One idea for the other two: follow the sign of the mass**
 
 Edge and surface electrons of a topological insulator behave like massless Dirac particles. Pairing or magnetism gives them a mass $$m$$, i.e. a gap, $$E=\pm\sqrt{(\hbar vk)^2+m^2}$$, which looks the same for either sign of $$m$$. But if $$m\gt0$$ on one stretch of the boundary and $$m\lt0$$ on the next, it has to pass through zero in between, and a zero-energy state is trapped there. The mass can be pictured as ground height: positive is land, negative is sea, and a Majorana sits on the shoreline. All land or all sea means no shoreline. (Negative is not "less" of anything; only the *change* of sign counts.) Both devices below are ways to put part of the rim under water.
@@ -497,6 +554,101 @@ With $$\Delta_0=1$$ and $$M=0.5$$ the masses are $$+1.5$$ and $$+0.5$$, so nothi
 *Figure 37.* Interactive. Once the altermagnet beats the pairing, two edges change sign and all four corners trap a mode.
 
 Two practical details follow. The full theory contains a second copy of this picture with the two edge pairs swapped, so at chemical potential $$\mu=0$$ each corner holds two Majoranas, and useful modes have to be separated onto different corners. And $$\mathbf N$$ must have an out-of-plane part, since the in-plane components give no edge mass.
+
+:::info
+**Side note: where the edge masses of the corner device come from.** The corner modes rest on two contributions, $$\Delta_0$$ and $$M\cos2\alpha$$. The steps below follow them from the lanes to the corners.
+
+**1. What "mass" means.** An edge of a topological insulator normally conducts, because its energy has no gap. A mass $$m$$ is whatever opens one:
+
+$$E=\pm\sqrt{(\hbar vk)^2+m^2},\qquad\text{gap}=2\vert m\vert .$$
+
+It has nothing to do with weight. The gap shows only the size of $$m$$, while the sign matters where two edges meet.
+
+**2. These are not the ↑ and ↓ lanes of Section 3.** There, the altermagnet itself carries the lanes, and each lane has a single spin. Here the lanes belong to a separate topological insulator, and the altermagnet and the superconductor are added to it. Its atoms offer two orbitals, a and b, and each lane is a combination of spin *and* orbital:
+
+| | ↑ part sits in | ↓ part sits in | Spin × orbital | Net spin |
+|---|---|---|---|---|
+| Lane 1 | a | b | $$+1$$ | 0 |
+| Lane 2 | b | a | $$-1$$ | 0 |
+
+In the fourth column, ↑ and a count as $$+1$$, ↓ and b as $$-1$$. The spin alone does not identify a lane, since ↑ appears in both, and neither does the orbital. Only the product does.
+
+**3. The superconductor pairs the two lanes.** It pairs opposite spins in the same orbital: ↑ in a (lane 1) with ↓ in a (lane 2), and ↓ in b (lane 1) with ↑ in b (lane 2). Each pair takes one electron from each lane, and breaking it costs $$2\Delta_0$$. This $$s$$-wave pairing has no preferred direction, so every edge gets the same mass $$\Delta_0$$.
+
+**4. The altermagnet mixes the two lanes.** For $$\mathbf N\parallel z$$, its term in this model moves electrons between the orbitals without flipping the spin, with opposite signs for ↑ and ↓. Swapping a and b turns lane 1 into lane 2, so an electron can turn around and a gap opens. In Section 3 a change of lane needs a spin flip, which $$\mathbf N\parallel z$$ cannot provide. This is why the same direction of $$\mathbf N$$ protects the lanes there and gaps them here.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_corner_lanes.png"><img src="/assets/img/posts/am_app_note_corner_lanes.png" width="800" alt="Side note figure 1"/></a></p>
+
+*Side note figure 1.* The two lanes and what acts between them. Purple boxes hold ↑ and orange boxes ↓. Left: each green line is a Cooper pair. Right: each green arrow is a change of orbital. Plus and minus signs between the parts are left out.
+
+**5. The sign depends on the edge.** The strength of the altermagnet follows its $$d$$-wave shape:
+
+$$J(\mathbf k)=J_0(\cos k_x-\cos k_y)\approx-\frac{J_0}2\left(k_x^2-k_y^2\right).$$
+
+What counts is the momentum *across* the edge, not along it. Along the edge, the gap opens where the two lanes meet, at a momentum close to zero. Across the edge, the electron is squeezed into a strip of some width $$w$$, and a narrow wave contains momenta of about $$\pm1/w$$. Their average is zero but the average of their square is not. For a strip about three atoms wide, $$k^2\approx0.11$$:
+
+| Edge | Squeezed along | $$k_x^2$$ | $$k_y^2$$ | $$J$$ |
+|---|---|---|---|---|
+| Left, right | $$x$$ | 0.11 | 0 | $$-0.055J_0$$ |
+| Top, bottom | $$y$$ | 0 | 0.11 | $$+0.055J_0$$ |
+
+The two values have the same size and opposite signs. They are the $$\mp M$$ of the main text, and $$M\cos2\alpha$$ is a compact way to write this, with $$\alpha$$ the angle between the edge and the $$x$$ axis. The edge theory gives $$M=J_0\vert m_0\vert/t$$, where $$m_0$$ measures how strongly the bands of the topological insulator are inverted and $$t$$ is its hopping [[27]](#ref-27).
+
+<p align='center'><a href="/assets/img/posts/am_app_note_corner_squeeze.png"><img src="/assets/img/posts/am_app_note_corner_squeeze.png" width="800" alt="Side note figure 2"/></a></p>
+
+*Side note figure 2.* The direction of the squeeze sets the sign of the altermagnet mass.
+
+**6. From masses to corners.** Adding the two contributions gives
+
+$$m_{\rm top,\,bottom}=\Delta_0+M,\qquad m_{\rm left,\,right}=\Delta_0-M .$$
+
+For $$M\lt\Delta_0$$ all four masses are positive. For $$M\gt\Delta_0$$ the left and right ones are negative, so the mass passes through zero at every corner, and a Majorana is trapped there.
+:::
+
+:::info
+**Side note: why each corner holds two Majoranas.** The picture with the masses $$\Delta_0\pm M$$ exists twice in the full theory. The second copy is not an extra lane or an extra material. It comes from splitting every electron state into two halves.
+
+**The lanes in halves.** Any electron state $$c$$ consists of
+
+$$\gamma_1=c+c^\dagger,\qquad\gamma_2=-i(c-c^\dagger).$$
+
+One edge has two lanes, so there are four pieces, which sort into two groups:
+
+| | Lane 1 | Lane 2 |
+|---|---|---|
+| Copy A | first half $$\gamma_1$$ | first half $$\gamma_1$$ |
+| Copy B | second half $$\gamma_2$$ | second half $$\gamma_2$$ |
+
+At chemical potential $$\mu=0$$ the two copies do not mix, and each can be treated separately.
+
+**Why their masses differ.** A mass comes from whatever connects lane 1 with lane 2. The altermagnet moves an electron from one lane to the other, i.e. it connects $$c$$ with $$c$$ and treats both halves alike. The superconductor pairs electrons and connects $$c$$ with $$c^\dagger$$. Exchanging the two leaves $$\gamma_1$$ unchanged and reverses the sign of $$\gamma_2$$. The two effects therefore add up in one copy and work against each other in the other:
+
+| | Top, bottom | Left, right |
+|---|---|---|
+| Copy A | $$\Delta_0+M$$ | $$\Delta_0-M$$ |
+| Copy B | $$\Delta_0-M$$ | $$\Delta_0+M$$ |
+
+(An overall minus sign of copy B is left out. It is the same on all edges, and only a *change* of sign along the rim matters.)
+
+**What happens at the corners.** For $$M\gt\Delta_0$$ both copies change sign at every corner, only with the roles of the edges swapped. Copy A traps one half there and copy B the other. Two halves at the same place form an ordinary electron state again.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_copies_squares.png"><img src="/assets/img/posts/am_app_note_copies_squares.png" width="800" alt="Side note figure 1"/></a></p>
+
+*Side note figure 1.* The two copies for $$\Delta_0=1$$ and $$M=2$$. Numbers are the masses of the edges.
+
+At $$\mu=0$$ the two halves sit side by side without noticing each other. Away from it they mix and leave zero energy, and nothing useful remains.
+
+**How to keep only one.** The two edge pairs have to be made unequal, so that the altermagnet beats the pairing on one pair but not on the other. With $$\Delta_0=1$$, a value of $$2$$ on the left and right and of $$0.5$$ on the top and bottom gives:
+
+| | Top, bottom | Left, right | Corners |
+|---|---|---|---|
+| Copy A | $$1+0.5=+1.5$$ | $$1-2=-1$$ | One Majorana each |
+| Copy B | $$1-0.5=+0.5$$ | $$1+2=+3$$ | None |
+
+Copy B no longer changes sign, so each corner keeps a single Majorana. Strain along one axis is a way to make the edge pairs unequal.
+
+**A numerical check.** The model of Ref. [[27]](#ref-27) on a square of 32 × 32 sites gives no zero-energy state for $$M=\Delta_0/2$$ and eight, two per corner, for $$M=2\Delta_0$$. A chemical potential of $$0.1$$ (in units of the hopping) removes all eight. With unequal hoppings along $$x$$ and $$y$$, such that only one edge pair is beyond the limit, four states remain, one per corner, and they survive a small $$\mu$$.
+:::
 
 **Hinge modes in a Josephson junction.** The second device is a bar of a three-dimensional (3D) altermagnetic topological insulator clamped between two superconductors [[28]](#ref-28).
 
@@ -532,6 +684,67 @@ With a made-up shift of 40°, the front flips at $$\varphi=140^\circ$$, the top 
 
 *Figure 42.* Interactive. The cross-section of the same bar: the four sides are the faces and the corners are the hinges seen end-on.
 
+:::info
+**Side note: how the junction traps Majoranas at the hinges.** A Majorana sits at a hinge when the two faces meeting there have masses of *opposite* sign. Two things work together to get there. The superconductors can flip the sign of a face, and the altermagnet makes the faces flip at different moments.
+
+**1. The sum of the two phase arrows is a mass.** It is not another phase. It is the pairing that an electron on a face feels from both superconductors together:
+
+$$m=\Delta_{\rm eff}\cos\frac\varphi2,$$
+
+where $$\Delta_{\rm eff}$$ is the value without a phase difference. The two arrows point at $$+\varphi/2$$ and $$-\varphi/2$$, so their sideways parts cancel, and the sum can only point forward or backward. Its length is the size of the gap and its direction is the sign of the mass.
+
+| $$\varphi$$ | The two arrows | $$m/\Delta_{\rm eff}$$ |
+|---|---|---|
+| 0° | Both forward | $$+1$$ |
+| 120° | Partly cancel | $$+0.5$$ |
+| 180° | Cancel completely | $$0$$ |
+| 240° | Sum points backward | $$-0.5$$ |
+
+**2. Without the altermagnet, nothing is trapped.** All four faces touch the same two superconductors in the same way and have the same mass. They are all positive below 180°, all zero at 180° and all negative above it. "Under water" in the main text means negative. Neighboring faces never have opposite signs, so no hinge can hold a Majorana.
+
+**3. The altermagnet pushes the same way everywhere, but the spins differ.** Its term acts on spins along $$z$$ throughout the bar. What it does to a surface electron depends on where the spin of that electron points. On a topological surface the spin lies in the plane of the face and at right angles to the motion. For motion along $$x$$, from one superconductor to the other, this gives $$\pm z$$ on the front and back faces and $$\pm y$$ on the top and bottom ones.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_hinge_spins.png"><img src="/assets/img/posts/am_app_note_hinge_spins.png" width="800" alt="Side note figure 1"/></a></p>
+
+*Side note figure 1.* The spin of an electron moving along $$x$$ on each face. The front and back faces are both drawn as seen from the front. The push of the altermagnet is along $$z$$ on all of them.
+
+With $$S_y,S_z=\pm1$$ for the spin directions, $$J$$ for the push and only the motion along $$x$$ kept,
+
+$$\text{front:}\quad\hbar vk_xS_z-JS_z=\hbar v\left(k_x-\frac{J}{\hbar v}\right)S_z,$$
+
+$$\text{back:}\quad-\hbar vk_xS_z-JS_z=-\hbar v\left(k_x+\frac{J}{\hbar v}\right)S_z.$$
+
+- **Front and back.** Both terms contain the same $$S_z$$, so the numbers add, which is a shift of $$k_x$$ by $$\pm J/\hbar v=\pm\delta k_x$$. The two faces look in opposite directions, so the same motion carries opposite spins, and the shifts are opposite. $$J$$ is the same on both, because it depends on $$k_x^2-k_y^2$$. The electrons are squeezed along $$y$$ on either face, and the square does not care from which side.
+- **Top and bottom.** The motion term contains $$S_y$$ and the push $$S_z$$. These cannot be combined, so $$k_x$$ does not shift. A push at right angles to the spin could open a gap instead. This does not happen here, because the electrons are spread over two orbitals on which the altermagnet acts with opposite signs.
+
+The energy of the surface electrons forms a Dirac cone, $$E=\pm\hbar v\vert k\vert$$, and the shift moves its tip.
+
+<p align='center'><a href="/assets/img/posts/am_app_note_hinge_cones.png"><img src="/assets/img/posts/am_app_note_hinge_cones.png" width="800" alt="Side note figure 2"/></a></p>
+
+*Side note figure 2.* The Dirac cones on the faces, cut along $$k_x$$.
+
+A calculation for a slab of the model in Ref. [[28]](#ref-28) agrees. The tips on the two side faces move by the same amount in opposite directions. Those on the top and bottom stay at zero, and no gap opens.
+
+**4. A shift in momentum becomes a phase.** A wave with momentum $$k$$ gains a phase of $$k$$ times the distance. Crossing the junction of length $$L_x$$ therefore adds $$\delta\varphi=\delta k_x\,L_x$$ on the front and subtracts it on the back, as if the phase difference between the superconductors were slightly larger or smaller:
+
+$$m_{\rm front}\propto\cos\frac{\varphi+\delta\varphi}2,\qquad m_{\rm top,\,bottom}\propto\cos\frac\varphi2,\qquad m_{\rm back}\propto\cos\frac{\varphi-\delta\varphi}2 .$$
+
+**5. The faces now flip one after another.** For a made-up $$\delta\varphi=40^\circ$$:
+
+<p align='center'><a href="/assets/img/posts/am_app_note_hinge_masses.png"><img src="/assets/img/posts/am_app_note_hinge_masses.png" width="800" alt="Side note figure 3"/></a></p>
+
+*Side note figure 3.* The mass of each face against the phase difference. Green dots mark the sign changes. In the shaded ranges one side face disagrees with the other three.
+
+| $$\varphi$$ | Front | Top, bottom | Back | Majoranas |
+|---|---|---|---|---|
+| Below 140° | $$+$$ | $$+$$ | $$+$$ | None |
+| 140° to 180° | $$-$$ | $$+$$ | $$+$$ | Both front hinges |
+| 180° to 220° | $$-$$ | $$-$$ | $$+$$ | Both back hinges |
+| Above 220° | $$-$$ | $$-$$ | $$-$$ | None |
+
+In short, the spin locking decides the *sign* of the phase shift on each face, or that there is none. The strength of the altermagnet sets $$\delta k_x$$, and the length of the junction turns it into a phase.
+:::
+
 The difference between the two devices is who does the flipping. In the corner device the altermagnet itself must beat the pairing. In the junction the phase does the flipping and the altermagnet only knocks the faces out of step, opening a window from $$180^\circ-\delta\varphi$$ to $$180^\circ+\delta\varphi$$ (except 180° itself). For materials, the authors suggest Bi₂Se₃ or Bi₂Te₃ with an added altermagnetic layer.
 
 | Device | What changes sign | Where the Majorana sits | Main knob |
@@ -551,7 +764,7 @@ In these materials the valley of an electron tells its spin, and at the edge it 
 
 $$E_\uparrow(Y)=E_\downarrow(X).$$
 
-In MoS₂ the valleys are instead tied together by time reversal. The difference is practical. Breaking a *crystal* symmetry is enough to get access to both spin and valley, and strain or a gate can do that without a magnet.
+In MoS₂ the two valleys have equal energies because of time reversal, which turns ↑ in one valley into ↓ in the other. Making them unequal requires breaking time reversal, for example with a magnetic field. Strain does not help, since it moves both valleys together. In an altermagnet, the magnetic order has already broken time reversal, and only a *crystal* symmetry, such as a 90° rotation, keeps the valleys equal. Strain or a gate can break that symmetry. One valley then moves below the other, and because each valley holds one spin, choosing the valley also chooses the spin. No external magnetic field is needed.
 
 **Where the "2" comes from.** Each valley acts like a small topological system with its own Chern number. The charge and the spin–valley combinations are
 
@@ -579,7 +792,11 @@ and at $$k_x=0$$ the zero-energy solution is
 
 $$\psi(y)\propto\exp\left(\frac1{\hbar v}\int_0^y m(y_1)\,dy_1\right).$$
 
-It fades away on both sides only if $$m\gt0$$ inside and $$m\lt0$$ outside. Otherwise it blows up on one side and is not a real state. When it exists, its energy is $$E=\hbar vk_x$$, a single slope, so it moves only one way.
+The integral starts at the edge, $$y=0$$, and covers both sides. For a point in the vacuum it runs to the right. For a point inside the material, $$y\lt0$$, it runs to the left, which reverses its sign. With a constant mass $$m_{\rm in}$$ inside and $$m_{\rm out}$$ outside, this gives
+
+$$\psi(y)\propto\begin{cases}e^{-m_{\rm in}\vert y\vert/\hbar v}&y\lt0\ \text{(material)}\\ e^{+m_{\rm out}\,y/\hbar v}&y\gt0\ \text{(vacuum)}\end{cases}$$
+
+The wave fades on both sides only if $$m_{\rm in}\gt0$$ and $$m_{\rm out}\lt0$$. For a material that is not inverted, $$m_{\rm in}\lt0$$, it grows without limit into the material and is not a real state.
 
 **A three-state element**
 
@@ -683,11 +900,13 @@ The sign of $$V_H$$ is the stored bit. The reading current is far too weak to tu
 
 *Figure 54.* A Hall-bar memory. The current is the same in both bars, and the direction of $$\mathbf N$$ decides the sign of the Hall voltage.
 
-**Sensing a magnetic field.** The same effect could be used to detect a field. In a field $$B$$ along $$z$$, the Hall resistivity has two parts,
+**Sensing a magnetic field.** The Hall voltage could also serve as a field meter. In a field $$B$$ along $$z$$ the Hall resistivity has two parts,
 
-$$\rho_{xy}(B)=R_0B+\rho_{xy}^{A}(B),$$
+$$\rho_{xy}(B)=R_0B+\rho_{xy}^{A}(B).$$
 
-the ordinary one, caused by the force of the field on moving charges, and the anomalous one, caused by the magnetic order. The anomalous part can be much larger than the ordinary one, so if a weak field changes it noticeably, a small field becomes a large voltage. The sensitivity is the slope $$d\rho_{xy}/dB$$, and here the zero net moment works against the altermagnet. A field has very little to hold on to, so $$\rho_{xy}^{A}$$ may stay almost constant until the field is strong enough to turn or reverse $$\mathbf N$$. A useful sensor would need a material in which $$\mathbf N$$ follows a weak field, for example through a small canted moment.
+The ordinary part comes from the field bending the paths of the electrons. It is proportional to $$B$$ and small in metals. The anomalous part comes from the magnetic order and can be much larger, but the field acts on it only indirectly, by turning the moments. A sensor needs a large *change* for a small change of the field, i.e. a steep slope $$d\rho_{xy}/dB$$, not just a large value.
+
+This is where the zero net moment works against the altermagnet. A field turns a magnet through the energy $$-\mathbf M\cdot\mathbf B$$, and with $$\mathbf M\approx0$$ there is almost nothing to hold on to. The pulls on the two sublattices cancel, $$\mathbf N$$ stays in place, and the anomalous signal may be large but hardly changes. A useful sensor would need a material with a small canted moment that lets a weak field turn $$\mathbf N$$. The same insensitivity is an advantage for the memory above, since a stray field cannot easily erase the bit.
 
 ## 7. Synapses
 

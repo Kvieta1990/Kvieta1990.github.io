@@ -1,0 +1,112 @@
+[role="main"].container-fluid { padding-inline: clamp(16px, 2vw, 36px); }
+#cif-app.plotter { max-width: 1700px; container-type: inline-size; }
+#cif-app.plotter main { font: 14px/1.5 "Open Sans", Arial, sans-serif; }
+#cif-app.plotter aside { min-width: 0; }
+#cif-app.plotter .appearance { border-right: 0; border-left: 1px solid var(--line); }
+#cif-app.plotter .appearance #series-options { border-bottom: 0; margin-bottom: 0; }
+@media (min-width: 671px) {
+  #cif-app.plotter aside { max-height: max(550px, calc(100vh - 160px)); overflow-y: auto; padding: 18px 14px; }
+  #cif-app.plotter main { grid-template-columns: 240px minmax(0,1fr); }
+  @container (min-width: 940px) {
+    #cif-app.plotter main {
+      --panel: clamp(232px, 21cqw, 286px);
+      grid-template-columns: var(--panel) minmax(0,1fr) var(--panel);
+    }
+    #cif-app.plotter .figure { padding-inline: clamp(10px, 1.2cqw, 22px); }
+  }
+  @container (max-width: 939.99px) {
+    #cif-app.plotter .appearance {
+      grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; max-height: none;
+    }
+    #cif-app.plotter .appearance #series-options { margin: 0; padding: 0; border: 0; }
+  }
+}
+#cif-app .modes, #cif-app .choose, #cif-app .file-heading, #cif-app .figure-bar,
+#cif-app .source { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#cif-app .modes { border: 1px solid var(--accent); border-radius: 5px; overflow: hidden; gap: 0; }
+#cif-app .modes button, #cif-app #clear, #cif-app .source button, #cif-app #choices button {
+  border: none; background: white; color: #006b80; padding: 7px; font-weight: 600;
+}
+#cif-app .modes button { flex: 1; padding: 9px 0; font-size: 13px; }
+#cif-app .modes button:focus-visible { outline-offset: -3px; outline-color: #222; }
+#cif-app .modes [aria-pressed=true], #cif-app #choices [aria-pressed=true] {
+  background: #00768d; color: white;
+}
+#cif-app .choose input { flex: 1; width: 0; height: 38px; border: 1px solid #aaa; padding: 6px 10px; border-radius: 4px; }
+#cif-app p.hint { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+#cif-app #choices, #cif-app #sources { max-height: 220px; overflow: auto; margin-top: 8px; }
+#cif-app #choices button { display: block; text-align: left; width: 100%; overflow-wrap: anywhere; }
+#cif-app #choices button:hover, #cif-app #clear:hover, #cif-app .source button:hover { text-decoration: underline; }
+#cif-app .file-heading h2 { margin: 0; }
+#cif-app .source { padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#cif-app .source small { display: block; color: var(--muted); font-size: 12px; }
+#cif-app .source button { font-size: 19px; }
+#cif-app .figure { padding: 16px clamp(12px,2vw,30px); min-width: 0; background: #f6f8fa; }
+#cif-app .figure-bar { margin-bottom: 12px; font-weight: 600; flex-wrap: wrap; }
+#cif-app .figure-controls summary { font-size: 15px; font-weight: 700; cursor: pointer; }
+#cif-app .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 10px; }
+#cif-app .reset-pair { display: flex; align-items: center; min-width: 0; }
+#cif-app .field-reset {
+  flex: 0 0 24px; width: 24px; height: 30px; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: #476877; font: 20px/1 Arial, sans-serif;
+}
+#cif-app .field-reset:hover, #cif-app .field-reset:focus-visible { background: #e6f3f6; color: #006b80; }
+#cif-app .settings-row > label:first-child { margin-right: auto; white-space: nowrap; }
+#cif-app .settings-row:has(input[type=range]) { gap: 3px; }
+#cif-app .settings-row:has(input[type=range]) input[type=number] { width: 64px; }
+#cif-app .settings-row select { min-width: 0; }
+#cif-app .figure-controls .limits input[type=number] { padding-inline: 3px; }
+#cif-app .limits { display: grid; grid-template-columns: auto repeat(2,minmax(0,1fr)); gap: 6px; align-items: center; margin: 6px 0 14px; }
+#cif-app .limits span { color: var(--muted); font-size: 12px; }
+#cif-app .figure-controls input[type=number], #cif-app .figure-controls input[type=text], #cif-app #legend-location {
+  height: 33px; border: 1px solid #aaa; background: white; color: var(--ink); border-radius: 4px; padding: 4px 6px;
+}
+#cif-app .settings-row input[type=number] { width: 76px; min-width: 0; }
+#cif-app .figure-controls input[type=text] { flex: 1; min-width: 0; }
+#cif-app #legend-editor { margin-top: 16px; }
+#cif-app #legend-names label { width: 24px; border-top: 3px solid; cursor: text; }
+#cif-app #legend-location { width: 130px; min-width: 0; }
+#cif-app .limits input { width: 100%; min-width: 0; }
+#cif-app #range-error { color: #993914; font-size: 13px; }
+#cif-app .figure-controls input:invalid { outline: 1px solid #993914; }
+#cif-app .figure-controls input[type=range] { flex: 1; min-width: 0; accent-color: #00768d; cursor: pointer; }
+#cif-app .plot-options { border-block: 1px solid var(--line); padding: 10px 0; margin: 12px 0; }
+#cif-app .figure-controls .plot-options summary { font-size: 14px; color: #006b80; }
+#cif-app .plot-options strong, #cif-app .plot-options > label { display: block; margin-top: 10px; }
+#cif-app .plot-options > label + .settings-row { margin-top: 3px; }
+#cif-app .plot-options select { width: 60%; min-width: 0; height: 33px; background: white; border: 1px solid #aaa; border-radius: 4px; }
+#cif-app #style-target, #cif-app #inherit-style { width: 100%; margin-top: 6px; }
+#cif-app .plot-options input[type=color] { cursor: pointer; width: 62px; margin-left: auto; background: white; border: 1px solid #aaa; }
+#cif-app .plot-options .button { font-size: 13px; height: 30px; padding: 0 8px; }
+#cif-app .plot-options .button[aria-pressed=true] { background: #00768d; color: white; }
+#cif-app .exports { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#cif-app #png-dpi { width: 76px; height: 38px; padding: 5px; border: 1px solid #aaa; border-radius: 4px; }
+#cif-app #export-error { color: #993914; }
+@media (max-width: 670px) {
+  #cif-app .exports .button { padding: 0 8px; font-size: 13px; }
+}
+#cif-app .button:disabled { opacity: .5; cursor: default; }
+#cif-app #drop-area { background: white; height: clamp(410px,calc(100vh - 265px),900px); }
+#cif-app #drop-area.over { outline: 3px solid var(--accent); }
+#cif-app #chart, #cif-app #empty-plot { width: 100%; height: 100%; }
+/* Use whole device pixels on screen, leaving vector export widths unchanged. */
+#cif-app #chart .shapelayer path {
+  shape-rendering: crispEdges;
+  stroke-width: var(--frame-width, 1px) !important;
+}
+#cif-app #empty-plot {
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: white; border: 1px dashed #9db5bf; color: var(--muted); padding: 18px;
+}
+#cif-app #empty-plot strong { color: var(--ink); font-size: 18px; margin: 14px 0 8px; }
+#cif-app #empty-plot:hover { border-color: var(--accent); background: #fbfefe; }
+#cif-app #warnings { color: #993914; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 670px) {
+  #cif-app.plotter aside { padding: 12px; }
+  #cif-app.plotter .appearance { border-left: 0; }
+  #cif-app.plotter .head-buttons { flex-wrap: wrap; }
+  #cif-app.plotter .section { margin-top: 12px; padding-top: 10px; }
+  #cif-app #choices, #cif-app #sources { max-height: 108px; }
+  #cif-app #drop-area { height: 390px; }
+}
