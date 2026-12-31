@@ -1,0 +1,19 @@
+---
+layout: null
+sitemap:
+  exclude: 'yes'
+---
+[
+{%- for post in site.posts -%}
+{%- unless post.published == false -%}
+{
+"id": {{ post.url | remove: "/" | jsonify }},
+"title": {{ post.title | jsonify }},
+"subtitle": {{ post.subtitle | default: "" | jsonify }},
+"date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+"tags": {{ post.tags | jsonify }},
+"opening": {{ post.content | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}
+}{% unless forloop.last %},{% endunless %}
+{%- endunless -%}
+{%- endfor -%}
+]

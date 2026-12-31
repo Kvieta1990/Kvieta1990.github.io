@@ -1,0 +1,309 @@
+---
+layout: default
+title: LLM Search
+description: Private search page
+sitemap:
+  exclude: 'yes'
+# This page only works on the address below, where Cloudflare Access asks for a login.
+# The Worker in _workers/llm-search serves it there (see the README in that folder).
+llm-search-url: "https://search.iris-2020.us"
+---
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/instantsearch.css@8/themes/reset-min.css" />
+
+<style>
+  /* Same look as search.html. */
+  .intro-header:empty {
+    display: none;
+  }
+
+  .search-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  .ais-SearchBox {
+    margin-bottom: 16px;
+  }
+
+  .ais-SearchBox-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ais-SearchBox-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .ais-SearchBox-input:focus {
+    border-color: #008AFF;
+    box-shadow: 0 0 0 2px rgba(0,138,255,0.18);
+  }
+
+  .ais-SearchBox-submit,
+  .ais-SearchBox-reset {
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .ais-SearchBox-submit:hover,
+  .ais-SearchBox-reset:hover {
+    background: #e8e8e8;
+  }
+
+  .ais-Stats {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .ais-Hits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ais-Hits-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .ais-Hits-item:last-child {
+    border-bottom: none;
+  }
+
+  .hit-title {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .hit-title a {
+    color: #008AFF;
+    text-decoration: none;
+  }
+
+  .hit-title a:hover {
+    text-decoration: underline;
+  }
+
+  .hit-subtitle {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #444;
+    font-style: italic;
+  }
+
+  .hit-excerpt {
+    margin: 0 0 8px 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hit-meta {
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hit-tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #555;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  .search-empty {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+    font-size: 15px;
+  }
+
+  .search-error {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .search-error[hidden] {
+    display: none;
+  }
+</style>
+
+<!-- The Worker adds data-api here. Without it, this is the public copy, which only forwards. -->
+<div id="llm-search" class="search-wrapper" data-home="{{ page.llm-search-url | escape }}">
+  <div id="search-error" class="search-error" role="alert" hidden></div>
+  <div class="ais-SearchBox">
+    <form id="search-form" class="ais-SearchBox-form" role="search" novalidate>
+      <input id="search-input" class="ais-SearchBox-input" type="search" maxlength="500" autofocus
+        autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search"
+        placeholder="Type in keywords or a question, then press Enter..." />
+      <button class="ais-SearchBox-submit" type="submit" title="Submit the search query">
+        <svg class="ais-SearchBox-submitIcon" width="10" height="10" viewBox="0 0 40 40" aria-hidden="true"><path d="M26.804 29.01c-2.832 2.34-6.465 3.746-10.426 3.746C7.333 32.756 0 25.424 0 16.378 0 7.333 7.333 0 16.378 0c9.046 0 16.378 7.333 16.378 16.378 0 3.96-1.406 7.594-3.746 10.426l10.534 10.534c.607.607.61 1.59-.004 2.202-.61.61-1.597.61-2.202.004L26.804 29.01zm-10.426.627c7.323 0 13.26-5.936 13.26-13.26 0-7.32-5.937-13.257-13.26-13.257C9.056 3.12 3.12 9.056 3.12 16.378c0 7.323 5.936 13.26 13.258 13.26z"></path></svg>
+      </button>
+      <button id="search-reset" class="ais-SearchBox-reset" type="reset" title="Clear the search query" hidden>
+        <svg class="ais-SearchBox-resetIcon" width="10" height="10" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.114 10L.944 2.83 0 1.885 1.886 0l.943.943L10 8.113l7.17-7.17.944-.943L20 1.886l-.943.943-7.17 7.17 7.17 7.17.943.944L18.114 20l-.943-.943-7.17-7.17-7.17 7.17-.944.943L0 18.114l.943-.943L8.113 10z"></path></svg>
+      </button>
+    </form>
+  </div>
+  <div id="stats" class="ais-Stats" role="status"></div>
+  <div id="hits"></div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('llm-search');
+    if (!root.dataset.api) {
+      location.replace(root.dataset.home);
+      return;
+    }
+
+    var STORE = 'llm-search';
+    // The Worker adds a <base> tag for the site's links, so the API needs its full address.
+    var api     = location.origin + root.dataset.api;
+    var form    = document.getElementById('search-form');
+    var input   = document.getElementById('search-input');
+    var reset   = document.getElementById('search-reset');
+    var stats   = document.getElementById('stats');
+    var hits    = document.getElementById('hits');
+    var errorEl = document.getElementById('search-error');
+    var running = null;
+
+    function element(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function showError(message) {
+      errorEl.textContent = message ? '\u26A0\uFE0F ' + message : '';
+      errorEl.hidden = !message;
+    }
+
+    function clear() {
+      if (running) running.abort();
+      running = null;
+      stats.textContent = '';
+      hits.textContent = '';
+      showError('');
+    }
+
+    function render(data) {
+      var count = data.results.length;
+      hits.textContent = '';
+      stats.textContent = count
+        ? count + (count === 1 ? ' result' : ' results') + ' found in ' + data.seconds + 's'
+        : 'No results';
+      if (!count) {
+        var empty = element('div', 'search-empty', 'No results for ');
+        empty.appendChild(element('strong', '', data.query));
+        hits.appendChild(empty);
+        return;
+      }
+      var list = element('ol', 'ais-Hits-list');
+      data.results.forEach(function (hit) {
+        var item  = element('li', 'ais-Hits-item');
+        var title = element('h3', 'hit-title');
+        var link  = element('a', '', hit.title);
+        link.href = hit.url;
+        title.appendChild(link);
+        item.appendChild(title);
+        if (hit.subtitle) item.appendChild(element('p', 'hit-subtitle', hit.subtitle));
+        item.appendChild(element('p', 'hit-excerpt', hit.reason));
+        var meta = element('div', 'hit-meta');
+        meta.appendChild(element('span', '', hit.date));
+        hit.tags.forEach(function (tag) { meta.appendChild(element('span', 'hit-tag', tag)); });
+        item.appendChild(meta);
+        list.appendChild(item);
+      });
+      hits.appendChild(list);
+    }
+
+    async function search(query) {
+      clear();
+      var controller = running = new AbortController();
+      var started = Date.now();
+      function tick() {
+        stats.textContent = 'Searching the posts\u2026 ' + Math.round((Date.now() - started) / 1000) + 's';
+      }
+      tick();
+      var timer = setInterval(tick, 1000);
+      try {
+        var response, data;
+        try {
+          response = await fetch(api, {
+            method: 'POST',
+            // X-Requested-With makes Cloudflare Access answer 401 when the login has expired.
+            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({ query: query }),
+            signal: controller.signal,
+          });
+          data = await response.json();
+        } catch (e) {
+          if (response && response.status !== 401) throw new Error('The search failed (' + response.status + '). Try again.');
+          throw new Error('Could not reach the search. Your login may have expired: reload the page to log in again.');
+        }
+        if (!response.ok) throw new Error(data.error || 'The search failed (' + response.status + ').');
+        if (running !== controller) return;
+        data.query = query;
+        data.seconds = ((Date.now() - started) / 1000).toFixed(1);
+        render(data);
+        // Keeps the results when coming back from a post, so the search is not paid for twice.
+        try { sessionStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* storage is off */ }
+      } catch (e) {
+        if (running !== controller) return;
+        stats.textContent = '';
+        showError(e.message);
+      } finally {
+        clearInterval(timer);
+        if (running === controller) running = null;
+      }
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var query = input.value.trim();
+      if (query) search(query);
+    });
+
+    form.addEventListener('reset', function () {
+      clear();
+      reset.hidden = true;
+      sessionStorage.removeItem(STORE);
+      input.focus();
+    });
+
+    input.addEventListener('input', function () { reset.hidden = !input.value; });
+
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(STORE)); } catch (e) { /* nothing saved */ }
+    if (saved) {
+      input.value = saved.query;
+      reset.hidden = false;
+      render(saved);
+    }
+  }());
+</script>

@@ -1,0 +1,9 @@
+{
+  "name": "llm-search",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "jose": "6.3.1"
+  }
+}
