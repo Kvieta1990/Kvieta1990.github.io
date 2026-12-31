@@ -1,14 +1,14 @@
 # LLM search
 
 A private search page at <https://search.iris-2020.us>, next to the public Meilisearch page (`search.html`).
-Claude reads the list of all posts, searches the site with its web search tool, opens posts when it needs to, and
+Kimi reads the list of all posts, searches the site with its web search, opens posts when it needs to, and
 returns the relevant ones with a short reason for each.
 
 | Part | Where |
 |---|---|
 | Page | `llm_search.html`. The Worker serves it at the private address; the public copy only forwards there |
 | List of all posts | `llm_search_posts.json`, the same posts as `/all_posts/`, rebuilt with the site |
-| Worker | this folder. It checks the login, holds the key and asks Claude |
+| Worker | this folder. It checks the login, holds the key and asks Kimi |
 | Deployment | `.github/workflows/deploy-llm-search.yml` |
 
 The page cannot live on `iris2020.net`: GitHub Pages serves that site, and Cloudflare Access only protects
@@ -19,12 +19,12 @@ domains that run through Cloudflare, such as `iris-2020.us`.
 You only do this once. Follow the steps in order, so that the address is protected before the search goes online.
 Menu names in Cloudflare may differ slightly.
 
-### Step 1. Get a Claude key
+### Step 1. Get a Kimi key
 
-1. Open <https://platform.claude.com/settings/keys> and log in.
+1. Open <https://platform.kimi.ai/console/api-keys> and log in. Use this site, `platform.kimi.ai`: keys from Kimi's
+   other regional sites do not work here.
 2. Create a key and copy it. It is shown only once, so keep it somewhere safe until step 4.
-3. Open **Billing** and add some credit. The search does not work without it.
-4. Set a monthly spend limit.
+3. Add some credit, at least $1. The search does not work without it.
 
 ### Step 2. Turn on login by email code
 
@@ -59,7 +59,7 @@ Menu names in Cloudflare may differ slightly.
 
    | Name | Value |
    |---|---|
-   | `ANTHROPIC_API_KEY` | the key from step 1 |
+   | `KIMI_API_KEY` | the key from step 1 |
    | `ACCESS_TEAM_DOMAIN` | the team domain from step 2, with `https://` and no slash at the end |
    | `ACCESS_AUD` | the AUD tag from step 3 |
 
@@ -100,7 +100,7 @@ Never write the key in a file of this repository, because the repository is publ
 | `iris-2020.us` is in a different Cloudflare account from the structure search | Do not replace the two Cloudflare secrets, because the structure search needs them. This deployment then needs its own token and account ID, under new secret names, and `deploy-llm-search.yml` has to use those names |
 | The login code does not arrive | Check the spam folder, and check the email address in the policy. Cloudflare does not send a code to an address that is not allowed |
 | The page refuses you after the login | Check `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`, then run the workflow again |
-| The page opens but a search fails | Check the key and the credit in the Claude Console. After changing the key in GitHub, run the workflow again |
+| The page opens but a search fails | Check the key and the balance on <https://platform.kimi.ai>. After changing the key in GitHub, run the workflow again |
 
 ### After the setup
 
@@ -110,15 +110,14 @@ Never write the key in a file of this repository, because the repository is publ
 
 ## Settings
 
-In `wrangler.toml`: `ANTHROPIC_MODEL` is the Claude model, and `ANTHROPIC_EFFORT` is how hard it works on a search.
-A cheaper model or a lower effort costs less and answers sooner. Setting a monthly spend limit in the Claude Console is
-a good idea.
+In `wrangler.toml`: `KIMI_MODEL` is the Kimi model, and `KIMI_EFFORT` is how hard it works on a search. A cheaper model,
+such as `kimi-k3.2-flash`, or a lower effort costs less and answers sooner.
 
 ## Cost of a search
 
 The page shows the tokens and the dollars of each search below the number of results. The Worker works out the dollars
-from the tokens and web searches that Claude reports, so treat them as a close estimate; the Claude Console has the
-actual bill. The prices are in `PRICES` and `WEB_SEARCH_PRICE` in `src/index.js`. Update them when Anthropic changes
+from the tokens and web searches that Kimi reports, so treat them as a close estimate; <https://platform.kimi.ai>
+has the actual bill, which may add tax. The prices are in `PRICES` and `WEB_SEARCH_PRICE` in `src/index.js`. Update them when Kimi changes
 its prices, and add a line there when you switch to a model that is not listed.
 
 ## What is protected
