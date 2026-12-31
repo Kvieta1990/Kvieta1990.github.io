@@ -14,35 +14,99 @@ returns the relevant ones with a short reason for each.
 The page cannot live on `iris2020.net`: GitHub Pages serves that site, and Cloudflare Access only protects
 domains that run through Cloudflare, such as `iris-2020.us`.
 
-## Set it up once
+## What is the full procedure for the setup?
 
-Protect the address first, then deploy.
+You only do this once. Follow the steps in order, so that the address is protected before the search goes online.
+Menu names in Cloudflare may differ slightly.
 
-1. **Login by email code.** In the Cloudflare dashboard, open **Zero Trust > Integrations > Identity providers**.
-   If **One-time PIN** is not listed, add it.
-2. **Protect the address.** Open **Zero Trust > Access controls > Applications**, select **Create new application**,
-   then **Self-hosted and private**:
-   - Add the public hostname `search` on the domain `iris-2020.us`, with no path.
-   - Add a policy with the action **Allow** and the rule **Include > Emails > your email address**. Nobody else gets in,
-     because Access refuses everyone who does not match a policy.
-   - Under the login methods, leave only **One-time PIN** selected.
-   - After creating it, edit the application and copy the **Application Audience (AUD) Tag** from **Additional settings**.
-3. **Cloudflare token.** The deployment uses the same `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets as the
-   structure search. The account must be the one that holds `iris-2020.us`, and the token's **Zone Resources** must
-   include that domain with **Workers Routes: Edit**.
-4. **GitHub secrets.** In **Settings > Secrets and variables > Actions**, add three *repository secrets*:
+### Step 1. Get a Claude key
 
-   | Secret | Value |
+1. Open <https://platform.claude.com/settings/keys> and log in.
+2. Create a key and copy it. It is shown only once, so keep it somewhere safe until step 4.
+3. Open **Billing** and add some credit. The search does not work without it.
+4. Set a monthly spend limit.
+
+### Step 2. Turn on login by email code
+
+1. Log in to <https://dash.cloudflare.com> with the account that has `iris-2020.us`.
+2. Open **Zero Trust**. The first time, Cloudflare asks you to choose a team name.
+3. Write down your team name. Your team domain is `https://YOUR-TEAM.cloudflareaccess.com`, with your own team name
+   in place of `YOUR-TEAM`.
+4. Open **Integrations > Identity providers**. If **One-time PIN** is not in the list, add it.
+
+### Step 3. Protect the address
+
+1. In **Zero Trust**, open **Access controls > Applications**.
+2. Select **Create new application**, then **Self-hosted and private**.
+3. Add a public hostname:
+   - Subdomain: `search`
+   - Domain: `iris-2020.us`
+   - Path: leave it empty
+4. Add a policy:
+   - Action: **Allow**
+   - Include: **Emails**, then your email address
+
+   Access refuses everyone who does not match a policy, so only you get in.
+5. Under the login methods, leave only **One-time PIN** selected.
+6. Create the application.
+7. Open the application again to edit it. Under **Additional settings**, copy the **Application Audience (AUD) Tag**.
+
+### Step 4. Add the GitHub secrets
+
+1. Open the blog repository on GitHub.
+2. Go to **Settings > Secrets and variables > Actions**.
+3. Select **New repository secret** and add these three, one at a time:
+
+   | Name | Value |
    |---|---|
-   | `ANTHROPIC_API_KEY` | a key from <https://platform.claude.com/settings/keys> |
-   | `ACCESS_TEAM_DOMAIN` | `https://YOUR-TEAM.cloudflareaccess.com`, with `https://` and no slash at the end |
-   | `ACCESS_AUD` | the AUD tag from step 2 |
+   | `ANTHROPIC_API_KEY` | the key from step 1 |
+   | `ACCESS_TEAM_DOMAIN` | the team domain from step 2, with `https://` and no slash at the end |
+   | `ACCESS_AUD` | the AUD tag from step 3 |
 
-5. **Push the site**, so that the page and the list of posts are online.
-6. **Deploy.** Open **Actions > Deploy LLM search > Run workflow**. Then open <https://search.iris-2020.us>.
+4. Check that `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are in the list too. They were added for the structure
+   search, and GitHub uses them to upload the code to Cloudflare. Leave them as they are.
 
-Run the workflow again after changing a secret or anything in this folder. Commits marked `[ci skip]`, which
-`_scripts/main.js` makes, do not start it. New posts and changes to `llm_search.html` need no deployment.
+Never write the key in a file of this repository, because the repository is public.
+
+### Step 5. Publish the site
+
+1. In the blog folder, publish as usual:
+
+   ```powershell
+   node .\_scripts\main.js
+   ```
+
+2. Wait a few minutes until <https://iris2020.net/llm_search_posts.json> shows the list of posts.
+
+### Step 6. Deploy the search
+
+1. On GitHub, open **Actions > Deploy LLM search**.
+2. Select **Run workflow**, and confirm.
+3. When it finishes, open the run and look for a "Skipped" warning. If a secret is missing, the run still shows as
+   successful, and the warning names the missing secret. Add it and run the workflow again.
+
+### Step 7. Try it
+
+1. Open <https://search.iris-2020.us>.
+2. Enter your email address, then the code that Cloudflare sends you.
+3. Type keywords or a question, and press Enter.
+4. Open the same address in a private window, and check that it asks for the login.
+
+### If something goes wrong
+
+| Problem | What to do |
+|---|---|
+| The deployment fails with a permission or authentication error | The Cloudflare token may not cover `iris-2020.us`. In Cloudflare, open **My Profile > API Tokens** and edit the token made for the structure search. **Zone Resources** must include `iris-2020.us`, and the permissions must include **Workers Routes: Edit**. Then run the workflow again |
+| `iris-2020.us` is in a different Cloudflare account from the structure search | Do not replace the two Cloudflare secrets, because the structure search needs them. This deployment then needs its own token and account ID, under new secret names, and `deploy-llm-search.yml` has to use those names |
+| The login code does not arrive | Check the spam folder, and check the email address in the policy. Cloudflare does not send a code to an address that is not allowed |
+| The page refuses you after the login | Check `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`, then run the workflow again |
+| The page opens but a search fails | Check the key and the credit in the Claude Console. After changing the key in GitHub, run the workflow again |
+
+### After the setup
+
+- **New posts** are picked up when you publish the site. So are changes to `llm_search.html`.
+- **After changing a secret or anything in this folder**, run the workflow again (step 6). Publishing with
+  `_scripts/main.js` does not start it, because those commits are marked `[ci skip]`.
 
 ## Settings
 

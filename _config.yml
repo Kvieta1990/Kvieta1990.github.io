@@ -23,7 +23,9 @@ author: Yuanpeng Zhang
 # --- List of links in the navigation bar --- #
 
 navbar-links:
-  🔍Search: "search"
+  🔍Search:
+    - Local Search: "search"
+    - AI Search: "llm_search"
   # About: "about"
   ✍️Posts:
     - All posts: "all_posts"

@@ -65,13 +65,23 @@ class HttpError extends Error {
 
 let keySet; // Access signing keys, reused between requests
 
+// Accepts the team domain with or without https:// and a slash at the end.
+function teamOrigin(value) {
+  const text = value.trim();
+  const url = URL.parse(text.includes("://") ? text : `https://${text}`);
+  if (url?.protocol !== "https:" || !url.hostname.endsWith(".cloudflareaccess.com"))
+    throw new HttpError(403, "ACCESS_TEAM_DOMAIN is wrong. It must look like https://YOUR-TEAM.cloudflareaccess.com.");
+  return url.origin;
+}
+
 async function checkLogin(request, env) {
   if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) throw new HttpError(403, "Cloudflare Access is not configured yet.");
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   if (!token) throw new HttpError(403, "Log in through Cloudflare Access first.");
-  keySet ??= createRemoteJWKSet(new URL("/cdn-cgi/access/certs", env.ACCESS_TEAM_DOMAIN));
+  const team = teamOrigin(env.ACCESS_TEAM_DOMAIN);
+  keySet ??= createRemoteJWKSet(new URL("/cdn-cgi/access/certs", team));
   try {
-    await jwtVerify(token, keySet, { issuer: new URL(env.ACCESS_TEAM_DOMAIN).origin, audience: env.ACCESS_AUD });
+    await jwtVerify(token, keySet, { issuer: team, audience: env.ACCESS_AUD.trim() });
   } catch (error) {
     console.error("Access token rejected:", error.code, error.message);
     throw new HttpError(403, "Cloudflare Access did not confirm this login. Reload the page to log in again.");
