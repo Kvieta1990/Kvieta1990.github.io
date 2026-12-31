@@ -211,12 +211,24 @@ llm-search-url: "https://search.iris-2020.us"
       showError('');
     }
 
+    // Tokens and money that Claude used, on its own line below the number of results.
+    function showUsage(usage) {
+      if (!usage || !(usage.input + usage.output)) return;
+      function number(n) { return n.toLocaleString('en-US'); }
+      var text = number(usage.input + usage.output) + ' tokens (' + number(usage.input) + ' in, '
+        + number(usage.output) + ' out)';
+      if (usage.searches) text += ' \u00B7 ' + usage.searches + (usage.searches === 1 ? ' web search' : ' web searches');
+      text += ' \u00B7 ' + (usage.dollars === null ? 'price unknown for this model' : 'about $' + usage.dollars.toFixed(3));
+      stats.appendChild(element('div', 'search-usage', text));
+    }
+
     function render(data) {
       var count = data.results.length;
       hits.textContent = '';
       stats.textContent = count
         ? count + (count === 1 ? ' result' : ' results') + ' found in ' + data.seconds + 's'
         : 'No results';
+      showUsage(data.usage);
       if (!count) {
         var empty = element('div', 'search-empty', 'No results for ');
         empty.appendChild(element('strong', '', data.query));
@@ -266,8 +278,13 @@ llm-search-url: "https://search.iris-2020.us"
           if (response && response.status !== 401) throw new Error('The search failed (' + response.status + '). Try again.');
           throw new Error('Could not reach the search. Your login may have expired: reload the page to log in again.');
         }
-        if (!response.ok) throw new Error(data.error || 'The search failed (' + response.status + ').');
         if (running !== controller) return;
+        if (!response.ok) {
+          stats.textContent = '';
+          showError(data.error || 'The search failed (' + response.status + ').');
+          showUsage(data.usage);
+          return;
+        }
         data.query = query;
         data.seconds = ((Date.now() - started) / 1000).toFixed(1);
         render(data);

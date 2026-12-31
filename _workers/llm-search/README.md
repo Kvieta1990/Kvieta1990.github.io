@@ -114,6 +114,13 @@ In `wrangler.toml`: `ANTHROPIC_MODEL` is the Claude model, and `ANTHROPIC_EFFORT
 A cheaper model or a lower effort costs less and answers sooner. Setting a monthly spend limit in the Claude Console is
 a good idea.
 
+## Cost of a search
+
+The page shows the tokens and the dollars of each search below the number of results. The Worker works out the dollars
+from the tokens and web searches that Claude reports, so treat them as a close estimate; the Claude Console has the
+actual bill. The prices are in `PRICES` and `WEB_SEARCH_PRICE` in `src/index.js`. Update them when Anthropic changes
+its prices, and add a line there when you switch to a model that is not listed.
+
 ## What is protected
 
 GitHub and Cloudflare store the key encrypted, and it never reaches the browser. Access asks for the login before
