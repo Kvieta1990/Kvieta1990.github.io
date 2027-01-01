@@ -24,7 +24,7 @@ author: Yuanpeng Zhang
 
 navbar-links:
   🔍Search:
-    - Search with Index: "search"
+    - Search with Meili: "search"
     - Search with Nogon: "nogon_search"
     - Search with LLM: "llm_search"
   # About: "about"
