@@ -24,8 +24,8 @@ author: Yuanpeng Zhang
 
 navbar-links:
   🔍Search:
-    - Local Search: "search"
-    - AI Search: "llm_search"
+    - Search with Index: "search"
+    - Search with LLM: "llm_search"
   # About: "about"
   ✍️Posts:
     - All posts: "all_posts"

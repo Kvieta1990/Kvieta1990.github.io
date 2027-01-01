@@ -20,7 +20,7 @@
 
   
 
-  <title>LLM Search</title>
+  <title>Search with LLM</title>
 
   
   <meta name="author" content="Yuanpeng Zhang">
@@ -94,7 +94,7 @@
 
   
   <meta property="og:site_name" content="Yuanpeng's Blog">
-  <meta property="og:title" content="LLM Search">
+  <meta property="og:title" content="Search with LLM">
   <meta property="og:description" content="">
 
   
@@ -113,7 +113,7 @@
   <meta name="twitter:site" content="@">
   <meta name="twitter:creator" content="@">
 
-  <meta property="twitter:title" content="LLM Search">
+  <meta property="twitter:title" content="Search with LLM">
   <meta property="twitter:description" content="">
 
   
@@ -182,8 +182,8 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🔍Search</a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="/search">Local Search</a>
-                    <a class="dropdown-item" href="/llm_search">AI Search</a>
+                    <a class="dropdown-item" href="/search">Search with Index</a>
+                    <a class="dropdown-item" href="/llm_search">Search with LLM</a>
             </div>
           </li>
         
@@ -303,7 +303,7 @@ if (chromeAgent) {
     <div class="row">
       <div class="col-xl-10 offset-xl-1 col-lg-12">
         <div class="page-heading">
-						<h1>LLM Search</h1>
+						<h1>Search with LLM</h1>
           
 
           
@@ -527,12 +527,24 @@ if (chromeAgent) {
       showError('');
     }
 
+    // Tokens and money that Kimi used, on its own line below the number of results.
+    function showUsage(usage) {
+      if (!usage || !(usage.input + usage.output)) return;
+      function number(n) { return n.toLocaleString('en-US'); }
+      var text = number(usage.input + usage.output) + ' tokens (' + number(usage.input) + ' in, '
+        + number(usage.output) + ' out)';
+      if (usage.searches) text += ' \u00B7 ' + usage.searches + (usage.searches === 1 ? ' web search' : ' web searches');
+      text += ' \u00B7 ' + (usage.dollars === null ? 'price unknown for this model' : 'about $' + usage.dollars.toFixed(3));
+      stats.appendChild(element('div', 'search-usage', text));
+    }
+
     function render(data) {
       var count = data.results.length;
       hits.textContent = '';
       stats.textContent = count
         ? count + (count === 1 ? ' result' : ' results') + ' found in ' + data.seconds + 's'
         : 'No results';
+      showUsage(data.usage);
       if (!count) {
         var empty = element('div', 'search-empty', 'No results for ');
         empty.appendChild(element('strong', '', data.query));
@@ -582,8 +594,13 @@ if (chromeAgent) {
           if (response && response.status !== 401) throw new Error('The search failed (' + response.status + '). Try again.');
           throw new Error('Could not reach the search. Your login may have expired: reload the page to log in again.');
         }
-        if (!response.ok) throw new Error(data.error || 'The search failed (' + response.status + ').');
         if (running !== controller) return;
+        if (!response.ok) {
+          stats.textContent = '';
+          showError(data.error || 'The search failed (' + response.status + ').');
+          showUsage(data.usage);
+          return;
+        }
         data.query = query;
         data.seconds = ((Date.now() - started) / 1000).toFixed(1);
         render(data);

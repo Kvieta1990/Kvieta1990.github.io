@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tt dd">
+<title id="tt">One stored transition during reinforcement fine-tuning</title>
+<desc id="dd">The initial diffusion model samples a trajectory. XBERT scores the last structure. During a PPO update, both the old and current models assign likelihoods to the same stored transition. In this numerical illustration the ratio changes to 0.26 divided by 0.20, or 1.30. The updated model samples the next batch.</desc>
+<defs>
+  <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#27445b"/></marker>
+  <marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4 0 8Z" fill="#087972"/></marker>
+  <style>
+    text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#173149;font-size:23px}
+    .lab{font-size:21px}
+    .sm{font-size:19px;fill:#425b6c}
+    .head{font-size:24px;font-weight:bold}
+    .eq{font-family:"DejaVu Serif",Georgia,serif;font-style:italic;font-size:32px}
+    .sub{font-family:"DejaVu Serif",Georgia,serif;font-size:19px}
+    .a{stroke:#27445b;stroke-width:2.3;fill:none;marker-end:url(#arr)}
+    .g{fill:#08736d}
+    .r{fill:#b44223}
+    .rule{stroke:#b2c4ce;stroke-width:1.5}
+  </style>
+</defs>
+<rect width="960" height="540" fill="#fff"/>
+<text x="24" y="35" class="head">One trajectory in the batch</text>
+<text x="935" y="34" class="sm" text-anchor="end">128 crystals, 1,000 steps each</text>
+<rect x="187" y="62" width="274" height="77" rx="8" fill="#e6f5f2" stroke="#087972" stroke-width="1.5"/>
+<g class="eq">
+<text x="30" y="107" class="eq">M<tspan dy="9" class="sub">T</tspan></text>
+<text x="133" y="106" class="eq">⋯</text>
+<text x="208" y="107" class="eq">M<tspan dy="9" class="sub">t</tspan></text>
+<text x="356" y="107" class="eq">M<tspan dy="9" class="sub">t−1</tspan></text>
+<text x="486" y="106" class="eq">⋯</text>
+<text x="581" y="107" class="eq">M<tspan dy="9" class="sub">0</tspan></text>
+</g>
+<path d="M822 100H859" fill="none" stroke="#27445b" stroke-width="2.3" marker-end="url(#arr)"/>
+<path d="M84 100H122" class="a"/><path d="M166 100H196" class="a"/><path d="M266 100H345" class="a"/><path d="M445 100H477" class="a"/><path d="M523 100H569" class="a"/><path d="M639 100H688" class="a"/>
+<rect x="699" y="72" width="113" height="56" rx="5" fill="#edf1f5"/><text x="755" y="108" class="lab" font-weight="bold" text-anchor="middle">XBERT</text>
+<text x="898" y="108" class="eq r" text-anchor="middle">R</text>
+<text x="54" y="165" class="sm" text-anchor="middle">Noise</text><text x="324" y="165" text-anchor="middle" class="sm g">Stored transition</text>
+<text x="605" y="165" class="sm" text-anchor="middle">Crystal</text><text x="755" y="165" class="sm" text-anchor="middle">Fixed scorer</text><text x="898" y="165" class="sm r" text-anchor="middle">Reward</text>
+<path d="M24 196H936" class="rule"/>
+<text x="24" y="239" class="head">PPO evaluates the same transition again</text>
+<text x="935" y="239" text-anchor="end" class="sm">Illustrative values</text>
+<text x="25" y="299" class="lab">Sampling model</text>
+<text x="25" y="364" class="lab">Current model</text>
+<rect x="247" y="273" width="235" height="36" fill="#7892a6"/>
+<rect x="247" y="338" width="305.5" height="36" fill="#087972"/>
+<path d="M247 260V387" stroke="#27445b" stroke-width="2"/>
+<text x="494" y="299" font-size="21">0.20</text>
+<text x="565" y="364" class="g" font-weight="bold">0.26</text>
+<text x="247" y="413" class="sm">Transition likelihood</text>
+<path d="M660 268V406" class="rule"/>
+<text x="799" y="297" class="lab" text-anchor="middle">Likelihood ratio</text>
+<text x="798" y="352" class="head g" text-anchor="middle">0.26 / 0.20 = 1.30</text>
+<text x="799" y="391" class="sm" text-anchor="middle">Before clipping</text>
+<path d="M24 442H936" class="rule"/>
+<text x="26" y="496" font-weight="bold" class="lab">Ratio and reward</text><path d="M240 489H300" stroke="#087972" fill="none" stroke-width="2.7" marker-end="url(#teal)"/>
+<text x="331" y="496" class="lab g" font-weight="bold">Update DiffCSP++</text><path d="M565 489H628" stroke="#087972" fill="none" stroke-width="2.7" marker-end="url(#teal)"/>
+<text x="662" y="496" class="lab" font-weight="bold">Sample a new batch</text>
+</svg>

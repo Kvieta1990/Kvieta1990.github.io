@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title desc">
+<title id="title">Two mirrors of the same square lattice</title><desc id="desc">Viewed from above. The nonmagnetic site is at the origin. The x=0 mirror maps an up site to a periodic copy. The x=y mirror exchanges up and down sites.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334a"/></marker>
+<marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506378"/></marker>
+<style>
+text{font-family:'DejaVu Sans',Arial,sans-serif;text-anchor:middle;fill:#17334a;font-size:24px}
+.title{font-weight:600;font-size:26px}
+.label{font-size:22px}
+.var{font-family:'DejaVu Serif',Georgia,serif;font-style:italic;font-size:26px}
+.line{fill:none;stroke:#657789;stroke-width:1.7;marker-end:url(#axis)}
+.node{fill:none;stroke:#17334a;stroke-width:3}
+.symbol{font-weight:600;font-size:39px}
+</style></defs><rect width="960" height="424" fill="#fff"/><path d="M480 14V411" stroke="#cbdae1" stroke-width="1.5"/><g transform="translate(240,205)"><text y="-168" class="title">Reflection in x = 0</text>
+<path class="line" d="M-165 0H172"/><path class="line" d="M0 150V-144"/>
+<text x="191" y="7" class="var">x</text><text x="-21" y="-128" class="var">y</text>
+<path d="M0 143V-143" stroke="#7950a4" stroke-width="4" stroke-dasharray="8 5" />
+<circle r="7" fill="#17334a" stroke="#fff" stroke-width="2"/><path d="M0 -16 L-15 13 H15Z" transform="translate(-105,0)" fill="#bd4127" stroke="#fff" stroke-width="1.5"/>
+<path d="M0 16 L-15 -13 H15Z" transform="translate(0,-105)" fill="#087b78" stroke="#fff" stroke-width="1.5"/><path d="M0 -16 L-15 13 H15Z" transform="translate(105,0)" fill="#bd4127" stroke="#fff" stroke-width="1.5"/>
+<path d="M0 16 L-15 -13 H15Z" transform="translate(0,105)" fill="#087b78" stroke="#fff" stroke-width="1.5"/><circle cx="105" r="21" fill="none" stroke="#17334a" stroke-width="2"/>
+<circle cx="-105" cy="0" r="21" fill="none" stroke="#17334a" stroke-width="2"/>
+<path d="M84 -12Q0 -70 -84 -12" stroke="#17334a" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<text class="label" x="105" y="46">(½, 0)</text>
+<text class="label" x="-105" y="46">(−½, 0)</text>
+<text y="195" style="font-weight:bold;fill:#bd4127">Up maps to up</text></g><g transform="translate(720,205)"><text y="-168" class="title">Reflection in x = y</text>
+<path class="line" d="M-165 0H172"/><path class="line" d="M0 150V-144"/>
+<text x="191" y="7" class="var">x</text><text x="-21" y="-128" class="var">y</text>
+<path d="M-135 135L135 -135" stroke="#7950a4" stroke-width="4" stroke-dasharray="8 5" />
+<circle r="7" fill="#17334a" stroke="#fff" stroke-width="2"/><path d="M0 -16 L-15 13 H15Z" transform="translate(-105,0)" fill="#bd4127" stroke="#fff" stroke-width="1.5"/>
+<path d="M0 16 L-15 -13 H15Z" transform="translate(0,-105)" fill="#087b78" stroke="#fff" stroke-width="1.5"/><path d="M0 -16 L-15 13 H15Z" transform="translate(105,0)" fill="#bd4127" stroke="#fff" stroke-width="1.5"/>
+<path d="M0 16 L-15 -13 H15Z" transform="translate(0,105)" fill="#087b78" stroke="#fff" stroke-width="1.5"/><circle cx="105" r="21" fill="none" stroke="#17334a" stroke-width="2"/>
+<circle cx="0" cy="-105" r="21" fill="none" stroke="#17334a" stroke-width="2"/>
+<path d="M88 -17L17 -88" stroke="#17334a" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<text class="label" x="105" y="46">(½, 0)</text>
+<text class="label" x="-64" y="-98">(0, ½)</text>
+<text y="195" style="font-weight:bold;fill:#087b78">Up maps to down</text></g></svg>

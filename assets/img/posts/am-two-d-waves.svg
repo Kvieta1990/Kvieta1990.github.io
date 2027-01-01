@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="451" viewBox="0 0 960 451" role="img" aria-labelledby="title desc">
+<title id="title">Two planar d-wave patterns for the same crystallographic axes</title><desc id="desc">In the left panel, positive and negative splitting are separated by the diagonal nodal lines. In the right panel the nodes run along the coordinate axes. The signs indicate which spin branch has higher energy.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334a"/></marker>
+<marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506378"/></marker>
+<style>
+text{font-family:'DejaVu Sans',Arial,sans-serif;text-anchor:middle;fill:#17334a;font-size:24px}
+.title{font-weight:600;font-size:26px}
+.label{font-size:22px}
+.var{font-family:'DejaVu Serif',Georgia,serif;font-style:italic;font-size:26px}
+.line{fill:none;stroke:#657789;stroke-width:1.7;marker-end:url(#axis)}
+.node{fill:none;stroke:#17334a;stroke-width:3}
+.symbol{font-weight:600;font-size:39px}
+</style></defs><rect width="960" height="451" fill="#fff"/><path d="M480 14V438" stroke="#cbdae1" stroke-width="1.5"/><g transform="translate(240,221)">
+<text y="-183" class="title">Axial mmm  ·  B<tspan dy="6" font-size="19">1g</tspan></text><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(0)" fill="#f7c3b0"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(90)" fill="#b5e1dc"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(180)" fill="#f7c3b0"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(270)" fill="#b5e1dc"/><circle r="140" fill="none" stroke="#8898a4" stroke-width="1.2"/>
+<path class="line" d="M-163 0H170"/><path class="line" d="M0 156V-161"/>
+<text x="192" y="7" class="var">k<tspan dy="6" font-size="18">x</tspan></text><text x="24" y="-146" class="var">k<tspan dy="6" font-size="18">y</tspan></text>
+<path d="M-99 -99L99 99 M99 -99L-99 99" class="node"/><circle cx="88" cy="0" r="22" fill="#f7c3b0"/><text class="symbol" x="88" y="12" style="fill:#942e17">+</text><circle cx="5.3884459162483544e-15" cy="88" r="22" fill="#b5e1dc"/><text class="symbol" x="5.3884459162483544e-15" y="100" style="fill:#075a59">−</text><circle cx="-88" cy="1.0776891832496709e-14" r="22" fill="#f7c3b0"/><text class="symbol" x="-88" y="12.00000000000001" style="fill:#942e17">+</text><circle cx="-1.6165337748745062e-14" cy="-88" r="22" fill="#b5e1dc"/><text class="symbol" x="-1.6165337748745062e-14" y="-76" style="fill:#075a59">−</text><text y="204" font-size="23">Zeros along the diagonals</text></g><g transform="translate(720,221)">
+<text y="-183" class="title">Diagonal mmm  ·  B<tspan dy="6" font-size="19">2g</tspan></text><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(-45)" fill="#f7c3b0"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(45)" fill="#b5e1dc"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(135)" fill="#f7c3b0"/><path d="M0 0L98.995 -98.995A140 140 0 0 1 98.995 98.995Z" transform="rotate(225)" fill="#b5e1dc"/><circle r="140" fill="none" stroke="#8898a4" stroke-width="1.2"/>
+<path class="line" d="M-163 0H170"/><path class="line" d="M0 156V-161"/>
+<text x="192" y="7" class="var">k<tspan dy="6" font-size="18">x</tspan></text><text x="24" y="-146" class="var">k<tspan dy="6" font-size="18">y</tspan></text>
+<path d="M0 -140V140 M-140 0H140" class="node"/><circle cx="62.22539674441619" cy="-62.22539674441617" r="22" fill="#f7c3b0"/><text class="symbol" x="62.22539674441619" y="-50.22539674441617" style="fill:#942e17">+</text><circle cx="62.22539674441619" cy="62.22539674441617" r="22" fill="#b5e1dc"/><text class="symbol" x="62.22539674441619" y="74.22539674441617" style="fill:#075a59">−</text><circle cx="-62.22539674441617" cy="62.22539674441619" r="22" fill="#f7c3b0"/><text class="symbol" x="-62.22539674441617" y="74.22539674441619" style="fill:#942e17">+</text><circle cx="-62.225396744416194" cy="-62.22539674441617" r="22" fill="#b5e1dc"/><text class="symbol" x="-62.225396744416194" y="-50.22539674441617" style="fill:#075a59">−</text><text y="204" font-size="23">Zeros along the axes</text></g></svg>

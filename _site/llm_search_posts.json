@@ -1,4 +1,11 @@
 [{
+"id": "2026-12-31-am-gen-ai",
+"title": "Generating Crystal Structures for Topological Altermagnets",
+"subtitle": "",
+"date": "2026-12-31",
+"tags": ["altermagnetism","symmetry","crystallography","machine learning"],
+"opening": "In the two pictures above, the magnetic atoms occupy exactly the same positions and the spins are arranged in exactly the same way. The only difference is that in the picture on the right we put some nonmagnetic atoms at the corners of the unit cell. Now suppose we are looking for an altermagnet. Does it matter whether we put..."
+},{
 "id": "2026-12-30-magnetism_superconductivity",
 "title": "Magnetic Symmetry, Superconductivity and Energy Gaps",
 "subtitle": "From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode",
