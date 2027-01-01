@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 5.0.0 | Copyright Dean Attali 2020 -->
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/site.webmanifest">
+<link rel="mask-icon" href="/assets/img/favicon-z.svg" color="#202A44">
+<link rel="shortcut icon" type="image/svg+xml" href="/assets/img/favicon-z.svg">
+<meta name="msapplication-TileColor" content="#202A44">
+<meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+
+  
+
+  <title>Search Posts with Nogon</title>
+
+  
+  <meta name="author" content="Yuanpeng Zhang">
+  
+
+  <meta name="description" content="Search
+    Clear">
+
+  
+
+  
+
+  <link rel="alternate" type="application/rss+xml" title="Yuanpeng's Blog" href="http://localhost:4000/feed.xml">
+
+  
+
+  
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44PBCNZ80G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44PBCNZ80G');
+</script>
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/admonitions.css">
+    
+  
+
+  
+  
+  
+
+  
+
+  
+  <meta property="og:site_name" content="Yuanpeng's Blog">
+  <meta property="og:title" content="Search Posts with Nogon">
+  <meta property="og:description" content="Search
+    Clear">
+
+  
+  <meta property="og:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:4000/nogon_search/">
+  <link rel="canonical" href="http://localhost:4000/nogon_search/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Search Posts with Nogon">
+  <meta property="twitter:description" content="Search
+    Clear">
+
+  
+  <meta name="twitter:image" content="http://localhost:4000/assets/img/mountain.png">
+  
+
+  
+
+
+  
+
+  
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<script async='async' src='https://www.gstatic.com/external_hosted/clipboardjs/clipboard.min.js'></script>
+<script src='https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js'></script>
+<script language='JavaScript'>
+  function copytoclipboard(containerid){
+    if (document.selection) {
+      var range = document.body.createTextRange();
+      range.moveToElementText(document.getElementById(containerid));
+      range.select().createTextRange();
+      document.execCommand("copy");
+    } else if (window.getSelection) {
+      var range = document.createRange();
+      range.selectNode(document.getElementById(containerid));
+      var selection = window.getSelection() // get Selection object from currently user selected text
+      selection.removeAllRanges() // unselect any user selected text (if any)
+      selection.addRange(range) // add range to Selection object to select it
+      document.execCommand("copy");
+      //alert("Codes snippet copied to clipboard!")
+      swal({
+      title: "",
+      text: "Codes snippet copied to clipboard!",
+      icon: "success",
+      });
+    }
+  }
+</script>
+<script defer src="https://umm.iris-2020.us/script.js" data-website-id="387a3202-bb18-41ba-a954-d985ff940209"></script>
+</head>
+
+
+<body>
+
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"><a class="navbar-brand navbar-brand-logo" href="http://localhost:4000/"><img alt="Yuanpeng's Blog Logo" src="/assets/img/home-crystal.svg"/></a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🔍Search</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/search">Search with Index</a>
+                    <a class="dropdown-item" href="/nogon_search">Search with Nogon</a>
+                    <a class="dropdown-item" href="/llm_search">Search with LLM</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">✍️Posts</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/all_posts">All posts</a>
+                    <a class="dropdown-item" href="/archive">Archive</a>
+                    <a class="dropdown-item" href="/tags">Tags</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎓Academic</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/nav_pages/research">Research</a>
+                    <a class="dropdown-item" href="/nav_pages/publications">Publications</a>
+                    <a class="dropdown-item" href="/nav_pages/lnotes">Learning Notes</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🌐Links</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Kvieta1990.github.io">Blog Repo</a>
+								  
+                    <a class="dropdown-item" href="/info">Exploration Hub</a><a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990">GitHub Profile</a>
+								  <a target="_blank" class="dropdown-item" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en">Google Scholar</a>
+								  <a target="_blank" class="dropdown-item" href="https://github.com/Kvieta1990/Iris">More Notes</a>
+								  <a target="_blank" class="dropdown-item" href="https://dh.iris-home.net">My Dashboard</a>
+								  
+                    <a class="dropdown-item" href="https://ha.iris-2020.us">My HomeArr</a><a target="_blank" class="dropdown-item" href="https://orcid.org/0000-0003-4224-3361">ORCID</a>
+								  <a target="_blank" class="dropdown-item" href="https://rmcprofile.ornl.gov/">RMCProfile</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🛠️Tools</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="https://wbo.iris-home.net">Board</a>
+								  
+                    <a class="dropdown-item" href="/cif">CIF Viewer</a>
+                    <a class="dropdown-item" href="/plotter">Data Plotter</a>
+                    <a class="dropdown-item" href="/crystals">Crystal Gallery</a><a target="_blank" class="dropdown-item" href="https://mybinder.org/v2/gh/Kvieta1990/Jup_Notes/master">Jupyter Binder</a>
+								  
+                    <a class="dropdown-item" href="/structures">Structure Search</a>
+            </div>
+          </li>
+        
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">🎮Games</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown"><a target="_blank" class="dropdown-item" href="/camp">Camping</a>
+								  
+                    <a class="dropdown-item" href="/plane_hunt">Plane Hunting</a><a target="_blank" class="dropdown-item" href="/maze">Warm Maze</a>
+								  
+            </div>
+          </li>
+        
+          <li class="nav-item">
+              <a class="nav-link" href="/contact">📍Contact</a></li></ul>
+  </div>
+
+  
+
+  <link rel="stylesheet" href="/assets/css/soccer-scores.css">
+<div class="soccer-scores ss-empty" id="soccer-scores" aria-label="Latest results and next matches">
+  <div class="ss-side ss-left"></div>
+  <div class="ss-side ss-right"></div>
+</div>
+<script src="/assets/js/soccer-scores.js?v=4" defer></script>
+
+
+  
+    <div class="avatar-container">
+      <div class="avatar-img-border" id="others">
+      </div>
+    </div>
+    <div class="avatar-container">
+      <div class="avatar-img-border">
+					<div class="avatar-adjust" id="safari">
+				  </div>
+      </div>
+    </div>
+  
+
+<script>
+function myFunction() {
+		return '<a href="http://localhost:4000/"><img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/mountain.png" />';
+}
+let safariAgent = navigator.userAgent.indexOf("Safari") > -1;
+let chromeAgent = navigator.userAgent.indexOf("Chrome") > -1;
+if (chromeAgent) {
+  document.getElementById("others").innerHTML = myFunction();
+} else if (safariAgent) {
+  document.getElementById("safari").innerHTML = myFunction();
+} else {
+  document.getElementById("others").innerHTML = myFunction();
+}
+
+</script>
+
+</nav>
+
+
+  <!-- TODO this file has become a mess, refactor it -->
+
+
+
+
+
+
+
+<header class="header-section ">
+<script defer src="https://umm.ornl.gov/script.js" data-website-id="b8c91b4d-4919-4ace-84f3-af87dec9f8d0"></script>
+
+<div class="intro-header no-img">
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-10 offset-xl-1 col-lg-12">
+        <div class="page-heading">
+						<h1>Search Posts with Nogon</h1>
+          
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+
+
+
+
+
+<div class="intro-header"></div>
+
+<div role="main" class=" container-md ">
+  
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/instantsearch.css@8/themes/reset-min.css" />
+
+<style>
+  /* Same look as search.html. */
+
+  /* The default layout adds an empty spacer header below the page title;
+     hide it here so the search box sits close to the title. */
+  .intro-header:empty {
+    display: none;
+  }
+
+  .search-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  .ais-SearchBox {
+    margin-bottom: 16px;
+  }
+
+  .ais-SearchBox-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ais-SearchBox-input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .ais-SearchBox-input:focus {
+    border-color: #008AFF;
+    box-shadow: 0 0 0 2px rgba(0,138,255,0.18);
+  }
+
+  .ais-SearchBox-submit,
+  .ais-SearchBox-reset {
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .ais-SearchBox-submit:hover,
+  .ais-SearchBox-reset:hover {
+    background: #e8e8e8;
+  }
+
+  .ais-Stats {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .ais-Hits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ais-Hits-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .ais-Hits-item:last-child {
+    border-bottom: none;
+  }
+
+  .hit-title {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hit-title a {
+    color: #008AFF;
+    text-decoration: none;
+  }
+
+  .hit-title a:hover {
+    text-decoration: underline;
+  }
+
+  .hit-subtitle {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #444;
+    font-style: italic;
+  }
+
+  .hit-excerpt {
+    margin: 0 0 8px 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hit-meta {
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hit-tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #555;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  .search-wrapper mark {
+    color: inherit;
+    background: #fff3cd;
+    font-style: normal;
+    font-weight: bold;
+    padding: 0 1px;
+  }
+
+  .ais-Pagination-list {
+    display: flex;
+    list-style: none;
+    padding: 24px 0 0;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ais-Pagination-item a,
+  .ais-Pagination-item span {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #008AFF;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ais-Pagination-item--selected a {
+    background: #008AFF;
+    color: white;
+    border-color: #008AFF;
+  }
+
+  .ais-Pagination-item--disabled span {
+    color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .search-empty {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+    font-size: 15px;
+  }
+
+  .search-error {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+  }
+</style>
+
+<div class="search-wrapper">
+  <div id="search-error" class="search-error" role="alert"></div>
+  <form id="searchbox" class="ais-SearchBox ais-SearchBox-form" role="search">
+    <input id="search-input" class="ais-SearchBox-input" type="text" aria-label="Search posts"
+           placeholder="Type in keywords to search posts..." maxlength="300"
+           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <button class="ais-SearchBox-submit" type="submit">Search</button>
+    <button class="ais-SearchBox-reset" type="reset">Clear</button>
+  </form>
+  <div id="stats" class="ais-Stats" aria-live="polite"></div>
+  <ol id="hits" class="ais-Hits-list"></ol>
+  <div id="pagination"></div>
+</div>
+
+<script>
+  (function () {
+    var PROXY = "https://nogon-search.zyroc1990.workers.dev";
+    var PAGE_SIZE = 20;
+
+    // Nogon does not know the subtitles and tags, so they come from Jekyll.
+    var POSTS = {
+      "2026-12-31-am-gen-ai": {
+        title: "Generating Crystal Structures for Topological Altermagnets",
+        subtitle: "",
+        date: "2026-12-31",
+        tags: ["altermagnetism","symmetry","crystallography","machine learning"]
+      },
+      "2026-12-30-magnetism_superconductivity": {
+        title: "Magnetic Symmetry, Superconductivity and Energy Gaps",
+        subtitle: "From magnetic space groups to the Meissner effect, the pseudogap and the superconducting diode",
+        date: "2026-12-30",
+        tags: ["physics"]
+      },
+      "2026-12-30-ai-gen-notes": {
+        title: "About those AI-generated Posts",
+        subtitle: "",
+        date: "2026-12-30",
+        tags: ["general"]
+      },
+      "2026-12-29-top-am-applications": {
+        title: "What topological altermagnets could be used for",
+        subtitle: "Spin sources, topological wires, switches, Majorana modes, valley logic, readout and synapses",
+        date: "2026-12-29",
+        tags: ["physics"]
+      },
+      "2026-12-27-altermagnet-band-crossings": {
+        title: "Band crossings in altermagnets, step by step",
+        subtitle: "Mirror labels, the d-vector sphere, Chern numbers and why the edge must conduct",
+        date: "2026-12-27",
+        tags: ["physics"]
+      },
+      "2026-12-24-mnte-xmld-xmcd-domains": {
+        title: "Seeing altermagnetic domains in MnTe -- XMLD, XMCD and how the film is prepared",
+        subtitle: "",
+        date: "2026-12-24",
+        tags: ["altermagnet","measurement","learning notes"]
+      },
+      "2026-12-24-mn3sn-octupole-switching": {
+        title: "Writing a bit into Mn3Sn -- current pulses, the spin Hall effect and the cluster octupole",
+        subtitle: "",
+        date: "2026-12-24",
+        tags: ["antiferromagnet","spintronics","learning notes"]
+      },
+      "2026-12-24-altermagnet_memory": {
+        title: "Reading a bit from an altermagnet",
+        subtitle: "Bulk and surface Hall readout, other spintronic responses, and why domain walls matter",
+        date: "2026-12-24",
+        tags: ["physics"]
+      },
+      "2026-12-23-hall-vector-symmetry": {
+        title: "Symmetry behind the anomalous Hall effect: Hall vector, Néel vector and magnetization",
+        subtitle: "",
+        date: "2026-12-23",
+        tags: ["altermagnet","learning notes","symmetry"]
+      },
+      "2026-12-22-altermagnet-topology": {
+        title: "Topology in altermagnets: opposite-spin and same-spin band crossings",
+        subtitle: "",
+        date: "2026-12-22",
+        tags: ["altermagnet","learning notes","topology"]
+      },
+      "2026-12-21-chern-altermagnet": {
+        title: "Half-quantized Hall response, Chern numbers and topological altermagnets through a two-band model",
+        subtitle: "",
+        date: "2026-12-21",
+        tags: ["altermagnet","learning notes","topology"]
+      },
+      "2026-12-19-mnte-am-nc": {
+        title: "A typical application of altermagnetic materials for neuromorphic computation",
+        subtitle: "",
+        date: "2026-12-19",
+        tags: ["altermagnet","application","learning notes"]
+      },
+      "2026-12-19-altermagnetic-tunnel-junction": {
+        title: "Altermagnetic tunnel junctions -- reading a magnet with no net moment",
+        subtitle: "",
+        date: "2026-12-19",
+        tags: ["altermagnet","application","learning notes"]
+      },
+      "2026-12-18-ti_ash_ci": {
+        title: "Topological Insulators, the Quantum Spin Hall Effect, and Chern Insulators",
+        subtitle: "",
+        date: "2026-12-18",
+        tags: ["physics","topology"]
+      },
+      "2026-12-17-mag_measr": {
+        title: "Magnetization measurements — Experimental procedures",
+        subtitle: "An illustrated guide to ZFC, FCC, FCW and field sweeps",
+        date: "2026-12-17",
+        tags: ["physics"]
+      },
+      "2026-12-17-ahe_measr": {
+        title: "Measuring the Anomalous Hall Effect",
+        subtitle: "Powders, symmetry, domains and field cooling",
+        date: "2026-12-17",
+        tags: ["physics"]
+      },
+      "2026-12-15-mag_fm_afm": {
+        title: "Magnetization of Ferromagnets and Antiferromagnets",
+        subtitle: "An illustrated guide to field and temperature sweeps",
+        date: "2026-12-15",
+        tags: ["physics"]
+      },
+      "2026-12-11-spin_splitting": {
+        title: "Relativistic and Non-relativistic Spin Splitting",
+        subtitle: "",
+        date: "2026-12-11",
+        tags: ["physics"]
+      },
+      "2026-12-05-crystal_momentum": {
+        title: "Crystal Momentum",
+        subtitle: "",
+        date: "2026-12-05",
+        tags: ["physics"]
+      },
+      "2026-12-02-dft_to_tb": {
+        title: "From DFT to Tight-Binding Models and Topological Properties",
+        subtitle: "",
+        date: "2026-12-02",
+        tags: ["physics"]
+      },
+      "2026-12-01-quantum_oscillations": {
+        title: "Landau Tubes and Quantum Oscillations",
+        subtitle: "",
+        date: "2026-12-01",
+        tags: ["physics"]
+      },
+      "2026-09-26-notes_qhe": {
+        title: "Learning Notes on Quantum Hall Effect",
+        subtitle: "",
+        date: "2026-09-26",
+        tags: ["physics"]
+      },
+      "2026-09-24-systematic_absences": {
+        title: "Systematic Absences (Crystallography)",
+        subtitle: "",
+        date: "2026-09-24",
+        tags: ["physics"]
+      },
+      "2026-09-24-fermi_dirac": {
+        title: "Fermi Level and Chemical Potential",
+        subtitle: "",
+        date: "2026-09-24",
+        tags: ["physics"]
+      },
+      "2026-09-24-berry_ahe": {
+        title: "Berry Physics and Anomalous Hall Effect",
+        subtitle: "",
+        date: "2026-09-24",
+        tags: ["physics"]
+      },
+      "2026-09-21-bloch_band": {
+        title: "Bloch's Theorem and Band Structure",
+        subtitle: "",
+        date: "2026-09-21",
+        tags: ["physics"]
+      },
+      "2026-09-20-dispersion": {
+        title: "A Piece of Note on Refraction and Dispersion",
+        subtitle: "",
+        date: "2026-09-20",
+        tags: ["physics"]
+      },
+      "2026-09-18-crystallography_r2": {
+        title: "Some (Random) Notes On crystallography (Part-2)",
+        subtitle: "",
+        date: "2026-09-18",
+        tags: ["maths","crystallography","physics"]
+      },
+      "2026-09-17-crystallography_r1": {
+        title: "Some (Random) Notes On crystallography (Part-1)",
+        subtitle: "",
+        date: "2026-09-17",
+        tags: ["maths","crystallography","physics"]
+      },
+      "2026-09-15-abstract_algebra": {
+        title: "Some Useful Abstract Algebra",
+        subtitle: "",
+        date: "2026-09-15",
+        tags: ["maths","crystallography","physics"]
+      },
+      "2026-09-14-enantiomorph": {
+        title: "Enantiomorphic Space Groups",
+        subtitle: "",
+        date: "2026-09-14",
+        tags: ["physics","crystallography"]
+      },
+      "2026-09-01-optimization": {
+        title: "Optimization Methods",
+        subtitle: "",
+        date: "2026-09-01",
+        tags: ["maths"]
+      },
+      "2026-08-28-decision_tree": {
+        title: "Decision Tree",
+        subtitle: "",
+        date: "2026-08-28",
+        tags: ["machine learning"]
+      },
+      "2026-08-27-poisson_distribution": {
+        title: "Poisson Distribution",
+        subtitle: "",
+        date: "2026-08-27",
+        tags: ["probability","maths"]
+      },
+      "2026-08-26-bo_adv": {
+        title: "Bayesian Optimization -- A typical Application",
+        subtitle: "",
+        date: "2026-08-26",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-19-gp_bo": {
+        title: "Bayesian Optimization",
+        subtitle: "",
+        date: "2026-08-19",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-17-langevin_dynamics_4": {
+        title: "Langevin Dynamics -- From Molecular Thermostats to Diffusion Models (Part-4)",
+        subtitle: "",
+        date: "2026-08-17",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-16-langevin_dynamics_3": {
+        title: "Langevin Dynamics -- From Molecular Thermostats to Diffusion Models (Part-3)",
+        subtitle: "",
+        date: "2026-08-16",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-15-langevin_dynamics_2": {
+        title: "Langevin Dynamics -- From Molecular Thermostats to Diffusion Models (Part-2)",
+        subtitle: "",
+        date: "2026-08-15",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-13-langevin_dynamics_1": {
+        title: "Langevin Dynamics -- From Molecular Thermostats to Diffusion Models (Part-1)",
+        subtitle: "",
+        date: "2026-08-13",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-13-gibbs_sampling": {
+        title: "Gibbs Sampling",
+        subtitle: "",
+        date: "2026-08-13",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-11-variational_autoencoder": {
+        title: "Learning Notes on Variational Autoencoders",
+        subtitle: "",
+        date: "2026-08-11",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-09-diffusion_algorithm": {
+        title: "Learning Notes on Denoising Diffusion Probablistic Model",
+        subtitle: "",
+        date: "2026-08-09",
+        tags: ["AI","machine learning"]
+      },
+      "2026-08-02-sampling_algorithms": {
+        title: "Sampling Algorithms",
+        subtitle: "",
+        date: "2026-08-02",
+        tags: ["maths","statistics"]
+      },
+      "2026-07-31-markov_chain_monte_carlo": {
+        title: "Markov Chain Monte Carlo -- An Introduction",
+        subtitle: "",
+        date: "2026-07-31",
+        tags: ["maths","physics","statistics"]
+      },
+      "2026-07-30-rmc_sol_uniqueness": {
+        title: "Configuration Uniqueness in Reverse Monte Carlo Modeling and Potential Solution with Kullback-Liebler Divergence",
+        subtitle: "",
+        date: "2026-07-30",
+        tags: ["scattering","RMC"]
+      },
+      "2026-07-29-cross_entropy_loss_gradient": {
+        title: "About Gradient Update for the Cross Entropy Loss",
+        subtitle: "",
+        date: "2026-07-29",
+        tags: ["machine learning"]
+      },
+      "2026-07-23-subnet": {
+        title: "Explanation About Subnet Mask with Some Simple Examples",
+        subtitle: "",
+        date: "2026-07-23",
+        tags: ["network"]
+      },
+      "2026-04-05-strand_agent": {
+        title: "Strands Agent Episode-1 — Setup",
+        subtitle: "",
+        date: "2026-04-05",
+        tags: ["agent","AI"]
+      },
+      "2026-04-03-win_fserver": {
+        title: "Set up a File Server on Windows",
+        subtitle: "",
+        date: "2026-04-03",
+        tags: ["server","Windows"]
+      },
+      "2026-01-05-spherical_harmonics_viz": {
+        title: "Real Spherical Harmonics Visualization",
+        subtitle: "",
+        date: "2026-01-05",
+        tags: ["physics","maths"]
+      },
+      "2026-01-01-goldstone_mode_symmetry": {
+        title: "Goldstone Mode and Spontaneous Symmetry Broken",
+        subtitle: "",
+        date: "2026-01-01",
+        tags: ["physics","solid state physics","symmetry"]
+      },
+      "2025-12-11-preferred_orientation_texture_followup": {
+        title: "Some Follow-up Notes on Preferred Orientation and Texture",
+        subtitle: "",
+        date: "2025-12-11",
+        tags: ["physics","solid state physics"]
+      },
+      "2025-12-04-einstein_debye_model": {
+        title: "Einstein and Debye Model for Specific Heat",
+        subtitle: "",
+        date: "2025-12-04",
+        tags: ["physics","solid state physics"]
+      },
+      "2025-11-30-metropolis_monte_carlo": {
+        title: "About the Metropolis Monte Carlo Method",
+        subtitle: "",
+        date: "2025-11-30",
+        tags: ["maths","statistics","general","physics"]
+      },
+      "2025-10-26-bondstr_bvs": {
+        title: "Bond Valence Energy Landscape Calculation with the BondStr Program in Fullprof Suite",
+        subtitle: "",
+        date: "2025-10-26",
+        tags: ["technical","diffraction","ion diffusion"]
+      },
+      "2025-08-25-gsasii_scriptable": {
+        title: "Running GSAS-II Scriptable Refinement",
+        subtitle: "",
+        date: "2025-08-25",
+        tags: ["scattering","crystallography","programming","dev","technical","diffraction"]
+      },
+      "2025-08-01-gsasii_on_linux": {
+        title: "Installation of GSAS-II on Linux",
+        subtitle: "",
+        date: "2025-08-01",
+        tags: ["scattering","crystallography","programming","dev","technical","diffraction"]
+      },
+      "2025-07-11-mac_app_distribution": {
+        title: "Publish Apps on MacOS",
+        subtitle: "",
+        date: "2025-07-11",
+        tags: ["dev","utils","Mac"]
+      },
+      "2025-06-15-selection_rule": {
+        title: "Notes on Selection Rule for Transition between Energy Levels",
+        subtitle: "",
+        date: "2025-06-15",
+        tags: ["Quantum Mechanics","quantum physics"]
+      },
+      "2025-04-21-gsasii_dev_new": {
+        title: "Local Development of GSAS-II -- New Instructions",
+        subtitle: "",
+        date: "2025-04-21",
+        tags: ["scattering","crystallography","programming","dev","technical","diffraction"]
+      },
+      "2025-03-18-gsasii_dev": {
+        title: "Local Development of GSAS-II -- Deprecated Instructions",
+        subtitle: "",
+        date: "2025-03-18",
+        tags: ["scattering","crystallography","programming","dev","technical","diffraction"]
+      },
+      "2025-01-28-rmcprofile_dev_env_gen": {
+        title: "Notes on the development environment setup for RMCProfile",
+        subtitle: "",
+        date: "2025-01-28",
+        tags: ["RMCProfile","tool","technical","dev","rmc","scattering"]
+      },
+      "2025-01-17-rmcprofile_dev_env_win": {
+        title: "Development environment setup for RMCProfile on Windows",
+        subtitle: "",
+        date: "2025-01-17",
+        tags: ["RMCProfile","tool","technical","dev","Windows","rmc","scattering"]
+      },
+      "2025-01-03-prop_vector": {
+        title: "Description of Magnetic Structure with Propogation Vector",
+        subtitle: "",
+        date: "2025-01-03",
+        tags: ["solid state physics","magnetism"]
+      },
+      "2024-12-16-superconductivity_summary": {
+        title: "A brief summary of the early superconductivity development",
+        subtitle: "",
+        date: "2024-12-16",
+        tags: ["solid state physics","superconductivity"]
+      },
+      "2024-09-03-wordpress_tips": {
+        title: "Tips on Wordpress Setup",
+        subtitle: "",
+        date: "2024-09-03",
+        tags: ["web","tool"]
+      },
+      "2024-08-30-tof_binning": {
+        title: "Output of the Reduced Time-of-Flight Powder Diffraction Bragg Data",
+        subtitle: "",
+        date: "2024-08-30",
+        tags: ["data reduction","crystallography"]
+      },
+      "2024-08-24-mantid_faq": {
+        title: "FAQs about Mantid &ndash; Yuanpeng's Collection",
+        subtitle: "",
+        date: "2024-08-24",
+        tags: ["tool","programming"]
+      },
+      "2024-08-22-van_hove_func": {
+        title: "Van Hove Function",
+        subtitle: "",
+        date: "2024-08-22",
+        tags: ["crystallography","total scattering","dynamic PDF"]
+      },
+      "2024-08-15-stacking_fault": {
+        title: "Stacking Faults",
+        subtitle: "",
+        date: "2024-08-15",
+        tags: ["crystallography"]
+      },
+      "2024-08-03-preferred_orientation_texture": {
+        title: "Preferred Orientation and Texture",
+        subtitle: "",
+        date: "2024-08-03",
+        tags: ["crystallography","diffraction"]
+      },
+      "2024-05-25-dirac_equation": {
+        title: "Dirac Equation",
+        subtitle: "",
+        date: "2024-05-25",
+        tags: ["Quantum Mechanics","Relativity"]
+      },
+      "2024-03-16-aws_s3_notes": {
+        title: "Amazon AWS S3 setup",
+        subtitle: "",
+        date: "2024-03-16",
+        tags: ["cloud","tutorial"]
+      },
+      "2024-03-11-vscode_python_debugger": {
+        title: "Notes on using VSCode",
+        subtitle: "",
+        date: "2024-03-11",
+        tags: ["IDE","software","tool","VSCode"]
+      },
+      "2024-03-07-flarum_setup": {
+        title: "Set up a Flarum forum on VPS",
+        subtitle: "",
+        date: "2024-03-07",
+        tags: ["web","docker"]
+      },
+      "2024-03-04-latt_params_to_latt_vecs": {
+        title: "Construct lattice vectors from lattice parameters",
+        subtitle: "",
+        date: "2024-03-04",
+        tags: ["crystallography"]
+      },
+      "2024-02-25-ps_make_animation": {
+        title: "Photoshop基于图层生成动画",
+        subtitle: "",
+        date: "2024-02-25",
+        tags: ["design"]
+      },
+      "2024-02-04-yacy_setup": {
+        title: "Set up our own search engine with Yacy",
+        subtitle: "",
+        date: "2024-02-04",
+        tags: ["web","search"]
+      },
+      "2024-01-28-oracle_vps_vol_expand": {
+        title: "Resize Oracle VPS volume",
+        subtitle: "",
+        date: "2024-01-28",
+        tags: ["web","VPS","oracle"]
+      },
+      "2023-10-29-findsym": {
+        title: "Find out symmetry from RMC fitted supercell",
+        subtitle: "",
+        date: "2023-10-29",
+        tags: ["scattering","total scattering","solid state physics"]
+      },
+      "2023-10-09-diff_size_strain": {
+        title: "Size & strain effect and preferred orientation in diffraction",
+        subtitle: "",
+        date: "2023-10-09",
+        tags: ["scattering","diffraction","theory","solid state physics"]
+      },
+      "2023-09-10-pdf_thermal_bkg": {
+        title: "Thermal background in pair distrubtion function (PDF)",
+        subtitle: "",
+        date: "2023-09-10",
+        tags: ["total scattering","theory","solid state physics"]
+      },
+      "2023-08-11-rmc_papers": {
+        title: "Typical Science Papers with RMCProfile",
+        subtitle: "",
+        date: "2023-08-11",
+        tags: ["RMCProfile","Research"]
+      },
+      "2023-04-15-notes_jbook": {
+        title: "Notes on using Jupyter book",
+        subtitle: "",
+        date: "2023-04-15",
+        tags: ["jupyter","programming"]
+      },
+      "2023-04-14-notes_fdm": {
+        title: "Notes on difference Fourier map",
+        subtitle: "",
+        date: "2023-04-14",
+        tags: ["crystallography"]
+      },
+      "2023-03-14-notes_jekyll_search": {
+        title: "Notes on implementing search in Jekyll site",
+        subtitle: "",
+        date: "2023-03-14",
+        tags: ["programming","web development"]
+      },
+      "2022-12-30-notes_slack_msg": {
+        title: "Notes on Slack App Setup",
+        subtitle: "Send message to Slack with Python",
+        date: "2022-12-30",
+        tags: ["tool","technical","Slack","Python"]
+      },
+      "2022-12-11-notes_total_commander": {
+        title: "Notes on Total Commander Setups",
+        subtitle: "Tips & Tricks",
+        date: "2022-12-11",
+        tags: ["tool","technical","software","Windows"]
+      },
+      "2022-12-11-notes_gsasii": {
+        title: "Notes on GSAS-II",
+        subtitle: "Tips & Tricks",
+        date: "2022-12-11",
+        tags: ["scattering","crystallography"]
+      },
+      "2022-11-29-notes_slurm": {
+        title: "Notes on slurm server setup",
+        subtitle: "Tips & Tricks",
+        date: "2022-11-29",
+        tags: ["slurm","server"]
+      },
+      "2022-11-26-notes_jupyterhub": {
+        title: "Notes on Jupyterhub server setup",
+        subtitle: "Tips & Tricks",
+        date: "2022-11-26",
+        tags: ["jupyter","web development"]
+      },
+      "2022-10-30-twin_paradox": {
+        title: "Notes on twin paradox",
+        subtitle: "",
+        date: "2022-10-30",
+        tags: ["general physics","relativity"]
+      },
+      "2022-10-25-notes_mag_IV": {
+        title: "Notes on magnetism - IV",
+        subtitle: "About stray and demagnetization field",
+        date: "2022-10-25",
+        tags: ["solid state physics","magnetism"]
+      },
+      "2022-10-13-css_javascript_img_effect": {
+        title: "Image effect in web page",
+        subtitle: "CSS + Javascript for basic image effect in web page",
+        date: "2022-10-13",
+        tags: ["programming","web development"]
+      },
+      "2022-10-09-jekyll_maths": {
+        title: "Math equation in Jekyll",
+        subtitle: "Notes on inclusion of equation in GitHub pages",
+        date: "2022-10-09",
+        tags: ["programming","web development","jekyll"]
+      },
+      "2022-10-09-jekyll_code_snippet_copy": {
+        title: "Copy of code snippet in Jekyll",
+        subtitle: "Notes on inclusion of a button for copy code snippet in GitHub pages",
+        date: "2022-10-09",
+        tags: ["programming","web development","jekyll"]
+      },
+      "2022-06-20-iso_subg": {
+        title: "Notes On Isotropy Subgroup",
+        subtitle: "Key notes for reading the lecture notes by Stokes on isotropy subgroup",
+        date: "2022-06-20",
+        tags: ["maths","crystallography"]
+      },
+      "2021-08-25-nano_rmc": {
+        title: "Size effect in RMCProfile",
+        subtitle: "Implementation of nano-size effect correction for modeling PDF",
+        date: "2021-08-25",
+        tags: ["nano","rmc","theory"]
+      },
+      "2021-07-09-coh_incoh_sl": {
+        title: "Derivation of neutron incoherent scattering length",
+        subtitle: "",
+        date: "2021-07-09",
+        tags: ["scattering","solid state physics","crystallography","total scattering"]
+      },
+      "2021-07-08-top_physics": {
+        title: "Notes on topological physics",
+        subtitle: "",
+        date: "2021-07-08",
+        tags: ["solid state physics"]
+      },
+      "2021-07-07-ising_sol": {
+        title: "Notes on Ising model",
+        subtitle: "",
+        date: "2021-07-07",
+        tags: ["solid state physics","thermodynamics","statistical physics"]
+      },
+      "2021-06-24-man_jupyter_kernel": {
+        title: "Management of Jupyter kernels",
+        subtitle: "",
+        date: "2021-06-24",
+        tags: ["programming","software installation","web development"]
+      },
+      "2021-05-17-sphinx": {
+        title: "Intro to Sphinx",
+        subtitle: "Documentation with docstring in Python",
+        date: "2021-05-17",
+        tags: ["programming","python","web development"]
+      },
+      "2021-05-17-jup_kernel": {
+        title: "Jupyterlab kernel setup",
+        subtitle: "Conda environment to be used as Jupyterlab kernel across users",
+        date: "2021-05-17",
+        tags: ["programming","technical","web development"]
+      },
+      "2020-12-21-notes_mag_III": {
+        title: "Notes on magnetism - III",
+        subtitle: "Various physical quantities describing magnetic field",
+        date: "2020-12-21",
+        tags: ["solid state physics","magnetism"]
+      },
+      "2020-12-18-spin": {
+        title: "About electron spin",
+        subtitle: "Why do we have spin half for electrons?",
+        date: "2020-12-18",
+        tags: ["quantum physics"]
+      },
+      "2020-12-01-rmc_configure": {
+        title: "Configure RMCProfile",
+        subtitle: "Some tips for configuring RMCProfile on Unix/Linux system",
+        date: "2020-12-01",
+        tags: ["total scattering","tool","data analysis"]
+      },
+      "2020-11-28-notes_jekyll": {
+        title: "Notes on Jekyll",
+        subtitle: "building site with Jekyll locally",
+        date: "2020-11-28",
+        tags: ["programming","web development"]
+      },
+      "2020-11-22-kde": {
+        title: "Notes on kernel density estimation",
+        subtitle: "",
+        date: "2020-11-22",
+        tags: ["maths","statistics"]
+      },
+      "2020-09-25-rsa": {
+        title: "Notes on RSA algorithm",
+        subtitle: "",
+        date: "2020-09-25",
+        tags: ["technical"]
+      },
+      "2020-07-27-thermo_2nd": {
+        title: "为什么不能通过让海水不断降温从而获取无尽的能量？",
+        subtitle: "",
+        date: "2020-07-27",
+        tags: ["thermodynamics"]
+      },
+      "2020-07-22-temperature": {
+        title: "Notes On Temperature",
+        subtitle: "",
+        date: "2020-07-22",
+        tags: ["thermodynamics"]
+      },
+      "2020-07-06-occ_order": {
+        title: "Notes on occupational short-range ordering in crystal",
+        subtitle: "",
+        date: "2020-07-06",
+        tags: ["crystallography"]
+      },
+      "2020-07-04-sublime": {
+        title: "Notes on Sublime Text 3",
+        subtitle: "Key binding configuration issue",
+        date: "2020-07-04",
+        tags: ["tool","IDE"]
+      },
+      "2020-06-28-fourier_transform": {
+        title: "When Fourier transform meets total scattering",
+        subtitle: "",
+        date: "2020-06-28",
+        tags: ["scattering","crystallography","total scattering","maths"]
+      },
+      "2020-06-27-conda_build": {
+        title: "Build package with conda recipe",
+        subtitle: "A minimal working example",
+        date: "2020-06-27",
+        tags: ["programming","python","conda","package"]
+      },
+      "2020-06-26-discus_install": {
+        title: "Install DISCUS version 6 on Windows 10",
+        subtitle: "Problem & solution",
+        date: "2020-06-26",
+        tags: ["tool","software installation"]
+      },
+      "2020-04-19-cuda_note_II": {
+        title: "Notes on CUDA programming II",
+        subtitle: "Matrix multiplication",
+        date: "2020-04-19",
+        tags: ["programming","GPU"]
+      },
+      "2020-04-19-cuda_note_I": {
+        title: "Notes on CUDA programming I",
+        subtitle: "Preparation",
+        date: "2020-04-19",
+        tags: ["programming","GPU"]
+      },
+      "2020-03-29-notes_mag_II": {
+        title: "Notes on magnetism - II",
+        subtitle: "Magnetic ions in crystals",
+        date: "2020-03-29",
+        tags: ["solid state physics","magnetism"]
+      },
+      "2020-03-18-notes_mag_I": {
+        title: "Notes on magnetism - I",
+        subtitle: "Magnetism of free atoms and ions",
+        date: "2020-03-18",
+        tags: ["solid state physics","magnetism"]
+      },
+      "2020-03-08-coriolis_force": {
+        title: "About Coriolis force",
+        subtitle: "",
+        date: "2020-03-08",
+        tags: ["classical physics"]
+      },
+      "2019-12-10-special_relativity": {
+        title: "Notes on special relativity",
+        subtitle: "",
+        date: "2019-12-10",
+        tags: ["general physics","relativity"]
+      },
+      "2019-12-08-einstein_fridge": {
+        title: "A silent refrigerator",
+        subtitle: "The working principle of Einstein’s refrigerator",
+        date: "2019-12-08",
+        tags: ["general physics"]
+      }
+    };
+
+    var form = document.getElementById('searchbox');
+    var input = document.getElementById('search-input');
+    var errorBox = document.getElementById('search-error');
+    var stats = document.getElementById('stats');
+    var list = document.getElementById('hits');
+    var pagination = document.getElementById('pagination');
+
+    var hits = [];
+    var timer = null;
+    var pending = null;
+    var lastQuery = '';
+
+    function element(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function decode(text) {
+      var area = document.createElement('textarea');
+      area.innerHTML = text;
+      return area.value;
+    }
+
+    // Snippets mark matches with <mark> and escape everything else. Rebuild them
+    // as plain text nodes, so nothing from a page can run as HTML here.
+    function addSnippet(parent, snippet) {
+      var words = [];
+      snippet.replace(/\uFFFD/g, '').trim().split(/(<mark>[\s\S]*?<\/mark>)/).forEach(function (part) {
+        var match = part.match(/^<mark>([\s\S]*)<\/mark>$/);
+        if (match) {
+          var word = decode(match[1]);
+          words.push(word);
+          parent.appendChild(element('mark', '', word));
+        } else {
+          parent.appendChild(document.createTextNode(decode(part)));
+        }
+      });
+      return words;
+    }
+
+    // Mark the words found in the text where they also appear in the title.
+    function addTitle(parent, title, words) {
+      var found = words.map(function (word) { return word.toLowerCase(); });
+      title.split(/([\p{L}\p{N}]+)/u).forEach(function (part) {
+        parent.appendChild(found.indexOf(part.toLowerCase()) >= 0
+          ? element('mark', '', part) : document.createTextNode(part));
+      });
+    }
+
+    function renderHit(hit) {
+      var url;
+      try { url = new URL(hit.url); } catch (e) { return null; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+      var post = POSTS[url.pathname.replace(/\//g, '')] || {};
+
+      var excerpt = element('p', 'hit-excerpt');
+      var words = hit.snippet ? addSnippet(excerpt, hit.snippet) : [];
+      var item = element('li', 'ais-Hits-item');
+      var heading = element('h3', 'hit-title');
+      var link = element('a');
+      link.href = url.href;
+      addTitle(link, post.title || hit.title || url.href, words);
+      heading.appendChild(link);
+      item.appendChild(heading);
+      if (post.subtitle) item.appendChild(element('p', 'hit-subtitle', post.subtitle));
+      if (hit.snippet) item.appendChild(excerpt);
+      var meta = element('div', 'hit-meta');
+      meta.appendChild(element('span', '', post.date || hit.date));
+      (post.tags || []).forEach(function (tag) { meta.appendChild(element('span', 'hit-tag', tag)); });
+      item.appendChild(meta);
+      return item;
+    }
+
+    function renderPage(page) {
+      list.textContent = '';
+      hits.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).forEach(function (hit) {
+        var item = renderHit(hit);
+        if (item) list.appendChild(item);
+      });
+      renderPagination(page);
+    }
+
+    function renderPagination(page) {
+      pagination.textContent = '';
+      var last = Math.ceil(hits.length / PAGE_SIZE) - 1;
+      if (last < 1) return;
+      var ul = element('ul', 'ais-Pagination-list');
+
+      function add(label, name, target, disabled, selected) {
+        var li = element('li', 'ais-Pagination-item' +
+          (disabled ? ' ais-Pagination-item--disabled' : '') +
+          (selected ? ' ais-Pagination-item--selected' : ''));
+        var control = element(disabled ? 'span' : 'a', '', label);
+        control.setAttribute('aria-label', name);
+        if (selected) control.setAttribute('aria-current', 'page');
+        if (!disabled) {
+          control.href = '#';
+          control.addEventListener('click', function (e) {
+            e.preventDefault();
+            renderPage(target);
+            window.scrollTo(0, 0);
+          });
+        }
+        li.appendChild(control);
+        ul.appendChild(li);
+      }
+
+      add('\u00AB', 'First page', 0, page === 0);
+      add('\u2039', 'Previous page', page - 1, page === 0);
+      for (var p = Math.max(0, page - 2); p <= Math.min(last, page + 2); p++) {
+        add(String(p + 1), 'Page ' + (p + 1), p, false, p === page);
+      }
+      add('\u203A', 'Next page', page + 1, page === last);
+      add('\u00BB', 'Last page', last, page === last);
+      pagination.appendChild(ul);
+    }
+
+    function clearResults() {
+      hits = [];
+      stats.textContent = list.textContent = pagination.textContent = '';
+      errorBox.style.display = 'none';
+    }
+
+    function showError(message) {
+      clearResults();
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    function search(force) {
+      clearTimeout(timer);
+      var query = input.value.trim();
+      if (query === lastQuery && !force) return;
+      lastQuery = query;
+      if (pending) pending.abort();
+      pending = null;
+      // Keep the search in the address, so it survives a reload or the back button.
+      history.replaceState(null, '', location.pathname + (query ? '?q=' + encodeURIComponent(query) : ''));
+      if (!query) { clearResults(); return; }
+
+      var controller = pending = new AbortController();
+      var started = performance.now();
+      fetch(PROXY + '/search?q=' + encodeURIComponent(query), { signal: controller.signal })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            if (controller !== pending) return;
+            if (!response.ok) { showError(data.error || 'The search failed.'); return; }
+            clearResults();
+            hits = data.hits;
+            if (!hits.length) {
+              var empty = element('li', 'search-empty', 'No results for ');
+              empty.appendChild(element('strong', '', query));
+              list.appendChild(empty);
+              stats.textContent = 'No results';
+              return;
+            }
+            stats.textContent = data.total + (data.total === 1 ? ' result' : ' results') +
+              ' found in ' + Math.round(performance.now() - started) + 'ms';
+            renderPage(0);
+          });
+        })
+        .catch(function () {
+          if (controller !== pending) return;
+          showError('Could not connect to the search server. Please check back later.');
+        });
+    }
+
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(search, 250);
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); search(true); });
+    form.addEventListener('reset', function () {
+      setTimeout(function () { search(true); input.focus(); }, 0);
+    });
+
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    search();
+  }());
+</script>
+
+
+  
+</div>
+
+
+  <footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row column_top">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+        <h3>External Links</h3>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+        <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Monte Carlo</h4>
+				<a target="_blank" href="https://tproffen.github.io/DiffuseCode/">DISCUS</a>
+				</br>
+				<a target="_blank" href="https://www.szfki.hu/~nphys/rmc++/opening.html">RMC++</a>
+				</br>
+				<a target="_blank" href="https://research.csiro.au/mmm/hrmc/">HRMC</a>
+				</br>
+				<a target="_blank" href="https://bachiraoun.github.io/fullrmc/">fullrmc</a>
+				</br>
+        <a target="_blank" href="http://www.dragon.lv/exafs/rmc.htm">RMC for EXAFS</a>
+        </br>
+        <a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/Empirical-Potential-Structure-Refinement.aspx">EPSR</a>
+				</br>
+				<a target="_blank" href="https://rmcprofile.ornl.gov/">RMCProfile website</a>
+				</br>
+				<a target="_blank" href="http://www.rmcprofile.org/Main_Page">RMCProfile website - legacy</a>
+				</br>
+				<a target="_blank" href="https://en.wikipedia.org/wiki/Reverse_Monte_Carlo">Wikipedia for RMC</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Rietveld-like</h4>
+        <a target="_blank" href="https://www.diffpy.org/products/pdfgui.html">PDFgui</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/diffpycmi/index.html">DIFFPy-CMI</a>
+        </br>
+        <a target="_blank" href="https://www.diffpy.org/products/mPDF.html">magnetic PDF</a>
+        </br>
+        <a target="_blank" href="https://topas.webspace.durham.ac.uk/tutorial_pdf_sno2/">Topas for PDF</a>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Tools</h4>
+        <a target="_blank" href="http://addie.ornl.gov/">ADDIE</a>
+        </br>
+				<a target="_blank"
+						href="http://li.mit.edu/Archive/Graphics/A/">Atomeye</a>
+				</br>
+				<a target="_blank"
+						href="https://sourceforge.net/projects/xming/">Xming</a>
+				</br>
+				<a target="_blank"
+						href="https://www.mantidproject.org/Main_Page">Mantid</a>
+				</br>
+				<a target="_blank" href="https://www.facebook.com/disord.matt">GUDRUN</a>
+				</br>
+				<a target="_blank"
+						href="https://www.diffpy.org/products/pdfgetx.html">PDFGet..
+						</a>
+				</br>
+				<a target="_blank" href="https://www.ncnr.nist.gov/resources/n-lengths/">Neutron scattering length</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/reference/Xray_scatfac.htm">X-ray form factor</a>
+				</br>
+				<a target="_blank" href="https://www.webelements.com/">Web elements</a>
+				</br>
+				<a target="_blank" href="https://ptable.com/#Properties">Dynamic
+						periodic table</a>
+				</br>
+				<a target="_blank" href="http://wwwisis2.isis.rl.ac.uk/disordered/Manuals/ATLAS/atlas_values.htm">ISIS values</a>
+				</br>
+      </div>
+      <div class="column" style="background-color:#EAEAEA;">
+        <h4>Facilities</h4>
+				<a target="_blank" href="https://neutrons.ornl.gov/nomad">US - ORNL - NOMAD</a>
+        </br>
+				<a target="_blank" href="https://neutrons.ornl.gov/powgen">US - ORNL -
+						POWGEN</a>
+				</br>
+				<a target="_blank" href="https://www.aps.anl.gov/Beamlines/Directory/Details?beamline_id=16">US - APS - 11-ID-B</a>
+				</br>
+				<a target="_blank" href="https://www.bnl.gov/ps/beamlines/beamline.php?r=28-ID-1">US - BNL - 28-ID-1</a>
+				</br>
+				<a target="_blank"
+						href="https://www.isis.stfc.ac.uk/Pages/Gem.aspx">UK - ISIS - GEM</a>
+				</br>
+				<a target="_blank" href="https://www.isis.stfc.ac.uk/Pages/polaris.aspx">UK - ISIS - Polaris</a>
+				</br>
+				<a target="_blank" href="https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html">UK - Diamond - I15-1</a>
+				</br>
+				<a target="_blank" href="https://mlfinfo.jp/en/bl21/">Japan - J-PARC - NOVA</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL14B1/instrument/lang-en/INS-0000000309/instrument_summary_view">Japan - SPRING8 - BL14B1</a>
+				</br>
+				<a target="_blank" href="http://www.spring8.or.jp/wkg/BL22XU/instrument/lang-en/INS-0000000327/instrument_summary_view">Japan - SPRING8 - BL22XU</a>
+				</br>
+				<a target="_blank" href="https://europeanspallationsource.se/instruments/heimdal">Europe - ESS - HEIMDAL</a>
+      </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 footer_bottom">
+      <ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a target="_blank" href="/feed.xml" title="RSS">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">RSS</span>
+    </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="mailto:zyroc1990@iris-2020.us" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://github.com/kvieta1990" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://reddit.com/u/apw247" title="Reddit">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Reddit</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a target="_blank" href="https://linkedin.com/in/yuanpeng-zhang-11bb503a" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a target="_blank" href="https://orcid.org/0000-0003-4224-3361" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li><li class="list-inline-item">
+    <a target="_blank" href="https://scholar.google.com/citations?user=NgqIgO0AAAAJ&hl=en" title="Google Scholar">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Google Scholar</span>
+    </a>
+  </li></ul>
+
+      
+      <p class="copyright text-muted">
+
+      
+      </p>
+      <p class="theme-by text-muted">
+        Copyright 2025 ©
+        <a>Yuanpeng Zhang</a>
+      </p>
+      </div>
+    </div>
+	<div class="row" id="vistor_map" style="position:absolute; left:-10px; bottom:20px;">
+	  <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=000000&w=300&t=tt&d=mXrA2cjTFPms32CLvpbXJeN7mGr8Pp6J7WRX3Im-ZOw&co=eaeaea&ct=000000'></script>
+	</div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+
+  
+
+
+
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/margin-bg.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/footer-snow.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/back-to-top.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/copyCode.js"></script>
+    
+  
+    
+    
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/callouts.js"></script>
+    
+  
+
+
+
+
+
+
+
+
+
+</body>
+</html>

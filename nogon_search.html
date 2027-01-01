@@ -1,0 +1,403 @@
+---
+layout: default
+title: Search Posts with Nogon
+# Address of the Worker in _workers/nogon-search.
+nogon-proxy: "https://nogon-search.zyroc1990.workers.dev"
+---
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/instantsearch.css@8/themes/reset-min.css" />
+
+<style>
+  /* Same look as search.html. */
+
+  /* The default layout adds an empty spacer header below the page title;
+     hide it here so the search box sits close to the title. */
+  .intro-header:empty {
+    display: none;
+  }
+
+  .search-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  .ais-SearchBox {
+    margin-bottom: 16px;
+  }
+
+  .ais-SearchBox-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ais-SearchBox-input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .ais-SearchBox-input:focus {
+    border-color: #008AFF;
+    box-shadow: 0 0 0 2px rgba(0,138,255,0.18);
+  }
+
+  .ais-SearchBox-submit,
+  .ais-SearchBox-reset {
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .ais-SearchBox-submit:hover,
+  .ais-SearchBox-reset:hover {
+    background: #e8e8e8;
+  }
+
+  .ais-Stats {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .ais-Hits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ais-Hits-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .ais-Hits-item:last-child {
+    border-bottom: none;
+  }
+
+  .hit-title {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hit-title a {
+    color: #008AFF;
+    text-decoration: none;
+  }
+
+  .hit-title a:hover {
+    text-decoration: underline;
+  }
+
+  .hit-subtitle {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #444;
+    font-style: italic;
+  }
+
+  .hit-excerpt {
+    margin: 0 0 8px 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hit-meta {
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hit-tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #555;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  .search-wrapper mark {
+    color: inherit;
+    background: #fff3cd;
+    font-style: normal;
+    font-weight: bold;
+    padding: 0 1px;
+  }
+
+  .ais-Pagination-list {
+    display: flex;
+    list-style: none;
+    padding: 24px 0 0;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ais-Pagination-item a,
+  .ais-Pagination-item span {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #008AFF;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ais-Pagination-item--selected a {
+    background: #008AFF;
+    color: white;
+    border-color: #008AFF;
+  }
+
+  .ais-Pagination-item--disabled span {
+    color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .search-empty {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+    font-size: 15px;
+  }
+
+  .search-error {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+  }
+</style>
+
+<div class="search-wrapper">
+  <div id="search-error" class="search-error" role="alert"></div>
+  <form id="searchbox" class="ais-SearchBox ais-SearchBox-form" role="search">
+    <input id="search-input" class="ais-SearchBox-input" type="text" aria-label="Search posts"
+           placeholder="Type in keywords to search posts..." maxlength="300"
+           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <button class="ais-SearchBox-submit" type="submit">Search</button>
+    <button class="ais-SearchBox-reset" type="reset">Clear</button>
+  </form>
+  <div id="stats" class="ais-Stats" aria-live="polite"></div>
+  <ol id="hits" class="ais-Hits-list"></ol>
+  <div id="pagination"></div>
+</div>
+
+<script>
+  (function () {
+    var PROXY = {{ page.nogon-proxy | jsonify }};
+    var PAGE_SIZE = 20;
+
+    // Nogon does not know the subtitles and tags, so they come from Jekyll.
+    var POSTS = {
+      {%- for post in site.posts %}
+      {{ post.url | remove: "/" | jsonify }}: {
+        title: {{ post.title | jsonify }},
+        subtitle: {{ post.subtitle | default: "" | jsonify }},
+        date: {{ post.date | date: "%Y-%m-%d" | jsonify }},
+        tags: {{ post.tags | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    };
+
+    var form = document.getElementById('searchbox');
+    var input = document.getElementById('search-input');
+    var errorBox = document.getElementById('search-error');
+    var stats = document.getElementById('stats');
+    var list = document.getElementById('hits');
+    var pagination = document.getElementById('pagination');
+
+    var hits = [];
+    var timer = null;
+    var pending = null;
+    var lastQuery = '';
+
+    function element(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function decode(text) {
+      var area = document.createElement('textarea');
+      area.innerHTML = text;
+      return area.value;
+    }
+
+    // Snippets mark matches with <mark> and escape everything else. Rebuild them
+    // as plain text nodes, so nothing from a page can run as HTML here.
+    function addSnippet(parent, snippet) {
+      var words = [];
+      snippet.replace(/\uFFFD/g, '').trim().split(/(<mark>[\s\S]*?<\/mark>)/).forEach(function (part) {
+        var match = part.match(/^<mark>([\s\S]*)<\/mark>$/);
+        if (match) {
+          var word = decode(match[1]);
+          words.push(word);
+          parent.appendChild(element('mark', '', word));
+        } else {
+          parent.appendChild(document.createTextNode(decode(part)));
+        }
+      });
+      return words;
+    }
+
+    // Mark the words found in the text where they also appear in the title.
+    function addTitle(parent, title, words) {
+      var found = words.map(function (word) { return word.toLowerCase(); });
+      title.split(/([\p{L}\p{N}]+)/u).forEach(function (part) {
+        parent.appendChild(found.indexOf(part.toLowerCase()) >= 0
+          ? element('mark', '', part) : document.createTextNode(part));
+      });
+    }
+
+    function renderHit(hit) {
+      var url;
+      try { url = new URL(hit.url); } catch (e) { return null; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+      var post = POSTS[url.pathname.replace(/\//g, '')] || {};
+
+      var excerpt = element('p', 'hit-excerpt');
+      var words = hit.snippet ? addSnippet(excerpt, hit.snippet) : [];
+      var item = element('li', 'ais-Hits-item');
+      var heading = element('h3', 'hit-title');
+      var link = element('a');
+      link.href = url.href;
+      addTitle(link, post.title || hit.title || url.href, words);
+      heading.appendChild(link);
+      item.appendChild(heading);
+      if (post.subtitle) item.appendChild(element('p', 'hit-subtitle', post.subtitle));
+      if (hit.snippet) item.appendChild(excerpt);
+      var meta = element('div', 'hit-meta');
+      meta.appendChild(element('span', '', post.date || hit.date));
+      (post.tags || []).forEach(function (tag) { meta.appendChild(element('span', 'hit-tag', tag)); });
+      item.appendChild(meta);
+      return item;
+    }
+
+    function renderPage(page) {
+      list.textContent = '';
+      hits.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).forEach(function (hit) {
+        var item = renderHit(hit);
+        if (item) list.appendChild(item);
+      });
+      renderPagination(page);
+    }
+
+    function renderPagination(page) {
+      pagination.textContent = '';
+      var last = Math.ceil(hits.length / PAGE_SIZE) - 1;
+      if (last < 1) return;
+      var ul = element('ul', 'ais-Pagination-list');
+
+      function add(label, name, target, disabled, selected) {
+        var li = element('li', 'ais-Pagination-item' +
+          (disabled ? ' ais-Pagination-item--disabled' : '') +
+          (selected ? ' ais-Pagination-item--selected' : ''));
+        var control = element(disabled ? 'span' : 'a', '', label);
+        control.setAttribute('aria-label', name);
+        if (selected) control.setAttribute('aria-current', 'page');
+        if (!disabled) {
+          control.href = '#';
+          control.addEventListener('click', function (e) {
+            e.preventDefault();
+            renderPage(target);
+            window.scrollTo(0, 0);
+          });
+        }
+        li.appendChild(control);
+        ul.appendChild(li);
+      }
+
+      add('\u00AB', 'First page', 0, page === 0);
+      add('\u2039', 'Previous page', page - 1, page === 0);
+      for (var p = Math.max(0, page - 2); p <= Math.min(last, page + 2); p++) {
+        add(String(p + 1), 'Page ' + (p + 1), p, false, p === page);
+      }
+      add('\u203A', 'Next page', page + 1, page === last);
+      add('\u00BB', 'Last page', last, page === last);
+      pagination.appendChild(ul);
+    }
+
+    function clearResults() {
+      hits = [];
+      stats.textContent = list.textContent = pagination.textContent = '';
+      errorBox.style.display = 'none';
+    }
+
+    function showError(message) {
+      clearResults();
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    function search(force) {
+      clearTimeout(timer);
+      var query = input.value.trim();
+      if (query === lastQuery && !force) return;
+      lastQuery = query;
+      if (pending) pending.abort();
+      pending = null;
+      // Keep the search in the address, so it survives a reload or the back button.
+      history.replaceState(null, '', location.pathname + (query ? '?q=' + encodeURIComponent(query) : ''));
+      if (!query) { clearResults(); return; }
+
+      var controller = pending = new AbortController();
+      var started = performance.now();
+      fetch(PROXY + '/search?q=' + encodeURIComponent(query), { signal: controller.signal })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            if (controller !== pending) return;
+            if (!response.ok) { showError(data.error || 'The search failed.'); return; }
+            clearResults();
+            hits = data.hits;
+            if (!hits.length) {
+              var empty = element('li', 'search-empty', 'No results for ');
+              empty.appendChild(element('strong', '', query));
+              list.appendChild(empty);
+              stats.textContent = 'No results';
+              return;
+            }
+            stats.textContent = data.total + (data.total === 1 ? ' result' : ' results') +
+              ' found in ' + Math.round(performance.now() - started) + 'ms';
+            renderPage(0);
+          });
+        })
+        .catch(function () {
+          if (controller !== pending) return;
+          showError('Could not connect to the search server. Please check back later.');
+        });
+    }
+
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(search, 250);
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); search(true); });
+    form.addEventListener('reset', function () {
+      setTimeout(function () { search(true); input.focus(); }, 0);
+    });
+
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    search();
+  }());
+</script>

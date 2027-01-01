@@ -1,0 +1,36 @@
+name: Deploy Nogon search proxy
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '_workers/nogon-search/**'
+      - '.github/workflows/deploy-nogon-search.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _workers/nogon-search
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deploy
+        run: |
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::warning::Skipped: add the repository secret $name first (see _workers/nogon-search/README.md)."
+              exit 0
+            fi
+          done
+          npx --yes wrangler@4.177.0 deploy
